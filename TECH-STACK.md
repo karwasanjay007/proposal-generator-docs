@@ -55,34 +55,56 @@ read 25 Dec 2026):
 - Strictness varies: some endpoints enforce the schema exactly, others treat it as a strong hint. So the server
   checks every reply with the zod schema anyway, and a reply that fails counts as a failed model.
 
-Candidates, from OpenRouter's models page filtered to "structured outputs" and sorted by price, as read on
-25 Dec 2026 through a summary of the page. Prices are in US dollars for a million tokens. Each price is confirmed
-on the model's own page before the key is funded.
+Candidates. The second and third are from OpenRouter's models page filtered to "structured outputs" and sorted by
+price, as read on 25 Dec 2026 through a summary of the page. Prices are in US dollars for a million tokens. Each
+price is confirmed on the model's own page before the key is funded.
 
 | Role | Model id | Input | Output | Context | Why |
 | --- | --- | --- | --- | --- | --- |
-| First candidate | `deepseek/deepseek-v4.1-flash-1214` | 0.02 | 0.10 | 1M | Among the cheapest listed with a dated version, so the version is fixed; the same family as the owner's default |
-| Second candidate | `openai/gpt-oss-120b` | 0.03 | 0.15 | 131.1K | A different maker, to compare on the same test set; the longest allowed call fits its context |
+| First candidate | The current small, fast model from Anthropic, through the same account. Id read from the account's model list in P0; not verified here | not verified | not verified | not verified | Small and fast, so the first result can reach a visitor's phone quickly |
+| Second candidate | `deepseek/deepseek-v4.1-flash-1214` | 0.02 | 0.10 | 1M | Among the lowest prices listed, with a dated version, so the version is fixed; the same family as the owner's default |
+| Third candidate | `openai/gpt-oss-120b` | 0.03 | 0.15 | 131.1K | A different maker, to compare on the same test set; the longest allowed call fits its context |
 
-Not verified: whether each of the two enforces the schema strictly at its providers; their reply times; whether
-either sends text to a provider that keeps it. The first two are measured by the test set. The third is read on the
+Not verified: whether each candidate enforces the schema strictly at its providers; their reply times; whether
+any sends text to a provider that keeps it. The first two are measured by the test set. The third is read on the
 account's privacy settings by the owner before the privacy line (G-9) goes live.
 
-**The final pick is the cheapest model that passes the test set.** Filled in after the runs:
+**The final pick: the model that passes the test set, then the fastest on the sample call, then the cheapest.**
+Speed comes before price because the first result must come fast on a visitor's phone, and the cost of a run is
+small. Filled in after the runs:
 
 | Model | Tests passed | Time | Cost |
 | --- | --- | --- | --- |
+| The small, fast model from Anthropic (id from the account's model list) | | | |
 | `deepseek/deepseek-v4.1-flash-1214` | | | |
 | `openai/gpt-oss-120b` | | | |
 
-**One request, streamed.** At run time one model is asked, once. There is no second model behind it; the second
-candidate exists only in the table above. The route passes the reply to the page as it arrives. The page shows
-"Reading 42 lines of the call" at once, from the code's own count, then the counts of things found as they come in.
-The proposal itself is shown only when the whole reply has passed the schema check. The server's clock stops the
-wait after about 20 seconds for the sample call and about 60 for the user's own call (R-6); a stopped, failed or
-badly shaped reply leads to the path without the model. Not verified: that the chosen model streams a reply asked
-for with a JSON schema; slice 2.3 of the plan tests it first. The reply's `model` field names the model that
-answered (OpenRouter documentation, "Model Routing", read 25 Dec 2026); it goes into the run log.
+**One request, streamed.** At run time one model is asked, once. There is no second model behind it; the other
+candidates exist only in the table above. The reply comes in a fixed order: what the client said, what the
+consultant promised, the open questions, then the proposal lines. So the page can show what was found while the
+proposal is still being written. The proposal itself is shown only when the whole reply has passed the schema
+check. The server's clock stops the wait after about 20 seconds for the sample call and about 60 for the user's own
+call (R-6); a stopped, failed or badly shaped reply leads to the path without the model. The reply's `model` field
+names the model that answered (OpenRouter documentation, "Model Routing", read 25 Dec 2026); it goes into the run
+log.
+
+**The speed aim for the sample call.** A first line of progress at once, from the code's own count ("Reading 42
+lines of the call"); what was found within about 5 seconds; the whole proposal within about 12. It is measured on
+ten runs on the live link. Not verified: that the chosen model streams a reply asked for with a JSON schema in a
+form the page can read as it arrives; slice 2.3 of the plan tests it first. If the reply cannot be read as it
+arrives, the page shows "Reading N lines of the call" and then "Writing the proposal", and never a number it does
+not have.
+
+**What code does with the reply** (D-12, D-13):
+
+- A promise the consultant made on the call is never written into the proposal by the model. Code lists every
+  promise under "Before you send", firm ones first, and adds one only on "Add it". So the list is the same on
+  every run.
+- Every line has one of two marks: a tick (from the call) or "Not from the call" (suggested: how I will do it,
+  what I need from you, what is not included, each "done when"). A statement about the client with no valid source
+  line is never shown.
+- "Before you send" holds three kinds, in this order: the promises, the unanswered questions, and one line
+  counting the lines not from the call.
 
 **Spending limit** (OpenRouter documentation, "Limits", read 25 Dec 2026):
 
@@ -168,16 +190,18 @@ not spent on tests.
   over the limit is refused with a plain message, never cut.
 - Personal details: email addresses and phone numbers are replaced with a marker on the server before the model
   call (R-3).
-- The model's reply: checked against the zod schema. Any line number that does not exist makes the line "not from
-  the call". No quote, price, total or date from the model is ever shown (R-1, R-2). The words for a tick are
-  taken from the text in which email addresses and phone numbers are already replaced, so no personal detail
-  reaches a link.
+- The model's reply: checked against the zod schema. A suggested line is marked "Not from the call"; a statement
+  about the client whose line numbers do not exist is not shown at all. No quote, price, total or date from the
+  model is ever shown (R-1, R-2). The words for a tick are taken from the text in which email addresses and phone
+  numbers are already replaced, so no personal detail reaches a link.
 - The call is material: it is passed as data, apart from the instructions. The five attack prompts of the
   practices checklist are in the test set (S-5, S-6).
 - Link content: unpacked, checked against a fixed shape and length, and shown as text only. Nothing from a link is
   set as HTML or run. A link that fails shows the damaged-link page (R-7, S-9).
 - Headers: a content security policy that allows scripts, styles and fonts only from the app's own address and
-  connections only to itself; no framing; no referrer sent to other sites.
+  connections only to itself; no framing; no referrer sent to other sites. The policy is tested on the built app
+  before the deploy. If it stops the app from running, it is relaxed to what the framework needs; it is never
+  shipped broken.
 - Errors: a plain message on the page; the detail goes only to the server log, which holds no call text.
 - Dependencies: few, checked before install; `npm audit` before the release, with the result saved.
 - Database: none, so no row-level security applies.

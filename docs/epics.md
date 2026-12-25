@@ -12,10 +12,10 @@ and its heading carries the id of that feature. Nothing is built yet, so no test
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F10: 10 features, 32 criteria |
+| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F10: 10 features, 33 criteria |
 | E2 | Price steps | E2.F1: 1 feature, 4 criteria |
 | E3 | Approve, and the client link | E3.F1 and E3.F2: 2 features, 8 criteria |
-| **Total** | Three epics | 13 features, 44 criteria |
+| **Total** | Three epics | 13 features, 45 criteria |
 
 ## E1 The proposal from the call, with proof and "Before you send"
 
@@ -26,7 +26,7 @@ setting anything up.
 
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
-| AC-E1.F1.1 | Given a first visitor on a phone with no sign-in, when "Try a sample call" is pressed, then progress is shown in words, a one-page proposal follows, and the missing promise is at the top without scrolling. | `tests/e2e/brief.spec.ts` |
+| AC-E1.F1.1 | Given a first visitor on a phone with no sign-in, when "Try a sample call" is pressed, then progress is shown in words, a one-page proposal follows, and the first promise the consultant made is at the top without scrolling, on every run. | `tests/e2e/brief.spec.ts` |
 | AC-E1.F1.2 | Given the start screen, when "Try a sample call" is pressed, then the call box and "Your details" are filled and the proposal is written in that one tap. | `tests/e2e/brief.spec.ts` |
 | AC-E1.F1.3 | Given an empty box, when "Write the proposal" is pressed, then a plain message of its own is shown with a way on. | `tests/e2e/no-model.spec.ts` |
 | AC-E1.F1.4 | Given a text over the length limit, or a request over the request limit, when a proposal is asked for, then a plain message is shown and the text is refused whole, never cut. | `tests/unit/limit.test.ts` |
@@ -62,7 +62,8 @@ As a consultant, I want a one-page proposal written from the call, so that I can
 | --- | --- | --- |
 | AC-E1.F4.1 | Given the sample call, when the proposal is written, then it is one page. | `tests/e2e/brief.spec.ts` |
 | AC-E1.F4.2 | Given a call of 11,000 words with the price and dates in the last minutes, when the proposal is written, then the last minutes are read and the dates appear. | `tests/set/run-set.mjs` |
-| AC-E1.F4.3 | Given a call that never mentions a budget, when the proposal is written, then no budget sentence appears. | `tests/set/run-set.mjs` |
+| AC-E1.F4.3 | Given a call that never mentions a budget, when the proposal is written, then no budget sentence appears and the question is under "Before you send". | `tests/set/run-set.mjs` |
+| AC-E1.F4.4 | Given a written proposal, when any line is read, then it carries a tick, for a line from the call, or the mark "Not from the call". | `tests/e2e/brief.spec.ts` |
 
 ### E1.F5 F-5: Proof
 
@@ -73,19 +74,19 @@ checking each sentence by hand.
 | --- | --- | --- |
 | AC-E1.F5.1 | Given a proposal on screen, when a tick is tapped, then the call is shown with that sentence lit, word for word. | `tests/e2e/brief.spec.ts` |
 | AC-E1.F5.2 | Given a place in the call returned by the model, when its words are shown, then code has taken them from the text in which email addresses and phone numbers are already replaced. | `tests/unit/quotes.test.ts` |
-| AC-E1.F5.3 | Given a place in the call that does not exist, when the line is shown, then it is marked "not from the call". | `tests/unit/quotes.test.ts` |
+| AC-E1.F5.3 | Given a place in the call that does not exist, when the line is a suggested one, then it is marked "not from the call", and when it is a statement about the client, then it is never shown. | `tests/unit/quotes.test.ts` |
 | AC-E1.F5.4 | Given a model reply of the wrong shape, or one that carries a quote or a price, when it arrives, then it is refused. | `tests/unit/schema.test.ts` |
 
 ### E1.F6 F-6: The client's name and "Before you send"
 
-As a consultant, I want one list of what to settle before sending, so that a promise I made on the call is not left
-out.
+As a consultant, I want one list of what to settle before sending, so that a promise I made on the call enters the
+proposal only when I decide it.
 
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
-| AC-E1.F6.1 | Given a call in which the consultant promised a date, when the proposal is written without that date, then "Before you send" lists it, and "Add it" puts it in the proposal with its tick. | `tests/e2e/brief.spec.ts` |
-| AC-E1.F6.2 | Given a call that never mentions a budget, when the proposal is written, then the budget question is under "Before you send". | `tests/set/run-set.mjs` |
-| AC-E1.F6.3 | Given an unanswered question in the list, when the consultant types an answer, then it appears in the proposal marked "added by you". | `tests/e2e/draft.spec.ts` |
+| AC-E1.F6.1 | Given a call in which the consultant promised a date, when the proposal is written, then the date is not in the proposal, "Before you send" lists the promise with the words said, "Add it" puts it in the proposal with its tick, and "Leave it out" closes the item. | `tests/e2e/brief.spec.ts` |
+| AC-E1.F6.2 | Given the same call run again, when "Before you send" is shown, then it holds, in the same order on every run, each promise with firm ones first, then each unanswered question, then one line counting the lines not from the call, and no other buttons than "Add it" and "Leave it out" on a promise. | `tests/e2e/brief.spec.ts` |
+| AC-E1.F6.3 | Given an unanswered question in the list, when the consultant types an answer, then it enters the proposal marked "added by you". | `tests/e2e/draft.spec.ts` |
 | AC-E1.F6.4 | Given a call in which the client's name and firm were said, when the proposal is written, then the one name field is filled from the call. | `tests/e2e/draft.spec.ts` |
 
 ### E1.F7 F-7: The closing line
@@ -124,7 +125,7 @@ As a consultant, I want a plain way on when the model is off, slow or failing, s
 | AC-E1.F10.1 | Given the model is turned off or not available, when "Try a sample call" is pressed, then the saved sample result is shown, labelled, with no blank screen. | `tests/e2e/no-model.spec.ts` |
 | AC-E1.F10.2 | Given the model is turned off or not available, when "Write the proposal" is pressed on the user's own call, then a plain message is shown, the pasted call is kept and the sample is offered. | `tests/e2e/no-model.spec.ts` |
 | AC-E1.F10.3 | Given a model that takes too long, when the wait reaches about 20 seconds for the sample call or about 60 seconds for the user's own call, then the wait ends and the path without the model is shown. | `tests/e2e/no-model.spec.ts` |
-| AC-E1.F10.4 | Given a missing model setting, a failed or slow model, or an empty account, when a proposal is asked for, then each shows a different plain message with a way on. | `tests/e2e/no-model.spec.ts` |
+| AC-E1.F10.4 | Given a missing model setting, a failed or slow model, an empty account or an empty box, when a proposal is asked for, then each of the four shows a different plain message with a way on. | `tests/e2e/no-model.spec.ts` |
 
 ## E2 Price steps
 
