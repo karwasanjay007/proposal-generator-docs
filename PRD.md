@@ -6,7 +6,7 @@ This page describes version 0.1.0, the first version, not yet built.
 | --- | --- |
 | Product | OfferProof, a proposal generator |
 | Owner | Sanjay Karwa, Smart AI for Business |
-| Status | Requirement set written 25 Dec 2026, revised the same day after three independent reviews; waiting for the owner's sign-off |
+| Status | Requirement set signed off by the owner on 25 Dec 2026, after four independent reviews and one read of every page against the specification |
 
 This document says what is being built and for whom. It never says how: no technology, vendor or tool names
 anywhere. How it is built is in [the tech stack](TECH-STACK.md).
@@ -20,8 +20,9 @@ anywhere. How it is built is in [the tech stack](TECH-STACK.md).
   over a ready message. No record of it is kept.
 - [A-4] A client link cannot prove who made it. The Approve press is enforced on the consultant's page; the client page
   shows what the link holds and says who approved it and when.
-- Open, for the owner at sign-off: three interview answers in his own words (what he does today after a call and how
-  long it takes; how he prices; how a client tells him yes). They confirm A-2 and A-3.
+- No question is open. The owner confirmed A-2 and A-3 on 25 Dec 2026: today he copies his last proposal and
+  changes it from his notes, about one to two hours; he prices a fixed amount for the build and a monthly fee; a
+  client says yes by email or by a chat message.
 
 ## The product and the focus
 
@@ -262,6 +263,6 @@ Each run of the test set is logged with the version of the instructions and the 
 
 | Item | Needed from | By when |
 | --- | --- | --- |
-| Sign-off of this requirement set, with the three interview answers | Owner | Before any code |
+| Sign-off of this requirement set | Owner | Given 25 Dec 2026 |
 | The model account's key, set in the hosting settings, with a spending limit and automatic top-up off | Owner | Before the first live run |
 | The hosting project, with access protection off for the public address | Owner's account | Before deployment |
