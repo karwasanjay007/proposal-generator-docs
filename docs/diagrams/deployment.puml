@@ -1,0 +1,15 @@
+@startuml deployment
+!include <C4/C4_Deployment>
+title The product: hosting. Starter: rename and fill from the deploy settings
+
+Deployment_Node(device, "User's device", "Phone or computer") {
+  Container(web, "Browser app", "HTML, CSS, JavaScript", "Runs in the browser")
+}
+Deployment_Node(host, "Static hosting", "Its live address") {
+  Container(files, "Site files", "Static files", "What is served, and what is kept off the public site")
+  Container(api, "Server routes", "Serverless functions", "Where each secret lives: on the server only")
+}
+
+Rel(web, files, "Loads", "HTTPS")
+Rel(web, api, "Calls", "HTTPS")
+@enduml

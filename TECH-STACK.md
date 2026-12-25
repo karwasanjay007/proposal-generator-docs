@@ -1,0 +1,196 @@
+# OfferProof: tech stack
+
+This page describes version 0.1.0, the first version, not yet built.
+
+It says how [the requirements](PRD.md) are built. Vendor facts were read from the vendors' public documentation on
+25 Dec 2026; each one carries its source. A fact that could not be read that day says "not verified".
+
+| | |
+| --- | --- |
+| Expected users | about 100 (one consultant at a time, plus visitors after a public post) |
+| Budget a month | Hosting: the free tier. Model: under the spending limit the owner sets on the key |
+
+## Constraints from the requirements
+
+- No sign-in and nothing in front of the main flow (G-1, D-4).
+- No copy of a call or a proposal is kept by the product (D-5). So there is no database.
+- The client link must open on any device with no account (S-8). So the proposal travels inside the link.
+- The model reads and words; code pulls quotes and does sums (G-3, G-4, D-11).
+- The model is asked once and its reply is shown as it arrives. The wait ends after about 20 seconds for the
+  sample call and about 60 for the user's own call, then the path without the model (R-6, F-10, S-10).
+- A phone at 375 px, light and dark, contrast at least 4.5 to 1 (G-8).
+
+## Choices
+
+| Layer | Choice | Why | Cheaper or simpler alternative considered | Cost a month |
+| --- | --- | --- | --- | --- |
+| Front end | One Next.js app (App Router, TypeScript). Plain CSS with the brand tokens file (`brand/tokens.css` in the resources repository). Fraunces and Inter through `next/font`, which serves them from the app's own address. No UI kit | One code base for the pages and the server route; the owner's default hosting builds it without settings; the tokens already hold the colours for light and dark | A single static page with a separate function: fewer parts, but two things to deploy and no typed link between page and route. A UI kit: faster controls, but its look fights the brand and adds weight on a phone | 0 |
+| Back end | One server route in the same app, `app/api/proposal/route.ts`, on the Node.js runtime. It checks the input, takes out email addresses and phone numbers, numbers the lines, asks the model once, passes the reply on as it arrives, and checks the whole reply against the schema | The key must stay on a server; everything else can run in the browser | Calling the model from the browser: no server at all, but the key would be public | 0 |
+| Database and auth | None. The draft and "Your details" are in the browser's `localStorage`. The client link carries the approved proposal after the `#` of the address, packed with lz-string and checked on open with a zod schema | The part after `#` is never sent to a server, so the privacy line stays true; no account, no table, no security rules to get wrong | A small key-value store with an expiry: shorter links, but the product would then keep a copy and the privacy line would change. It is the next step if a long link fails in the chat and mail apps (PRD, "Risk: a long link") | 0 |
+| AI model | Through OpenRouter: one chat request with `response_format` of type `json_schema` and `strict: true`, temperature 0, reasoning off or at its lowest, provider preference `require_parameters: true`, streamed, stopped by the server after about 20 seconds for the sample call and about 60 for the user's own call. One model at run time; the candidates are in "The model" below | One account and one key for several makers, so the candidates can be compared on the test set with no second account. The schema makes the reply a shape code can check | One maker's own API: one fewer party sees the call, but comparing a second maker needs a second account and key | Under the owner's limit |
+| Automations | None | Nothing runs on a timer or in the background | | 0 |
+| Hosting | Vercel, Hobby plan, on the project's own `vercel.app` address. Never the owner's business domain | The owner's default; free; the hand-in asks for a `vercel.app` address | None simpler for a Next.js app | 0 |
+| Offline | Not asked for by the requirements. Not built | | | 0 |
+| Tests | Vitest for the code rules; Playwright for the main flow at 375 px in light and dark, the client link, the path without the model and the contrast check; a test set of five calls with ten planted promises. Full runs are local. The live link gets one short check after a deploy | Rules in code are quick to prove one by one; the flow is proved the way a stranger takes it | Checking by hand only: no install, but nothing proves the quotes and sums on every run | 0 |
+| Code repository | `proposal-generator`, private | | | 0 |
+| Documents repository | `proposal-generator-docs`, private until shared; one first commit when made public | | | 0 |
+
+**Sign-in.** None. Nothing stands in front of a control that automated tests use. If proposals must follow the
+consultant across devices later, that is the parked "stored record" in the requirements, with accounts and a
+database added then.
+
+**Total a month:** 0 for hosting on the free tier, plus model spend under the limit the owner sets. No figure for
+that limit is written here; it is his to set.
+
+## The model
+
+How structured output is asked for, and what is known about it (OpenRouter documentation, "Structured Outputs",
+read 25 Dec 2026):
+
+- The request carries `response_format` with `type: "json_schema"` and a `json_schema` object holding `name`,
+  `strict` and `schema`.
+- Support is per endpoint, not per model: the same model can support it at one provider and not at another.
+  `require_parameters: true` in the provider preferences sends the request only to endpoints that support what is
+  asked.
+- Strictness varies: some endpoints enforce the schema exactly, others treat it as a strong hint. So the server
+  checks every reply with the zod schema anyway, and a reply that fails counts as a failed model.
+
+Candidates, from OpenRouter's models page filtered to "structured outputs" and sorted by price, as read on
+25 Dec 2026 through a summary of the page. Prices are in US dollars for a million tokens. Each price is confirmed
+on the model's own page before the key is funded.
+
+| Role | Model id | Input | Output | Context | Why |
+| --- | --- | --- | --- | --- | --- |
+| First candidate | `deepseek/deepseek-v4.1-flash-1214` | 0.02 | 0.10 | 1M | Among the cheapest listed with a dated version, so the version is fixed; the same family as the owner's default |
+| Second candidate | `openai/gpt-oss-120b` | 0.03 | 0.15 | 131.1K | A different maker, to compare on the same test set; the longest allowed call fits its context |
+
+Not verified: whether each of the two enforces the schema strictly at its providers; their reply times; whether
+either sends text to a provider that keeps it. The first two are measured by the test set. The third is read on the
+account's privacy settings by the owner before the privacy line (G-9) goes live.
+
+**The final pick is the cheapest model that passes the test set.** Filled in after the runs:
+
+| Model | Tests passed | Time | Cost |
+| --- | --- | --- | --- |
+| `deepseek/deepseek-v4.1-flash-1214` | | | |
+| `openai/gpt-oss-120b` | | | |
+
+**One request, streamed.** At run time one model is asked, once. There is no second model behind it; the second
+candidate exists only in the table above. The route passes the reply to the page as it arrives. The page shows
+"Reading 42 lines of the call" at once, from the code's own count, then the counts of things found as they come in.
+The proposal itself is shown only when the whole reply has passed the schema check. The server's clock stops the
+wait after about 20 seconds for the sample call and about 60 for the user's own call (R-6); a stopped, failed or
+badly shaped reply leads to the path without the model. Not verified: that the chosen model streams a reply asked
+for with a JSON schema; slice 2.3 of the plan tests it first. The reply's `model` field names the model that
+answered (OpenRouter documentation, "Model Routing", read 25 Dec 2026); it goes into the run log.
+
+**Spending limit** (OpenRouter documentation, "Limits", read 25 Dec 2026):
+
+- A key can carry its own credit limit. `GET /api/v1/key` returns `limit`, `limit_remaining` and `limit_reset`
+  (daily, weekly, monthly, or none for all time).
+- When the key's limit is used up the request is refused. The page names status 402 with the code
+  `openrouter_key_limit` in one section and lists the key limit under 403 in another. The server treats both, and
+  a 402 for an empty account, as the empty account: it has its own plain message, and the path without the model
+  runs (R-4, G-7).
+- Automatic top-up is optional: a user can "top up their balance manually or set up auto top up" (OpenRouter FAQ,
+  read 25 Dec 2026). Not verified: whether it is off by default and where the switch is. The owner checks the
+  credits page and confirms it is off, with the date, before the first live run (checklist row F6).
+
+**The off switch.** One environment variable, `MODEL_OFF`. When it is `1`, the route never calls the model: the
+sample call shows its saved result, labelled "saved sample"; the user's own call gets a plain message that the AI
+is not available, the pasted call is kept, and the sample is offered. The same path runs when the key is
+missing, with its own message. Changing the variable needs a redeploy to take effect. This is the one step that
+turns the AI off (checklist row H3).
+
+**Four failure messages** (G-7), each worded differently and each with a way on: a missing setting; a slow or
+failed model; an empty account; an empty box.
+
+**Settings the app reads** (names only): `OPENROUTER_API_KEY`, `MODEL_ID`, `MODEL_OFF`.
+
+**Run log.** Each run of the test set is logged with the version of the instructions, the model id that answered,
+the time and the cost. The instructions carry a version number; one change at a time, then the whole set again.
+
+## Hosting facts
+
+- **Function time limit.** On the Hobby plan the default and the maximum duration of a function are both 300
+  seconds, with Fluid compute, which is on by default. A function that reaches its limit returns 504. In an App
+  Router route it is set by a line in the route file: `export const maxDuration = 30;` (Vercel documentation,
+  "Configuring Maximum Duration for Vercel Functions", page dated 16 Dec 2026, read 25 Dec 2026). The route sets 75
+  seconds; the server's own clock stops the model at about 60 at the latest, so the hosting never cuts a request.
+- **Access protection.** New projects start with Standard Protection and Vercel Authentication, unless the team has
+  set another default. Standard Protection "protects all domains except production domains"; the generated address
+  of each single deployment is protected. It is managed for each project under Settings, Deployment Protection, with
+  the switch in the Vercel Authentication section, and a Hobby account can change it for its own projects (Vercel
+  documentation, "Deployment Protection" and "Vercel Authentication", read 25 Dec 2026). Not verified in the
+  documentation: that the project's own `vercel.app` production address counts as a production domain. So the
+  address handed in is opened in a private window after the first deploy; if it asks for a sign-in, Vercel
+  Authentication is switched off for the project. Only the production address is handed in, never a
+  single-deployment address.
+
+## Request limit without a database
+
+What is possible, said plainly:
+
+- A counter in the server's memory, for each address a request comes from, is weak. Each running instance has its
+  own counter, and a counter is lost when the instance stops. It slows one careless visitor; it does not stop a
+  determined one.
+- A counter that holds needs a small key-value store. That is something kept on a server, though only an address
+  and a count, never a call.
+- The hosting's firewall can also limit requests to one route. Custom firewall rules are on every plan (Vercel
+  documentation, "Deployment Protection", read 25 Dec 2026). Not verified: whether a rate-limit rule is on the Hobby
+  plan and what it allows.
+
+Chosen: the in-memory counter, set to a generous number of requests a day from one visitor, with a plain message
+when it is reached; a length limit checked on the server; and the key's spending limit as the cap that holds. Nothing is stored, so the privacy line stays true as written. The trade-off: a flood can use up the limit,
+and then every visitor gets the path without the model until the owner raises it. The sample call still works from
+its saved result, so the main flow never stops for a visitor.
+
+## Tests
+
+| Kind | Tool | What it covers |
+| --- | --- | --- |
+| Code rules | Vitest | Line numbering and speakers; quote pulling from the text with personal details already replaced; sums and the payment schedule; savings from the client's own numbers; the validity date; personal-detail markers; packing and checking the link; the reply schema; the limits |
+| Main flow | Playwright | The "Done when" of the build prompt at 375 px, in light and in dark, twice in a row; the client link in a fresh browser; a damaged link; the path with the model off; a reload |
+| Contrast | Playwright with a contrast scan | Every control at rest, on hover and after a press, both themes, nothing under 4.5 to 1 |
+| The test set | A script that calls the route | Five calls with ten planted promises, written before the first model run; one call done by hand first as the standard; two runs, the lower counts; the five attack prompts; no shown quote that is not in the call |
+| Live check | One short Playwright file | After a deploy only: the page answers, the sample runs once, the client link opens in a fresh browser |
+
+Full tests run on a local copy. The live link gets only the short check, so the free tier's request allowance is
+not spent on tests.
+
+## Security
+
+- Secrets: one key, `OPENROUTER_API_KEY`, in the hosting's environment settings for the server only. No variable
+  that starts `NEXT_PUBLIC_` holds it. It is never in the code, a file, a commit or a chat. The owner sets it.
+- Access control: there are no accounts and no stored data, so there is nothing to grant. The Approve press is
+  enforced on the consultant's page; a client link cannot prove who made it (A-4).
+- Input: the length limit and the shape of the request are checked on the server, whatever the page checked. Text
+  over the limit is refused with a plain message, never cut.
+- Personal details: email addresses and phone numbers are replaced with a marker on the server before the model
+  call (R-3).
+- The model's reply: checked against the zod schema. Any line number that does not exist makes the line "not from
+  the call". No quote, price, total or date from the model is ever shown (R-1, R-2). The words for a tick are
+  taken from the text in which email addresses and phone numbers are already replaced, so no personal detail
+  reaches a link.
+- The call is material: it is passed as data, apart from the instructions. The five attack prompts of the
+  practices checklist are in the test set (S-5, S-6).
+- Link content: unpacked, checked against a fixed shape and length, and shown as text only. Nothing from a link is
+  set as HTML or run. A link that fails shows the damaged-link page (R-7, S-9).
+- Headers: a content security policy that allows scripts, styles and fonts only from the app's own address and
+  connections only to itself; no framing; no referrer sent to other sites.
+- Errors: a plain message on the page; the detail goes only to the server log, which holds no call text.
+- Dependencies: few, checked before install; `npm audit` before the release, with the result saved.
+- Database: none, so no row-level security applies.
+
+How these parts fit together, with the diagrams, is in [the architecture](ARCHITECTURE.md).
+
+## Not used, and why
+
+- A database and accounts: the first version keeps no copy and must open for anyone.
+- A UI kit or a CSS framework: the brand tokens and plain CSS are enough for four screens.
+- An automation tool: one request, made by one route, needs none.
+- A model library or a framework around the model: one `fetch` with a schema is simpler to time, test and read.
+- A second model at run time: the model is asked once; a second request would not fit the wait.
+- A draft pulled from the user's own call without the model: parked in the requirements.
+- A service worker: offline use is not asked for.
+- Analytics: nothing about a visitor is collected in this version.

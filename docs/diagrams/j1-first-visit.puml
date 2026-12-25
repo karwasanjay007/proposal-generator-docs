@@ -1,0 +1,18 @@
+@startuml j1-first-visit
+!include c4-sequence.iuml
+title J1 The first visit. Starter: rename and fill from the live link
+actor "User" as U <<person>>
+box "The product"
+participant "Browser app" as W <<container>>
+participant "Server routes" as A <<container>>
+database "Store" as S <<store>>
+end box
+== First visit ==
+U -> W : open the live link
+W --> U : what the first screen shows, in its own words
+U -> W : the first thing the user does
+W -> A : what the app asks the server for
+A -> S : what is read or written
+A --> W : what comes back
+W --> U : what the user sees, in its own words
+@enduml

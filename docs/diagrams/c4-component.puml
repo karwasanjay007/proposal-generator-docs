@@ -1,0 +1,15 @@
+@startuml c4-component
+!include <C4/C4_Component>
+title The product: components of the browser app (C4 level 3). Starter: rename and fill from the code
+
+Container_Boundary(web, "Browser app") {
+  Component(ui, "Screens", "JavaScript", "What the user sees and taps")
+  Component(logic, "Rules", "JavaScript", "The rules of the requirements")
+  Component(data, "Data access", "JavaScript", "Reads and writes the store")
+}
+Container_Ext(api, "Server routes", "Serverless functions", "What the app calls")
+
+Rel(ui, logic, "Uses")
+Rel(logic, data, "Uses")
+Rel(data, api, "Calls", "JSON over HTTPS")
+@enduml

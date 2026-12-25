@@ -1,0 +1,17 @@
+@startuml c4-container
+!include <C4/C4_Container>
+title The product: containers (C4 level 2). Starter: rename and fill from the code
+
+Person(user, "User", "Who uses it")
+System_Boundary(sys, "The product") {
+  Container(web, "Browser app", "HTML, CSS, JavaScript", "The pages the user sees")
+  Container(api, "Server routes", "Serverless functions", "What runs on the server, and why it must")
+  ContainerDb(store, "Store", "Where data is kept", "What is kept, and who can read it")
+}
+System_Ext(service, "Outside service", "What the server sends there")
+
+Rel(user, web, "Uses", "HTTPS")
+Rel(web, api, "Calls", "JSON over HTTPS")
+Rel(api, store, "Reads and writes")
+Rel(api, service, "Calls", "HTTPS")
+@enduml
