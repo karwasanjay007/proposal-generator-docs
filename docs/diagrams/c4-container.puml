@@ -10,8 +10,8 @@ System_Boundary(sys, "OfferProof") {
   Container(api, "Proposal route", "app/api/proposal/route.ts", "Checks, numbers and redacts the call, asks an AI service, builds the proposal in code")
   Container(help, "Help route", "app/api/help/route.ts", "Checks one help message and passes it to the help bot")
 }
-System_Ext(openai, "OpenAI", "First AI service, model gpt-4.1-mini")
-System_Ext(router, "OpenRouter", "Second AI service, asked when the first fails at once")
+System_Ext(router, "OpenRouter", "The AI service in use, model deepseek/deepseek-v4.1-flash")
+System_Ext(openai, "OpenAI", "Optional, asked first only when its key is set. No key is set")
 System_Ext(bot, "Help bot", "An n8n workflow at the address in HELP_BOT_URL")
 
 Rel(consultant, web, "Uses", "HTTPS")
@@ -19,7 +19,7 @@ Rel(client, web, "Opens the client link", "HTTPS")
 Rel(web, store, "Reads and writes")
 Rel(web, api, "Posts the call", "NDJSON stream")
 Rel(web, help, "Posts a message", "JSON")
-Rel(api, openai, "Asks once", "HTTPS")
-Rel(api, router, "Asks on a quick failure", "HTTPS")
+Rel(api, router, "Asks once", "HTTPS")
+Rel(api, openai, "Asks first, only with its key set", "HTTPS")
 Rel(help, bot, "Asks once", "HTTPS")
 @enduml

@@ -53,7 +53,7 @@ The specification names no id, data attribute or address format.
 | "The product never writes a price for me" | Met | `tests/unit/fit.test.ts` (a line naming an amount of money is dropped); `tests/unit/sums.test.ts` |
 | "A long answer from the AI still gives me a proposal" | Met | `tests/unit/fit.test.ts`, "makes a reply over the limits pass the check"; the test set's call of 10,995 words passes on the live link |
 | "A lower price takes work out instead of cutting the price" | Met | `tests/unit/sums.test.ts`, "takes work out and never cuts a price" |
-| "If one AI service stops, the other is asked" | Met | `tests/unit/provider.test.ts`: passed. On the live link on 26 Dec 2026 the first service refused its key and the second answered every call of the test set: "SET OK" |
+| "If one AI service stops, the other is asked" | Met | `tests/unit/provider.test.ts`: passed. On the live link on 26 Dec 2026 the first service refused its key and the second answered every call of the test set: "SET OK". The refused key was then removed, so one service is set |
 | "I can ask a question or report a fault from any page" | Met | `tests/e2e/help.spec.ts`, `tests/unit/help.test.ts`: passed. On the live link the help page answered a real question on a phone and on a desktop |
 | "My email address and phone number never reach the AI" | Met | `tests/unit/redact.test.ts`, `tests/unit/test-set.test.ts`; the set run finds neither personal detail of its second call in anything that came back |
 | "It still works when the AI is off or slow" | Met | `tests/e2e/no-model.spec.ts`, `tests/unit/model.test.ts`, `tests/unit/sample-result.test.ts` |

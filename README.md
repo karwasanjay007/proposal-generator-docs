@@ -82,7 +82,7 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 
 | Requirement | Feature | Supported |
 | --- | --- | --- |
-| Beyond the specification | Two AI services: the server asks the one whose key is set, or both in a fixed order | Yes; see [the known limits](REPORT.md#known-limits) |
+| Beyond the specification | A choice of AI service by a setting: the server asks the one whose key is set, or two in a fixed order. One is set: OpenRouter with `deepseek/deepseek-v4.1-flash` | Yes; see [the known limits](REPORT.md#known-limits) |
 | Beyond the specification | Three checks in code after the AI answers: a reply over the limits is cut to them, a date or figure that only a promise brought in is taken out of the proposal, a line naming an amount of money is dropped | Yes |
 | Beyond the specification | A call of up to 12,000 words is read whole; a longer one is refused, never cut; a call under 40 words gets a warning with a way on | Yes |
 | Beyond the specification | At most 40 proposals a day for one visitor, with a plain message at the limit | Yes |

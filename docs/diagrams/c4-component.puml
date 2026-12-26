@@ -12,14 +12,14 @@ Container_Boundary(web, "Browser app") {
 }
 Container_Boundary(api, "Proposal route (app/api/proposal/route.ts)") {
   Component(input, "Input checks", "lib/limit.ts, lib/lines.ts, lib/redact.ts, lib/rate.ts", "Length, numbered lines, personal details replaced, the daily count")
-  Component(provider, "AI service choice", "lib/provider.ts", "The services that have a key, in the order they are asked")
+  Component(provider, "AI service choice", "lib/provider.ts", "The service that has a key; with two keys, the order they are asked")
   Component(model, "Model request", "lib/model.ts, lib/prompt.ts, lib/schema.ts", "One streamed request with the reply shape")
   Component(fit, "Reply fitting", "lib/fit.ts, lib/plain.ts", "Cuts a long reply to the limits, keeps promises and money out of the proposal parts")
   Component(doc, "Proposal builder", "lib/doc.ts, lib/quotes.ts, lib/sums.ts, lib/dates.ts, lib/same-promise.ts", "Checks the reply, pulls the quotes, does every sum and date, joins a promise said twice")
   Component(saved, "Saved sample", "lib/sample.ts, lib/sample-result.ts", "The result shown for the sample call without a model")
 }
 Container(help, "Help route", "app/api/help/route.ts", "Passes a message to the help bot")
-System_Ext(ai, "AI services", "OpenAI, then OpenRouter")
+System_Ext(ai, "AI service", "OpenRouter, model deepseek/deepseek-v4.1-flash")
 System_Ext(apps, "The sender's own apps", "Mail program, WhatsApp, share sheet")
 
 Rel(screens, worth, "Shows")

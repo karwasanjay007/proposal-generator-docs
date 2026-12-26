@@ -7,8 +7,7 @@ participant "Browser app\napp/page.tsx" as W <<container>>
 database "Browser storage\nofferproof.draft.v1" as S <<store>>
 participant "Proposal route\napp/api/proposal/route.ts" as A <<container>>
 end box
-participant "OpenAI\ngpt-4.1-mini" as O <<external>>
-participant "OpenRouter" as R <<external>>
+participant "OpenRouter\ndeepseek-v4.1-flash" as R <<external>>
 == Paste the call ==
 U -> W : open the live link, paste the call or take the sample call
 W -> S : keep the draft on this device
@@ -18,10 +17,8 @@ A --> W : "reading", with the count of lines
 alt no key is set, or MODEL_OFF is 1
 A --> W : the saved sample, or the notice that the AI is not available
 else a key is set
-A -> O : one streamed request with the reply shape
-opt OpenAI fails within 8 seconds and OpenRouter has a key
-A -> R : the same request, once
-end
+A -> R : one streamed request with the reply shape
+note right of A : With a key for OpenAI set as well (none is), OpenAI is asked first\nand OpenRouter only when it fails within 8 seconds
 A --> W : "found", then "writing"
 A -> A : lib/fit.ts cuts the reply to the limits, keeps promises and money out
 A -> A : lib/doc.ts checks the reply, pulls the quotes, does the sums, joins a promise said twice

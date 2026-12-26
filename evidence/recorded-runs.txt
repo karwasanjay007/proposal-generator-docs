@@ -57,6 +57,21 @@ Entries 6 to 9 were made on the first release (0.1.0) and are kept with their da
      the call of 10,995 words: 5.1 s
    Written by the second service (deepseek/deepseek-v4.1-flash), after the first refused its key.
 
+5a-2. One AI service: the refused key removed, and the test set again
+   Date: 26 Dec 2026, 2:20 to 2:30 pm UK
+   Done: the setting OPENAI_API_KEY removed from the hosting project; the same code deployed once. The settings
+   left are OPENROUTER_API_KEY and HELP_BOT_URL.
+   Command: node tests/set/run-set.mjs <the live address> 1, then the same with 2
+   Printed: SET OK both times
+     15 runs in all; faults: 0; planted promises found: 10 of 10 in each run
+     the run of two a call: median time to the first "found": 2.3 s; to the finished proposal: 4.6 s
+     the call of 10,995 words: 5.6 s and 6.5 s
+   Before those, the first run after the deployment printed "faults: 4 in 5 runs" and SET FAILED, with 10 of 10
+   promises found. Only the summary lines were kept, so the four faults are not known.
+   The help bot: its OpenAI model step removed, one model step left (deepseek/deepseek-v4.1-flash on
+   OpenRouter), published. Asked once through the live help route: status 200 in 2.2 s, a question about
+   privacy answered from the facts and logged as a question.
+
 5b. Every check of the test results page
    Date: 26 Dec 2026, early afternoon
    Command: node tests/results-md.mjs <local address> <the live address> <documents folder>

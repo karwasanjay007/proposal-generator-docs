@@ -16,10 +16,10 @@ repository.
 
 | Setting | What it does |
 | --- | --- |
-| `OPENAI_API_KEY` | The key of the first AI service. When set, this service is asked first |
-| `OPENAI_MODEL_ID` | Replaces the first service's model |
-| `OPENROUTER_API_KEY` | The key of the second AI service |
-| `MODEL_ID` | Replaces the second service's model |
+| `OPENROUTER_API_KEY` | The key of the AI service in use, OpenRouter. The only key set on the live link |
+| `MODEL_ID` | Replaces OpenRouter's model, `deepseek/deepseek-v4.1-flash` |
+| `OPENAI_API_KEY` | Optional and not set. When set, OpenAI is asked first and OpenRouter after it |
+| `OPENAI_MODEL_ID` | Replaces OpenAI's model |
 | `MODEL_OFF` | `1` switches the AI off whatever keys are set |
 | `HELP_BOT_URL` | The address of the help bot. Without it the Help page says the assistant is off |
 

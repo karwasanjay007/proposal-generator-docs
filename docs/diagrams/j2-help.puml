@@ -17,7 +17,7 @@ alt HELP_BOT_URL is not set, or MODEL_OFF is 1
 A --> W : the notice that the assistant is not available
 else the setting is there
 A -> B : post the message and the session id, wait at most 18 seconds
-B -> B : the agent (gpt-4.1-mini, a memory of 5) answers in a fixed shape
+B -> B : the agent (deepseek-v4.1-flash on OpenRouter, a memory of 5) answers in a fixed shape
 B --> A : answer, category, urgency
 A --> W : the answer and one line on how it was logged
 W --> U : "You asked" and "Answer", as text

@@ -17,8 +17,9 @@ Each diagram is PlantUML in `diagrams/` with its SVG beside it. The parts named 
 5. It answers "reading", with the count of lines.
 6. With no key set, or the model off, it sends the saved sample for the sample call, or the notice that the AI is
    not available.
-7. With a key set, it sends OpenAI one streamed request with the reply shape.
-8. If OpenAI fails within 8 seconds and OpenRouter has a key, the same request goes to OpenRouter, once.
+7. With a key set, it sends OpenRouter one streamed request with the reply shape; the model is `deepseek/deepseek-v4.1-flash`.
+8. If a key for OpenAI is set as well (none is), OpenAI is asked first, and OpenRouter only when it fails within
+   8 seconds, once.
 9. The route answers "found", then "writing".
 10. `lib/fit.ts` cuts the reply to the limits and keeps promises and money out of the proposal parts.
 11. `lib/doc.ts` checks the reply, pulls the quotes, does the sums and joins a promise that was said twice into one

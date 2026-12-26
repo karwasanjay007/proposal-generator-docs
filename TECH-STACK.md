@@ -27,7 +27,7 @@ It says how [the requirements](PRD.md) are built. Vendor facts were read from th
 | Front end | One Next.js app (App Router, TypeScript). Plain CSS with the brand tokens file (`brand/tokens.css` in the resources repository). Fraunces and Inter through `next/font`, which serves them from the app's own address. No UI kit: the screens share one kit of parts of the app's own, `app/kit.css`. The 3D scene behind the start screen is drawn with three, loaded only in the browser. The chart of what the work is worth is SVG drawn by the page's own code | One code base for the pages and the server route; the owner's default hosting builds it without settings; the tokens already hold the colours for light and dark | A single static page with a separate function: fewer parts, but two things to deploy and no typed link between page and route. A UI kit: faster controls, but its look fights the brand and adds weight on a phone | 0 |
 | Back end | One server route in the same app, `app/api/proposal/route.ts`, on the Node.js runtime. It checks the input, takes out email addresses and phone numbers, numbers the lines, asks the model once, passes the reply on as it arrives, and checks the whole reply against the schema | The key must stay on a server; everything else can run in the browser | Calling the model from the browser: no server at all, but the key would be public | 0 |
 | Database and auth | None. The draft and "Your details" are in the browser's `localStorage`. The client link carries the approved proposal after the `#` of the address, packed with lz-string and checked on open with a zod schema | The part after `#` is never sent to a server, so the privacy line stays true; no account, no table, no security rules to get wrong | A small key-value store with an expiry: shorter links, but the product would then keep a copy and the privacy line would change. It is the next step if a long link fails in the chat and mail apps (PRD, "Risk: a long link") | 0 |
-| AI model | OpenAI first, OpenRouter second, each through the same code: one chat request with `response_format` of type `json_schema` and `strict: true`, temperature 0, reasoning off or at its lowest, provider preference `require_parameters: true`, streamed, stopped by the server after about 20 seconds for the sample call and about 60 for the user's own call. The second service is asked only when the first fails within 8 seconds; the detail is in "The model" below | One account and one key for several makers, so the candidates can be compared on the test set with no second account. The schema makes the reply a shape code can check | One maker's own API: one fewer party sees the call, but comparing a second maker needs a second account and key | Under the owner's limit |
+| AI model | OpenRouter with `deepseek/deepseek-v4.1-flash`, the one service set on the live link; a key for OpenAI, when set, puts that service in front. Each goes through the same code: one chat request with `response_format` of type `json_schema` and `strict: true`, temperature 0, reasoning off or at its lowest, provider preference `require_parameters: true`, streamed, stopped by the server after about 20 seconds for the sample call and about 60 for the user's own call. With two keys set, the second service is asked only when the first fails within 8 seconds; the detail is in "The model" below | One account and one key for several makers, so the candidates can be compared on the test set with no second account. The schema makes the reply a shape code can check | One maker's own API: one fewer party sees the call, but comparing a second maker needs a second account and key | Under the owner's limit |
 | The PDF | `@react-pdf/renderer` 4, run in the browser (`lib/pdf-file.ts`, `components/pdf/ProposalDocument.tsx`). The library is loaded only when a PDF button is pressed. The brand fonts are registered from TTF files in `public/fonts`: Fraunces SemiBold, and Inter Regular, Italic and SemiBold | The proposal lives only in the browser and in the link, so the file is made where the proposal is: the server still receives no proposal. Loading on the press keeps every page light | Making the PDF on the server: no library in the browser, but the proposal would reach a server. The browser's own print: nothing to load, but the page differs from one browser and phone to the next | 0 |
 | Sending | No service. A `mailto:` link, a `wa.me` link and the device's share sheet (`lib/share.ts`) open the person's own app with the message ready | The product holds no address and sends nothing; the person reads the message and presses send | A mail service: the product would hold the client's address and send in the consultant's name | 0 |
 | Automations | One: the help bot, an n8n workflow that the help route `app/api/help/route.ts` reaches at the address in `HELP_BOT_URL` | Help messages are answered, logged in a sheet and, when urgent, mailed to the owner, with no code in the app for the log or the mail ([the help bot](ARCHITECTURE.md#the-help-bot)) | A form that sends an email: no answer for the visitor | 0 |
@@ -57,10 +57,11 @@ read 25 Dec 2026):
 - Strictness varies: some endpoints enforce the schema exactly, others treat it as a strong hint. So the server
   checks every reply with the zod schema anyway, and a reply that fails counts as a failed model.
 
-**The first AI service is OpenAI with the model `gpt-4.1-mini`** (`lib/provider.ts`; the setting
-`OPENAI_MODEL_ID` replaces it). It is asked whenever `OPENAI_API_KEY` is set. **The second is OpenRouter with
-`deepseek/deepseek-v4.1-flash`**, asked when `OPENROUTER_API_KEY` is set. That model is the default in `lib/model.ts`; the
-setting `MODEL_ID` replaces it without a code change. Read from OpenRouter's public model list on 25 Dec 2026:
+**The AI service in use is OpenRouter with `deepseek/deepseek-v4.1-flash`**, asked when `OPENROUTER_API_KEY` is set;
+it is the only key set on the live link. That model is the default in `lib/model.ts`; the setting `MODEL_ID`
+replaces it without a code change. **The code can put OpenAI in front** (`lib/provider.ts`): when
+`OPENAI_API_KEY` is set, that service is asked first with the model `gpt-4.1-mini`, or the one named in
+`OPENAI_MODEL_ID`. No such key is set. Read from OpenRouter's public model list on 25 Dec 2026:
 context 1,048,576 tokens; 0.05 US dollars for a million input tokens and 0.24 for a million output tokens;
 structured outputs supported. A request to OpenRouter turns reasoning off (`reasoning.effort` set to "none"); if the
 model refuses that setting, the same request is sent once more without it. A request to OpenAI carries the same
@@ -72,15 +73,15 @@ figures and their date are in [the report](REPORT.md).
 
 | Service | Model | Run with a real key | Result |
 | --- | --- | --- | --- |
-| OpenAI | `gpt-4.1-mini` | Yes, on the live link, on the first release | Passed the test set then; it has refused its key since 26 Dec 2026 |
-| OpenRouter | `deepseek/deepseek-v4.1-flash` | Yes, on the live link | Passes the test set; see [the report](REPORT.md) |
+| OpenRouter | `deepseek/deepseek-v4.1-flash` | Yes, on the live link | In use. Passes the test set; see [the report](REPORT.md) |
+| OpenAI | `gpt-4.1-mini` | Yes, on the live link, on the first release | Passed the test set then. Not in use: no key is set for it |
 
 A model is changed with a setting, not with code. A new model is accepted when it passes the test set, then by
 its speed on the sample call, then by its cost.
 
-**One request, streamed.** At run time the first service that has a key is asked, once. If it fails within 8
-seconds (a refused or used-up key) and a second service has a key, the same request goes to the second, once. A
-slow failure is not followed by a second request. When a service answers 401, the server asks it once more with
+**One request, streamed.** At run time the service that has a key is asked, once. With two keys set, the first
+is asked, and if it fails within 8 seconds (a refused or used-up key) the same request goes to the second, once.
+A slow failure is not followed by a second request. When a service answers 401, the server asks it once more with
 the key alone (its list of models, or its page about the key) and writes to the server log which service refused,
 the key's length and kind and the service's short reason, never a character of the key. The reply comes in a fixed order: what the client said, what the
 consultant promised, the open questions, then the proposal lines. So the page can show what was found while the
@@ -135,10 +136,10 @@ amount of money is dropped. Long dashes are taken out of every sentence (`lib/pl
 
 | Setting | Needed | What it does |
 | --- | --- | --- |
-| `OPENAI_API_KEY` | One of the two keys | The key of the first AI service |
-| `OPENAI_MODEL_ID` | Optional | Replaces the first service's model, `gpt-4.1-mini` |
-| `OPENROUTER_API_KEY` | One of the two keys | The key of the second AI service |
-| `MODEL_ID` | Optional | Replaces the second service's default model |
+| `OPENROUTER_API_KEY` | Yes, for the AI | The key of the AI service in use, OpenRouter. Set on the live link |
+| `MODEL_ID` | Optional | Replaces OpenRouter's default model, `deepseek/deepseek-v4.1-flash`. Not set |
+| `OPENAI_API_KEY` | Optional | Puts OpenAI in front of OpenRouter. Not set |
+| `OPENAI_MODEL_ID` | Optional | Replaces OpenAI's model, `gpt-4.1-mini`. Not set |
 | `MODEL_OFF` | Optional | "1" turns the model and the help bot off |
 | `HELP_BOT_URL` | For the help page | The address of the help bot (an n8n workflow) |
 | `VERCEL_PROJECT_PRODUCTION_URL` | Set by the hosting | The live address, used in the page details for sharing |
@@ -198,9 +199,9 @@ dark); the latest results are in [the report](REPORT.md).
 
 ## Security
 
-- Secrets: the two keys, `OPENAI_API_KEY` and `OPENROUTER_API_KEY`, and the help bot's address, `HELP_BOT_URL`,
-  in the hosting's environment settings for the server only. No variable
-  that starts `NEXT_PUBLIC_` holds it. It is never in the code, a file, a commit or a chat. The owner sets it.
+- Secrets: the key `OPENROUTER_API_KEY` and the help bot's address, `HELP_BOT_URL`, in the hosting's environment
+  settings for the server only. No variable that starts `NEXT_PUBLIC_` holds either. Neither is ever in the
+  code, a file, a commit or a chat. The owner sets them.
 - Access control: there are no accounts and no stored data, so there is nothing to grant. The Approve press is
   enforced on the consultant's page; a client link cannot prove who made it (A-4).
 - Input: the length limit and the shape of the request are checked on the server, whatever the page checked. Text
@@ -244,8 +245,8 @@ How these parts fit together, with the diagrams, is in [the architecture](ARCHIT
 - An automation tool inside the proposal flow: one request, made by one route, needs none. The help bot is the
   one automation, and it stands beside the tool.
 - A model library or a framework around the model: one `fetch` with a schema is simpler to time, test and read.
-- A second request after a slow failure: the reader has waited long enough. The second AI service is asked only
-  when the first fails at once.
+- A second request after a slow failure: the reader has waited long enough. With two keys set, the second AI
+  service is asked only when the first fails at once.
 - A draft pulled from the user's own call without the model: parked in the requirements.
 - A service worker: offline use is not asked for.
 - Analytics: nothing about a visitor is collected in this version.

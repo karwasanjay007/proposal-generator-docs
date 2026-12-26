@@ -32,7 +32,7 @@ This page describes OfferProof version 0.2.0, live at https://offerproof-ten.ver
 | AD-1 | No database and no account. The draft stays in the browser and the proposal travels after the `#` of the client link | The part after `#` never reaches a server, so no copy is kept | A small store with an expiry: shorter links, but the product would keep a copy |
 | AD-2 | The model writes sentences and line numbers only. Quotes, prices, totals and dates are made in code (`lib/doc.ts`, `lib/quotes.ts`, `lib/sums.ts`, `lib/dates.ts`) | A figure or a quote the model made up can never reach the page | Letting the model write the whole page |
 | AD-3 | After the model answers, code fits the reply (`lib/fit.ts`): a reply over the limits is cut to them, and a promise or an amount of money is kept out of the proposal parts | The rule holds whatever the model did | Refusing every reply that breaks a limit |
-| AD-4 | Two AI services in a fixed order (`lib/provider.ts`). The second is asked only when the first fails within 8 seconds | A refused or used-up key does not stop the tool; a slow failure is not made longer | One service only |
+| AD-4 | One AI service is set on the live link: OpenRouter with `deepseek/deepseek-v4.1-flash`. The code can ask two in a fixed order (`lib/provider.ts`): when a key for OpenAI is set as well, it is asked first and OpenRouter only when it fails within 8 seconds | One key to keep in credit; a second service can be put in front with a setting and no code change; a slow failure is not made longer | Two services always set |
 | AD-5 | With no key, or with the model off, the sample call shows a saved result and the user's own call gets a plain notice | The first screen always works | An error page |
 | AD-6 | Help is its own page behind a footer link, and a round chat button at the bottom right of the tool opens the same assistant in a small panel. Both post to the one help route, and the help bot's address is a server setting | Nothing stands in front of the tool, the client page stays free of it, and the address is never in the page | A chat panel that opens by itself on every screen |
 | AD-7 | The 3D scene, the pictures and the moving picture at the head of the client page are decoration only: hidden from a screen reader, holding no control and no fact | The tool works the same without them. With reduced motion the scene stays still, and the moving picture stays a still on a phone, with reduced motion or with data saving on | Controls inside the scene |
@@ -182,9 +182,8 @@ library's code and the four font files from the app's own address, and then open
 ## The help bot
 
 The help bot is an n8n workflow that the help route reaches at the address in the setting `HELP_BOT_URL`. Its
-steps: a webhook takes the message; an AI step with the model `gpt-4.1-mini`, a backup model
-(`deepseek/deepseek-v4.1-flash`, from the second AI service) that is asked when the first fails, and a memory of 5
-answers and sorts it;
+steps: a webhook takes the message; an AI step with the model `deepseek/deepseek-v4.1-flash` on OpenRouter, the same
+service and model as the proposal route, and a memory of 5 answers and sorts it;
 a fixed reply shape gives the answer, a category (Bug, Feature Request, Complaint, Praise or a question) and an
 urgency; the visitor is answered; one row goes into a sheet; and one email goes to the owner only when the urgency
 is High. The model has no tools and the email's address is fixed in the step.

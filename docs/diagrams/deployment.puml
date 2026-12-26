@@ -7,11 +7,11 @@ Deployment_Node(device, "A person's device", "Phone or computer") {
 }
 Deployment_Node(host, "Vercel", "offerproof-ten.vercel.app") {
   Container(files, "Pages and files", "Next.js build", "The pages, the pictures in public/art, the marks")
-  Container(api, "Proposal route", "Node.js function, 75 s", "Reads OPENAI_API_KEY, OPENROUTER_API_KEY and the model settings")
+  Container(api, "Proposal route", "Node.js function, 75 s", "Reads OPENROUTER_API_KEY and the model settings")
   Container(help, "Help route", "Node.js function, 30 s", "Reads HELP_BOT_URL")
 }
 Deployment_Node(out, "Outside services", "Reached from the server only") {
-  System_Ext(ai, "AI services", "OpenAI, then OpenRouter")
+  System_Ext(ai, "AI service", "OpenRouter, model deepseek/deepseek-v4.1-flash")
   System_Ext(bot, "Help bot", "An n8n workflow")
 }
 
