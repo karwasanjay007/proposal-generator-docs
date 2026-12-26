@@ -5,14 +5,15 @@ Tools: vitest 4.1.12, node 25.9.0
 
 What it printed (the line naming the local folder is left out):
 
- Test Files  23 passed (23)
-      Tests  357 passed (357)
-   Duration  11.49s (transform 6.54s, setup 0ms, import 25.38s, tests 9.56s, environment 5ms)
+ Test Files  24 passed (24)
+      Tests  371 passed (371)
+   Duration  9.25s (transform 3.64s, setup 0ms, import 21.16s, tests 7.12s, environment 4ms)
 
-The 23 files, all in tests/unit:
-benefit, dates, doc, fit, help, limit, lines, link, model, open-items, outside-visit, pdf, plain, prompt, provider, quotes, rate,
+The 24 files, all in tests/unit:
+benefit, dates, doc, fit, help, limit, lines, link, model, one-paragraph, open-items, outside-visit, pdf, plain, prompt, provider, quotes, rate,
 redact, same-promise, sample-result, share, sums, test-set (each named <name>.test.ts)
 
 New in this version: benefit (the sums of "What it is worth to you"), pdf (the proposal as a PDF, read back page by
 page), same-promise (one promise once), share (the email and WhatsApp messages, read as received), outside-visit (the
-count once the lines not from the call are read, two years beside three, the sample's cost of an hour).
+count once the lines not from the call are read, two years beside three, the sample's cost of an hour),
+one-paragraph (a call pasted with no line breaks is read sentence by sentence).

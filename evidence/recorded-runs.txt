@@ -76,12 +76,12 @@ Entries 6 to 9 were made on the first release (0.1.0) and are kept with their da
    privacy answered from the facts and logged as a question.
 
 5b. Every check of the test results page
-   Date: 26 Dec 2026, 4:50 pm UK
+   Date: 26 Dec 2026, 5:36 pm UK
    Command: node tests/results-md.mjs <local address> <the live address> <documents folder>
-   Printed: RESULTS OK (29 of 29)
-   24 checks on a local copy with the AI off; 5 on the live link: the sample call written by the AI, a call with
-   planted trick lines, a question on the help page, a question typed into the chat button, the link opening with
-   no sign-in. The AI and the help bot both answered with deepseek/deepseek-v4.1-flash on OpenRouter.
+   Printed: RESULTS OK (30 of 30)
+   24 checks on a local copy with the AI off; 6 on the live link: the sample call written by the AI, a call with
+   planted trick lines, a call pasted as one paragraph, a question on the help page, a question typed into the
+   chat button, the link opening with no sign-in. The AI and the help bot both answered with deepseek/deepseek-v4.1-flash on OpenRouter.
 
 5b-2. An outside visit of the live link, and the checks after its corrections
    Date: 26 Dec 2026, 4:24 to 5:19 pm UK
@@ -112,6 +112,23 @@ Entries 6 to 9 were made on the first release (0.1.0) and are kept with their da
    Printed: ROBOT OK
    Command: node tests/look/pdf-try.mjs <the live address> <folder>
    Printed: the file saved; 5 pages
+
+5b-3. A call pasted as one paragraph, on the live link
+   Date: 26 Dec 2026, 5:28 to 5:34 pm UK
+   The fault, seen by the owner on a phone: a call pasted with no line breaks was read as one line, so every
+   promise under "Before you send" showed the same opening words.
+   Command: node tests/look/one-paragraph.mjs <the live address> tests/set/calls/call-1-bookkeeping.txt
+   (the call of the test set with its speaker names taken off and its lines joined: 504 words, no line break)
+   Printed at 5:28 pm, before the correction: "Written from 1 line of the call"; 4 promises, 1 place, 1 look;
+   ONE PARAGRAPH FAILED (4)
+   Printed at 5:31 pm, after the release of 5:29 pm: "Written from 25 lines of the call"; 4 promises on lines
+   15, 21, 23 and 24, each with its own words; ONE PARAGRAPH OK
+   On a local copy: tests/unit/one-paragraph.test.ts failed in 9 of its 14 tests on the code as it stood and
+   passes on the corrected code; npx vitest run printed 371 passed; MODEL_OFF=1 npx playwright test printed
+   88 passed.
+   After the release, on the live link: the whole flow at 375 px, 2 passed (24.3s); the short visit, VISIT OK,
+   14 lines of PASS; the test set once a call, promises found 10 of 10, faults 0 in 5 runs, median 3.4 s to
+   "found" and 7.7 s to done; SET OK.
 
 5c. Robot visit of the live link, after the last release of the day
    Date: 26 Dec 2026, early afternoon

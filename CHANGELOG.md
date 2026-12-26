@@ -71,6 +71,9 @@ Corrected on the same day, after an outside visit of the live link (the version 
   the price pays back shows after one tap.
 - The start screen no longer cancels a request that has already delivered its proposal.
 - One AI service is set, OpenRouter with `deepseek/deepseek-v4.1-flash`; the help bot uses the same.
+- A call pasted as one paragraph, with no line breaks, is read sentence by sentence. Before, the whole of it
+  was "line 1", and every promise under "Before you send" showed the same opening words.
+- Two promises that show the same words from the call each also say what would go into the proposal.
 
 What did not change:
 

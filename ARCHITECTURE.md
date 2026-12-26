@@ -136,7 +136,7 @@ The diagram shows the parts of the browser app that take a proposal from the pag
 | `lib/client.ts` | Sends a call to the server and passes on each event of the reply as it arrives |
 | `lib/types.ts` | The types the screens and the code share |
 | `lib/limit.ts` | How long a pasted call may be: 12,000 words at most, and a warning under 40 |
-| `lib/lines.ts` | Numbers the lines of a pasted call and finds who spoke |
+| `lib/lines.ts` | Numbers the lines of a pasted call, cuts a long paragraph into sentences and finds who spoke |
 | `lib/redact.ts` | Replaces email addresses and phone numbers before the call leaves the server |
 | `lib/rate.ts` | The daily count of proposals for one visitor (40), kept in memory only |
 | `lib/provider.ts` | Which AI services the server asks, and in which order |

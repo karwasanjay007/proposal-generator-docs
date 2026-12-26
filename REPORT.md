@@ -17,13 +17,14 @@ release.
 
 | Suite | Where | Date | Command | Result |
 | --- | --- | --- | --- | --- |
-| Unit tests: the rules in code (lines, quotes, sums, dates, the link, the limits, the checks after the AI answers, the help page's checks, the PDF, the messages, what the work is worth, one promise once) | Local copy | 26 Dec 2026 | `npx vitest run` | 357 passed in 23 files |
+| Unit tests: the rules in code (lines, quotes, sums, dates, the link, the limits, the checks after the AI answers, the help page's checks, the PDF, the messages, what the work is worth, one promise once) | Local copy | 26 Dec 2026 | `npx vitest run` | 371 passed in 24 files |
 | Screen tests with the AI off: 44 tests, each at 375 px and at 1366 px | Local copy | 26 Dec 2026 | `MODEL_OFF=1 npx playwright test` | 88 passed: the 48 of the first release, unchanged, and 40 since |
 | Nothing outside its bounds: every screen at 320, 375, 768, 1366 and 1920 px, in light and in dark | Local copy | 26 Dec 2026 | `node tests/look/bounds.mjs <address>` | BOUNDS OK: nothing wider than the screen, no text cut off by its box, no press target under 44 px |
 | The PDF, downloaded in a real browser and read back | Local copy | 26 Dec 2026 | `node tests/look/pdf-try.mjs <address> <folder>` | The file downloaded and opened; 5 pages for the sample |
 | The PDF, downloaded in a real browser and read back | Live link | 26 Dec 2026 | `node tests/look/pdf-try.mjs <address> <folder>` | The file downloaded and opened; 5 pages for the sample |
 | The test set with the real AI: five calls, two runs a call | Live link | 26 Dec 2026 | `node tests/set/run-set.mjs <address> 2` | SET OK; 0 faults in 10 runs, written by `deepseek/deepseek-v4.1-flash` on OpenRouter |
-| Every check of the test results page: 24 on a local copy, 5 on the live link | Local copy and live link | 26 Dec 2026 | `node tests/results-md.mjs <local> <live> <documents>` | RESULTS OK (29 of 29) |
+| A call of 504 words pasted as one paragraph, with the real AI | Live link | 26 Dec 2026 | `node tests/look/one-paragraph.mjs <address> <call>` | ONE PARAGRAPH OK: read as 25 lines; 4 promises, each with its own words and its own line. Before the correction the same call was read as 1 line and all 4 promises showed the same words |
+| Every check of the test results page: 24 on a local copy, 6 on the live link | Local copy and live link | 26 Dec 2026 | `node tests/results-md.mjs <local> <live> <documents>` | RESULTS OK (30 of 30) |
 | A short visit as a stranger makes it, at 375 px and at 1366 px, with the real AI | Live link | 26 Dec 2026 | `node tests/look/outside-visit.mjs <address>` | VISIT OK: one count on the screen, the payback shown after one tap, two years said before three, the count one less after the lines are read and after a reload, no failed request |
 | The whole flow twice in a row, and no sign-in, at 375 px with the real AI | Live link | 26 Dec 2026 | `npx playwright test --config playwright.live.config.ts tests/e2e/brief.spec.ts` | 2 passed |
 | Robot visit of the first page and the help page, at 1280 px and 375 px | Live link | 26 Dec 2026 | `node robot-visit.mjs <address> --path / --path /help` | ROBOT OK: no failed request, no console or page error |

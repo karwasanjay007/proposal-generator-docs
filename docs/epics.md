@@ -14,12 +14,12 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F13: 13 features, 54 criteria |
+| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F13: 13 features, 57 criteria |
 | E2 | Price steps and what the work is worth | E2.F1 and E2.F2: 2 features, 13 criteria |
 | E3 | Approve, the client link and the ways to send it | E3.F1 to E3.F5: 5 features, 24 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 11 criteria |
 | E5 | The look | E5.F1 and E5.F2: 2 features, 10 criteria |
-| **Total** | Five epics | 24 features, 112 criteria |
+| **Total** | Five epics | 24 features, 115 criteria |
 
 ## E1 The proposal from the call, with proof and "Before you send"
 
@@ -47,6 +47,8 @@ mixed up.
 | AC-E1.F2.1 | Given a transcript with timestamps, speaker labels and fillers, when it is read, then the timestamps are taken off, the speaker labels are found and every line is numbered. | `tests/unit/lines.test.ts` |
 | AC-E1.F2.2 | Given a text without speaker labels, when it is read, then it is treated as notes. | `tests/unit/lines.test.ts` |
 | AC-E1.F2.3 | Given a transcript with speaker labels, when it is read, then each line keeps its speaker, so that the client's lines are never listed as the consultant's promises. | `tests/unit/lines.test.ts` |
+| AC-E1.F2.5 | Given a call pasted as one paragraph with no line break, when it is read, then it gives many numbered lines of whole sentences, every word kept in its order, so that two places in the call never show the same words; a line of up to 300 characters is left as it is. | `tests/unit/one-paragraph.test.ts`; on the live link by `tests/look/one-paragraph.mjs` |
+| AC-E1.F2.6 | Given one speaker's long turn, when it is cut into pieces, then every piece keeps the speaker; given speech with no sentence marks, then it is cut between words and a number written in groups is never cut apart. | `tests/unit/one-paragraph.test.ts` |
 | AC-E1.F2.4 | Given a call with more than one speaker, when "Write the proposal" is pressed, then the consultant is asked once which speaker they are. | `tests/e2e/no-model.spec.ts` |
 
 ### E1.F3 F-3: Reading the call
@@ -100,6 +102,7 @@ proposal only when I decide it.
 | AC-E1.F6.5 | Given the sample call, when its proposal is shown, then the list counts six items: three promises, two questions and one line counting the lines not from the call. | `tests/e2e/proposal.spec.ts`, `tests/unit/sample-result.test.ts` |
 | AC-E1.F6.6 | Given the proposal screen, when it is shown, then the heading "Before you send", the line under the title and the Send card show the same number. | `tests/e2e/outside-visit.spec.ts` |
 | AC-E1.F6.7 | Given lines that are not from the call, when the consultant presses the line that counts them, then the first of them is brought into view, the number is one less everywhere, the lines keep their mark, a reload keeps it so, and a new proposal starts unread; with every promise and question settled as well, nothing is left to check. | `tests/unit/outside-visit.test.ts`, `tests/e2e/outside-visit.spec.ts` |
+| AC-E1.F6.8 | Given two promises that show the same words from the call, when the list is shown, then each also says what would go into the proposal; a promise with words of its own does not. | `tests/unit/one-paragraph.test.ts` |
 
 ### E1.F7 F-7: The closing line
 

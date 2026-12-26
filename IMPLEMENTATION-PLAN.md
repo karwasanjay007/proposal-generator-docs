@@ -28,7 +28,7 @@ repository.
 
 ## Test it
 
-Unit tests, run with `npx vitest run` (23 files in `tests/unit`):
+Unit tests, run with `npx vitest run` (24 files in `tests/unit`):
 
 | Test file | What it proves |
 | --- | --- |
@@ -48,6 +48,7 @@ Unit tests, run with `npx vitest run` (23 files in `tests/unit`):
 | `benefit.test.ts` | The hours given back come from the figure said on the call; a day is eight hours; the value, the month the price pays back and three years are worked out in code; the link carries the savings and the cost of an hour, and a link without them still opens |
 | `share.test.ts` | The email and the WhatsApp message as received: real line breaks, the greeting, the price steps, the two lines on worth, no long dash; a link too long for a mail link is left out and the message says where it is |
 | `pdf.test.ts` | The PDF is a PDF under 400 KB; a file name of safe characters only; money without a sign the fonts do not hold; the chosen step once; what the work is worth, with or without the cost of an hour |
+| `one-paragraph.test.ts` | A call pasted as one paragraph gives many numbered lines of whole sentences with every word kept; a long turn keeps its speaker; two promises that show the same words each say what would go in |
 | `outside-visit.test.ts` | The number of items once the lines not from the call are read; two years worked out beside three, and said first in the PDF; the sample's cost of an hour on the AI's sample only |
 
 Screen tests, run with `MODEL_OFF=1 npx playwright test` (11 files in `tests/e2e`; the command builds the app and
@@ -103,7 +104,7 @@ Each phase ended in something that runs. The tests of a phase were written first
 
 | Slice | Files | The check that proves it |
 | --- | --- | --- |
-| Lines and speakers | `lib/lines.ts` | `lines.test.ts` |
+| Lines and speakers | `lib/lines.ts` | `lines.test.ts`, `one-paragraph.test.ts` |
 | Quotes | `lib/quotes.ts` | `quotes.test.ts` |
 | Personal details, the word limit, the daily count | `lib/redact.ts`, `lib/limit.ts`, `lib/rate.ts` | `redact.test.ts`, `limit.test.ts`, `rate.test.ts` |
 | The route, with the AI off | `app/api/proposal/route.ts`, `lib/client.ts` | `no-model.spec.ts`; the route's longest run is 75 seconds |
