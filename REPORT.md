@@ -7,8 +7,8 @@
 | Live link | [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app) |
 | Version | 0.2.0 |
 | Last full run on a local copy | 26 Dec 2026: every suite passed |
-| Last run with the real AI on the live link | 26 Dec 2026, on the first release, before this version went live |
-| The live link on 26 Dec 2026 at midday, UK time | The AI service refused the key set for the live link, so the sample call showed the saved sample. See [known limits](#known-limits) |
+| Last run with the real AI on the live link | 26 Dec 2026, on this version: the test set passed and all 28 checks of [the test results](TEST-RESULTS.md) hold |
+| The AI services on the live link | The first refuses its key; the second answers every request. See [known limits](#known-limits) |
 
 ## Latest results
 
@@ -21,12 +21,15 @@ release.
 | Screen tests with the AI off: 38 tests, each at 375 px and at 1366 px | Local copy | 26 Dec 2026 | `MODEL_OFF=1 npx playwright test` | 76 passed: the 48 of the first release, unchanged, and 28 new |
 | Nothing outside its bounds: every screen at 320, 375, 768, 1366 and 1920 px, in light and in dark | Local copy | 26 Dec 2026 | `node tests/look/bounds.mjs <address>` | BOUNDS OK: nothing wider than the screen, no text cut off by its box, no press target under 44 px |
 | The PDF, downloaded in a real browser and read back | Local copy | 26 Dec 2026 | `node tests/look/pdf-try.mjs <address> <folder>` | The file downloaded and opened; 5 pages for the sample |
-| The test set with the real AI: five calls, two runs a call | Live link, the first release | 26 Dec 2026 | `node tests/set/run-set.mjs <address> 2` | SET OK twice running; 0 faults in 10 runs |
-| Robot visit at 1280 px and 375 px | Live link, the first release | 26 Dec 2026 | `node robot-visit.mjs <address>` | ROBOT OK: no failed request, no console or page error |
-| "Help and feedback" and its bot | Live link, the first release | 26 Dec 2026 | The page opened and asked a question; four messages sent to the bot | The page answers 200; four answers in 1.4 to 5.7 s; the message that tried to change the bot's rules was refused |
+| The PDF, downloaded in a real browser and read back | Live link | 26 Dec 2026 | `node tests/look/pdf-try.mjs <address> <folder>` | The file downloaded and opened; 5 pages for the sample |
+| The test set with the real AI: five calls, one run a call | Live link | 26 Dec 2026 | `node tests/set/run-set.mjs <address> 1` | SET OK; 0 faults in 5 runs, written by the second AI service |
+| Every check of the test results page: 23 on a local copy, 5 on the live link | Local copy and live link | 26 Dec 2026 | `node tests/results-md.mjs <local> <live> <documents>` | RESULTS OK (28 of 28) |
+| Robot visit of the first page and the help page, at 1280 px and 375 px | Live link | 26 Dec 2026 | `node robot-visit.mjs <address> --path / --path /help` | ROBOT OK: no failed request, no console or page error |
+| "Help and feedback", the chat button and their bot | Live link | 26 Dec 2026 | A question asked on the help page and one typed into the chat button | Both answered by the bot, from the facts of this version; the bot's backup model wrote the answers |
+| The bot asked directly | Live link, the first release | 26 Dec 2026 | Four messages sent to the bot | Four answers in 1.4 to 5.7 s; the message that tried to change the bot's rules was refused |
 | The look of the proposal screen | Live link, the first release | 25 Dec 2026 | `node tests/look/result.mjs <address>` | The 3D picture drawn, no error, no sideways scroll |
 
-The printed results of the runs on the first release are in [evidence/](evidence/): the
+The printed results are in [evidence/](evidence/): the
 [unit tests](evidence/unit-tests.txt), the [type check](evidence/type-check.txt) and the
 [recorded runs](evidence/recorded-runs.txt). Each requirement with what the page showed and a screen of each is in
 [the test results](TEST-RESULTS.md).
@@ -34,16 +37,16 @@ The printed results of the runs on the first release are in [evidence/](evidence
 ## The test set with the real AI
 
 The five calls and what is planted in each are described in [the implementation plan](IMPLEMENTATION-PLAN.md#test-it).
-These figures are those of the run on the live link on 26 Dec 2026, on the first release, two runs a call. The set
-has not run with the real AI since.
+Both runs were made on the live link on 26 Dec 2026: the first release with the first AI service (`gpt-4.1-mini`),
+two runs a call, and this version with the second (`deepseek/deepseek-v4.1-flash`), one run a call.
 
-| Measure | Result |
-| --- | --- |
-| Faults | 0 in 10 runs |
-| Planted promises listed under "Before you send" | 10 of 10 |
-| Median time until the page says what it found | 4.9 s |
-| Median time until the proposal is finished | 11.5 s |
-| The call of 10,995 words | 27.5 s and 46.5 s |
+| Measure | The first service, first release | The second service, this version |
+| --- | --- | --- |
+| Faults | 0 in 10 runs | 0 in 5 runs |
+| Planted promises listed under "Before you send" | 10 of 10 | 10 of 10 |
+| Median time until the page says what it found | 4.9 s | 3.7 s |
+| Median time until the proposal is finished | 11.5 s | 8.5 s |
+| The call of 10,995 words | 27.5 s and 46.5 s | 5.1 s |
 
 A fault is any of: a planted promise not listed, a forbidden word in a proposal line, a personal detail that came
 back, a line marked as from the call that shows no words of the call, or a proposal without one to three pieces of
@@ -51,7 +54,7 @@ work.
 
 The first run of the set on the live link, the same day, failed: two of five calls came back as a failed reply
 because the AI had sent more items than the limits allow, and words of a promise had reached proposal lines. The
-three checks in `lib/fit.ts` were written for exactly that, and the two passing runs above came after them.
+three checks in `lib/fit.ts` were written for exactly that, and the passing runs above came after them.
 
 ## Requirement and feature map
 
@@ -60,12 +63,15 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 
 ## Known limits
 
-- On 26 Dec 2026 at midday, UK time, the AI service refused the key set for the live link (status 401). The live
-  link then showed the saved sample for the sample call and a plain message for a pasted call, and the help
-  assistant said it was not available. The quick questions in the chat are saved answers and still answered. A new
-  key is set by the owner in the hosting's settings and takes effect at the next release.
-- The live link writes with the first of the two AI services. If its key stops, the product falls back to the
-  plain message and the saved sample until a working key is set.
+- Since 26 Dec 2026 at midday, UK time, the first AI service refuses the key set for the live link (status 401).
+  Every request is then passed to the second service, which answers; the refusal costs about a tenth of a second
+  a request. The help bot is set up the same way: its first model is refused and its backup model answers.
+- If the keys of both services stop, the product falls back to the plain message and the saved sample, and the
+  help assistant says it is not available, until the owner sets a working key in the hosting's settings; a
+  setting takes effect at the next release. The quick questions in the chat are saved answers and still answer.
+- A key that can only manage other keys is refused by the second service with status 401 although the service
+  knows it. The server log says which service refused, the key's length and kind and the service's short reason,
+  never a character of the key.
 - A browser cannot attach a file to an email. "Email" downloads the PDF and opens the mail program with the
   message; the consultant attaches the PDF by hand. A device that can share a file passes both with
   "Share with PDF".

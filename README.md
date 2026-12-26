@@ -49,7 +49,7 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | --- | --- | --- |
 | F-1 | One tap on "Try a sample call" fills the box and runs the whole flow | Yes |
 | F-2 | A call with speaker labels, timestamps or fillers is read line by line; the page asks once which speaker is you; text without labels is taken as notes | Yes |
-| F-3 | Real AI reads the call and writes the proposal, with progress in words while it works | Yes; the state of the live link is in [the known limits](REPORT.md#known-limits) |
+| F-3 | Real AI reads the call and writes the proposal, with progress in words while it works | Yes |
 | F-4, F-5 | Every line of the proposal carries a tick (from the call) or "Not from the call"; a tap on a tick shows the words of the call | Yes |
 | F-6 | "Before you send" lists every promise made on the call, the unanswered questions and a count of the lines not from the call; a promise enters the proposal only after "Add it" | Yes |
 | F-19 | A promise said more than once on the call is one item under "Before you send", marked "said twice", so one press settles it | Yes |
@@ -82,7 +82,7 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 
 | Requirement | Feature | Supported |
 | --- | --- | --- |
-| Beyond the specification | Two AI services: the server asks the one whose key is set, or both in a fixed order | Yes; the second has not run with a real key |
+| Beyond the specification | Two AI services: the server asks the one whose key is set, or both in a fixed order | Yes; see [the known limits](REPORT.md#known-limits) |
 | Beyond the specification | Three checks in code after the AI answers: a reply over the limits is cut to them, a date or figure that only a promise brought in is taken out of the proposal, a line naming an amount of money is dropped | Yes |
 | Beyond the specification | A call of up to 12,000 words is read whole; a longer one is refused, never cut; a call under 40 words gets a warning with a way on | Yes |
 | Beyond the specification | At most 40 proposals a day for one visitor, with a plain message at the limit | Yes |

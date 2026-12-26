@@ -53,18 +53,18 @@ The specification names no id, data attribute or address format.
 | "The product never writes a price for me" | Met | `tests/unit/fit.test.ts` (a line naming an amount of money is dropped); `tests/unit/sums.test.ts` |
 | "A long answer from the AI still gives me a proposal" | Met | `tests/unit/fit.test.ts`, "makes a reply over the limits pass the check"; the test set's call of 10,995 words passes on the live link |
 | "A lower price takes work out instead of cutting the price" | Met | `tests/unit/sums.test.ts`, "takes work out and never cuts a price" |
-| "If one AI service stops, the other is asked" | Partly met | `tests/unit/provider.test.ts`: passed. The live link has the key of one service, so the second has never answered there |
+| "If one AI service stops, the other is asked" | Met | `tests/unit/provider.test.ts`: passed. On the live link on 26 Dec 2026 the first service refused its key and the second answered every call of the test set: "SET OK" |
 | "I can ask a question or report a fault from any page" | Met | `tests/e2e/help.spec.ts`, `tests/unit/help.test.ts`: passed. On the live link the help page answered a real question on a phone and on a desktop |
 | "My email address and phone number never reach the AI" | Met | `tests/unit/redact.test.ts`, `tests/unit/test-set.test.ts`; the set run finds neither personal detail of its second call in anything that came back |
 | "It still works when the AI is off or slow" | Met | `tests/e2e/no-model.spec.ts`, `tests/unit/model.test.ts`, `tests/unit/sample-result.test.ts` |
 | "It looks finished on my phone and on a desktop, light and dark" | Met | `tests/look/shots.mjs`, `tests/look/hero.mjs` on the live link |
-| "I can send the proposal as a PDF, and no copy of it leaves my browser to make it" | Partly met | `tests/unit/pdf.test.ts`; `tests/e2e/send-ways.spec.ts`, "the PDF is made in the browser and downloads with a clean name; no request carries the proposal": passed on a local copy |
+| "I can send the proposal as a PDF, and no copy of it leaves my browser to make it" | Met | `tests/unit/pdf.test.ts`; `tests/e2e/send-ways.spec.ts`, "the PDF is made in the browser and downloads with a clean name; no request carries the proposal": passed on a local copy. `tests/look/pdf-try.mjs` on the live link on 26 Dec 2026: the file downloaded and read back, 5 pages |
 | "My email opens with the message written, and I attach the PDF" | Partly met | `tests/unit/share.test.ts`, the email read as received; `tests/e2e/send-ways.spec.ts`, "Email downloads the PDF and says what to do with it; the message can be copied": passed on a local copy |
 | "WhatsApp opens with the message ready" | Partly met | `tests/unit/share.test.ts`; `tests/e2e/send-ways.spec.ts`, "WhatsApp opens with the message ready, greeting the client by first name": passed on a local copy. The tests read the link that is opened; the chat app itself is not opened by a test |
 | "My client can say yes by email, by WhatsApp, by a copied message or with the PDF" | Partly met | `tests/e2e/client-link.spec.ts`, "a client opens the link, chooses a step and says yes": passed on a local copy. The "PDF" way on the client page is checked by hand |
 | "A promise I said twice is one item, settled with one press" | Partly met | `tests/unit/same-promise.test.ts`: passed on a local copy |
 | "My client sees what the work is worth and when the price pays for itself, from their own figures" | Partly met | `tests/unit/benefit.test.ts`, `tests/e2e/worth.spec.ts`: passed on a local copy. Every figure is worked out by code; none comes from the AI |
-| "I can ask a question from a chat button without leaving the tool" | Partly met | `tests/e2e/chat.spec.ts`: passed on a local copy, with the help bot stood in for by the test |
+| "I can ask a question from a chat button without leaving the tool" | Met | `tests/e2e/chat.spec.ts`: passed on a local copy, with the help bot stood in for by the test. On the live link on 26 Dec 2026 a typed question was answered by the bot: "A typed question in the chat button" in [the test results](TEST-RESULTS.md) |
 | "Nothing is cut or outside the screen at any width, and it is still when I ask for less motion" | Partly met | `tests/look/bounds.mjs`, seven screens at five widths from 320 to 1920 px, light and dark: "BOUNDS OK" on a local copy. Motion with motion on, and one sheet per screen, are looked at by hand |
 
 ## Where a literal reading could trip
@@ -88,11 +88,9 @@ place where a design choice could change what they see, and how it was settled.
 
 ## Not yet met
 
-- The second AI service has never answered on the live link, because only one service has a key there. Its choice
-  and order are tested in `tests/unit/provider.test.ts`.
-- The PDF, the email and WhatsApp messages, one promise once, what the work is worth, the chat button and the bounds
-  check have passed on a local copy of this version. Their tests have not yet been run on the live link, so each is
-  rated "Partly met" above.
+- The email and WhatsApp messages, the client's yes with the PDF, one promise once, what the work is worth and the
+  bounds check have passed on a local copy of this version. Their tests have not yet been run on the live link, so
+  each is rated "Partly met" above.
 
 Not tested: a look by hand on a real phone, the 3D picture on an old phone, the help bot under many visitors at
 once, the client link sent through chat and mail apps, "Share with PDF" on a real phone, a real mail program and the

@@ -182,7 +182,9 @@ library's code and the four font files from the app's own address, and then open
 ## The help bot
 
 The help bot is an n8n workflow that the help route reaches at the address in the setting `HELP_BOT_URL`. Its
-steps: a webhook takes the message; an AI step with the model `gpt-4.1-mini` and a memory of 5 answers and sorts it;
+steps: a webhook takes the message; an AI step with the model `gpt-4.1-mini`, a backup model
+(`deepseek/deepseek-v4.1-flash`, from the second AI service) that is asked when the first fails, and a memory of 5
+answers and sorts it;
 a fixed reply shape gives the answer, a category (Bug, Feature Request, Complaint, Praise or a question) and an
 urgency; the visitor is answered; one row goes into a sheet; and one email goes to the owner only when the urgency
 is High. The model has no tools and the email's address is fixed in the step.

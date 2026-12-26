@@ -35,12 +35,40 @@ Entries 6 to 9 were made on the first release (0.1.0) and are kept with their da
    Command: node robot-visit.mjs <the live address> --path / --path /help
    Printed: PASS for no failed requests and no console or page errors on both pages; ROBOT OK
 
-5. The AI service on the live link
+5. The AI services on the live link
    Date: 26 Dec 2026, midday
-   Seen in the server log: "proposal: no result. status 401", twice. The AI service refused the key set for the
-   live link. The sample call then showed its saved sample with the label "saved sample", a pasted call got the
-   plain notice with the call kept in the box, and the help assistant said it was not available.
-   This is the state on that day and hour, not a result of this version's code.
+   Seen in the server log: "proposal: no result. status 401", twice. The first AI service refused the key set for
+   the live link, and no second service had a key. The sample call then showed its saved sample with the label
+   "saved sample", a pasted call got the plain notice with the call kept in the box, and the help assistant said
+   it was not available.
+   Date: 26 Dec 2026, early afternoon
+   A key for the second service was set. The first value was refused too; the server log, made to name the service,
+   the key's length and kind and the service's short reason, read: "openrouter status 401: User not found. (key of
+   73 characters, usual start yes, other characters no; key alone: status 200, is_provisioning_key
+   is_management_key, limit left not set)". It was a key that can only manage other keys. With an ordinary key
+   in its place the second service answered.
+
+5a. The test set with the real AI, on the live link, this version
+   Date: 26 Dec 2026, early afternoon
+   Command: node tests/set/run-set.mjs <the live address> 1
+   Printed: SET OK
+     5 calls, 1 run a call; faults: 0 in 5 runs; planted promises found: 10 of 10
+     median time to the first "found": 3.7 s; median time to the finished proposal: 8.5 s
+     the call of 10,995 words: 5.1 s
+   Written by the second service (deepseek/deepseek-v4.1-flash), after the first refused its key.
+
+5b. Every check of the test results page
+   Date: 26 Dec 2026, early afternoon
+   Command: node tests/results-md.mjs <local address> <the live address> <documents folder>
+   Printed: RESULTS OK (28 of 28)
+   23 checks on a local copy with the AI off; 5 on the live link: the sample call written by the AI, a call with
+   planted trick lines, a question on the help page, a question typed into the chat button, the link opening with
+   no sign-in. The help bot answered through its backup model.
+
+5c. Robot visit of the live link, after the last release of the day
+   Date: 26 Dec 2026, early afternoon
+   Command: node robot-visit.mjs <the live address> --path / --path /help
+   Printed: PASS for no failed requests and no console or page errors, both pages, at 1280 px and 375 px; ROBOT OK
 
 6. The test set with the real AI, on the live link (first release)
    Date: 26 Dec 2026, small hours

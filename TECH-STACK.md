@@ -72,15 +72,17 @@ figures and their date are in [the report](REPORT.md).
 
 | Service | Model | Run with a real key | Result |
 | --- | --- | --- | --- |
-| OpenAI | `gpt-4.1-mini` | Yes, on the live link | Passes the test set; see [the report](REPORT.md) |
-| OpenRouter | `deepseek/deepseek-v4.1-flash` | No: its key is not set on the live link | Covered by unit tests with a stand-in for the network only |
+| OpenAI | `gpt-4.1-mini` | Yes, on the live link, on the first release | Passed the test set then; it has refused its key since 26 Dec 2026 |
+| OpenRouter | `deepseek/deepseek-v4.1-flash` | Yes, on the live link | Passes the test set; see [the report](REPORT.md) |
 
 A model is changed with a setting, not with code. A new model is accepted when it passes the test set, then by
 its speed on the sample call, then by its cost.
 
 **One request, streamed.** At run time the first service that has a key is asked, once. If it fails within 8
 seconds (a refused or used-up key) and a second service has a key, the same request goes to the second, once. A
-slow failure is not followed by a second request. The reply comes in a fixed order: what the client said, what the
+slow failure is not followed by a second request. When a service answers 401, the server asks it once more with
+the key alone (its list of models, or its page about the key) and writes to the server log which service refused,
+the key's length and kind and the service's short reason, never a character of the key. The reply comes in a fixed order: what the client said, what the
 consultant promised, the open questions, then the proposal lines. So the page can show what was found while the
 proposal is still being written. The proposal itself is shown only when the whole reply has passed the schema
 check. The server's clock stops the wait after about 20 seconds for the sample call and about 60 for the user's own
