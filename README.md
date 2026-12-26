@@ -48,17 +48,18 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | Requirement | Feature | Supported |
 | --- | --- | --- |
 | F-1 | One tap on "Try a sample call" fills the box and runs the whole flow | Yes |
-| F-2 | A call with speaker labels, timestamps or fillers is read line by line; the page asks once which speaker is you; text without labels is taken as notes | Yes |
+| F-2 | A call of any trade and in any form, with speaker labels, timestamps, fillers or more than two speakers, is read line by line; the page asks once which speaker is you; text without labels is taken as notes | Yes |
 | F-3 | Real AI reads the call and writes the proposal, with progress in words while it works | Yes |
 | F-4, F-5 | Every line of the proposal carries a tick (from the call) or "Not from the call"; a tap on a tick shows the words of the call | Yes |
-| F-6 | "Before you send" lists every promise made on the call, the unanswered questions and a count of the lines not from the call; a promise enters the proposal only after "Add it" | Yes |
+| F-6 | "Before you send" lists every promise made on the call, the unanswered questions and a count of the lines not from the call; a promise enters the proposal only after "Add it". A promise is shown as "Already in the proposal" only when a piece of work or a rule of the client says the same thing; a promise of a date or a figure never is | Yes |
 | F-19 | A promise said more than once on the call is one item under "Before you send", marked "said twice", so one press settles it | Yes |
 | F-7 | A field for the client's name and firm, and the closing line that the proposal is not an agreement | Yes |
 | F-8 | A line can be edited (marked "edited by you") or removed | Yes |
-| F-9 | The draft and "Your details" survive a reload; "Start again" returns to the start with the call still in the box | Yes |
+| F-9 | The draft and "Your details" survive a reload; "Start again" asks first, then returns to the start with the box for the call empty and the details that were typed | Yes |
 | F-10 | With the AI off or failing, a plain message says which of the cases it is and offers the saved sample | Yes |
 | F-11 | Up to three price steps, one for each piece of work; a changed price moves every total | Yes |
-| F-20 | "What it is worth to you": the hours given back each year from the figures said on the call, what that time costs at a cost of an hour the consultant types, the month in which the price pays for itself, and a chart; every sum is worked out in code | Yes |
+| F-20 | "What it is worth to you": the hours given back each year from the figures said on the call, by the day, the week, the month or the year, what that time costs at a cost of an hour the consultant types, the month in which the price pays for itself, and a chart; every sum is worked out in code | Yes |
+| F-20 | When a figure could be for each person or for all of them together, it is counted once and the first item under "Before you send" asks which it is | Yes |
 
 **Sending it and the client's answer**
 

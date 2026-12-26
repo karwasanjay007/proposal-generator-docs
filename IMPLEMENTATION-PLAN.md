@@ -28,7 +28,7 @@ repository.
 
 ## Test it
 
-Unit tests, run with `npx vitest run` (491 tests in 30 files in `tests/unit`; a 31st file, `proof-live.test.ts`, runs only when a live address is given):
+Unit tests, run with `npx vitest run` (517 tests in 31 files in `tests/unit`; two more files, `proof-live.test.ts` and `unseen-live.test.ts`, run only when a live address is given):
 
 | Test file | What it proves |
 | --- | --- |
@@ -55,9 +55,11 @@ Unit tests, run with `npx vitest run` (491 tests in 30 files in `tests/unit`; a 
 | `hours-rules-sections.test.ts` | What a line of the call holds: a time for each person or a total, how many people, a rate, the cost of an hour, a rule. Four hours a week each for three people is 576 hours a year, also when the reply forgets the people; a total is not multiplied; one figure of the call counts once; an edited hours line gives the figure its text states. The client's rules are lines every step keeps. The three sections every proposal has, and the gap when one is empty |
 | `client-step.test.ts` | A chosen step shows only the lines of its pieces, and always a rule and a line with no piece; a rule line travels in the client link; the words behind a promise are labelled "I said", every other line "You said", and "From our call" when the call is notes; the yes message names the monthly fee when there is one |
 | `own-details.test.ts` | The sample call keeps the person's own details aside and a second press does not keep the sample's as theirs; "Start again" brings them back with an empty call and no proposal; a kept draft without the field still loads, and one that holds exactly the sample's details is read as holding none |
+| `generic.test.ts` | Time by the day, the week, the month and the year; the question when a figure could be for each person or for all together; "Done when" as one sentence; the free first verb of a title; a rule needs a line that states a condition; a promise said in answer to a rule; a promise listed again as something the client asked for; a thing named in two words |
+| `unseen-live.test.ts` | With the real AI, on a running address only: each of the six short calls of `tests/fixtures/unseen-calls.json`, from six trades and in several forms, each with its expected answers; it writes a table of expected and got |
 
 Screen tests, run with `MODEL_OFF=1 npx playwright test` (168 tests in 17 files in `tests/e2e`; the command builds
-the app and starts it on port 3100; each of the 83 tests runs at 375 px and at 1366 px):
+the app and starts it on port 3100; each of the 84 tests runs at 375 px and at 1366 px):
 
 | Test file | What it proves |
 | --- | --- |
@@ -218,14 +220,18 @@ Each phase ended in something that runs. The tests of a phase were written first
 | Slice | Files | The check that proves it |
 | --- | --- | --- |
 | A time given for each of several people is multiplied by the number of people the call names; a total is not | `readSaving` in `lib/doc.ts`, `lib/said-figures.ts`, `hoursPerYear` in `lib/sums.ts`, `saving.people` in `lib/schema.ts` | `hours-rules-sections.test.ts`, `hours-rules-sections.spec.ts` |
+| A time said by the day, the week, the month or the year, in hours or in days; a year has 48 working weeks and 240 working days | `TIME_UNITS` and `hoursPerYear` in `lib/sums.ts`, `rateIn` in `lib/said-figures.ts`, `saving.unit` in `lib/schema.ts` | `generic.test.ts` |
+| A figure for several people that says neither "each" nor "in total" is counted once, and the first item under "Before you send" asks which it is | `readSaving` in `lib/doc.ts`, `eachSaid` and `totalSaid` in `lib/said-figures.ts` | `generic.test.ts` |
 | An edited line of time saved gives the figure its text states, and keeps the figure from the call when it states none | `savingsOf` in `lib/benefit.ts` | `hours-rules-sections.test.ts`, `hours-rules-sections.spec.ts` |
 | The cost of an hour the client said on the call, shown with the client's words | `hourCost` in `lib/schema.ts`, `lib/doc.ts`, `lib/said-figures.ts`, `components/Benefit.tsx` | `hours-rules-sections.spec.ts` |
-| The client's rules as lines of their own that every price step keeps | `rulesInEveryStep` in `lib/fit.ts`, `lib/doc.ts`, `lib/client.ts`, `components/ProposalView.tsx`, `components/PriceSteps.tsx`, `components/ClientProposal.tsx` | `hours-rules-sections.test.ts`, `client-step.test.ts`, `hours-rules-sections.spec.ts` |
+| The client's rules as lines of their own that every price step keeps; a rule is a line only when a call line it cites states a condition | `rulesInEveryStep` in `lib/fit.ts`, `lib/doc.ts`, `conditionSaid` in `lib/said-figures.ts`, `lib/client.ts`, `components/ProposalView.tsx`, `components/PriceSteps.tsx`, `components/ClientProposal.tsx` | `hours-rules-sections.test.ts`, `client-step.test.ts`, `generic.test.ts`, `hours-rules-sections.spec.ts` |
 | A second ask for a section the reply left empty, at most twice within 30 seconds; the saved sample for the sample call | `app/api/proposal/route.ts`, `emptyParts` in `lib/doc.ts`, `buildMessages` in `lib/prompt.ts` | `hours-rules-sections.test.ts`, `prompt.test.ts`; `node tests/look/sample-sections.mjs` against a running app |
 | A gap to fill for an empty section, and Approve off until each has a line | `components/Gap.tsx`, `components/BeforeYouSend.tsx`, `components/Send.tsx`, `lib/open-items.ts` | `hours-rules-sections.spec.ts` |
 | The summary and the lines follow the chosen price step on the client page | `piece` in `lib/schema.ts`, `linesForStep` in `lib/client.ts`, `components/ClientProposal.tsx` | `client-step.test.ts`, `client-step.spec.ts` |
-| A promise the proposal already makes is shown as "Already in the proposal", last in the list | `lib/covered.ts`, `lib/open-items.ts`, `components/BeforeYouSend.tsx` | `hours-rules-sections.spec.ts` |
-| A line keeps "From the call" only when every part of it is in the words of the call lines it cites; a part that is not is cut, or the line is marked "Not from the call" | `lib/proof.ts`, `lib/doc.ts`, `lib/prompt.ts` | `proof.test.ts`; with the real AI `proof-live.test.ts` |
+| A promise the proposal already makes is shown as "Already in the proposal", last in the list, in the three cases of [`lib/covered.ts`](ARCHITECTURE.md#rules-and-helpers); every other promise is listed as not in the proposal | `lib/covered.ts`, `covered` in `lib/schema.ts`, `lib/doc.ts`, `lib/open-items.ts`, `components/BeforeYouSend.tsx` | `generic.test.ts`, `hours-rules-sections.spec.ts`; with the real AI `unseen-live.test.ts` and `node tests/look/sample-promises.mjs` against a running app |
+| A promise the AI listed again as something the client asked for stays a promise only | `keepPromisesOut` in `lib/fit.ts` | `generic.test.ts` |
+| The line under a piece of work is one sentence that starts "Done when" | `doneWhenText` in `lib/doc.ts` | `generic.test.ts` |
+| A line keeps "From the call" only when every part of it is in the words of the call lines it cites; a part that is not is cut, or the line is marked "Not from the call". The first verb of a title is free, and a thing named in two words takes its second line from the call | `lib/proof.ts`, `lib/doc.ts`, `lib/prompt.ts` | `proof.test.ts`, `generic.test.ts`; with the real AI `proof-live.test.ts` |
 | The person's own details kept aside while the sample call is shown; "Start again" asks first | `lib/draft.ts`, `components/ResultHead.tsx` | `own-details.test.ts`, `start-again.spec.ts`, `draft.spec.ts` |
 
 ### What was built differently from the first plan

@@ -42,7 +42,7 @@ email addresses and phone numbers already replaced.
 | Proposal line | `figure` | a yearly number and its unit (hours or days), or absent | Only on a saving, and only when the call itself holds the number; worked out in code. A time the client gave for each of several people is multiplied by the number of people the call names; a total is not |
 | Proposal | `promises`, `questions` | list | The items under "Before you send", each with its state |
 | Promise | `times` | number, or absent | How often the promise was said on the call, when more than once; the same promise is one item |
-| Promise | `covered` | text, or absent | The line of the proposal that already says the promise. Set in code when the proposal is built; such a promise is not listed as missing and stands last in the list. A date or a figure is never taken as covered |
+| Promise | `covered` | text, or absent | The line of the proposal that already says the promise. Set in code when the proposal is built; such a promise is not listed as missing and stands last in the list. A date or a figure is never taken as covered. The cases are in the row of `lib/covered.ts` in [the architecture](../ARCHITECTURE.md#rules-and-helpers) |
 | Proposal | `hourCost` | number, or empty | What an hour of the client's work costs: said by the client on the call, or typed by the consultant; never estimated by the model |
 | Proposal | `hourCostSaid` | the amount, the words and the line number, or empty | Set only when the client said the cost of an hour on the call; the words are pulled from that line by code |
 | Proposal | `prices`, `monthly`, `currency` | numbers, text | One fixed price for each piece of work |
@@ -52,9 +52,11 @@ email addresses and phone numbers already replaced.
 | Link | `lines`, `steps` | lists | At most 80 lines of 600 characters, 3 quotes of 140 characters a line, 3 price steps |
 | Link | `madeOn`, `validUntil` | dates | Worked out in code |
 | Reply | `summary` | list of sentences | Each sentence carries `piece`: 0 for the job as a whole, 1 to 3 for the one piece of work it is about |
+| Reply | `work[].saving.unit` | `hours_per_day`, `hours_per_week`, `hours_per_month`, `hours_per_year`, `days_per_week`, `days_per_month`, `days_per_year` or `none` | The unit of the time the client said, beside its `amount`; `none` when the call gave no number. Code makes it a figure a year: a year has 48 working weeks and 240 working days |
 | Reply | `work[].saving.people` | number, or absent | How many people the time is for, when the client gave it for each of them; 1 when it is a total. Code multiplies only when the call line says "each" and the call names how many |
 | Reply | `hourCost` | an amount and the items it rests on, or absent | What an hour of the work costs the client, only when the client said it; amount 0 otherwise. Code keeps it only when the call line holds the number and an hour word |
-| Reply | `rules` | list, or absent | What the client set as a rule; at most 6 |
+| Reply | `rules` | list, or absent | What the client set as a rule; at most 6. A rule becomes a line only when a call line it cites states a condition |
+| Reply | `covered` | list of `{ promise, kind: "work" or "rule", n }`, or absent | The last field of the reply: for a promise, the one piece of work or the one rule, by its number, that the model takes to say it. Code checks every entry against that line; an entry alone never marks a promise |
 | Link | `savings` | list, or absent | For each piece of work, the time the client said, as a number a year in hours or days; at most 3 entries; only savings that still stand in the proposal |
 | Link | `hourCost` | number, or absent | Carried only when the proposal holds a figure above zero, said on the call or typed by the consultant; the client can try another figure on their own page, and that figure is not kept |
 

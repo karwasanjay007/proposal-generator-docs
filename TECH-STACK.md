@@ -155,7 +155,7 @@ sample; for a person's own call the page shows the gap to fill, and Approve is o
 | `VERCEL_PROJECT_PRODUCTION_URL` | Set by the hosting | The live address, used in the page details for sharing |
 
 **Run log.** Each run of the test set is logged with the version of the instructions, the model id that answered,
-the time and the cost. The instructions carry a version number, "3" (`PROMPT_VERSION` in `lib/prompt.ts`); one
+the time and the cost. The instructions carry a version number, "9" (`PROMPT_VERSION` in `lib/prompt.ts`); one
 change at a time, then the whole set again.
 
 ## Hosting facts
@@ -205,7 +205,7 @@ its saved result, so the main flow never stops for a visitor.
 | Live check | One short Playwright file | After a deploy only: the page answers, the sample runs once, the client link opens in a fresh browser |
 
 Full tests run on a local copy. The live link gets only the short check, so the free tier's request allowance is
-not spent on tests. The suite is 491 unit tests in 30 files and 168 screen tests in 17 files (84 tests, each at
+not spent on tests. The suite is 517 unit tests in 31 files and 168 screen tests in 17 files (84 tests, each at
 375 px and at 1366 px); the latest results are in [the report](REPORT.md).
 
 ## Security

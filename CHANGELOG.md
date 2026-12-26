@@ -125,6 +125,26 @@ Corrected later the same evening, so that no line claims the call for words nobo
 - The saved sample is written from the client's own words, so every ticked line of it passes the same check.
 - With the real AI on the live link, the same call five times: every ticked line was made of words of its call lines.
 
+Corrected last that evening, so that the rules hold for a call of any trade and in any form (the version number
+stays 0.2.0):
+
+- A promise is shown as "Already in the proposal" only when a line really makes it: a title holds every word of it,
+  or a rule of the client or a piece of work names the same things and a second key agrees (the AI named that line,
+  or the promise was the consultant's answer to that rule). A shared word is not a match, a step of the method does
+  not cover a promise, and when in doubt the promise is listed as not in the proposal. On the sample, the promise
+  about the accounts system is on the list again, and "Before you send" shows 6 items.
+- A rule needs a call line that states a condition. A fact about the team, or when the work may start, is not a rule.
+- A promise said with "might" is listed as said in passing; a promise taken back is not listed. A promise the AI
+  listed again as something the client asked for is not a piece of work and not a sentence about the client.
+- Time can be said by the day, the week, the month or the year, in hours or in days. When a figure could be for each
+  person or for all of them together, it is counted once and the first item under "Before you send" asks which.
+- The line under a piece of work is one sentence that starts "Done when".
+- A title that names a thing the client named in full on another line ("month-end close") is marked "From the
+  call", and that line is shown under it.
+- The instructions (version "9") hold no word of any one call.
+- With the real AI on the live link: six calls from six trades, written with their expected answers before the
+  rules were changed, 6 of 6; the sample five times, 5 of 5.
+
 What did not change:
 
 - Every feature of the first release, and every requirement id.

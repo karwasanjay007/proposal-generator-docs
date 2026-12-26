@@ -253,3 +253,37 @@ Entries 6 to 9 were made on the first release (0.1.0) and are kept with their da
    Date: 26 Dec 2026
    Command: node tests/look/rent-call-live.mjs <the live address> 2 <folder>
    Printed: 2 of 2 passed: 576 hours a year, 10,368 pounds a year, payback 7 months, 3 pieces, 2 rules.
+
+16. Six calls from six trades with the real AI, on the live link
+   Date: 26 Dec 2026
+   Command: LIVE=<the live address> OUT=<file> npx vitest run tests/unit/unseen-live.test.ts
+   Printed: Tests 6 passed (6). The file holds 65 rows, each "pass": a marketing agency 480 hours a year; a law
+   firm 2,400 hours a year (2 hours a day each for 5 people, 240 working days), both rules; a builder's notes, no
+   figure and no rule; an online shop 384 hours a year from the corrected figure, 40 dollars an hour; a charity 288
+   hours a year, the promise taken back not listed, the "might" listed as said in passing, the promise about the
+   donor records not taken as the rule about who may see them; a clinic 360 hours a year, the promise about the
+   patient record shown as already in the proposal by the client's rule.
+   The first run of the six, before the rules were corrected: 60 rows passed and 4 did not (a rule nobody set in two
+   calls, the "might" not listed, the clinic's promise not matched to its rule). The rules were corrected, not the
+   calls.
+
+17. The sample call with the real AI, on the live link
+   Date: 26 Dec 2026
+   Command: node tests/look/sample-promises.mjs <the live address> 1, then the same with 4
+   Printed: 1 of 1 passed and 4 of 4 passed. In each run: written by model; 3 promises, 0 shown as already in the
+   proposal; done-when clean; the title "Bring month-end close down to one day" is from the call.
+
+18. The two check calls after it, on the live link
+   Date: 26 Dec 2026
+   Command: node tests/look/follow-ups-live.mjs <the live address> 1 <folder>
+   Printed: 1 of 1 passed: "already in the proposal: I will keep all the data in the UK."; the connection to the
+   booking system is still open.
+   Command: node tests/look/rent-call-live.mjs <the live address> 1 <folder>
+   Printed: 1 of 1 passed: 576 hours a year, 10,368 pounds a year, payback 7 months, 3 pieces, 2 rules.
+
+19. The screen tests of the changed code, on a local copy with the AI off
+   Date: 26 Dec 2026
+   Command: npx playwright test tests/e2e/hours-rules-sections.spec.ts tests/e2e/outside-visit.spec.ts
+   Printed: 34 passed
+   Command: npx playwright test tests/e2e/proposal.spec.ts tests/e2e/five-points.spec.ts
+   Printed: 22 passed
