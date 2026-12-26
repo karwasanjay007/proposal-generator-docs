@@ -9,6 +9,8 @@ The product has no database. Everything it keeps is on the person's own device o
 | Data | Where it is kept | Who can read it | How long it stays |
 | --- | --- | --- | --- |
 | The draft: the call, "Your details", the proposal, the approval | The browser's `localStorage`, key `offerproof.draft.v1` | This browser only | Until the person clears it |
+| Whether the lines not from the call have been read | The browser's `localStorage`, key `offerproof.seen.v1` | This browser only | Until a new proposal is written or the person clears it |
+| The client's email address and WhatsApp number, when typed on the Send card | The browser's `localStorage`, key `offerproof.sendto.v1` | This browser only; they are in no link, message or PDF | Until "Start again", a new proposal, or the person clears it |
 | The help session id | The browser's `sessionStorage`, key `offerproof-help-session` | This tab only | Until the tab is closed |
 | The approved proposal | Inside the client link, after the `#` of the address, packed with lz-string | Whoever holds the link | As long as the link is kept |
 | The daily counts (40 proposals, 20 help messages) | The server's memory, by visitor address | The server | Until the server restarts, a day at most |

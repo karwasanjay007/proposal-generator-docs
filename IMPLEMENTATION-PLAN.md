@@ -28,7 +28,7 @@ repository.
 
 ## Test it
 
-Unit tests, run with `npx vitest run` (24 files in `tests/unit`):
+Unit tests, run with `npx vitest run` (26 files in `tests/unit`):
 
 | Test file | What it proves |
 | --- | --- |
@@ -47,11 +47,13 @@ Unit tests, run with `npx vitest run` (24 files in `tests/unit`):
 | `same-promise.test.ts` | A promise said twice is one item that says how often it was said; one press settles it; a promise with another date is not joined |
 | `benefit.test.ts` | The hours given back come from the figure said on the call; a day is eight hours; the value, the month the price pays back and three years are worked out in code; the link carries the savings and the cost of an hour, and a link without them still opens |
 | `share.test.ts` | The email and the WhatsApp message as received: real line breaks, the greeting, the price steps, the two lines on worth, no long dash; a link too long for a mail link is left out and the message says where it is |
+| `send-with-pdf.test.ts` | The short chat message holds no address and stays short; the three email drafts carry the client's address, the subject and one body; what is not an email address is left out; a link an app rewrote still opens and a cut one never opens as another proposal |
+| `mail-file.test.ts` | The email file read back as a mail program reads it: the address, the subject in any letters, the mark that it is not yet sent, the message whole and the PDF byte for byte; nothing in a subject or a file name starts a new header |
 | `pdf.test.ts` | The PDF is a PDF under 400 KB; a file name of safe characters only; money without a sign the fonts do not hold; the chosen step once; what the work is worth, with or without the cost of an hour |
 | `one-paragraph.test.ts` | A call pasted as one paragraph gives many numbered lines of whole sentences with every word kept; a long turn keeps its speaker; two promises that show the same words each say what would go in |
 | `outside-visit.test.ts` | The number of items once the lines not from the call are read; two years worked out beside three, and said first in the PDF; the sample's cost of an hour on the AI's sample only |
 
-Screen tests, run with `MODEL_OFF=1 npx playwright test` (12 files in `tests/e2e`; the command builds the app and
+Screen tests, run with `MODEL_OFF=1 npx playwright test` (14 files in `tests/e2e`; the command builds the app and
 starts it on port 3100; each test runs at 375 px and at 1366 px):
 
 | Test file | What it proves |
@@ -60,6 +62,8 @@ starts it on port 3100; each test runs at 375 px and at 1366 px):
 | `outside-visit.spec.ts` | One count on the whole screen; reading the lines not from the call closes that item and a reload keeps it; two years said before three; the page cancels no request |
 | `start.spec.ts` | The start screen; one tap on the sample leads to the proposal, labelled as the saved sample |
 | `first-screen.spec.ts` | On a small phone the box and both buttons are on the first screen; the note about what is taken out follows them; a tall phone keeps the full picture |
+| `send-with-pdf.spec.ts` | WhatsApp carries a short message and no link and the PDF beside it; Email gives an email file with the PDF and a draft in Gmail, Outlook or the mail app; on a phone the share sheet takes the PDF; the address and the number stay in the browser; the preview of a client link speaks to the client; a cut link says what to ask for |
+| `five-points.spec.ts` | The chart's line is one whole line; the lines not from the call are shown, then said to be read; an address that does not exist leads back; the consultant's own line says where it is from; two tabs show one draft |
 | `proposal.spec.ts` | The first promise shows without scrolling; a promise enters only after "Add it"; a tap on a tick shows the call; a changed price moves the total; nothing scrolls sideways |
 | `draft.spec.ts` | A reload keeps the proposal; "Start again" keeps the call in the box; a draft that cannot be read gives the empty start screen |
 | `no-model.spec.ts` | Each failure has its own plain message and a way on; the user's call stays in the box; the sample is offered |
@@ -190,6 +194,8 @@ Each phase ended in something that runs. The tests of a phase were written first
 | The two entries of the security header that the PDF library needs | `next.config.ts` | `send-ways.spec.ts`: the PDF downloads with the header on |
 | The message for an email and for WhatsApp, and the links that open them | `lib/share.ts` | `share.test.ts` |
 | The Send card: "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF", beside "Copy link" and "Copy as text" | `components/Send.tsx` | `send-ways.spec.ts` |
+| Sending with the PDF and no long link; the email file; the client's address and number | `components/Send.tsx`, `lib/share.ts`, `lib/mail-file.ts`, `lib/send-to.ts` | `send-with-pdf.spec.ts`, `send-with-pdf.test.ts`, `mail-file.test.ts` |
+| The preview of a client link; a cut link; an address that does not exist | `app/c/layout.tsx`, `components/Damaged.tsx`, `lib/link.ts`, `app/not-found.tsx` | `send-with-pdf.spec.ts`, `five-points.spec.ts` |
 | "PDF" beside "Email", "WhatsApp" and "Copy" when the client says yes, and "Download PDF" on the client page | `components/ClientProposal.tsx` | `client-link.spec.ts` for the yes; `pdf.test.ts` for the chosen step in the PDF; the client's PDF buttons are checked by hand |
 
 ### The chat button and one kit of parts

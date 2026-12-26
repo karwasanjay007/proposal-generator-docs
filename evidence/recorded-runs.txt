@@ -148,6 +148,39 @@ Entries 6 to 9 were made on the first release (0.1.0) and are kept with their da
    Command: node tests/results-md.mjs <local address> <the live address> <documents folder>
    Printed at 6:38 pm: RESULTS OK (30 of 30)
 
+5b-5. Sending with the PDF and no long link; five points from a tester
+   Date: 26 Dec 2026, 6:55 to 7:55 pm UK (each time below is read from the clock)
+   Measured on a local copy before the change: the sample's client link was 4,725 characters and the WhatsApp
+   address 5,769; the preview words of a client link were the tool's own first-page words.
+   Command: MODEL_OFF=1 npx playwright test tests/e2e/five-points.spec.ts (code as it stood)
+   Printed: 6 failed. On the changed code, with outside-visit, proposal, worth, draft and brief: 54 passed (2.7m)
+   Command: MODEL_OFF=1 npx playwright test tests/e2e/send-with-pdf.spec.ts (code as it stood)
+   Printed: 10 failed. On the changed code, with send-ways, client-link, five-points and brief: 56 passed (2.1m);
+   after two wording changes on the Send card, send-with-pdf and send-ways again: 34 passed (1.6m)
+   Command: npx vitest run
+   Printed at 7:42 pm: 393 passed in 26 files
+   Command: node tests/look/bounds.mjs <local address>
+   Printed: BOUNDS OK
+   Released once at 7:35 pm. On the live link after it:
+   Command: npx playwright test --config playwright.live.config.ts tests/e2e/send-with-pdf.spec.ts tests/e2e/brief.spec.ts
+   Printed at 7:38 pm: 15 passed (2.6m)
+   Command: the same with tests/e2e/five-points.spec.ts
+   Printed: 4 passed and 1 failed, the two-tab test, which had the local sample's count of six written into it
+   while the AI's sample had ten. The test now reads the count; run again alone: 1 passed (14.3s)
+   Command: node tests/look/outside-visit.mjs <the live address>
+   Printed at 7:40 pm: 16 lines passed, VISIT OK; the press that shows the lines closed nothing (still 10), and
+   after "I have read these lines" the count went from 10 to 9
+   The email file and the PDF saved from the live Send card and read with Python's email reader: To the
+   client's sample address, X-Unsent 1, parts text/plain and application/pdf, the message 23 lines with no link,
+   the PDF inside the same bytes as the downloaded PDF (52,989); the PDF holds the whole client link (4,565
+   characters); the WhatsApp message 379 characters in 20 lines with no link.
+   Command: node tests/results-md.mjs <local address> <the live address> <documents folder>
+   Printed at 7:47 pm: 30 of 31 hold. The one that did not was the bounds check, on a step of its own: it
+   cleared the browser's storage a few milliseconds before the page's first save, which wrote the draft back
+   (seen once in six tries with every write logged; the page had not changed in this). The step now waits for
+   that save. Printed at 7:53 pm: RESULTS OK (31 of 31)
+   Not checked: the email file opened in a real mail program, the share sheet on a real phone, WhatsApp itself.
+
 5c. Robot visit of the live link, after the last release of the day
    Date: 26 Dec 2026, early afternoon
    Command: node robot-visit.mjs <the live address> --path / --path /help

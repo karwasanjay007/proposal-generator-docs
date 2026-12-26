@@ -14,12 +14,12 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F13: 13 features, 57 criteria |
-| E2 | Price steps and what the work is worth | E2.F1 and E2.F2: 2 features, 13 criteria |
-| E3 | Approve, the client link and the ways to send it | E3.F1 to E3.F5: 5 features, 24 criteria |
+| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F13: 13 features, 59 criteria |
+| E2 | Price steps and what the work is worth | E2.F1 and E2.F2: 2 features, 14 criteria |
+| E3 | Approve, the client link and the ways to send it | E3.F1 to E3.F5: 5 features, 31 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 11 criteria |
-| E5 | The look | E5.F1 and E5.F2: 2 features, 11 criteria |
-| **Total** | Five epics | 24 features, 116 criteria |
+| E5 | The look | E5.F1 and E5.F2: 2 features, 12 criteria |
+| **Total** | Five epics | 24 features, 127 criteria |
 
 ## E1 The proposal from the call, with proof and "Before you send"
 
@@ -101,8 +101,9 @@ proposal only when I decide it.
 | AC-E1.F6.4 | Given a call in which the client's name and firm were said, when the proposal is written, then the one name field is filled from the call. | `tests/e2e/brief.spec.ts` |
 | AC-E1.F6.5 | Given the sample call, when its proposal is shown, then the list counts six items: three promises, two questions and one line counting the lines not from the call. | `tests/e2e/proposal.spec.ts`, `tests/unit/sample-result.test.ts` |
 | AC-E1.F6.6 | Given the proposal screen, when it is shown, then the heading "Before you send", the line under the title and the Send card show the same number. | `tests/e2e/outside-visit.spec.ts` |
-| AC-E1.F6.7 | Given lines that are not from the call, when the consultant presses the line that counts them, then the first of them is brought into view, the number is one less everywhere, the lines keep their mark, a reload keeps it so, and a new proposal starts unread; with every promise and question settled as well, nothing is left to check. | `tests/unit/outside-visit.test.ts`, `tests/e2e/outside-visit.spec.ts` |
+| AC-E1.F6.7 | Given lines that are not from the call, when the consultant presses the line that counts them, then the first of them is brought into view and nothing closes; when "I have read these lines" is then pressed, the number is one less everywhere, the lines keep their mark, a reload keeps it so, and a new proposal starts unread; with every promise and question settled as well, nothing is left to check. | `tests/unit/outside-visit.test.ts`, `tests/e2e/outside-visit.spec.ts` |
 | AC-E1.F6.8 | Given two promises that show the same words from the call, when the list is shown, then each also says what would go into the proposal; a promise with words of its own does not. | `tests/unit/one-paragraph.test.ts` |
+| AC-E1.F6.9 | Given the consultant's own line under "Why me", when the proposal is shown, then it carries the mark "from your details"; a line from the call does not. | `tests/e2e/five-points.spec.ts` |
 
 ### E1.F7 F-7: The closing line
 
@@ -131,6 +132,7 @@ As a consultant, I want my draft kept in my browser, so that a reload does not l
 | AC-E1.F9.1 | Given a draft on screen, when the page is reloaded in the same browser, then the proposal is still there. | `tests/e2e/draft.spec.ts` |
 | AC-E1.F9.2 | Given a proposal on screen, when "Start again" is pressed, then the start screen returns with the call still in the box. | `tests/e2e/draft.spec.ts` |
 | AC-E1.F9.3 | Given a saved draft that cannot be read, when the page opens, then the empty start screen is shown. | `tests/e2e/draft.spec.ts` |
+| AC-E1.F9.4 | Given a proposal open in one tab, when the same address is opened in a second tab, then it shows the same draft; a change in one is seen in the other, and "Start again" in one empties both. | `tests/e2e/five-points.spec.ts` |
 
 ### E1.F10 F-10: Without the model
 
@@ -203,6 +205,7 @@ that I can weigh the price.
 | AC-E2.F2.1 | Given the sample call (10 hours a week, 25 for an hour, a full price of 7,200 and 400 a month), when "What it is worth to you" is shown, then it reads 480 hours a year and 12,000 a year, paid back in month 12 for the full step and month 8 for the middle step, with a chart over two years of what is paid against what the time is worth. | `tests/unit/benefit.test.ts`, `tests/e2e/worth.spec.ts` |
 | AC-E2.F2.7 | Given a step that pays for itself, when the section is shown, on the screen or in the PDF, then one line says how far ahead the client is after two years, the span of the chart, and then after three. | `tests/unit/outside-visit.test.ts`, `tests/e2e/outside-visit.spec.ts` |
 | AC-E2.F2.8 | Given the sample call written by the AI, when its proposal arrives, then it carries the sample's cost of an hour, so the payback shows after one tap; a pasted call never gets one. | `tests/unit/outside-visit.test.ts`; on the live link by `tests/look/outside-visit.mjs` |
+| AC-E2.F2.9 | Given the chart with motion allowed and with less motion asked for, when it has drawn, then the line of the time given back is one whole line across the chart, with no dash in it. | `tests/e2e/five-points.spec.ts` |
 | AC-E2.F2.2 | Given a saving line that is removed, or edited so that it no longer holds its figure, when the sums are worked out, then the figure is in none of them. | `tests/unit/benefit.test.ts`, `tests/e2e/worth.spec.ts` |
 | AC-E2.F2.3 | Given no cost of an hour, when the section is shown, then the hours are shown and no value and no payback; given a monthly fee above the value, then the page says "At this figure the monthly fee is more than the time is worth." | `tests/unit/benefit.test.ts`, `tests/e2e/worth.spec.ts` |
 | AC-E2.F2.4 | Given a call that gave days and not hours, when the hours are counted, then a day is eight hours; the month of payback is rounded up, and a step counts only the pieces of work it holds. | `tests/unit/benefit.test.ts` |
@@ -233,6 +236,8 @@ As a client, I want to read the proposal on my phone and say yes to one step, so
 | AC-E3.F2.3 | Given a client link with its middle cut out, when it is opened, then the page says "This link is damaged. Ask for a new one." | `tests/e2e/client-link.spec.ts` |
 | AC-E3.F2.4 | Given a client link that holds markup, when it is opened, then the markup is shown as text and never runs. | `tests/e2e/client-link.spec.ts`, `tests/unit/link.test.ts` |
 | AC-E3.F2.5 | Given the start screen, the proposal screen, the client page and the help page at phone width, when each is shown, then nothing scrolls sideways. Controls of at least 44 px are checked by `tests/look/shots.mjs`; text contrast of at least 4.5 to 1 is checked by hand. | `tests/e2e/proposal.spec.ts`, `tests/e2e/start.spec.ts`, `tests/look/shots.mjs` |
+| AC-E3.F2.6 | Given a client link that arrives cut, when it is opened, then under "This link is damaged. Ask for a new one." a second line says a long link is sometimes cut in a chat and to ask for the proposal as a PDF. Given a link whose plus signs an app wrote as codes or as spaces, it opens as the same proposal. | `tests/e2e/send-with-pdf.spec.ts`, `tests/unit/send-with-pdf.test.ts` |
+| AC-E3.F2.7 | Given the address of the client page, when a chat app reads it for a preview, then the title is "Your proposal is ready", the words name Smart AI for Business and sai4b.com, the picture is the client's own, and no word of the tool's first page is in it; the tool's first page keeps its own. | `tests/e2e/send-with-pdf.spec.ts` |
 
 ### E3.F3 F-16: The proposal as a PDF
 
@@ -254,12 +259,16 @@ press send.
 
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
-| AC-E3.F4.1 | Given an approved proposal, when "Email" is pressed, then the PDF downloads, the mail program is opened with the message, and the page says to attach the PDF from the downloads. | `tests/e2e/send-ways.spec.ts` |
+| AC-E3.F4.1 | Given an approved proposal on a computer, when "Email" is pressed, then the PDF downloads, the page stays, the ways to write the email open, and the page says to attach the PDF from the downloads or to use the email file that holds it. | `tests/e2e/send-ways.spec.ts` |
 | AC-E3.F4.2 | Given the message as a mail program receives it, when it is read, then the subject names the proposal and the consultant; the first line greets the client by first name ("Hi Daniel,"), or says "Hello," when there is no name; then what the proposal covers in the words of its first summary line, every price step total, the monthly fee, the last day and a sign-off; with real line breaks and no long dash. | `tests/unit/share.test.ts` |
 | AC-E3.F4.3 | Given a client link of 6,000 characters, when the mail message is made, then it stays within the limit of a mail link, leaves the link out and says "The link to read it and choose a step online is in the PDF." | `tests/unit/share.test.ts` |
 | AC-E3.F4.4 | Given a proposal with savings, when a message is made, then at most two lines say what the work is worth, after the summary and before the prices; they are given up for length before the client link, and the client link before the summary line. | `tests/unit/share.test.ts` |
-| AC-E3.F4.5 | Given a device that cannot hand a file to another app, when "Copy message" is pressed, then the message is copied, starting with the greeting. Given one that can, "Share with PDF" hands the file, the subject and the text to the share sheet, and a closed share sheet is not an error. The share sheet on a real phone is checked by hand. | `tests/e2e/send-ways.spec.ts`, `tests/unit/share.test.ts` |
+| AC-E3.F4.5 | Given a device that cannot hand a file to another app, when "Copy message" is pressed, then the message is copied, starting with the greeting, saying the PDF is attached and holding no link. Given one that can, "Share with PDF" hands the file, the subject and the text to the share sheet, and a closed share sheet is not an error. The share sheet on a real phone is checked by hand. | `tests/e2e/send-ways.spec.ts`, `tests/unit/share.test.ts` |
 | AC-E3.F4.6 | Given the Send step after approval, when it is shown, then "Copy link" and "Copy as text" are still there beside the new ways. | `tests/e2e/send-ways.spec.ts` |
+| AC-E3.F4.7 | Given the ways to write the email, when "Download the email, ready to send" is pressed, then an email file downloads that holds the client's address when one was typed, the subject, the message with real line breaks, the mark that it is not yet sent, and the PDF byte for byte under its own name. Opening it in a mail program is checked by hand. | `tests/e2e/send-with-pdf.spec.ts`, `tests/unit/mail-file.test.ts` |
+| AC-E3.F4.8 | Given the same ways, when they are read, then Gmail, Outlook on the web and the mail app each open a draft with the client's address, the subject and the same message, with no link in it and within what a mail link can carry; what is not an email address is left out. | `tests/e2e/send-with-pdf.spec.ts`, `tests/unit/send-with-pdf.test.ts` |
+| AC-E3.F4.9 | Given a phone, where a finger is the pointer and the share sheet takes a file, when "Email" is pressed, then the share sheet is handed the PDF, the subject and the whole message. On a computer neither "Email" nor "WhatsApp" opens a share sheet by itself. The share sheet on a real phone is checked by hand. | `tests/e2e/send-with-pdf.spec.ts` |
+| AC-E3.F4.10 | Given the client's email address and WhatsApp number typed on the Send card, when the page is reloaded, then both are still there; neither is in the draft, the client link or a message; "Start again" empties both. | `tests/e2e/send-with-pdf.spec.ts` |
 
 ### E3.F5 F-18: WhatsApp
 
@@ -268,10 +277,11 @@ proposal there.
 
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
-| AC-E3.F5.1 | Given an approved proposal, when "WhatsApp" is pressed, then the chat app opens with the message ready, greeting the client by first name, with the client link on its own line. | `tests/e2e/send-ways.spec.ts` |
-| AC-E3.F5.2 | Given the chat message, when it is read, then it has exactly one bold title line, the price steps as short points and the link on its own line; it always carries the link, even a long one, and a name that holds an asterisk still leaves one bold line. | `tests/unit/share.test.ts` |
-| AC-E3.F5.3 | Given a contact that is a number, when the chat link is made, then it opens the chat of that number; without a usable number the chat app opens alone and the person picks the chat. | `tests/unit/share.test.ts` |
+| AC-E3.F5.1 | Given an approved proposal, when "WhatsApp" is pressed, then the chat app opens with the message ready, greeting the client by first name; the message says the proposal is attached as a PDF and holds no link. | `tests/e2e/send-ways.spec.ts` |
+| AC-E3.F5.2 | Given the short chat message, when it is read, then it has one bold title line, the greeting, the price steps as short points, where the link is, that the PDF is attached and the sign-off, in at most 20 lines; it carries no address of any kind, and the whole WhatsApp address stays under 1,500 characters. | `tests/unit/send-with-pdf.test.ts`, `tests/e2e/send-with-pdf.spec.ts` |
+| AC-E3.F5.3 | Given a contact that is a number, or the client's number typed on the Send card with its country code, when the chat link is made, then it opens the chat of that number; without a usable number the chat app opens alone and the person picks the chat. | `tests/unit/share.test.ts`, `tests/unit/send-with-pdf.test.ts` |
 | AC-E3.F5.4 | Given a client who has chosen the middle step and pressed "Yes, go ahead with this step", when the reply is shown, then it reads "You chose the Middle step" with its total, and "Email", "WhatsApp" and "Copy" are offered; the email is addressed to the consultant and names the step. | `tests/e2e/client-link.spec.ts` |
+| AC-E3.F5.5 | Given an approved proposal on a computer, when "WhatsApp" is pressed, then the PDF also downloads and the page says to attach it. Given a phone whose share sheet takes a file, the share sheet is handed the PDF and the short message together and no chat address is opened. | `tests/e2e/send-with-pdf.spec.ts` |
 
 ## E4 Help and feedback
 
@@ -318,6 +328,7 @@ writes.
 | AC-E5.F1.5 | Given the top bar and the footer, when the brand mark or the name is pressed, then https://www.sai4b.com opens in a new tab. | checked by hand |
 | AC-E5.F1.6 | Given a link to the product pasted into a chat, when its preview is drawn, then the share picture is a capture of the real first screen, made by `tests/look/share.mjs`. | `tests/look/share.mjs` |
 | AC-E5.F1.7 | Given a phone screen of 360 by 640, 375 by 667 or 390 by 664 px, when the start screen opens, then the box for the call and both buttons end on the first screen, each at least 44 px high, with no sideways scroll; the note about what is taken out is still on the page, after the buttons, and the box still names it; a taller phone keeps the full picture. | `tests/e2e/first-screen.spec.ts`; on the live link by `tests/look/first-screen.mjs` |
+| AC-E5.F1.8 | Given an address that does not exist, when it is opened, then the answer is 404, the page says "This page does not exist" under the same head, and one button leads back to the tool and another to the help page. | `tests/e2e/five-points.spec.ts` |
 
 ### E5.F2 F-22: One sheet, one kit, nothing outside its bounds
 

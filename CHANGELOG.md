@@ -13,7 +13,7 @@ What differs between the two:
 
 | | 0.1.0, the first release | 0.2.0, on the live link |
 | --- | --- | --- |
-| Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF" |
+| Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". WhatsApp and Email take a short message and the PDF, never the long link; Email also gives an email file with the PDF attached |
 | The client's yes | "Email", "WhatsApp" or "Copy" | The same three, and "PDF"; the client can also download the proposal as a PDF |
 | What the work is worth | Not shown | "What it is worth to you", with a chart, in the proposal, on the client page, in the PDF and in the messages |
 | A promise said twice | Two items under "Before you send" | One item, marked "said twice" |
@@ -76,6 +76,18 @@ Corrected on the same day, after an outside visit of the live link (the version 
 - Two promises that show the same words from the call each also say what would go into the proposal.
 - On a small phone the box and both buttons are on the first screen before any scroll. The note about what is
   taken out of the call follows the buttons, and a short screen gets a lower picture above the headline.
+- WhatsApp and Email no longer carry the client link. A client link is several thousand characters, a chat app on
+  a computer cut it, and it opened as damaged. The message is now short and says the proposal is attached as a
+  PDF; the PDF holds the link, which opens whole from there. A link that an app rewrote on the way still opens,
+  and a cut one says to ask for the PDF.
+- "Email" hands over the PDF itself: through the share sheet on a phone, and on a computer as an email file that
+  opens as a draft with the PDF attached, beside a draft in Gmail, Outlook on the web or the mail app. The Send
+  card takes the client's email address and WhatsApp number, which stay in the browser.
+- A chat app's preview of a client link now speaks to the client: "Your proposal is ready", Smart AI for Business,
+  sai4b.com, with its own picture. Before, it showed the tool's own words for consultants.
+- The orange line of the chart is one whole line; it had shown as three dashes while it drew. The lines not from
+  the call are shown first and closed with "I have read these lines". An address that does not exist leads back
+  to the tool. The consultant's own line under "Why me" is marked "from your details". Two tabs show one draft.
 
 What did not change:
 

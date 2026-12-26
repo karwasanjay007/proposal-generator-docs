@@ -37,7 +37,7 @@ This page describes OfferProof version 0.2.0, live at https://offerproof-ten.ver
 | AD-6 | Help is its own page behind a footer link, and a round chat button at the bottom right of the tool opens the same assistant in a small panel. Both post to the one help route, and the help bot's address is a server setting | Nothing stands in front of the tool, the client page stays free of it, and the address is never in the page | A chat panel that opens by itself on every screen |
 | AD-7 | The 3D scene, the pictures and the moving picture at the head of the client page are decoration only: hidden from a screen reader, holding no control and no fact | The tool works the same without them. With reduced motion the scene stays still, and the moving picture stays a still on a phone, with reduced motion or with data saving on | Controls inside the scene |
 | AD-8 | The PDF is made in the browser (`lib/pdf-file.ts`), and its library is loaded only when a PDF button is pressed | The server still receives no proposal, and the pages stay light | Making the PDF on the server: the proposal would reach a server |
-| AD-9 | The product sends nothing. A mail link, a `wa.me` link or the device's share sheet opens the person's own app with the message ready (`lib/share.ts`) | No address of a client is held and no mail service is needed; the person sees the message before it goes | A mail service that sends for the consultant |
+| AD-9 | The product sends nothing. A mail link, a `wa.me` link, a draft address of Gmail (`mail.google.com`) or of Outlook on the web (`outlook.office.com`), an email file with the PDF attached (`lib/mail-file.ts`) or the device's share sheet opens the person's own app with the message ready (`lib/share.ts`). A message carries no client link; the PDF goes with it | No address of a client reaches the server, the one the consultant may type stays in the browser, and no mail service is needed; the person sees the message before it goes | A mail service that sends for the consultant |
 | AD-10 | What the work is worth is worked out in code (`lib/benefit.ts`) from two things only: the time the client said on the call, and the cost of an hour, which a person types | No figure is estimated by the model | Letting the model estimate the saving in money |
 
 ## Context
@@ -70,7 +70,7 @@ The diagram shows the parts of the browser app that take a proposal from the pag
 | Saved sample | The result for the sample call when no model is asked | `lib/sample.ts`, `lib/sample-result.ts` | None |
 | Tool screens | Post the call, read the stream, keep the draft | `app/page.tsx`, `lib/client.ts`, `lib/draft.ts` | The draft in the browser's storage |
 | What it is worth | The time given back, its cost and the month the price pays back, with a chart | `components/Benefit.tsx`, `lib/benefit.ts` | The cost of an hour, in the draft |
-| Send | Approve, the client link, the message for mail and WhatsApp, the share sheet | `components/Send.tsx`, `lib/link.ts`, `lib/share.ts` | The approval, in the draft |
+| Send | Approve, the client link, the message for mail and WhatsApp, the email file with the PDF, the share sheet | `components/Send.tsx`, `lib/link.ts`, `lib/share.ts`, `lib/mail-file.ts`, `lib/send-to.ts` | The approval, in the draft; the client's email address and number, beside it |
 | PDF maker | The proposal as a PDF file with a clean name, made in the browser on a press | `lib/pdf-file.ts`, `components/pdf/ProposalDocument.tsx` | None |
 | Chat button | Quick questions with saved answers, and one message at a time to the help route | `components/ChatBubble.tsx`, `lib/faq.ts` | The help session id, in the tab's storage |
 
@@ -82,6 +82,8 @@ The diagram shows the parts of the browser app that take a proposal from the pag
 | --- | --- |
 | `app/page.tsx` | The one page of the tool: the start screen, then the proposal |
 | `app/c/page.tsx` | The client page, opened from the client link |
+| `app/c/layout.tsx` | The client page's own title, words and picture for a chat app's preview of a client link |
+| `app/not-found.tsx` | An address that does not exist: the same head, and a way back to the tool and to the help page |
 | `app/help/page.tsx` | The Help and feedback page |
 | `app/api/proposal/route.ts` | The proposal route: a pasted call in, a proposal out, as a stream of events |
 | `app/api/help/route.ts` | The help route: one question or piece of feedback in, the bot's answer out |
@@ -105,7 +107,7 @@ The diagram shows the parts of the browser app that take a proposal from the pag
 | `components/BeforeYouSend.tsx` | The promises made on the call, the open questions and the lines nobody said |
 | `components/Line.tsx` | One line of the proposal with its mark, the call behind it, and Edit and Remove |
 | `components/PriceSteps.tsx` | Price steps: one fixed price for each piece of work; a lower step takes work out, never money off |
-| `components/Send.tsx` | Send: approve, then the client link, "Download PDF", "Email", "WhatsApp", and "Share with PDF" or "Copy message" |
+| `components/Send.tsx` | Send: approve, then the client's email address and number (both may stay empty), "Download PDF", "Email" with its ways to write the email, "WhatsApp", "Share with PDF" or "Copy message", and the client link. The PDF is made as soon as the proposal is approved, so a press can hand it over at once |
 | `components/Benefit.tsx` | What the work is worth: "Time given back", "What that time costs today", "Pays for itself in", the box for the cost of an hour, and a chart drawn as SVG |
 | `components/pdf/ProposalDocument.tsx` | The pages of the PDF: the proposal, the words from the call behind it, the client link, and the client's choice when there is one |
 | `components/ClientProposal.tsx` | The proposal as the client reads it on a phone, with "Download PDF", what the work is worth, the price steps to choose from, and the reply by "Email", "WhatsApp", "Copy" or "PDF" |
@@ -154,8 +156,10 @@ The diagram shows the parts of the browser app that take a proposal from the pag
 | `lib/open-items.ts` | What the consultant does under "Before you send" |
 | `lib/draft.ts` | The draft kept in this browser |
 | `lib/seen.ts` | Whether the lines not from the call have been read, kept in this browser beside the draft |
+| `lib/send-to.ts` | The client's email address and WhatsApp number, kept in this browser beside the draft and in no link, message or PDF |
+| `lib/mail-file.ts` | The email as a file with the PDF attached: a standard message marked as not yet sent, which a mail program opens as a draft |
 | `lib/link.ts` | The client link: what it holds, how it is packed and how it is checked |
-| `lib/share.ts` | The message for an approved proposal, the mail link (at most 1,900 characters; what is left out for length, in order: the lines on what the work is worth, the client link, the summary line), the `wa.me` link, and sharing a file where the device can |
+| `lib/share.ts` | The message for an approved proposal, the mail link (at most 1,900 characters; what is left out for length, in order: the lines on what the work is worth, the client link, the summary line), the `wa.me` link, and sharing a file where the device can. For sending with the PDF: the short chat message with no link, the message that says the PDF is attached, and the addresses that open a draft in Gmail, Outlook on the web and the mail app |
 | `lib/pdf-file.ts` | Makes the PDF in the browser and names the file; loads the PDF library only when asked |
 | `lib/messages.ts` | The plain messages shown when a proposal cannot be written |
 | `lib/sample.ts` | The built-in sample call; every person and the firm are made up |
