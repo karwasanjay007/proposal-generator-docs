@@ -5,29 +5,37 @@
 | | |
 | --- | --- |
 | Live link | [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app) |
-| Version | 0.1.0 |
-| Last run with the real AI on the live link | 26 Dec 2026 |
-| Result | Every suite below passed. Nothing failed in its latest run |
+| Version | 0.2.0 |
+| Last full run on a local copy | 26 Dec 2026: every suite passed |
+| Last run with the real AI on the live link | 26 Dec 2026, on the first release, before this version went live |
+| The live link on 26 Dec 2026 at midday, UK time | The AI service refused the key set for the live link, so the sample call showed the saved sample. See [known limits](#known-limits) |
 
 ## Latest results
 
 Full suites run on a local copy. The live link gets the test set with the real AI and a few short checks, after a
 release.
 
-| Suite | Where | Date | Command | Result | Evidence |
-| --- | --- | --- | --- | --- | --- |
-| Unit tests: the rules in code (lines, quotes, sums, dates, the link, the limits, the checks after the AI answers, the help page's checks) | Local copy | 26 Dec 2026 | `npx vitest run` | 291 passed in 18 files | [unit-tests.txt](evidence/unit-tests.txt) |
-| Type check | Local copy | 26 Dec 2026 | `npx tsc --noEmit` | No error | [type-check.txt](evidence/type-check.txt) |
-| Screen tests with the AI off: 24 tests, each at 375 px and at 1366 px | Local copy | 26 Dec 2026 | `MODEL_OFF=1 npx playwright test` | 48 passed | [recorded-runs.txt](evidence/recorded-runs.txt) |
-| The test set with the real AI: five calls, two runs a call | Live link | 26 Dec 2026 | `node tests/set/run-set.mjs <address> 2` | SET OK twice running; 0 faults in 10 runs | [recorded-runs.txt](evidence/recorded-runs.txt) |
-| Robot visit at 1280 px and 375 px | Live link | 26 Dec 2026 | `node robot-visit.mjs <address>` | ROBOT OK: no failed request, no console or page error | [recorded-runs.txt](evidence/recorded-runs.txt) |
-| "Help and feedback" and its bot | Live link | 26 Dec 2026 | The page opened and asked a question; four messages sent to the bot | The page answers 200; four answers in 1.4 to 5.7 s; the message that tried to change the bot's rules was refused | [recorded-runs.txt](evidence/recorded-runs.txt) |
-| The look of the proposal screen | Live link | 25 Dec 2026 | `node tests/look/result.mjs <address>` | The 3D picture drawn, no error, no sideways scroll | [recorded-runs.txt](evidence/recorded-runs.txt) |
+| Suite | Where | Date | Command | Result |
+| --- | --- | --- | --- | --- |
+| Unit tests: the rules in code (lines, quotes, sums, dates, the link, the limits, the checks after the AI answers, the help page's checks, the PDF, the messages, what the work is worth, one promise once) | Local copy | 26 Dec 2026 | `npx vitest run` | 348 passed in 22 files |
+| Screen tests with the AI off: 38 tests, each at 375 px and at 1366 px | Local copy | 26 Dec 2026 | `MODEL_OFF=1 npx playwright test` | 76 passed: the 48 of the first release, unchanged, and 28 new |
+| Nothing outside its bounds: every screen at 320, 375, 768, 1366 and 1920 px, in light and in dark | Local copy | 26 Dec 2026 | `node tests/look/bounds.mjs <address>` | BOUNDS OK: nothing wider than the screen, no text cut off by its box, no press target under 44 px |
+| The PDF, downloaded in a real browser and read back | Local copy | 26 Dec 2026 | `node tests/look/pdf-try.mjs <address> <folder>` | The file downloaded and opened; 5 pages for the sample |
+| The test set with the real AI: five calls, two runs a call | Live link, the first release | 26 Dec 2026 | `node tests/set/run-set.mjs <address> 2` | SET OK twice running; 0 faults in 10 runs |
+| Robot visit at 1280 px and 375 px | Live link, the first release | 26 Dec 2026 | `node robot-visit.mjs <address>` | ROBOT OK: no failed request, no console or page error |
+| "Help and feedback" and its bot | Live link, the first release | 26 Dec 2026 | The page opened and asked a question; four messages sent to the bot | The page answers 200; four answers in 1.4 to 5.7 s; the message that tried to change the bot's rules was refused |
+| The look of the proposal screen | Live link, the first release | 25 Dec 2026 | `node tests/look/result.mjs <address>` | The 3D picture drawn, no error, no sideways scroll |
+
+The printed results of the runs on the first release are in [evidence/](evidence/): the
+[unit tests](evidence/unit-tests.txt), the [type check](evidence/type-check.txt) and the
+[recorded runs](evidence/recorded-runs.txt). Each requirement with what the page showed and a screen of each is in
+[the test results](TEST-RESULTS.md).
 
 ## The test set with the real AI
 
 The five calls and what is planted in each are described in [the implementation plan](IMPLEMENTATION-PLAN.md#test-it).
-On the live link, 26 Dec 2026, two runs a call:
+These figures are those of the run on the live link on 26 Dec 2026, on the first release, two runs a call. The set
+has not run with the real AI since.
 
 | Measure | Result |
 | --- | --- |
@@ -52,8 +60,23 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 
 ## Known limits
 
+- On 26 Dec 2026 at midday, UK time, the AI service refused the key set for the live link (status 401). The live
+  link then showed the saved sample for the sample call and a plain message for a pasted call, and the help
+  assistant said it was not available. The quick questions in the chat are saved answers and still answered. A new
+  key is set by the owner in the hosting's settings and takes effect at the next release.
 - The live link writes with the first of the two AI services. If its key stops, the product falls back to the
-  plain message and the saved sample until the second service's key is set.
+  plain message and the saved sample until a working key is set.
+- A browser cannot attach a file to an email. "Email" downloads the PDF and opens the mail program with the
+  message; the consultant attaches the PDF by hand. A device that can share a file passes both with
+  "Share with PDF".
+- A mail link holds about 1,900 characters. A longer message gives up, in this order, the two lines on what the
+  work is worth, the client link and the summary line, and then says where the client finds the link.
+- The fonts inside the PDF hold Latin letters, the pound and the euro. An amount in rupees is written with "INR".
+- "What it is worth to you" shows only when the call gave a time figure. A day is counted as eight hours. With no
+  cost of an hour there is no value and no chart, and a price that would take more than ten years to pay for
+  itself shows "Not at this figure".
+- The moving picture on the client page plays on a screen 600 px wide or more. It stays a still picture on a
+  narrower screen and when the device asks for less motion or less data.
 - The count of proposals a day for one visitor is kept in the server's memory, so it starts again when the
   server restarts.
 - A very long call takes up to about 47 seconds; the page shows progress in words meanwhile.
@@ -61,6 +84,11 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 
 ## Not tested
 
+- This version with the real AI on the live link: the test set, and a typed question to the help assistant.
+- "Email", "WhatsApp" and "Share with PDF" opened in a real mail program or on a real phone. The tests read the
+  link and the message that each one opens with.
+- The PDF in a phone's viewer. It was read back on a desktop.
+- The moving picture on an old phone.
 - The second AI service with a real key. Its choice and order are covered by unit tests only.
 - A real phone held in the hand. Phone results come from a browser set to 375 px.
 - The help bot under many visitors at once.

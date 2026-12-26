@@ -1,6 +1,6 @@
 # Proposal Generator: data model
 
-This page describes OfferProof version 0.1.0, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.2.0, live at https://offerproof-ten.vercel.app.
 
 The product has no database. Everything it keeps is on the person's own device or inside the client link.
 
@@ -34,13 +34,21 @@ email addresses and phone numbers already replaced.
 | Details | `price`, `monthly` | number | The usual price for one piece of work; the monthly price may be empty |
 | Details | `currency` | GBP, USD, EUR, INR, AUD or CAD | |
 | Proposal | `lines` | list | Each line has one mark: from the call, not from the call, added by you, edited by you, or the consultant's own |
+| Proposal line | `figure` | a yearly number and its unit (hours or days), or absent | Only on a saving, and only when the call itself holds the number; worked out in code |
 | Proposal | `promises`, `questions` | list | The items under "Before you send", each with its state |
+| Promise | `times` | number, or absent | How often the promise was said on the call, when more than once; the same promise is one item |
+| Proposal | `hourCost` | number, or empty | What an hour of the client's work costs, typed by the consultant; never written by the model |
 | Proposal | `prices`, `monthly`, `currency` | numbers, text | One fixed price for each piece of work |
 | Proposal | `validDays`, `madeOn` | number, date | 7 days unless changed |
 | Proposal | `source` | model or saved sample | Where the result came from |
 | Link | `consultant`, `client`, `approved` | names, contact, date | Checked for shape and length when the link is opened |
 | Link | `lines`, `steps` | lists | At most 80 lines of 600 characters, 3 quotes of 140 characters a line, 3 price steps |
 | Link | `madeOn`, `validUntil` | dates | Worked out in code |
+| Link | `savings` | list, or absent | For each piece of work, the time the client said, as a number a year in hours or days; at most 3 entries; only savings that still stand in the proposal |
+| Link | `hourCost` | number, or absent | Carried only when the consultant typed a figure above zero; the client can try another figure on their own page, and that figure is not kept |
+
+The PDF of a proposal is made in the browser from the link's content and saved or shared by the person; the
+product keeps no copy of it. Nothing new is stored for the chat button: it uses the help session id above.
 
 The types are in `lib/types.ts`; the link's shape and limits are in `lib/link.ts`; the shape of the model's reply
 is in `lib/schema.ts`. How the parts use them is in [the architecture](../ARCHITECTURE.md).

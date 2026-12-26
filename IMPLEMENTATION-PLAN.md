@@ -1,6 +1,6 @@
 # OfferProof: implementation plan
 
-This page describes version 0.1.0, live at https://offerproof-ten.vercel.app.
+This page describes version 0.2.0, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
 [the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).
@@ -28,7 +28,7 @@ repository.
 
 ## Test it
 
-Unit tests, run with `npx vitest run` (18 files in `tests/unit`):
+Unit tests, run with `npx vitest run` (22 files in `tests/unit`):
 
 | Test file | What it proves |
 | --- | --- |
@@ -44,8 +44,12 @@ Unit tests, run with `npx vitest run` (18 files in `tests/unit`):
 | `fit.test.ts`, `plain.test.ts` | The three checks after the AI answers; no long dashes in what the AI wrote |
 | `sample-result.test.ts`, `test-set.test.ts` | The saved sample has the right shape; the five calls of the test set hold what they are said to hold |
 | `help.test.ts` | The Help page's checks: message length, the bot's reply shape, 20 messages a day |
+| `same-promise.test.ts` | A promise said twice is one item that says how often it was said; one press settles it; a promise with another date is not joined |
+| `benefit.test.ts` | The hours given back come from the figure said on the call; a day is eight hours; the value, the month the price pays back and three years are worked out in code; the link carries the savings and the cost of an hour, and a link without them still opens |
+| `share.test.ts` | The email and the WhatsApp message as received: real line breaks, the greeting, the price steps, the two lines on worth, no long dash; a link too long for a mail link is left out and the message says where it is |
+| `pdf.test.ts` | The PDF is a PDF under 400 KB; a file name of safe characters only; money without a sign the fonts do not hold; the chosen step once; what the work is worth, with or without the cost of an hour |
 
-Screen tests, run with `MODEL_OFF=1 npx playwright test` (7 files in `tests/e2e`; the command builds the app and
+Screen tests, run with `MODEL_OFF=1 npx playwright test` (10 files in `tests/e2e`; the command builds the app and
 starts it on port 3100; each test runs at 375 px and at 1366 px):
 
 | Test file | What it proves |
@@ -57,6 +61,13 @@ starts it on port 3100; each test runs at 375 px and at 1366 px):
 | `no-model.spec.ts` | Each failure has its own plain message and a way on; the user's call stays in the box; the sample is offered |
 | `client-link.spec.ts` | A client opens the link, chooses a step and says yes; a damaged link; markup in a link is shown as text and never runs |
 | `help.spec.ts` | The foot link leads to the Help page with six common questions; an empty send; the assistant off; an answer shown as text |
+| `send-ways.spec.ts` | The PDF is made in the browser and downloads with a clean name, and no request carries the proposal; WhatsApp opens with the message ready; Email downloads the PDF and says what to do with it; the earlier ways to send are all still there |
+| `worth.spec.ts` | The consultant sees the time, its value and the month the price pays back; with no cost of an hour nothing is guessed; removing the saving line takes its figure out of every sum; the client sees it for the step they choose and can put in their own figure; a link made by the first release opens without the section |
+| `chat.spec.ts` | One round button opens the panel; a quick question answers at once without a request; a typed question gets the assistant's answer; with the assistant off the question stays and a plain line says so; the button covers no main button and is not on the Help page or the client page |
+
+Nothing outside its bounds, run against a running app with `node tests/look/bounds.mjs <base address>`: every
+screen at 320, 375, 768, 1366 and 1920 px wide, in light and in dark. It reports anything wider than the screen,
+any text cut off by its box and any press target under 44 px, and ends "BOUNDS OK" when there is none.
 
 The test set with the real AI, run against a running app with `node tests/set/run-set.mjs <base address> 2`:
 five calls written on purpose in `tests/set/calls` (a bookkeeping practice; a clinic with timestamps, fillers, one
@@ -65,7 +76,10 @@ with its budget and promises in the last 30 lines), ten planted promises, and `e
 planted where. The runner holds no key; the server does. Two runs use 10 of a visitor's 40 requests a day.
 
 Pictures for a read by eye: `node tests/look/shots.mjs <base address> <folder>` takes every screen;
-`hero.mjs`, `result.mjs`, `help.mjs` and `share.mjs` in the same folder take one screen each.
+`hero.mjs`, `result.mjs`, `help.mjs` and `share.mjs` in the same folder take one screen each; `pages-shot.mjs`
+takes the start page and the Help page whole, and `motion-shot.mjs` the head of the client page with motion on and
+the chat panel. `node tests/look/pdf-try.mjs <base address> <folder>` presses "Download PDF" in a real browser and
+saves the file, so it can be opened and read.
 
 Full tests run on a local copy. The live link gets the test set and the short checks only, and only after a
 release. The latest results are in [the report](REPORT.md).
@@ -154,6 +168,35 @@ Each phase ended in something that runs. The tests of a phase were written first
 | The route that passes one message to the help bot and shows its answer as text | `app/api/help/route.ts` | `help.spec.ts` |
 | The checks: at most 1,000 characters a message, the bot's reply shape, 20 messages a day for one visitor | `lib/help.ts` | `help.test.ts` |
 
+### One promise once, and what the work is worth
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| A promise said more than once is one item, marked "said twice" | `lib/same-promise.ts`, `components/BeforeYouSend.tsx` | `same-promise.test.ts` |
+| The hours given back, their value, the month the price pays back and the points of the chart, all by code | `lib/benefit.ts` | `benefit.test.ts` |
+| "What it is worth to you" in the proposal and on the client page, with the cost of an hour as a field | `components/Benefit.tsx`, `components/ProposalView.tsx`, `components/ClientProposal.tsx` | `worth.spec.ts` |
+| The savings and the cost of an hour in the client link, each in its own optional key | `lib/link.ts` | `benefit.test.ts`, `link.test.ts` unchanged |
+
+### The PDF and the ways to send
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| The proposal as a PDF, drawn from the same data as the client page | `components/pdf/ProposalDocument.tsx`, the fonts in `public/fonts/` | `pdf.test.ts` |
+| The file made in the browser, with a clean name; the library loaded only when the button is pressed | `lib/pdf-file.ts` | `send-ways.spec.ts`, `node tests/look/pdf-try.mjs` |
+| The two entries of the security header that the PDF library needs | `next.config.ts` | `send-ways.spec.ts`: the PDF downloads with the header on |
+| The message for an email and for WhatsApp, and the links that open them | `lib/share.ts` | `share.test.ts` |
+| The Send card: "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF", beside "Copy link" and "Copy as text" | `components/Send.tsx` | `send-ways.spec.ts` |
+| "PDF" beside "Email", "WhatsApp" and "Copy" when the client says yes, and "Download PDF" on the client page | `components/ClientProposal.tsx` | `client-link.spec.ts` for the yes; `pdf.test.ts` for the chosen step in the PDF; the client's PDF buttons are checked by hand |
+
+### The chat button and one kit of parts
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| The common questions as one list, shown on the Help page and as quick questions in the chat | `lib/faq.ts`, `components/Help.tsx` | `help.spec.ts`, `chat.spec.ts` |
+| The chat button and its panel on the main page | `components/ChatBubble.tsx`, `app/layout.tsx` | `chat.spec.ts` |
+| One kit of parts for every screen, beside one sheet for each screen | `app/kit.css`, the `*.module.css` files in `components/` | `node tests/look/bounds.mjs` ends "BOUNDS OK" |
+| The moving picture at the head of the client page, with a still first frame | `components/HeroLoop.tsx`, `public/art/` | `node tests/look/motion-shot.mjs`; the screens read by eye |
+
 ### What was built differently from the first plan
 
 - The contrast scan and the live check were planned as test files. Neither is in the test folder: the live link is
@@ -167,6 +210,7 @@ Each phase ended in something that runs. The tests of a phase were written first
 | Step | Done when |
 | --- | --- |
 | Unit tests, the type check and the screen tests on a local copy | `npx vitest run`, `npx tsc --noEmit` and `MODEL_OFF=1 npx playwright test` all pass |
+| Nothing outside its bounds, on a local copy | `node tests/look/bounds.mjs <address>` ends "BOUNDS OK" |
 | The keys | The owner sets them in the hosting's environment settings. A changed setting does nothing until the next release |
 | Release to the project's own address | `vercel --prod`; the live address answers 200 in a private window, with no sign-in |
 | The test set on the live link | `node tests/set/run-set.mjs <address> 2` ends SET OK |
@@ -185,3 +229,21 @@ Each phase ended in something that runs. The tests of a phase were written first
 - One AI service enforces the reply shape and another treats it as a hint. Every reply is checked in code.
 - An address of one single release asks for a sign-in; the production address does not. Test and share the
   production address only.
+- The client link has fixed keys, and a test refuses a link with an extra key at the top or inside a line. New
+  data travels in a key of its own that is optional, as the savings and the cost of an hour do, so a link made
+  earlier still opens.
+- The PDF library needs two entries in the security header in `next.config.ts`: `'wasm-unsafe-eval'` for scripts,
+  so its layout engine can start, and `data:` for connections, so the engine can read the module it carries.
+  The unit tests do not load the header, so check "Download PDF" in a real browser after any change to it.
+- Every block of the PDF is a direct child of the page, and a block of ordinary size is kept whole, so the
+  library moves it to the next page as one piece. A block kept whole inside another container is not moved
+  safely, so nothing is nested. A block too long to be sure of fitting a page is left to wrap.
+- The fonts bundled for the PDF hold Latin letters, the pound and the euro, and no rupee sign. The PDF writes
+  "INR" for it.
+- A browser cannot attach a file to a mail link, and a mail link holds about 1,900 characters. "Email" downloads
+  the PDF and opens the mail program; a long message gives up the lines on worth, then the client link, then the
+  summary line.
+- The PDF library is loaded only when a PDF button is pressed. Importing it at the top of a screen makes every
+  page heavier.
+- The common questions are one list in `lib/faq.ts`. Change an answer there and both the Help page and the chat
+  show it.

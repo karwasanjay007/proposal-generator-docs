@@ -1,14 +1,17 @@
-OfferProof 0.1.0: unit tests
+OfferProof 0.2.0: unit tests
 Run on a local copy, 26 Dec 2026
 Command: npx vitest run
 Tools: vitest 4.1.12, node 25.9.0
 
 What it printed (the line naming the local folder is left out):
 
- Test Files  18 passed (18)
-      Tests  291 passed (291)
-   Duration  9.22s (transform 7.35s, setup 0ms, import 19.40s, tests 3.01s, environment 4ms)
+ Test Files  22 passed (22)
+      Tests  348 passed (348)
+   Duration  9.11s (transform 4.94s, setup 0ms, import 16.63s, tests 7.76s, environment 4ms)
 
-The 18 files, all in tests/unit:
-dates, doc, fit, help, limit, lines, link, model, open-items, plain, prompt, provider, quotes, rate, redact,
-sample-result, sums, test-set (each named <name>.test.ts)
+The 22 files, all in tests/unit:
+benefit, dates, doc, fit, help, limit, lines, link, model, open-items, pdf, plain, prompt, provider, quotes, rate,
+redact, same-promise, sample-result, share, sums, test-set (each named <name>.test.ts)
+
+New in this version: benefit (the sums of "What it is worth to you"), pdf (the proposal as a PDF, read back page by
+page), same-promise (one promise once), share (the email and WhatsApp messages, read as received).

@@ -1,6 +1,6 @@
 # OfferProof: epics, features and acceptance criteria
 
-This page describes version 0.1.0, the live version.
+This page describes version 0.2.0, the live version.
 
 Each acceptance criterion names the test that checks it. Requirements are in [the PRD](../PRD.md#requirements);
 whether each is met is in [the specification check](../SPEC-CHECK.md).
@@ -14,12 +14,12 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F12: 12 features, 48 criteria |
-| E2 | Price steps | E2.F1: 1 feature, 5 criteria |
-| E3 | Approve, and the client link | E3.F1 and E3.F2: 2 features, 9 criteria |
-| E4 | Help and feedback | E4.F1: 1 feature, 6 criteria |
-| E5 | The look | E5.F1: 1 feature, 6 criteria |
-| **Total** | Five epics | 17 features, 74 criteria |
+| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F13: 13 features, 52 criteria |
+| E2 | Price steps and what the work is worth | E2.F1 and E2.F2: 2 features, 11 criteria |
+| E3 | Approve, the client link and the ways to send it | E3.F1 to E3.F5: 5 features, 24 criteria |
+| E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 11 criteria |
+| E5 | The look | E5.F1 and E5.F2: 2 features, 10 criteria |
+| **Total** | Five epics | 24 features, 108 criteria |
 
 ## E1 The proposal from the call, with proof and "Before you send"
 
@@ -161,7 +161,19 @@ As the owner, I want a second AI service behind the first, so that a key that st
 | AC-E1.F12.2 | Given only the first key, when the model is chosen, then it is `gpt-4.1-mini` unless the setting `OPENAI_MODEL_ID` names another. | `tests/unit/provider.test.ts` |
 | AC-E1.F12.3 | Given a first service that fails within 8 seconds with nothing yet shown, when a second service is set, then the second is asked in the same request. | checked by hand |
 
-## E2 Price steps
+### E1.F13 F-19: One promise once
+
+As a consultant, I want a promise I said twice to stand once in the list, so that I settle it with one press and it
+never appears in the proposal twice.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E1.F13.1 | Given a call that was pasted twice, or a promise told again in other words with the same numbers and dates, when "Before you send" is built, then the promise is one item that holds both places in the call and how often it was said. The words "said twice" beside the item are checked by hand. | `tests/unit/same-promise.test.ts` |
+| AC-E1.F13.2 | Given two promises with different dates, or two different promises from one sentence of the call, when the list is built, then they stay two items. | `tests/unit/same-promise.test.ts` |
+| AC-E1.F13.3 | Given a promise that was said twice, when "Leave it out" is pressed, then nothing of it stays open; when "Add it" is pressed, then it is in the proposal once; the firmer of the two strengths is kept. | `tests/unit/same-promise.test.ts` |
+| AC-E1.F13.4 | Given a saved draft in which both copies of a promise were already added, when the page opens, then the proposal holds the promise once; a proposal in which nothing was said twice is left as it was. | `tests/unit/same-promise.test.ts` |
+
+## E2 Price steps and what the work is worth
 
 ### E2.F1 F-11: Price steps
 
@@ -176,7 +188,21 @@ discount.
 | AC-E2.F1.4 | Given a saving stated in a proposal, when it is worked out, then only the client's own numbers are used: a weekly figure times 48 working weeks, a monthly one times 12. | `tests/unit/sums.test.ts`, `tests/unit/doc.test.ts` |
 | AC-E2.F1.5 | Given a number of days of validity, when "valid until" is worked out, then the date is right across a month end, a year end and a leap year, and is written the British way. | `tests/unit/dates.test.ts` |
 
-## E3 The client link
+### E2.F2 F-20: What it is worth to you
+
+As a client, I want to see what the work gives back and when the price has paid for itself, from my own figures, so
+that I can weigh the price.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E2.F2.1 | Given the sample call (10 hours a week, 25 for an hour, a full price of 7,200 and 400 a month), when "What it is worth to you" is shown, then it reads 480 hours a year and 12,000 a year, paid back in month 12 for the full step and month 8 for the middle step, with a chart over two years of what is paid against what the time is worth. | `tests/unit/benefit.test.ts`, `tests/e2e/worth.spec.ts` |
+| AC-E2.F2.2 | Given a saving line that is removed, or edited so that it no longer holds its figure, when the sums are worked out, then the figure is in none of them. | `tests/unit/benefit.test.ts`, `tests/e2e/worth.spec.ts` |
+| AC-E2.F2.3 | Given no cost of an hour, when the section is shown, then the hours are shown and no value and no payback; given a monthly fee above the value, then the page says "At this figure the monthly fee is more than the time is worth." | `tests/unit/benefit.test.ts`, `tests/e2e/worth.spec.ts` |
+| AC-E2.F2.4 | Given a call that gave days and not hours, when the hours are counted, then a day is eight hours; the month of payback is rounded up, and a step counts only the pieces of work it holds. | `tests/unit/benefit.test.ts` |
+| AC-E2.F2.5 | Given the client page, when the client picks another step or types their own cost of an hour, then every figure follows at once. | `tests/e2e/worth.spec.ts` |
+| AC-E2.F2.6 | Given a proposal with savings, when the client link is made, then it carries the savings and the cost of an hour and still opens; a proposal with none carries neither, and a link that holds neither opens whole, without the section. | `tests/unit/benefit.test.ts`, `tests/e2e/worth.spec.ts` |
+
+## E3 The client link and the ways to send it
 
 ### E3.F1 F-12: Approve and make the client link
 
@@ -201,6 +227,45 @@ As a client, I want to read the proposal on my phone and say yes to one step, so
 | AC-E3.F2.4 | Given a client link that holds markup, when it is opened, then the markup is shown as text and never runs. | `tests/e2e/client-link.spec.ts`, `tests/unit/link.test.ts` |
 | AC-E3.F2.5 | Given the start screen, the proposal screen, the client page and the help page at phone width, when each is shown, then nothing scrolls sideways. Controls of at least 44 px are checked by `tests/look/shots.mjs`; text contrast of at least 4.5 to 1 is checked by hand. | `tests/e2e/proposal.spec.ts`, `tests/e2e/start.spec.ts`, `tests/look/shots.mjs` |
 
+### E3.F3 F-16: The proposal as a PDF
+
+As a consultant, I want the proposal as a PDF with the call's words in it, so that I can attach it to a message and
+the client can keep it.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E3.F3.1 | Given an approved proposal, when "Download PDF" is pressed, then the PDF is made in the browser and downloads with a clean file name, and no request carries the proposal. | `tests/e2e/send-ways.spec.ts` |
+| AC-E3.F3.2 | Given the sample, a chosen step and a very long link, or long names and prices in rupees, when the PDF is made, then it is a PDF under 400 KB, its file name holds letters, digits and hyphens only, and money is written without a sign the fonts do not hold. | `tests/unit/pdf.test.ts` |
+| AC-E3.F3.3 | Given the PDF, when it is read, then it shows none of the consultant's own marks, names the chosen step once with its two halves, and says who to reply to. | `tests/unit/pdf.test.ts` |
+| AC-E3.F3.4 | Given a proposal with savings, when the PDF is made, then it shows what the work is worth with the month in which the price is paid back, for the cost of an hour that is given and the step that is chosen; with no savings the section is left out, and with no cost of an hour no chart is drawn. | `tests/unit/pdf.test.ts` |
+| AC-E3.F3.5 | Given the client page, when "Download PDF" at the top or "PDF" beside the reply is pressed, then the PDF is made in the client's browser, with the chosen step in it. | checked by hand |
+
+### E3.F4 F-17: Email with the PDF
+
+As a consultant, I want my mail program to open with the message already written, so that I only attach the PDF and
+press send.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E3.F4.1 | Given an approved proposal, when "Email" is pressed, then the PDF downloads, the mail program is opened with the message, and the page says to attach the PDF from the downloads. | `tests/e2e/send-ways.spec.ts` |
+| AC-E3.F4.2 | Given the message as a mail program receives it, when it is read, then the subject names the proposal and the consultant; the first line greets the client by first name ("Hi Daniel,"), or says "Hello," when there is no name; then what the proposal covers in the words of its first summary line, every price step total, the monthly fee, the last day and a sign-off; with real line breaks and no long dash. | `tests/unit/share.test.ts` |
+| AC-E3.F4.3 | Given a client link of 6,000 characters, when the mail message is made, then it stays within the limit of a mail link, leaves the link out and says "The link to read it and choose a step online is in the PDF." | `tests/unit/share.test.ts` |
+| AC-E3.F4.4 | Given a proposal with savings, when a message is made, then at most two lines say what the work is worth, after the summary and before the prices; they are given up for length before the client link, and the client link before the summary line. | `tests/unit/share.test.ts` |
+| AC-E3.F4.5 | Given a device that cannot hand a file to another app, when "Copy message" is pressed, then the message is copied, starting with the greeting. Given one that can, "Share with PDF" hands the file, the subject and the text to the share sheet, and a closed share sheet is not an error. The share sheet on a real phone is checked by hand. | `tests/e2e/send-ways.spec.ts`, `tests/unit/share.test.ts` |
+| AC-E3.F4.6 | Given the Send step after approval, when it is shown, then "Copy link" and "Copy as text" are still there beside the new ways. | `tests/e2e/send-ways.spec.ts` |
+
+### E3.F5 F-18: WhatsApp
+
+As a consultant, I want the chat app to open with the message ready, so that a client who reads chat first gets the
+proposal there.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E3.F5.1 | Given an approved proposal, when "WhatsApp" is pressed, then the chat app opens with the message ready, greeting the client by first name, with the client link on its own line. | `tests/e2e/send-ways.spec.ts` |
+| AC-E3.F5.2 | Given the chat message, when it is read, then it has exactly one bold title line, the price steps as short points and the link on its own line; it always carries the link, even a long one, and a name that holds an asterisk still leaves one bold line. | `tests/unit/share.test.ts` |
+| AC-E3.F5.3 | Given a contact that is a number, when the chat link is made, then it opens the chat of that number; without a usable number the chat app opens alone and the person picks the chat. | `tests/unit/share.test.ts` |
+| AC-E3.F5.4 | Given a client who has chosen the middle step and pressed "Yes, go ahead with this step", when the reply is shown, then it reads "You chose the Middle step" with its total, and "Email", "WhatsApp" and "Copy" are offered; the email is addressed to the consultant and names the step. | `tests/e2e/client-link.spec.ts` |
+
 ## E4 Help and feedback
 
 ### E4.F1 F-14: The Help and feedback page
@@ -217,6 +282,19 @@ writing an email.
 | AC-E4.F1.5 | Given a typed message, when it is about to be sent to the help bot, then it is trimmed, a message over 1,000 characters is refused, and an email address and a phone number are replaced with a marker. | `tests/unit/help.test.ts` |
 | AC-E4.F1.6 | Given the help bot's reply, when it is read, then a reply of the wrong shape gives nothing, a long dash is taken out of the answer and an answer over 1,200 characters is cut. | `tests/unit/help.test.ts` |
 
+### E4.F2 F-21: The chat button
+
+As a consultant, I want to ask a question without leaving the tool, so that I get an answer while my call is still
+in the box.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E4.F2.1 | Given the first screen, when the one round chat button is pressed, then the panel "Ask OfferProof" opens; a tap on a quick question answers at once, with no request. | `tests/e2e/chat.spec.ts` |
+| AC-E4.F2.2 | Given the open panel, when a question is typed and sent, then the help bot's answer is shown. | `tests/e2e/chat.spec.ts` |
+| AC-E4.F2.3 | Given the help bot is not there, when a question is sent, then the question stays and a plain line says that the help assistant is not available. | `tests/e2e/chat.spec.ts` |
+| AC-E4.F2.4 | Given the first screen on a phone and on a desktop, when the button is closed, then it covers no main button and leaves the footer link "Help and feedback" free. | `tests/e2e/chat.spec.ts`, `tests/look/bounds.mjs` |
+| AC-E4.F2.5 | Given the help page or the client page, when it opens, then the chat button is not there. | `tests/e2e/chat.spec.ts` |
+
 ## E5 The look
 
 ### E5.F1 F-15: The designed look
@@ -232,3 +310,15 @@ writes.
 | AC-E5.F1.4 | Given the help page on a phone and on a desktop, when it is opened, then it answers, shows six common questions and has no sideways scroll, no control under 44 px and no error. | `tests/look/help.mjs` |
 | AC-E5.F1.5 | Given the top bar and the footer, when the brand mark or the name is pressed, then https://www.sai4b.com opens in a new tab. | checked by hand |
 | AC-E5.F1.6 | Given a link to the product pasted into a chat, when its preview is drawn, then the share picture is a capture of the real first screen, made by `tests/look/share.mjs`. | `tests/look/share.mjs` |
+
+### E5.F2 F-22: One sheet, one kit, nothing outside its bounds
+
+As a visitor on any screen size, I want every page to hold together as one sheet, so that nothing is cut, crowded or
+moving when I asked for stillness.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E5.F2.1 | Given the start screen, the open chat panel, the proposal screen, the Send step, the client page, the client's yes and the help page at 320, 375, 768, 1366 and 1920 px, in light and in dark, with a client name of over 80 characters and no space, when each is opened, then nothing is wider than the screen, no text is cut off and no press target is under 44 px, and the run ends "BOUNDS OK". | `tests/look/bounds.mjs` |
+| AC-E5.F2.2 | Given a device that asks for less motion, when any screen is opened, then it is whole and still. With motion on, sections rise in, the chosen step and the chart draw and panels pop: checked by hand. | `tests/look/bounds.mjs`, `tests/look/shots.mjs` |
+| AC-E5.F2.3 | Given the client page, when it opens, then a still picture stands at its head; the picture moves only on a screen at least 600 px wide, and never when the device asks for less motion or to save data. | checked by hand |
+| AC-E5.F2.4 | Given every screen, when it is looked at, then it is one sheet with fine rules between its sections, a frame only where an action is asked, and the same buttons, chips and tiles everywhere. | checked by hand |

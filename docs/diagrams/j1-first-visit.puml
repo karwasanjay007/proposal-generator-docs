@@ -24,14 +24,21 @@ A -> R : the same request, once
 end
 A --> W : "found", then "writing"
 A -> A : lib/fit.ts cuts the reply to the limits, keeps promises and money out
-A -> A : lib/doc.ts checks the reply, pulls the quotes, does the sums
+A -> A : lib/doc.ts checks the reply, pulls the quotes, does the sums, joins a promise said twice
 A --> W : "done", with the proposal
 end
 note over A : Nothing of the call or the proposal is logged or stored on the server
-== Settle and send ==
+== Settle and see what it is worth ==
 W --> U : "Your proposal" with "Before you send"
 U -> W : settle each promise and question, edit lines, set the price steps
+W --> U : "Time given back", from the hours the client said on the call
+opt the consultant types what an hour of this work costs the client
+U -> W : the cost of an hour
+W --> U : "What that time costs today" and "Pays for itself in"
+end
 W -> S : keep every change
-U -> W : approve under "Send"
-W --> U : the "Client link", holding the proposal after the # of the address
+note over W : lib/benefit.ts works out every figure. The model estimates none
+== Send ==
+U -> W : press "Approve and make the client link"
+W --> U : the "Client link", holding the proposal after the # of the address, and the ways to send it
 @enduml

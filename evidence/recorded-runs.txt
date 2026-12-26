@@ -1,14 +1,49 @@
-OfferProof 0.1.0: runs recorded when they were made
+OfferProof 0.2.0: runs recorded when they were made
 Each entry gives the date, the command and the line it printed. These runs were not repeated to write this file.
+Entries 6 to 9 were made on the first release (0.1.0) and are kept with their dates; they were not run again.
 
 1. Screen tests, on a local copy, AI switched off
    Date: 26 Dec 2026
    Command: MODEL_OFF=1 npx playwright test
-   Printed: 48 passed
-   What ran: the 24 tests of tests/e2e, each at 375 px (phone) and at 1366 px (desktop). Tool: playwright 1.62.0
+   Printed: 76 passed
+   What ran: the 38 tests of tests/e2e, each at 375 px (phone) and at 1366 px (desktop). The 24 tests of the first
+   release ran unchanged (48 runs); 14 tests are new (28 runs): chat.spec.ts 5, send-ways.spec.ts 4, worth.spec.ts 5.
+   Tool: playwright 1.62.0
 
-2. The test set with the real AI, on the live link
+2. Nothing leaves its bounds, on a local copy
    Date: 26 Dec 2026
+   Command: node tests/look/bounds.mjs <base address>
+   Printed: BOUNDS OK
+   What ran: the first screen, the chat panel open, the proposal with a name of over 80 characters, the Send
+   card, the client page, the client's yes and the help page, at 320, 375, 768, 1366 and 1920 px, in light and
+   dark; it looks for anything wider than the screen, text cut off by its box and a press target under 44 px.
+
+3. The PDF, made in a real browser on a local copy
+   Date: 26 Dec 2026
+   Command: node tests/look/pdf-try.mjs <base address> <folder>
+   Printed: saved Proposal-Northgate-Supplies-2026-12-26.pdf
+   Read back: 5 pages; the fonts Inter and Fraunces; no long dash; the link "Open this proposal online" and the
+   consultant's contact are links.
+   The first run of that day printed a refusal by the site's security header and saved nothing; the header was
+   given the two entries the layout engine needs, and the run was made again.
+
+4. The PDF button and a robot visit, on the live link
+   Date: 26 Dec 2026, midday
+   Command: node tests/look/pdf-try.mjs <the live address> <folder>
+   Printed: saved Proposal-Northgate-Supplies-2026-12-26.pdf (5 pages, with "What it is worth to you"; its link
+   points at the live address)
+   Command: node robot-visit.mjs <the live address> --path / --path /help
+   Printed: PASS for no failed requests and no console or page errors on both pages; ROBOT OK
+
+5. The AI service on the live link
+   Date: 26 Dec 2026, midday
+   Seen in the server log: "proposal: no result. status 401", twice. The AI service refused the key set for the
+   live link. The sample call then showed its saved sample with the label "saved sample", a pasted call got the
+   plain notice with the call kept in the box, and the help assistant said it was not available.
+   This is the state on that day and hour, not a result of this version's code.
+
+6. The test set with the real AI, on the live link (first release)
+   Date: 26 Dec 2026, small hours
    Command: node tests/set/run-set.mjs <the live address> 2
    Printed: SET OK, on two runs of the command one after the other
    Each run of the command: 5 calls, 2 runs a call, 10 runs
@@ -20,29 +55,19 @@ Each entry gives the date, the command and the line it printed. These runs were 
    The run before the checks in lib/fit.ts were in place, same date, one run a call: SET FAILED, 2 of 5 calls
    answered "model_failed" because the reply was over the limits. The checks were written for that.
 
-3. Robot visit of the live link
-   Date: 26 Dec 2026
-   Command: node robot-visit.mjs <the live address>
-   Printed:
-     PASS / at 1280 px: no failed requests
-     PASS / at 1280 px: no console or page errors
-     PASS / at 375 px: no failed requests
-     PASS / at 375 px: no console or page errors
-     ROBOT OK
-
-4. The Help and feedback page on the live link
-   Date: 26 Dec 2026
+7. The Help and feedback page on the live link (first release)
+   Date: 26 Dec 2026, small hours
    Checked: the page /help answers 200; a real question was answered on a phone width and on a desktop width.
    The help bot, asked directly with four messages: 200 each time, in 1.4 to 5.7 s; four rows in its log; one
    email, for the urgent message only, read as received with real line breaks; a message that tried to change
    the bot's rules was refused.
 
-5. The look of the Help page, on a local copy
+8. The look of the Help page, on a local copy (first release)
    Date: 25 Dec 2026
    Command: node tests/look/help.mjs <base address> <folder>
    Printed: 200, six common questions, no sideways scroll, no control under 44 px, no errors, phone and desktop
 
-6. The look of the proposal screen, on the live link
+9. The look of the proposal screen, on the live link (first release)
    Date: 25 Dec 2026
    Command: node tests/look/result.mjs <the live address>
    Printed: the 3D picture drawn, no errors, no sideways scroll

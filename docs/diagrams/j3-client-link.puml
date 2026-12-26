@@ -3,18 +3,39 @@
 title J3 The client opens the link
 actor "Client" as U <<person>>
 box "OfferProof"
-participant "Client page /c\napp/c/page.tsx" as W <<container>>
+participant "Client page /c\ncomponents/ClientProposal.tsx" as W <<container>>
 participant "Link reader\nlib/link.ts" as K <<component>>
+participant "PDF maker\nlib/pdf-file.ts" as P <<component>>
 end box
+participant "The client's own\nmail program or WhatsApp" as M <<external>>
 == Open ==
 U -> W : open the client link on a phone
 W -> K : unpack what follows the # of the address
-alt the link reads and passes the shape check
-K --> W : the approved proposal
-W --> U : the proposal, "Approved by", the price steps, the words from the call
-else the link is cut or changed
+alt the link is cut or changed
 K --> W : nothing
 W --> U : the damaged link page
+else the link reads and passes the shape check
+K --> W : the approved proposal
+W --> U : the proposal, "Approved by", what the work is worth, the price steps, the words from the call
 end
 note over W : What follows the # never reaches a server, so no copy of the proposal is kept anywhere
+== Keep a copy ==
+opt the client wants the proposal as a file
+U -> W : press "Download PDF"
+W -> P : make the PDF in this browser
+P --> W : the file
+W --> U : "The PDF is in your downloads."
+end
+== Say yes ==
+U -> W : choose a price step, press "Yes, go ahead with this step"
+W --> U : the message "Yes, please go ahead with ...", and four ways: Email, WhatsApp, Copy, PDF
+alt Email or WhatsApp
+U -> W : press "Email" or "WhatsApp"
+W -> M : open it with the message ready, addressed to the consultant
+else PDF
+U -> W : press "PDF"
+W -> P : make the PDF with the chosen step and today's date
+P --> W : the file, shared where the phone can, downloaded elsewhere
+end
+note over M : The page sends nothing itself. The client presses send in their own app
 @enduml

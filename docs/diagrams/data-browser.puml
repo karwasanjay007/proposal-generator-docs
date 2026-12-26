@@ -23,6 +23,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
   }
   entity "Proposal" as proposal <<record>> {
     * client : name, firm
+      hourCost : NUMBER <<NULL>>
     * lines : DocLine[]
     * promises : PromiseState[]
     * questions : QuestionState[]
@@ -33,6 +34,27 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     * madeOn : DATE
     * source : model, saved sample
     * speakerMode : speakers, notes
+  }
+  entity "DocLine" as line <<record>> {
+    * id : TEXT
+    * section : TEXT
+      role : TEXT <<NULL>>
+      work : NUMBER <<NULL>>
+    * text : TEXT
+    * mark : call, suggested, added, edited, yours
+    * lines : NUMBER[]
+    * quotes : TEXT[]
+      figure : perYear, unit <<NULL>>
+  }
+  entity "PromiseState" as promise <<record>> {
+    * id : TEXT
+    * kind : date, number, connection, commitment
+    * strength : firm, passing
+    * text : TEXT
+    * lines : NUMBER[]
+    * quotes : TEXT[]
+    * state : open, added, left
+      times : NUMBER <<NULL>>
   }
 }
 package "Browser storage: sessionStorage (one tab)" <<browser>> {
@@ -55,10 +77,14 @@ package "The client link (after the # of the address)" <<file>> {
     * validUntil : DATE
     * approved : name, date
     * speakerMode : speakers, notes
+      savings : work, perYear, unit [] <<NULL>>
+      hourCost : NUMBER <<NULL>>
   }
 }
 draft ||--|| details : holds
 draft ||--o| proposal : holds
+proposal ||--o{ line : holds
+proposal ||--o{ promise : holds
 proposal ||..o| link : packed on approval
 
 note bottom of draft : Read only by this browser.\nStays until the person clears it.

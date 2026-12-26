@@ -1,0 +1,41 @@
+@startuml j4-send
+!include c4-sequence.iuml
+title J4 The consultant sends the proposal
+actor "Consultant" as U <<person>>
+box "OfferProof"
+participant "Send\ncomponents/Send.tsx" as W <<container>>
+participant "Link packer\nlib/link.ts" as K <<component>>
+participant "PDF maker\nlib/pdf-file.ts" as P <<component>>
+participant "Message maker\nlib/share.ts" as M <<component>>
+end box
+participant "The consultant's own\nmail program or WhatsApp" as X <<external>>
+== Approve ==
+U -> W : press "Approve and make the client link"
+W -> K : pack the approved proposal
+K --> W : the text that follows the # of the client link
+W --> U : the "Client link" and four ways to send: Download PDF, Email, WhatsApp, and Share with PDF or Copy message
+note over W : Nothing is made or shared before this press. The server receives no proposal
+== Download PDF ==
+U -> W : press "Download PDF"
+W -> P : make the PDF (the library and the fonts are loaded now)
+P --> W : the file, named for the client and the date
+W --> U : "The PDF is in your downloads."
+== Email ==
+U -> W : press "Email"
+W -> P : make the PDF
+P --> W : the file, which goes to the downloads
+W -> M : the mail link, at most 1,900 characters
+alt the message with the client link fits
+M --> W : a mail link with the client link in the message
+else it is too long
+M --> W : a mail link without the client link, which is inside the PDF
+end
+W -> X : open the mail program with the subject and the message ready
+W --> U : "Your email opened with the message. Attach the PDF from your downloads."
+== WhatsApp ==
+U -> W : press "WhatsApp"
+W -> M : the message with the client link
+M --> W : a wa.me link
+W -> X : open WhatsApp with the message ready
+note over X : The consultant picks the client and presses send there
+@enduml

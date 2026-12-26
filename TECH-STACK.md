@@ -1,6 +1,6 @@
 # OfferProof: tech stack
 
-This page describes version 0.1.0, live at https://offerproof-ten.vercel.app.
+This page describes version 0.2.0, live at https://offerproof-ten.vercel.app.
 
 It says how [the requirements](PRD.md) are built. Vendor facts were read from the vendors' public documentation on
 25 Dec 2026; each one carries its source. A fact that could not be read that day says "not verified".
@@ -24,14 +24,16 @@ It says how [the requirements](PRD.md) are built. Vendor facts were read from th
 
 | Layer | Choice | Why | Cheaper or simpler alternative considered | Cost a month |
 | --- | --- | --- | --- | --- |
-| Front end | One Next.js app (App Router, TypeScript). Plain CSS with the brand tokens file (`brand/tokens.css` in the resources repository). Fraunces and Inter through `next/font`, which serves them from the app's own address. No UI kit. The 3D scene behind the start screen is drawn with three, loaded only in the browser | One code base for the pages and the server route; the owner's default hosting builds it without settings; the tokens already hold the colours for light and dark | A single static page with a separate function: fewer parts, but two things to deploy and no typed link between page and route. A UI kit: faster controls, but its look fights the brand and adds weight on a phone | 0 |
+| Front end | One Next.js app (App Router, TypeScript). Plain CSS with the brand tokens file (`brand/tokens.css` in the resources repository). Fraunces and Inter through `next/font`, which serves them from the app's own address. No UI kit: the screens share one kit of parts of the app's own, `app/kit.css`. The 3D scene behind the start screen is drawn with three, loaded only in the browser. The chart of what the work is worth is SVG drawn by the page's own code | One code base for the pages and the server route; the owner's default hosting builds it without settings; the tokens already hold the colours for light and dark | A single static page with a separate function: fewer parts, but two things to deploy and no typed link between page and route. A UI kit: faster controls, but its look fights the brand and adds weight on a phone | 0 |
 | Back end | One server route in the same app, `app/api/proposal/route.ts`, on the Node.js runtime. It checks the input, takes out email addresses and phone numbers, numbers the lines, asks the model once, passes the reply on as it arrives, and checks the whole reply against the schema | The key must stay on a server; everything else can run in the browser | Calling the model from the browser: no server at all, but the key would be public | 0 |
 | Database and auth | None. The draft and "Your details" are in the browser's `localStorage`. The client link carries the approved proposal after the `#` of the address, packed with lz-string and checked on open with a zod schema | The part after `#` is never sent to a server, so the privacy line stays true; no account, no table, no security rules to get wrong | A small key-value store with an expiry: shorter links, but the product would then keep a copy and the privacy line would change. It is the next step if a long link fails in the chat and mail apps (PRD, "Risk: a long link") | 0 |
 | AI model | OpenAI first, OpenRouter second, each through the same code: one chat request with `response_format` of type `json_schema` and `strict: true`, temperature 0, reasoning off or at its lowest, provider preference `require_parameters: true`, streamed, stopped by the server after about 20 seconds for the sample call and about 60 for the user's own call. The second service is asked only when the first fails within 8 seconds; the detail is in "The model" below | One account and one key for several makers, so the candidates can be compared on the test set with no second account. The schema makes the reply a shape code can check | One maker's own API: one fewer party sees the call, but comparing a second maker needs a second account and key | Under the owner's limit |
+| The PDF | `@react-pdf/renderer` 4, run in the browser (`lib/pdf-file.ts`, `components/pdf/ProposalDocument.tsx`). The library is loaded only when a PDF button is pressed. The brand fonts are registered from TTF files in `public/fonts`: Fraunces SemiBold, and Inter Regular, Italic and SemiBold | The proposal lives only in the browser and in the link, so the file is made where the proposal is: the server still receives no proposal. Loading on the press keeps every page light | Making the PDF on the server: no library in the browser, but the proposal would reach a server. The browser's own print: nothing to load, but the page differs from one browser and phone to the next | 0 |
+| Sending | No service. A `mailto:` link, a `wa.me` link and the device's share sheet (`lib/share.ts`) open the person's own app with the message ready | The product holds no address and sends nothing; the person reads the message and presses send | A mail service: the product would hold the client's address and send in the consultant's name | 0 |
 | Automations | One: the help bot, an n8n workflow that the help route `app/api/help/route.ts` reaches at the address in `HELP_BOT_URL` | Help messages are answered, logged in a sheet and, when urgent, mailed to the owner, with no code in the app for the log or the mail ([the help bot](ARCHITECTURE.md#the-help-bot)) | A form that sends an email: no answer for the visitor | 0 |
 | Hosting | Vercel, Hobby plan, on the project's own `vercel.app` address. Never the owner's business domain | The owner's default; free; the hand-in asks for a `vercel.app` address | None simpler for a Next.js app | 0 |
 | Offline | Not asked for by the requirements. Not built | | | 0 |
-| Tests | Vitest for the code rules; Playwright for the main flow at 375 px in light and dark, the client link, the path without the model and the contrast check; a test set of five calls with ten planted promises. Full runs are local. The live link gets one short check after a deploy | Rules in code are quick to prove one by one; the flow is proved the way a stranger takes it | Checking by hand only: no install, but nothing proves the quotes and sums on every run | 0 |
+| Tests | Vitest for the code rules, the PDF and the messages; Playwright for the main flow at 375 px in light and dark, the client link, the ways to send, what the work is worth, the chat button, the path without the model and the contrast check; a test set of five calls with ten planted promises. Full runs are local. The live link gets one short check after a deploy | Rules in code are quick to prove one by one; the flow is proved the way a stranger takes it | Checking by hand only: no install, but nothing proves the quotes and sums on every run | 0 |
 | Code repository | `proposal-generator`, private | | | 0 |
 | Documents repository | `proposal-generator-docs`, private until shared; one first commit when made public | | | 0 |
 
@@ -181,14 +183,16 @@ its saved result, so the main flow never stops for a visitor.
 
 | Kind | Tool | What it covers |
 | --- | --- | --- |
-| Code rules | Vitest | Line numbering and speakers; quote pulling from the text with personal details already replaced; sums and the payment schedule; savings from the client's own numbers; the validity date; personal-detail markers; packing and checking the link; the reply schema; the limits |
-| Main flow | Playwright | The "Done when" of the build prompt at 375 px, in light and in dark, twice in a row; the client link in a fresh browser; a damaged link; the path with the model off; a reload |
+| Code rules | Vitest | Line numbering and speakers; quote pulling from the text with personal details already replaced; sums and the payment schedule; savings from the client's own numbers; what the work is worth and when the price pays back (`benefit.test.ts`); one promise said twice as one item (`same-promise.test.ts`); the message, the mail link's length rule and the `wa.me` link (`share.test.ts`); the PDF is made, is small, and its name and its money are safe (`pdf.test.ts`); the validity date; personal-detail markers; packing and checking the link; the reply schema; the limits |
+| Main flow | Playwright | The "Done when" of the build prompt at 375 px, in light and in dark, twice in a row; the client link in a fresh browser; a damaged link; the path with the model off; a reload; the ways to send and the client's yes (`send-ways.spec.ts`); what the work is worth (`worth.spec.ts`); the chat button (`chat.spec.ts`) |
 | Contrast | Playwright with a contrast scan | Every control at rest, on hover and after a press, both themes, nothing under 4.5 to 1 |
+| Bounds | A script with Playwright, `tests/look/bounds.mjs` | Every screen at 320, 375, 768, 1366 and 1920 px, in light and dark: nothing wider than the screen, no text cut off by its box, no press target under 44 px |
 | The test set | A script that calls the route | Five calls with ten planted promises, written before the first model run; one call done by hand first as the standard; two runs, the lower counts; the five attack prompts; no shown quote that is not in the call |
 | Live check | One short Playwright file | After a deploy only: the page answers, the sample runs once, the client link opens in a fresh browser |
 
 Full tests run on a local copy. The live link gets only the short check, so the free tier's request allowance is
-not spent on tests.
+not spent on tests. The suite is 348 unit tests in 22 files and 76 screen tests (38 tests, each in light and in
+dark); the latest results are in [the report](REPORT.md).
 
 ## Security
 
@@ -209,10 +213,17 @@ not spent on tests.
   practices checklist are in the test set (S-5, S-6).
 - Link content: unpacked, checked against a fixed shape and length, and shown as text only. Nothing from a link is
   set as HTML or run. A link that fails shows the damaged-link page (R-7, S-9).
-- Headers: a content security policy that allows scripts, styles and fonts only from the app's own address and
-  connections only to itself; no framing; no referrer sent to other sites. The policy is tested on the built app
-  before the deploy. If it stops the app from running, it is relaxed to what the framework needs; it is never
-  shipped broken.
+- Headers: a content security policy (`next.config.ts`) that allows scripts, styles and fonts only from the app's
+  own address and connections only to itself; no framing; no referrer sent to other sites. Two entries are there
+  for the PDF, which is made in the browser. `'wasm-unsafe-eval'` in `script-src` lets the PDF layout engine, a
+  WebAssembly module, start; it allows no other evaluated script. `data:` in `connect-src` lets that engine read
+  its own module, which is carried inside the page's script; it opens no connection to another site. The policy
+  is tested on the built app before the deploy. If it stops the app from running, it is relaxed to what the
+  framework needs; it is never shipped broken.
+- The PDF and sending: the PDF is made in the browser, so the server receives no proposal. The product sends no
+  message. The consultant's mail link carries no address; the client's reply goes from the client's own app to
+  the consultant's contact, which the link holds. Every word of a message comes from the link's content, and
+  long dashes are taken out.
 - Errors: a plain message on the page; the detail goes only to the server log, which holds no call text.
 - Dependencies: few, checked before install; `npm audit` before the release, with the result saved.
 - Database: none, so no row-level security applies.
@@ -222,7 +233,12 @@ How these parts fit together, with the diagrams, is in [the architecture](ARCHIT
 ## Not used, and why
 
 - A database and accounts: the first version keeps no copy and must open for anyone.
-- A UI kit or a CSS framework: the brand tokens and plain CSS are enough for five screens.
+- A UI kit or a CSS framework: the brand tokens, plain CSS and the app's own kit of parts are enough for five
+  screens.
+- An email service: a mail link opens the consultant's own mail program with the message ready, so the product
+  holds no address and sends nothing.
+- A server that makes the PDF: the proposal would have to reach it. The PDF is made in the browser.
+- A charting library: the one chart is SVG drawn by the page's own code.
 - An automation tool inside the proposal flow: one request, made by one route, needs none. The help bot is the
   one automation, and it stands beside the tool.
 - A model library or a framework around the model: one `fetch` with a schema is simpler to time, test and read.

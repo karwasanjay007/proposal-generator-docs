@@ -1,6 +1,6 @@
 # OfferProof: product requirements
 
-This page describes version 0.1.0, which is live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.2.0, which is live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 | | |
 | --- | --- |
@@ -17,7 +17,7 @@ anywhere. How it is built is in [the tech stack](TECH-STACK.md).
 - [A-2] The consultant sells a fixed price for each piece of work, with an optional monthly fee to keep it running.
   Days and rates are never shown.
 - [A-3] A client says yes by sending a message to the consultant; the product shows the choice on the page and hands
-  over a ready message. No record of it is kept.
+  over a ready message to send by email or by chat, or to copy. No record of it is kept.
 - [A-4] A client link cannot prove who made it. The Approve press is enforced on the consultant's page; the client page
   shows what the link holds and says who approved it and when.
 - No question is open. The owner confirmed A-2 and A-3: today he copies his last proposal and
@@ -45,8 +45,8 @@ Focus:
 | Stage | What the user can do at the end of it |
 | --- | --- |
 | 1 | Paste a call, get a one-page proposal with the call's words behind every line, and settle the "Before you send" list |
-| 2 | Set three price steps that take scope out instead of lowering the price |
-| 3 | Approve the proposal and give the client a link that opens on a phone, to say yes |
+| 2 | Set three price steps that take scope out instead of lowering the price, and show what the work is worth and when the price pays for itself |
+| 3 | Approve the proposal, send it as a PDF, by email or by chat with the message already written, and give the client a link that opens on a phone, to say yes |
 
 ### What the specification asks, and where it is answered
 
@@ -55,7 +55,7 @@ Focus:
 | "A real, clear problem: a clear user, a real problem, your plan shows why it matters" | D-1; the problem line |
 | "It works, and it's live: the main flow runs start to end on your live link" | G-1, F-10, R-6, R-8, R-11, S-1, S-8, S-14 |
 | "Smart use of AI: AI does real work for the user, not just decoration" | F-3 to F-6; R-1, R-2, R-8 to R-10: the model reads and words; code proves, counts and holds the rules |
-| "Clean, mobile-friendly design" | G-8, G-12, F-15; the client page |
+| "Clean, mobile-friendly design" | G-8, G-12, F-15, F-22; the client page |
 
 The specification names the kind of product, so the words "Proposal Generator" stand on the first screen.
 
@@ -88,39 +88,44 @@ and wording.
 | D-2 | One core feature and two small ones, no more in this version | Scope | The specification; owner, 25 Dec 2026 |
 | D-3 | The name is OfferProof, shown with the words "Proposal Generator" | The name on every screen | Owner; the specification names the kind of product |
 | D-4 | No sign-in anywhere; a first visitor reaches a result with one tap on a sample call | First visit | The specification ("without your login") |
-| D-5 | The product keeps no copy of a call or a proposal. The draft stays in the browser; the client link holds the proposal in the part of the address that is never sent to a server | Privacy, cost, what the page says | Recommended; routine |
+| D-5 | The product keeps no copy of a call or a proposal. The draft stays in the browser; the client link holds the proposal in the part of the address that is never sent to a server; the PDF is made in the browser, so no request carries the proposal | Privacy, cost, what the page says | Recommended; routine |
 | D-6 | The proposal is one page: summary; the problem in the client's words; one to three pieces of work, each with its result and "done when"; how and when; what I need from you; price steps; what is not included; why me; next step, payment schedule and validity | The shape of the output | Good practice for a short proposal: the problem in the client's words, results tied to numbers, fixed prices, a clear next step. A long document and an anchored discount are not used |
 | D-7 | A lower price always names what is taken out; there is no discount | Price steps | Owner's standing rule on price |
 | D-8 | The proposal is never the agreement: no legal terms, no tax rate, "plus applicable taxes" | Limits of the output | Good practice |
 | D-9 | Nothing is shared before the consultant presses Approve | Human approval | Owner's practice: a person approves anything sent to a client |
-| D-10 | Prices are fixed per piece of work and typed by the consultant; a result is stated in hours or money only from the client's own numbers | Pricing | Owner's own offer; "sell a result" |
+| D-10 | Prices are fixed per piece of work and typed by the consultant; a result is stated in hours only from the client's own numbers, and in money only with the cost of an hour that a person types | Pricing | Owner's own offer; "sell a result" |
 | D-11 | The model never supplies a quote, a price, a total or a date sum; it returns where in the call each thing was said | Trust | Owner |
 | D-12 | A promise the consultant made on the call enters the proposal only on the consultant's press. The proposal is written from what the client said | The "Before you send" list is the same on every run, and a commitment is always a person's decision | Owner; D-9 |
 | D-13 | Every line carries one of two marks: a tick (from the call) or "not from the call" (suggested). Nothing about the client is shown without a tick | What the user can trust at a glance | Owner |
 | D-14 | Two AI services can stand behind the product, one asked first and one second; either works alone | A key that stops does not stop the product | Owner |
-| D-15 | Help is a page behind a footer link, never a bubble over the tool. One help bot answers questions about the product and sorts feedback; an urgent message is passed on to the owner | Support with nothing in front of the main flow (D-4) | Owner |
-| D-16 | The look is designed from the first screen: depth, pictures made for the product, a 3D picture that shows the product's own idea, drawn icons. The tool stays on the first screen | The first impression; G-12 | Owner |
+| D-15 | Help is a page behind a footer link, and one round chat button in the corner of the consultant's pages. The button opens only on a press and covers no main button; it is not on the help page or on the client page. One help bot answers questions about the product and sorts feedback; an urgent message is passed on to the owner | Support with nothing in front of the main flow (D-4) | Owner |
+| D-16 | The look is designed from the first screen: depth, pictures made for the product, a 3D picture that shows the product's own idea, drawn icons. Each screen is one sheet built from one kit of parts. The tool stays on the first screen | The first impression; G-12 | Owner |
+| D-17 | The product never sends anything itself. "Email" and "WhatsApp" open the person's own app with the message written, and the person presses send there | Sending stays a person's act (D-9); no address book and no sending service | Owner |
+| D-18 | What the work is worth is worked out by code from two things only: the time the client said on the call, and the cost of an hour, typed by the consultant and changeable by the client on their page | The business case can be trusted and checked by the client | Owner; D-11 |
 
 ### What counts as the core and the two small features
 
 | | What the user sees | Features |
 | --- | --- | --- |
-| Core | The proposal written from the call, the call's words behind every line, and one list, "Before you send" | F-1 to F-10 |
-| Small 1 | Three price steps | F-11 |
-| Small 2 | The client link, to say yes | F-12, F-13 |
+| Core | The proposal written from the call, the call's words behind every line, and one list, "Before you send", in which a promise said twice stands once | F-1 to F-10, F-19 |
+| Small 1 | Three price steps, with what each step is worth to the client and when its price pays for itself | F-11, F-20 |
+| Small 2 | The client link, to say yes, with the ways to send it: a PDF, and a written message by email or by chat | F-12, F-13, F-16 to F-18 |
 
 The "Before you send" list is the proof view turned round: it shows what the proof found missing. It is one list on
 the same page, not a second tool.
 
-Beside these three the product has a Help and feedback page and a designed look. Neither stands in
-front of the main flow.
+The PDF and the written messages are the client link sent another way, and "What it is worth to you" is the reason
+behind a price step. They belong to these three features; there is no fourth.
+
+Beside these three the product has a Help and feedback page with a chat button, and a designed look. Neither stands
+in front of the main flow.
 
 ### Decisions the specification forces
 
 | Decision | Settled as | Why (quote the requirement) |
 | --- | --- | --- |
 | What a first-time visitor sees | The start screen: the product's name with "Proposal Generator", one line saying what it does, an empty box, "Try a sample call" and the main button | "The main flow runs start to end on your live link" |
-| Nothing stands in front of the main flow | No sign-in, dialog, splash, tour, cookie or chat pop-up; help is a page behind a footer link | "It must work without your login" |
+| Nothing stands in front of the main flow | No sign-in, dialog, splash, tour or cookie notice, and nothing that opens by itself; help is a page behind a footer link and a chat button that stays closed until it is pressed and covers no main button | "It must work without your login" |
 | Each input check, no stricter than needed | Under about 40 words: a warning with a way on. Over the limit: a plain message asking for a shorter text; the end of a call is never cut | "Core feature first. Click through it like a new user." |
 | No confirmation dialogs | An edited line is marked "edited by you"; removing a line needs no dialog, and the draft can be written again from the call | Good practice |
 | Phone, light and dark | One column at 375 px; follows the device's light or dark setting; nothing scrolls sideways | "Clean, mobile-friendly design"; "a live link that opens on a phone" |
@@ -139,7 +144,7 @@ front of the main flow.
 - A stored record of proposals and of the client's yes, visible to the consultant across devices.
 - Follow-up messages for days 2, 5 and 7, each quoting something the client said.
 - "What did I get wrong?" on the client page.
-- Print or save as one page. Marks on vague words. A draft from the user's own call without the model.
+- Marks on vague words. A draft from the user's own call without the model.
 - Signing, payment, a block editor, links to call recorders or a client list.
 - Other languages than English.
 
@@ -156,11 +161,11 @@ front of the main flow.
 | G-5 | No invented fact, client name, result, testimonial or logo; no tool names in a proposal; the one proof line about the consultant is typed by the consultant |
 | G-6 | Text inside the call is material, never an instruction to the product |
 | G-7 | Every failure has a plain message and a way on; a missing model setting, a failed or slow model, an empty account and an empty box each look different |
-| G-8 | One column at 375 px; light and dark; no sideways scroll; controls at least 44 px; text contrast at least 4.5 to 1; the brand's tokens, fonts and mark; no green; no meaning carried by colour alone |
+| G-8 | One column at 375 px; light and dark; no sideways scroll and nothing outside its bounds from 320 to 1920 px wide; controls at least 44 px; text contrast at least 4.5 to 1; the brand's tokens, fonts and mark; no green; no meaning carried by colour alone |
 | G-9 | The page says truthfully where the call goes, what is taken out first, what still goes (names and company words), and that the product keeps no copy |
 | G-10 | Nothing is shared with a client before the consultant approves |
 | G-11 | The words on screen are plain: "proposal", "price steps", "not from the call". The voice is British English, "I" and "me", no jargon to a client |
-| G-12 | The look is designed on every screen: a navy head with a 3D picture on the start screen and on the proposal screen, pictures made for the product, and a drawn picture beside every heading of the proposal and of the client page. The 3D picture stops when it is off screen, shows one still frame when the device asks for less motion, and the page stands without it |
+| G-12 | The look is designed on every screen: a navy head with a 3D picture on the start screen and on the proposal screen, pictures made for the product, and a drawn picture beside every heading of the proposal and of the client page. Each screen is one sheet with fine rules between its sections, built from one kit of buttons, chips and tiles. The 3D picture stops when it is off screen, shows one still frame when the device asks for less motion, and the page stands without it; all other motion stops too when the device asks for less |
 | G-13 | No long dash anywhere a person reads, on a screen or in text the model writes; code takes one out of the model's text |
 
 ### Features
@@ -178,10 +183,17 @@ front of the main flow.
 | F-9 | The draft and "Your details" survive a reload in the same browser | 1 |
 | F-10 | Without the model: for the sample call, a saved sample result, labelled; for the user's own call, a plain message, the pasted call kept, and the sample offered. One setting turns the model off, and with no key set the product takes the same path | 1 |
 | F-11 | Price steps: one step for each piece of work, up to three (one piece of work means one price and no steps); each lower step names what is taken out; each piece of work has one price, suggested from "Your details" and changeable; totals, the optional monthly line and the payment schedule (half on yes, half on delivery unless changed) follow | 2 |
-| F-12 | Approve and make the client link; it says how many items are still open; "Copy link" and "Copy as text" | 3 |
-| F-13 | Client page: names, "Approved by, on" and "valid until" at the top; summary and price steps first, each step a card the client taps to choose; proof folded behind a tap; one button, "Yes, go ahead with this step", which shows the chosen step and total on the page with ready messages by email or chat, and says the agreement follows; "Ask a question" uses the same buttons | 3 |
+| F-12 | Approve and make the client link; it says how many items are still open. Then "Send it to" the client, with four ways ("Download PDF", "Email", "WhatsApp", and "Share with PDF" or "Copy message") beside "Copy link" and "Copy as text" | 3 |
+| F-13 | Client page: a moving picture, names, "Approved by, on" and "valid until" at the top, and "Download PDF"; summary, "What it is worth to you" and price steps first, each step a card the client taps to choose; proof folded behind a tap; one button, "Yes, go ahead with this step", which shows the chosen step and total on the page with a ready message and four ways to pass it on ("Email", "WhatsApp", "Copy" and "PDF"), and says the agreement follows; "Ask a question" uses the same four | 3 |
 | F-14 | Help and feedback: a page behind a footer link with one box ("Your question or feedback", up to 1,000 characters), "Send" and six common questions. The help bot's answer is shown as text, with one line on how the message was logged. When the help bot is not set or does not answer, a plain message points to the common questions and the text stays in the box. Up to 20 messages a day from one connection | 3 |
 | F-15 | The designed look of G-12; the head of the proposal screen (the title "Your proposal", one line of facts from the data, three stops: Call, Proposal, Client link); the brand mark and the owner's name, which open the owner's site in a new tab | 1 |
+| F-16 | The proposal as a PDF, made in the browser: A4, every section, the words from the call under each line, the price table, the chosen step with its two halves when the client has chosen one, what the work is worth, the client link and who to reply to. It shows none of the consultant's own marks. The file name holds the client's firm and the date of approval | 3 |
+| F-17 | "Email": the PDF is downloaded and the person's mail program opens with a written message: a greeting by first name, what the proposal covers, each price step, the monthly fee, valid until and a sign-off, with real line breaks. The page says to attach the PDF. On a device that can hand a file to another app, "Share with PDF" passes the file and the message together; on any other, "Copy message" copies the message | 3 |
+| F-18 | "WhatsApp": the chat app opens with the same message, its title in bold and the price steps as short points, and always with the client link. From the consultant's page the consultant picks the chat; from the client page the chat opens on the consultant when the contact is a number | 3 |
+| F-19 | One promise once: a promise said more than once on the call, or a call pasted twice, is one item under "Before you send", marked "said twice" or "said 3 times" with each place it was said. One press settles it, and it is never in the proposal twice. Promises with different numbers or dates are never joined | 1 |
+| F-20 | "What it is worth to you", on the proposal screen, on the client page and in the PDF: the time given back a year from the client's own figures, what that time costs today once the cost of an hour is typed, the month in which the chosen step has paid for itself, and a chart over two years of what is paid against what the time is worth. The client can change the cost of an hour and pick another step, and every figure follows. The messages carry it in at most two lines | 2 |
+| F-21 | A chat button: one round button in the corner of the consultant's pages opens "Ask OfferProof". Four quick questions answer at once from the saved common answers; a typed question goes to the help bot. It is not shown on the help page or on the client page, and the footer link stays | 3 |
+| F-22 | One sheet per screen and one kit of parts: nothing is wider than the screen, no text is cut and every control is at least 44 px from 320 to 1920 px wide, in light and dark. Sections rise in, the chosen step and the chart draw, panels pop; with less motion asked for, every screen is whole and still. The picture at the head of the client page moves only on a wide screen, and never when the device asks for less motion or to save data | 1 |
 
 ### Obligations
 
@@ -189,8 +201,14 @@ front of the main flow.
 - The product keeps no copy of a call or a proposal. Limits on length and on requests protect the model budget; the
   message when a limit is reached is plain and the sample still works.
 - The proposal states that it is not an agreement and that taxes are extra.
+- The PDF is made in the browser. Making it, downloading it or sharing it sends no request that carries the
+  proposal, so the product's server still receives no proposal.
+- The product sends no email and no chat message. It opens the person's own app with the message written; the
+  person chooses who receives it and presses send.
+- Every figure under "What it is worth to you" is worked out by code. No value in money and no payback is shown
+  until a person has typed the cost of an hour.
 - The page that is shown publicly holds only made-up names in its sample.
-- A message typed on the Help and feedback page goes to the help bot with email addresses and phone numbers
+- A message typed on the Help and feedback page or in the chat panel goes to the help bot with email addresses and phone numbers
   replaced first. The product's own server stores and logs nothing of it; the help bot keeps a log of the messages
   it receives, for the owner.
 
@@ -217,6 +235,23 @@ front of the main flow.
 | S-17 | Two AI services set, and the first fails at once | A proposal is asked for | The second is asked in the same request; the consultant sees one wait |
 | S-18 | Any page | "Help and feedback" in the footer is pressed and a question is sent | The answer shows as text with how it was logged; with the help bot off, a plain message and the common questions |
 
+### Scenarios for sending, the worth and the look
+
+| ID | Given | When | Then |
+| --- | --- | --- | --- |
+| S-19 | An approved proposal | "Download PDF" is pressed | A PDF under 400 KB downloads with a clean file name; it holds every section, the words from the call under each line, the whole price table and the client link; no request carries the proposal |
+| S-20 | An approved proposal on a desktop | "Email" is pressed | The PDF downloads and the mail program opens with the message: a greeting by first name, what the proposal covers, each price step, valid until and a sign-off, with real line breaks and no long dash; the page says to attach the PDF |
+| S-21 | A client link of 6,000 characters | "Email" is pressed | The mail message stays within its limit, leaves the link out and says that the link is in the PDF |
+| S-22 | An approved proposal | "WhatsApp" is pressed | The chat app opens with the message ready, the client link on its own line, and the consultant picks the chat |
+| S-23 | A client who has chosen the middle step | Presses "Yes, go ahead with this step" | The page names the step and its total and offers "Email", "WhatsApp", "Copy" and "PDF"; with a number as the consultant's contact, the chat opens on the consultant |
+| S-24 | A call pasted twice, or a promise repeated in other words | The proposal is written | The promise is one item marked "said twice"; one press settles it; a promise with another date stays its own item |
+| S-25 | The sample call (10 hours a week, 25 for an hour, a full price of 7,200 and 400 a month) | The proposal is written | 480 hours a year, 12,000 a year, paid back in month 12 for the full step and month 8 for the middle step, with the chart |
+| S-26 | A proposal whose saving line is removed, or with no cost of an hour, or with a monthly fee above the value | "What it is worth to you" is shown | The figure leaves every sum; no value and no payback is shown without the cost of an hour; "At this figure the monthly fee is more than the time is worth." |
+| S-27 | A client link that holds no savings and no cost of an hour | It is opened | It opens whole, with no worth section |
+| S-28 | The first screen on a phone and on a desktop | The chat button is pressed and a quick question is tapped | The panel opens and answers at once with no request; the button covers no main button and is absent on the help page and the client page |
+| S-29 | Every screen at 320, 375, 768, 1366 and 1920 px, light and dark, with a client name of over 80 characters and no space | Each is opened | Nothing is wider than the screen, no text is cut and every control is at least 44 px |
+| S-30 | A device that asks for less motion | Any screen is opened | The screen is whole and still |
+
 ### Beyond the specification
 
 | Extra or risk | Chosen, or how it is covered | Plan step |
@@ -226,9 +261,13 @@ front of the main flow.
 | Scope-removal price steps | Chosen: none of the proposal tools read does it | Stage 2 |
 | The Help and feedback page and its help bot | Chosen: a visitor gets an answer, and the owner hears of a fault the same day | Stage 3 |
 | The designed look with a 3D picture | Chosen: a first-time visitor sees a finished product | Stage 1 |
+| One promise once | Chosen: a repeated promise is one decision, not two | Stage 1 |
+| What the work is worth, with the month the price pays for itself | Chosen: the client sees why the price is fair, from their own figures | Stage 2 |
+| The PDF and the written messages by email and by chat | Chosen: the consultant sends the proposal the way the client already reads | Stage 3 |
+| The chat button | Chosen: a question is answered without leaving the tool | Stage 3 |
 | Risk: the model is slow or fails during a live look | One request, shown as it arrives; R-6; a second AI service (R-11); then F-10 | Stage 1 |
 | Risk: the hosting cuts a long request | The request time limit is set and tested with the longest allowed call | Stage 1 |
-| Risk: a long link | The proposal is packed small; each quote is at most 140 characters; tested in a private window, through two chat apps and one mail app. If it still fails, a small store with an expiry replaces it and the privacy line changes with it | Stage 3 |
+| Risk: a long link | The proposal is packed small; each quote is at most 140 characters. The page says when a link is long and points to "Copy as text"; a mail message leaves a link that is too long out and says it is in the PDF, which always holds it. If it still fails, a small store with an expiry replaces it and the privacy line changes with it | Stage 3 |
 | Risk: many visitors after a public post | A spending limit with automatic top-up off; a generous request limit; the sample falls back to its saved result | Stage 3 |
 | Risk: the live link asks a visitor to sign in | The hosting's access protection is off for the public address; checked in a private window | Stage 3 |
 
@@ -239,7 +278,7 @@ Each rule is a plain function in code, checked outside the model.
 | ID | Rule | Trigger | Required behaviour |
 | --- | --- | --- | --- |
 | R-1 | Proof | Any place in the call returned by the model | Code takes the words from that place itself, from the text in which personal details are already replaced; a place that does not exist makes the line "not from the call" |
-| R-2 | Sums | Any price, saving, schedule or date on screen | Worked out by code; a saving uses only the client's own numbers; a number from the model is never shown |
+| R-2 | Sums | Any price, saving, value, payback, schedule or date on screen, in the PDF or in a message | Worked out by code; a saving uses only the client's own numbers, and a value in money only the cost of an hour that a person typed; a saving line that is removed, or edited so its figure is gone, leaves every sum; the payback month is rounded up; a number from the model is never shown |
 | R-3 | Personal details | A call about to be sent | Email addresses and phone numbers are replaced with a marker |
 | R-4 | Limits | A request to write a proposal | A call over 12,000 words is refused whole with a plain message, never cut; 40 proposals a day from one connection, then a plain message, and the sample still works; an account with no credit has its own plain message |
 | R-5 | Approval | Making the client link | Only after the Approve press; the link carries who approved and when |
@@ -249,7 +288,9 @@ Each rule is a plain function in code, checked outside the model.
 | R-9 | Promises stay out | A date, a figure or a commitment that only the consultant's promise brought in, found in a proposal part | Taken out of that part; what the client also said stays; the promise waits under "Before you send" (D-12) |
 | R-10 | Money stays out | A line of a proposal part that names an amount of money | Dropped; every price is typed by the consultant (D-10) |
 | R-11 | Second service | The first AI service fails within 8 seconds and nothing has been shown yet | The second service, when one is set, is asked in the same request |
-| R-12 | Help messages | A message typed on the help page | Email addresses and phone numbers replaced; over 1,000 characters refused; the answer shown as text only, long dashes taken out, cut at 1,200 characters; 20 messages a day from one connection |
+| R-12 | Help messages | A message typed on the help page or in the chat panel | Email addresses and phone numbers replaced; over 1,000 characters refused; the answer shown as text only, long dashes taken out, cut at 1,200 characters; 20 messages a day from one connection |
+| R-13 | Message length | A mail message too long for a mail link (about 1,900 characters) | Given up in this order: the two lines on what the work is worth, the client link, then the summary line; when the link is left out the message says where the client finds it |
+| R-14 | Same promise | Two promises found in one call | Joined into one item only when they say the same thing with the same numbers and dates; the firmer strength is kept, and a promise already added stays added once |
 
 ## Out of scope
 
@@ -257,15 +298,17 @@ Each rule is a plain function in code, checked outside the model.
 | --- | --- | --- |
 | Accounts, teams, stored history | The first version must open for anyone and stay small | Parked |
 | Signing and payment | The proposal is not the agreement | Parked |
+| Sending an email or a chat message for the user | A person sends anything that reaches a client; the product holds no address book | Never in the product |
+| A value in money guessed for the client | Only the client's own time figures and a typed cost of an hour are used | Never in the product |
 | Legal wording and tax rates | Not advice; differs by country | Never in the product |
 | Day rates and hours on a client page | The price is for a result | Never in the product |
 
 ## Phasing
 
-- Stage 1 is done when S-1 to S-6 and S-10 to S-13 pass on a phone.
-- Stage 2 is done when S-7 passes.
-- Stage 3 is done when S-8, S-9 and S-14 pass on the live link.
-- All three stages are live, with the Help and feedback page and the designed look beside them.
+- Stage 1 is done when S-1 to S-6, S-10 to S-13 and S-24 pass on a phone.
+- Stage 2 is done when S-7 and S-25 to S-27 pass.
+- Stage 3 is done when S-8, S-9, S-14 and S-19 to S-23 pass on the live link.
+- All three stages are live, with the Help and feedback page, its chat button and the designed look beside them.
 
 ## Success measures
 
