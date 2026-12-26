@@ -112,6 +112,19 @@ Corrected the same evening, from a walk through the live link with the real AI (
 - "Edit" puts the cursor in the box. The marks "edited by you" and "From the call" sit side by side. The work taken
   out of a price step is a list. The headline says "client-ready proposal".
 
+Corrected later the same evening, so that no line claims the call for words nobody said (the version number stays
+0.2.0):
+
+- The mark "From the call" is given by code and never on the AI's word. Each sentence of the summary, the problem, a
+  rule, a title and a result is read against the words of the call lines it cites. A part those lines do not hold (a
+  reason, a feeling, an outcome, a figure) is cut with all that follows it; when the opening part is not there, the
+  whole line reads "Not from the call" and shows no quote.
+- The instructions (version "6") tell the AI that this check is made, so it writes these sentences from the client's
+  own words. A summary sentence about one piece of work starts "You asked for" and stands only on a wish the client
+  said. An aim always has its verb.
+- The saved sample is written from the client's own words, so every ticked line of it passes the same check.
+- With the real AI on the live link, the same call five times: every ticked line was made of words of its call lines.
+
 What did not change:
 
 - Every feature of the first release, and every requirement id.

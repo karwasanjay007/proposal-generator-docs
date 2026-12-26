@@ -14,12 +14,12 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F13: 13 features, 72 criteria |
+| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F13: 13 features, 73 criteria |
 | E2 | Price steps and what the work is worth | E2.F1 and E2.F2: 2 features, 18 criteria |
 | E3 | Approve, the client link and the ways to send it | E3.F1 to E3.F5: 5 features, 35 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 11 criteria |
 | E5 | The look | E5.F1 and E5.F2: 2 features, 12 criteria |
-| **Total** | Five epics | 24 features, 148 criteria |
+| **Total** | Five epics | 24 features, 149 criteria |
 
 ## E1 The proposal from the call, with proof and "Before you send"
 
@@ -82,6 +82,7 @@ As a consultant, I want a one-page proposal written from the call, so that I can
 | AC-E1.F4.6 | Given a reply in which "How I will do it", "What I need from you" or "What is not included" is empty, when it arrives, then the empty parts are named and the model is asked again with them named; for the sample call a reply still missing a part gives the saved sample. | `tests/unit/hours-rules-sections.test.ts`; the sample with the real AI by `tests/look/sample-sections.mjs` |
 | AC-E1.F4.7 | Given the user's own call and a section the reply left empty, when the proposal is shown, then the section is a gap to fill and an item under "Before you send", Approve is off until it has a line, a typed line closes it, and removing the last line of a needed section opens the gap again. | `tests/unit/hours-rules-sections.test.ts`, `tests/e2e/hours-rules-sections.spec.ts` |
 | AC-E1.F4.8 | Given what a piece of work is meant to give, when the client asked for that result on the call, then the line is marked "From the call" with the client's words behind it; when it rests on a problem alone, or on a wish that says something else, then it is marked "Not from the call". | `tests/unit/hours-rules-sections.test.ts`, `tests/unit/sample-result.test.ts`; with the real AI by `tests/look/follow-ups-live.mjs` |
+| AC-E1.F4.9 | Given a sentence of the summary, the problem, a rule, a title or a result that cites lines of the call, when a part of it is not in the words of those lines (a reason nobody gave, another figure, another place), then that part and all after it are cut and the rest keeps "From the call"; when its opening part is not in those lines, then the whole line is marked "Not from the call" with no quote; a line made of the client's words in another order, person or tense keeps its tick; a summary sentence that says the client asked for something no wish holds is left out. | `tests/unit/proof.test.ts`; with the real AI by `tests/unit/proof-live.test.ts` (the same call five times) |
 
 ### E1.F5 F-5: Proof
 

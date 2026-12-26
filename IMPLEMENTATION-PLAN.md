@@ -28,7 +28,7 @@ repository.
 
 ## Test it
 
-Unit tests, run with `npx vitest run` (474 tests in 29 files in `tests/unit`):
+Unit tests, run with `npx vitest run` (491 tests in 30 files in `tests/unit`; a 31st file, `proof-live.test.ts`, runs only when a live address is given):
 
 | Test file | What it proves |
 | --- | --- |
@@ -225,6 +225,7 @@ Each phase ended in something that runs. The tests of a phase were written first
 | A gap to fill for an empty section, and Approve off until each has a line | `components/Gap.tsx`, `components/BeforeYouSend.tsx`, `components/Send.tsx`, `lib/open-items.ts` | `hours-rules-sections.spec.ts` |
 | The summary and the lines follow the chosen price step on the client page | `piece` in `lib/schema.ts`, `linesForStep` in `lib/client.ts`, `components/ClientProposal.tsx` | `client-step.test.ts`, `client-step.spec.ts` |
 | A promise the proposal already makes is shown as "Already in the proposal", last in the list | `lib/covered.ts`, `lib/open-items.ts`, `components/BeforeYouSend.tsx` | `hours-rules-sections.spec.ts` |
+| A line keeps "From the call" only when every part of it is in the words of the call lines it cites; a part that is not is cut, or the line is marked "Not from the call" | `lib/proof.ts`, `lib/doc.ts`, `lib/prompt.ts` | `proof.test.ts`; with the real AI `proof-live.test.ts` |
 | The person's own details kept aside while the sample call is shown; "Start again" asks first | `lib/draft.ts`, `components/ResultHead.tsx` | `own-details.test.ts`, `start-again.spec.ts`, `draft.spec.ts` |
 
 ### What was built differently from the first plan

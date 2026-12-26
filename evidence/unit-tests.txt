@@ -5,13 +5,14 @@ Tools: vitest 4.1.12, node 25.9.0
 
 What it printed (the line naming the local folder is left out):
 
- Test Files  29 passed (29)
-      Tests  474 passed (474)
-   Duration  12.64s (transform 7.20s, setup 0ms, import 32.37s, tests 10.44s, environment 5ms)
+ Test Files  30 passed | 1 skipped (31)
+      Tests  491 passed | 5 skipped (496)
 
-The 29 files, all in tests/unit:
+The skipped file is proof-live.test.ts: it asks a live address five times and runs only when one is given.
+
+The 30 files, all in tests/unit:
 benefit, client-step, dates, doc, fit, help, hours-rules-sections, limit, lines, link, mail-file, model, one-
-paragraph, open-items, outside-visit, own-details, pdf, plain, prompt, provider, quotes, rate, redact, same-promise,
+paragraph, open-items, outside-visit, own-details, pdf, plain, prompt, proof, provider, quotes, rate, redact, same-promise,
 sample-result, send-with-pdf, share, sums, test-set (each named <name>.test.ts)
 
 Since the first release: benefit (the sums of "What it is worth to you"), pdf (the proposal as a PDF, read back page by
@@ -21,3 +22,5 @@ one-paragraph (a call pasted with no line breaks), hours-rules-sections (time fo
 hour said on the call, the client's rules, the needed sections, a promise already made, the proposal itself, a
 hoped-for result), client-step (the chosen step on the client page, "I said", the yes message), own-details (the
 sample never replaces the person's own details; "Start again").
+proof (the proof gate: a line keeps its tick only when every part of it is in the words of the call lines it
+cites; a part that is not is cut, or the line is marked as not from the call).
