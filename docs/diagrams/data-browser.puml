@@ -7,6 +7,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     * key : TEXT <<PK>>
     --
     * details : Details
+      own : Details <<NULL>>
     * callText : TEXT
       me : TEXT <<NULL>>
       proposal : Proposal <<NULL>>
@@ -24,6 +25,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
   entity "Proposal" as proposal <<record>> {
     * client : name, firm
       hourCost : NUMBER <<NULL>>
+      hourCostSaid : amount, quote, line <<NULL>>
     * lines : DocLine[]
     * promises : PromiseState[]
     * questions : QuestionState[]
@@ -38,7 +40,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
   entity "DocLine" as line <<record>> {
     * id : TEXT
     * section : TEXT
-      role : TEXT <<NULL>>
+      role : title, result, saving, doneWhen, promise, answer, rule <<NULL>>
       work : NUMBER <<NULL>>
     * text : TEXT
     * mark : call, suggested, added, edited, yours
@@ -55,6 +57,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     * quotes : TEXT[]
     * state : open, added, left
       times : NUMBER <<NULL>>
+      covered : TEXT <<NULL>>
   }
 }
 package "Browser storage: sessionStorage (one tab)" <<browser>> {

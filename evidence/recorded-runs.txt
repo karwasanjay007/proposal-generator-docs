@@ -215,3 +215,30 @@ Entries 6 to 9 were made on the first release (0.1.0) and are kept with their da
    Date: 25 Dec 2026
    Command: node tests/look/result.mjs <the live address>
    Printed: the 3D picture drawn, no errors, no sideways scroll
+
+10. The rent call with the real AI, on the live link
+   Date: 26 Dec 2026
+   Command: node tests/look/rent-call-live.mjs <the live address> 5 <folder>
+   Printed: 5 of 5 passed. Each run: 576 hours a year, 10,368 pounds a year, pays for itself in 7 months, 3 pieces
+   of work, 2 rules, "Both of your rules are in this step." in all three price steps, the three needed sections
+   written, the cost of an hour taken from the call.
+
+11. The sample call with the real AI, on the live link
+   Date: 26 Dec 2026
+   Command: node tests/look/sample-sections.mjs <the live address> 10 <folder>
+   Printed: 10 of 10 whole. Before the second ask covered the sample: 7 of 8 whole, one reply with the three needed
+   sections empty.
+
+12. The later corrections with the real AI, on the live link
+   Date: 26 Dec 2026
+   Command: node tests/look/follow-ups-live.mjs <the live address> 2 <folder>
+   Printed: 2 of 2 passed. The promise to keep the data in the UK reads "already in the proposal"; sending and
+   writing up the proposal are not listed; the connection is still a promise; the result resting on a problem alone
+   is "suggested", the one the client asked for is "call".
+
+13. An outside visit and the whole flow, on the live link
+   Date: 26 Dec 2026
+   Command: node tests/look/outside-visit.mjs <the live address>
+   Printed: VISIT OK
+   Command: LIVE=<the live address> npx playwright test --config playwright.live.config.ts tests/e2e/brief.spec.ts
+   Printed: 2 passed

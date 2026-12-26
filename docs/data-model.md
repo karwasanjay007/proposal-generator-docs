@@ -27,6 +27,7 @@ email addresses and phone numbers already replaced.
 | Entity | Field | Type | Rule |
 | --- | --- | --- | --- |
 | Draft | `details` | Details | "Your details", typed once |
+| Draft | `own` | Details or empty | The person's own details, kept aside while the sample call's details are in `details`; empty at all other times. They come back on "Start again" and when the person asks for a proposal of their own call. A kept draft whose details are exactly the sample's is read as holding none |
 | Draft | `callText` | text | The pasted call |
 | Draft | `me` | text or empty | Which speaker is the consultant |
 | Draft | `proposal` | Proposal or empty | Empty until a proposal is written |
@@ -36,18 +37,26 @@ email addresses and phone numbers already replaced.
 | Details | `price`, `monthly` | number | The usual price for one piece of work; the monthly price may be empty |
 | Details | `currency` | GBP, USD, EUR, INR, AUD or CAD | |
 | Proposal | `lines` | list | Each line has one mark: from the call, not from the call, added by you, edited by you, or the consultant's own |
-| Proposal line | `figure` | a yearly number and its unit (hours or days), or absent | Only on a saving, and only when the call itself holds the number; worked out in code |
+| Proposal line | `role` | title, result, saving, doneWhen, promise, answer or rule, or absent | Its place inside a piece of work, or where it came from. A line with the role "rule" is something the client set as a rule for the work: its section is "work", its id is `rule-N`, it has no `work` index and it is part of every price step |
+| Proposal line | `work` | number from 0, or absent | The piece of work the line belongs to. On a summary line: the one piece the sentence is about, so a price step without that piece does not show it. A line with no index belongs to every step |
+| Proposal line | `figure` | a yearly number and its unit (hours or days), or absent | Only on a saving, and only when the call itself holds the number; worked out in code. A time the client gave for each of several people is multiplied by the number of people the call names; a total is not |
 | Proposal | `promises`, `questions` | list | The items under "Before you send", each with its state |
 | Promise | `times` | number, or absent | How often the promise was said on the call, when more than once; the same promise is one item |
-| Proposal | `hourCost` | number, or empty | What an hour of the client's work costs, typed by the consultant; never written by the model |
+| Promise | `covered` | text, or absent | The line of the proposal that already says the promise. Set in code when the proposal is built; such a promise is not listed as missing and stands last in the list. A date or a figure is never taken as covered |
+| Proposal | `hourCost` | number, or empty | What an hour of the client's work costs: said by the client on the call, or typed by the consultant; never estimated by the model |
+| Proposal | `hourCostSaid` | the amount, the words and the line number, or empty | Set only when the client said the cost of an hour on the call; the words are pulled from that line by code |
 | Proposal | `prices`, `monthly`, `currency` | numbers, text | One fixed price for each piece of work |
 | Proposal | `validDays`, `madeOn` | number, date | 7 days unless changed |
 | Proposal | `source` | model or saved sample | Where the result came from |
 | Link | `consultant`, `client`, `approved` | names, contact, date | Checked for shape and length when the link is opened |
 | Link | `lines`, `steps` | lists | At most 80 lines of 600 characters, 3 quotes of 140 characters a line, 3 price steps |
 | Link | `madeOn`, `validUntil` | dates | Worked out in code |
+| Reply | `summary` | list of sentences | Each sentence carries `piece`: 0 for the job as a whole, 1 to 3 for the one piece of work it is about |
+| Reply | `work[].saving.people` | number, or absent | How many people the time is for, when the client gave it for each of them; 1 when it is a total. Code multiplies only when the call line says "each" and the call names how many |
+| Reply | `hourCost` | an amount and the items it rests on, or absent | What an hour of the work costs the client, only when the client said it; amount 0 otherwise. Code keeps it only when the call line holds the number and an hour word |
+| Reply | `rules` | list, or absent | What the client set as a rule; at most 6 |
 | Link | `savings` | list, or absent | For each piece of work, the time the client said, as a number a year in hours or days; at most 3 entries; only savings that still stand in the proposal |
-| Link | `hourCost` | number, or absent | Carried only when the consultant typed a figure above zero; the client can try another figure on their own page, and that figure is not kept |
+| Link | `hourCost` | number, or absent | Carried only when the proposal holds a figure above zero, said on the call or typed by the consultant; the client can try another figure on their own page, and that figure is not kept |
 
 The PDF of a proposal is made in the browser from the link's content and saved or shared by the person; the
 product keeps no copy of it. Nothing new is stored for the chat button: it uses the help session id above.

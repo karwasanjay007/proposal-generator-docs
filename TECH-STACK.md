@@ -79,7 +79,8 @@ figures and their date are in [the report](REPORT.md).
 A model is changed with a setting, not with code. A new model is accepted when it passes the test set, then by
 its speed on the sample call, then by its cost.
 
-**One request, streamed.** At run time the service that has a key is asked, once. With two keys set, the first
+**One request, streamed.** At run time the service that has a key is asked, once, and again only for a section
+the reply left empty (see "A second ask for an empty section" below). With two keys set, the first
 is asked, and if it fails within 8 seconds (a refused or used-up key) the same request goes to the second, once.
 A slow failure is not followed by a second request. When a service answers 401, the server asks it once more with
 the key alone (its list of models, or its page about the key) and writes to the server log which service refused,
@@ -130,7 +131,16 @@ failed model; an empty account; an empty box.
 
 **After the reply** (`lib/fit.ts`). A reply over the limits is cut to them, not refused. A date, a figure or a
 commitment that only the consultant's promise brought in is taken out of the proposal parts, and a line naming an
-amount of money is dropped. Long dashes are taken out of every sentence (`lib/plain.ts`).
+amount of money is dropped. Long dashes are taken out of every sentence (`lib/plain.ts`). What the client set as a
+rule becomes a line of its own that every price step keeps (`rulesInEveryStep`). A time the client gave for each
+of several people is multiplied by the number of people only when the call line says "each" and the call names
+how many, and the cost of an hour is kept only when the call line holds the number and an hour word
+(`lib/said-figures.ts`, `lib/doc.ts`).
+
+**A second ask for an empty section.** Every proposal has "How I will do it", "What I need from you" and "What is
+not included". A reply that leaves one empty is asked for again with the empty parts named, at most twice and only
+within 30 seconds of the first request. For the sample call a reply still missing a part is replaced by the saved
+sample; for a person's own call the page shows the gap to fill, and Approve is off until each section has a line.
 
 **Settings the app reads** (names only; each is set in the hosting project and read on the server):
 
@@ -145,7 +155,8 @@ amount of money is dropped. Long dashes are taken out of every sentence (`lib/pl
 | `VERCEL_PROJECT_PRODUCTION_URL` | Set by the hosting | The live address, used in the page details for sharing |
 
 **Run log.** Each run of the test set is logged with the version of the instructions, the model id that answered,
-the time and the cost. The instructions carry a version number; one change at a time, then the whole set again.
+the time and the cost. The instructions carry a version number, "3" (`PROMPT_VERSION` in `lib/prompt.ts`); one
+change at a time, then the whole set again.
 
 ## Hosting facts
 
@@ -186,16 +197,16 @@ its saved result, so the main flow never stops for a visitor.
 
 | Kind | Tool | What it covers |
 | --- | --- | --- |
-| Code rules | Vitest | Line numbering and speakers; quote pulling from the text with personal details already replaced; sums and the payment schedule; savings from the client's own numbers; what the work is worth and when the price pays back (`benefit.test.ts`); one promise said twice as one item (`same-promise.test.ts`); the message, the mail link's length rule and the `wa.me` link (`share.test.ts`); the PDF is made, is small, and its name and its money are safe (`pdf.test.ts`); the validity date; personal-detail markers; packing and checking the link; the reply schema; the limits |
-| Main flow | Playwright | The "Done when" of the build prompt at 375 px, in light and in dark, twice in a row; the client link in a fresh browser; a damaged link; the path with the model off; a reload; the ways to send and the client's yes (`send-ways.spec.ts`); what the work is worth (`worth.spec.ts`); the chat button (`chat.spec.ts`) |
+| Code rules | Vitest | Line numbering and speakers; quote pulling from the text with personal details already replaced; sums and the payment schedule; savings from the client's own numbers; what the work is worth and when the price pays back (`benefit.test.ts`); one promise said twice as one item (`same-promise.test.ts`); hours for several people, the cost of an hour said on the call, the client's rules and the three sections every proposal has (`hours-rules-sections.test.ts`); the lines of a chosen price step, whose words stand behind a line and the yes message (`client-step.test.ts`); the person's own details kept aside from the sample's (`own-details.test.ts`); the message, the mail link's length rule and the `wa.me` link (`share.test.ts`); the PDF is made, is small, and its name and its money are safe (`pdf.test.ts`); the validity date; personal-detail markers; packing and checking the link; the reply schema; the limits |
+| Main flow | Playwright | The "Done when" of the build prompt at 375 px, in light and in dark, twice in a row; the client link in a fresh browser; a damaged link; the path with the model off; a reload; the ways to send and the client's yes (`send-ways.spec.ts`); what the work is worth (`worth.spec.ts`); the chat button (`chat.spec.ts`); hours for several people, the rules in every step and the gap of an empty section (`hours-rules-sections.spec.ts`); the client page for a chosen step (`client-step.spec.ts`); "Start again" (`start-again.spec.ts`) |
 | Contrast | Playwright with a contrast scan | Every control at rest, on hover and after a press, both themes, nothing under 4.5 to 1 |
 | Bounds | A script with Playwright, `tests/look/bounds.mjs` | Every screen at 320, 375, 768, 1366 and 1920 px, in light and dark: nothing wider than the screen, no text cut off by its box, no press target under 44 px |
 | The test set | A script that calls the route | Five calls with ten planted promises, written before the first model run; one call done by hand first as the standard; two runs, the lower counts; the five attack prompts; no shown quote that is not in the call |
 | Live check | One short Playwright file | After a deploy only: the page answers, the sample runs once, the client link opens in a fresh browser |
 
 Full tests run on a local copy. The live link gets only the short check, so the free tier's request allowance is
-not spent on tests. The suite is 393 unit tests in 26 files and 136 screen tests (68 tests, each at 375 px and at
-1366 px); the latest results are in [the report](REPORT.md).
+not spent on tests. The suite is 474 unit tests in 29 files and 168 screen tests in 17 files (84 tests, each at
+375 px and at 1366 px); the latest results are in [the report](REPORT.md).
 
 ## Security
 

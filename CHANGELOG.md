@@ -89,10 +89,35 @@ Corrected on the same day, after an outside visit of the live link (the version 
   the call are shown first and closed with "I have read these lines". An address that does not exist leads back
   to the tool. The consultant's own line under "Why me" is marked "from your details". Two tabs show one draft.
 
+Corrected the same evening, from a walk through the live link with the real AI (the version number stays 0.2.0):
+
+- A time the client gives for each of several people is multiplied by how many: "four hours a week each" for three
+  people is 576 hours a year. A total said for all of them together is not multiplied.
+- An edited line of time saved updates the chart and the month the price pays back. Only removing the line removes
+  them, and the note for a proposal with no figure no longer says the call gave none.
+- The cost of an hour the client said on the call is used, and the page shows the words it was taken from.
+- A rule the client set stands under "Your rules, kept in every step" and is in every price step, never a piece of
+  work that a lower step takes out. A rule said twice shows once.
+- On the client page "What you get" and the summary follow the chosen step. The consultant's own promises read
+  "I said", the client's words "You said", and the yes message carries the monthly fee.
+- Every proposal holds "How I will do it", "What I need from you" and "What is not included". A reply that leaves one
+  empty is asked for again; if it stays empty the page shows a gap to fill and Approve is off until it has a line.
+- A promise the proposal already makes is not listed as missing: it reads "Already in the proposal" with the line,
+  a rule of the client counting as such a line. A promise the consultant took back on the call is not a promise, and
+  neither is sending or writing up the proposal itself.
+- What a piece of work is meant to give is marked "From the call" only when the client asked for it; a hoped-for
+  result reads as an aim and is marked "Not from the call".
+- "Try a sample call" no longer replaces the person's own details. "Start again" asks first, then clears the call
+  and the proposal and gives those details back.
+- "Edit" puts the cursor in the box. The marks "edited by you" and "From the call" sit side by side. The work taken
+  out of a price step is a list. The headline says "client-ready proposal".
+
 What did not change:
 
 - Every feature of the first release, and every requirement id.
-- Every test of the first release: its 48 screen tests pass unchanged beside 40 newer ones.
+- The 48 screen tests of the first release pass beside 36 newer ones. Three of them follow a requirement that
+  changed: the headline's wording, "Start again" asking first and clearing the call, and the number of price steps
+  read from the proposal.
 - The address, the hosting and the settings.
 
 ## Version 0.1.0 (26 December 2026)

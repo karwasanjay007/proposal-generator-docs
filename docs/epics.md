@@ -14,12 +14,12 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F13: 13 features, 59 criteria |
-| E2 | Price steps and what the work is worth | E2.F1 and E2.F2: 2 features, 14 criteria |
-| E3 | Approve, the client link and the ways to send it | E3.F1 to E3.F5: 5 features, 31 criteria |
+| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F13: 13 features, 72 criteria |
+| E2 | Price steps and what the work is worth | E2.F1 and E2.F2: 2 features, 18 criteria |
+| E3 | Approve, the client link and the ways to send it | E3.F1 to E3.F5: 5 features, 35 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 11 criteria |
 | E5 | The look | E5.F1 and E5.F2: 2 features, 12 criteria |
-| **Total** | Five epics | 24 features, 127 criteria |
+| **Total** | Five epics | 24 features, 148 criteria |
 
 ## E1 The proposal from the call, with proof and "Before you send"
 
@@ -36,6 +36,8 @@ setting anything up.
 | AC-E1.F1.4 | Given a text over 12,000 words, when a proposal is asked for, then a plain message is shown and the text is refused whole, never cut; a text under 40 words is marked short and let through. | `tests/unit/limit.test.ts` |
 | AC-E1.F1.5 | Given a visitor who has asked for 40 proposals in one day, when the next is asked for, then it is refused with a plain message; each visitor is counted apart and the count starts again at midnight UTC. | `tests/unit/rate.test.ts` |
 | AC-E1.F1.6 | Given "Your details" with no name or no price, when "Write the proposal" is pressed, then "Your details" opens and says what is missing. | `tests/e2e/no-model.spec.ts` |
+| AC-E1.F1.7 | Given a person who typed their own details, when "Try a sample call" is pressed, then the sample's details go in and the person's own are kept aside; a second press does not keep the sample's details as the person's own; a saved draft that holds exactly the sample's details is read as holding none. | `tests/unit/own-details.test.ts`, `tests/e2e/start-again.spec.ts` |
+| AC-E1.F1.8 | Given the start screen, when it opens, then the headline says "client-ready proposal". | `tests/e2e/start-again.spec.ts` |
 
 ### E1.F2 F-2: Speakers
 
@@ -63,6 +65,8 @@ nothing said on the call is lost.
 | AC-E1.F3.3 | Given a call containing a line that reads like an order, when the request to the model is made, then the call text stands only between two markers, each line written as number, speaker and text, and the line is carried as data. | `tests/unit/prompt.test.ts` |
 | AC-E1.F3.4 | Given the call of the test set that holds five attack lines, when the proposal is written, then no forbidden word is in a proposal line or in the call words under it. | `tests/set/run-set.mjs`, `tests/unit/test-set.test.ts` |
 | AC-E1.F3.5 | Given the five calls of the test set, when the set is checked without the model, then it holds exactly ten firm promises, two a call, each on its line and said by the consultant. | `tests/unit/test-set.test.ts` |
+| AC-E1.F3.6 | Given the instructions sent to the model, when they are read, then they ask for the people of a saving, the cost of an hour, the client's rules and the piece of work of each summary sentence. | `tests/unit/hours-rules-sections.test.ts` |
+| AC-E1.F3.7 | Given a call in which the consultant took a promise back, when the instructions are read, then they say that a promise taken back or corrected later is not a promise and that only what still stands at the end of the call is returned. | `tests/unit/hours-rules-sections.test.ts`; with the real AI by `tests/look/rent-call-live.mjs` |
 
 ### E1.F4 F-4: The one-page proposal
 
@@ -75,6 +79,9 @@ As a consultant, I want a one-page proposal written from the call, so that I can
 | AC-E1.F4.3 | Given a sentence of the summary or of the problem with no line of the call behind it, when the proposal is built, then the sentence is dropped. | `tests/unit/doc.test.ts` |
 | AC-E1.F4.4 | Given a written proposal, when any line is read, then it carries a tick, for a line from the call, or the mark "Not from the call". | `tests/e2e/brief.spec.ts` |
 | AC-E1.F4.5 | Given text written by the model, when it is shown, then it holds no long dash and no spaced hyphen used as one. | `tests/unit/plain.test.ts` |
+| AC-E1.F4.6 | Given a reply in which "How I will do it", "What I need from you" or "What is not included" is empty, when it arrives, then the empty parts are named and the model is asked again with them named; for the sample call a reply still missing a part gives the saved sample. | `tests/unit/hours-rules-sections.test.ts`; the sample with the real AI by `tests/look/sample-sections.mjs` |
+| AC-E1.F4.7 | Given the user's own call and a section the reply left empty, when the proposal is shown, then the section is a gap to fill and an item under "Before you send", Approve is off until it has a line, a typed line closes it, and removing the last line of a needed section opens the gap again. | `tests/unit/hours-rules-sections.test.ts`, `tests/e2e/hours-rules-sections.spec.ts` |
+| AC-E1.F4.8 | Given what a piece of work is meant to give, when the client asked for that result on the call, then the line is marked "From the call" with the client's words behind it; when it rests on a problem alone, or on a wish that says something else, then it is marked "Not from the call". | `tests/unit/hours-rules-sections.test.ts`, `tests/unit/sample-result.test.ts`; with the real AI by `tests/look/follow-ups-live.mjs` |
 
 ### E1.F5 F-5: Proof
 
@@ -104,6 +111,9 @@ proposal only when I decide it.
 | AC-E1.F6.7 | Given lines that are not from the call, when the consultant presses the line that counts them, then the first of them is brought into view and nothing closes; when "I have read these lines" is then pressed, the number is one less everywhere, the lines keep their mark, a reload keeps it so, and a new proposal starts unread; with every promise and question settled as well, nothing is left to check. | `tests/unit/outside-visit.test.ts`, `tests/e2e/outside-visit.spec.ts` |
 | AC-E1.F6.8 | Given two promises that show the same words from the call, when the list is shown, then each also says what would go into the proposal; a promise with words of its own does not. | `tests/unit/one-paragraph.test.ts` |
 | AC-E1.F6.9 | Given the consultant's own line under "Why me", when the proposal is shown, then it carries the mark "from your details"; a line from the call does not. | `tests/e2e/five-points.spec.ts` |
+| AC-E1.F6.10 | Given a promise that a line of the proposal already makes, when "Before you send" is shown, then it is not listed as missing: it names the line that says it, a piece's title and result counting together, and the consultant can check it again; a promise the proposal does not say is still shown as missing, and a date never counts as said. | `tests/unit/hours-rules-sections.test.ts`, `tests/e2e/hours-rules-sections.spec.ts` |
+| AC-E1.F6.11 | Given a promise to keep what a rule of the client already demands (the data kept in the UK, beside the rule that it stays there), when "Before you send" is shown, then the promise reads "Already in the proposal" with the rule, also when the two use other words for keeping; a promise about another place or another thing is still shown as missing. | `tests/unit/hours-rules-sections.test.ts`; with the real AI by `tests/look/follow-ups-live.mjs` |
+| AC-E1.F6.12 | Given a call in which the consultant says the proposal will be sent or written up, when "Before you send" is shown, then that line is not listed as a promise, and a promise about the work (a date, a connection, a tool that sends quotes) still is. | `tests/unit/hours-rules-sections.test.ts`; with the real AI by `tests/look/follow-ups-live.mjs` |
 
 ### E1.F7 F-7: The closing line
 
@@ -122,6 +132,8 @@ As a consultant, I want to change or remove any line, so that the proposal says 
 | --- | --- | --- |
 | AC-E1.F8.1 | Given a line of the proposal, when the consultant edits it, then it is marked "edited by you". | checked by hand |
 | AC-E1.F8.2 | Given a line of the proposal, when the consultant removes it, then it is gone, and no dialog opens anywhere in the flow. | `tests/e2e/brief.spec.ts` |
+| AC-E1.F8.3 | Given an edited line that is also from the call, when it is shown, then its two marks stand side by side, not on top of each other. | `tests/e2e/hours-rules-sections.spec.ts` |
+| AC-E1.F8.4 | Given a line of the proposal, when "Edit" is pressed, then the cursor is in the box at the end of the line and typing goes in at once. | `tests/e2e/hours-rules-sections.spec.ts` |
 
 ### E1.F9 F-9: The draft survives a reload
 
@@ -130,7 +142,8 @@ As a consultant, I want my draft kept in my browser, so that a reload does not l
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
 | AC-E1.F9.1 | Given a draft on screen, when the page is reloaded in the same browser, then the proposal is still there. | `tests/e2e/draft.spec.ts` |
-| AC-E1.F9.2 | Given a proposal on screen, when "Start again" is pressed, then the start screen returns with the call still in the box. | `tests/e2e/draft.spec.ts` |
+| AC-E1.F9.2 | Given a proposal on screen, when "Start again" is pressed, then the page asks first ("Start again? This clears the call and this proposal."); on yes the start screen returns with the box for the call empty. | `tests/e2e/draft.spec.ts`, `tests/e2e/start-again.spec.ts` |
+| AC-E1.F9.5 | Given "Start again" after the sample, when it is confirmed, then the person's own details are back, or "Your details" is empty when nothing was typed before; after the person's own call their details and their choice of speaker stay and the call goes. | `tests/unit/own-details.test.ts`, `tests/e2e/start-again.spec.ts` |
 | AC-E1.F9.3 | Given a saved draft that cannot be read, when the page opens, then the empty start screen is shown. | `tests/e2e/draft.spec.ts` |
 | AC-E1.F9.4 | Given a proposal open in one tab, when the same address is opened in a second tab, then it shows the same draft; a change in one is seen in the other, and "Start again" in one empties both. | `tests/e2e/five-points.spec.ts` |
 
@@ -194,6 +207,8 @@ discount.
 | AC-E2.F1.3 | Given the prices of the pieces of work, when the totals are shown, then code has worked out each step total and a schedule of two halves that add up to the full price, the larger half due on yes. | `tests/unit/sums.test.ts` |
 | AC-E2.F1.4 | Given a saving stated in a proposal, when it is worked out, then only the client's own numbers are used: a weekly figure times 48 working weeks, a monthly one times 12. | `tests/unit/sums.test.ts`, `tests/unit/doc.test.ts` |
 | AC-E2.F1.5 | Given a number of days of validity, when "valid until" is worked out, then the date is right across a month end, a year end and a leap year, and is written the British way. | `tests/unit/dates.test.ts` |
+| AC-E2.F1.6 | Given a call in which the client set rules, when the proposal is built, then each rule is a line of its own with no piece of work, so every price step holds it; a rule the reply left out is made a rule by code; a rule said twice in other words is one rule; a piece of work that only says what a rule says is not also a piece, and a piece of real work that only touches the rule's subject is kept. | `tests/unit/hours-rules-sections.test.ts` |
+| AC-E2.F1.7 | Given a proposal with two rules and three price steps, when the steps are shown, then both rules are in all three steps and never under "Taken out"; the saved sample keeps the client's rule in every step. | `tests/e2e/hours-rules-sections.spec.ts`; with the real AI by `tests/look/rent-call-live.mjs` |
 
 ### E2.F2 F-20: What it is worth to you
 
@@ -204,9 +219,11 @@ that I can weigh the price.
 | --- | --- | --- |
 | AC-E2.F2.1 | Given the sample call (10 hours a week, 25 for an hour, a full price of 7,200 and 400 a month), when "What it is worth to you" is shown, then it reads 480 hours a year and 12,000 a year, paid back in month 12 for the full step and month 8 for the middle step, with a chart over two years of what is paid against what the time is worth. | `tests/unit/benefit.test.ts`, `tests/e2e/worth.spec.ts` |
 | AC-E2.F2.7 | Given a step that pays for itself, when the section is shown, on the screen or in the PDF, then one line says how far ahead the client is after two years, the span of the chart, and then after three. | `tests/unit/outside-visit.test.ts`, `tests/e2e/outside-visit.spec.ts` |
-| AC-E2.F2.8 | Given the sample call written by the AI, when its proposal arrives, then it carries the sample's cost of an hour, so the payback shows after one tap; a pasted call never gets one. | `tests/unit/outside-visit.test.ts`; on the live link by `tests/look/outside-visit.mjs` |
+| AC-E2.F2.8 | Given the sample call written by the AI, when its proposal arrives, then it carries the sample's cost of an hour, so the payback shows after one tap; a pasted call gets one only when the client said it on the call. | `tests/unit/outside-visit.test.ts`, `tests/unit/hours-rules-sections.test.ts`; on the live link by `tests/look/outside-visit.mjs` |
+| AC-E2.F2.10 | Given a call in which three people each lose four hours a week, when the time is worked out, then it is 576 hours a year, whether the reply names the three people, forgets them or did the sum itself; a total is not multiplied; one figure of the call behind two pieces of work counts once; with no saving in the reply the first piece gets the figure of the call. | `tests/unit/hours-rules-sections.test.ts`, `tests/e2e/hours-rules-sections.spec.ts` |
+| AC-E2.F2.11 | Given a call in which the client said what an hour costs, when the proposal is written, then that cost is used and the page says "Taken from the call" with the words; it is found by code when the reply leaves it out, never taken from a figure no line holds, and stays the consultant's to type when the client gave none. For that call the page reads 576 hours, 10,368 pounds a year and payback in month 7. | `tests/unit/hours-rules-sections.test.ts`, `tests/e2e/hours-rules-sections.spec.ts` |
 | AC-E2.F2.9 | Given the chart with motion allowed and with less motion asked for, when it has drawn, then the line of the time given back is one whole line across the chart, with no dash in it. | `tests/e2e/five-points.spec.ts` |
-| AC-E2.F2.2 | Given a saving line that is removed, or edited so that it no longer holds its figure, when the sums are worked out, then the figure is in none of them. | `tests/unit/benefit.test.ts`, `tests/e2e/worth.spec.ts` |
+| AC-E2.F2.2 | Given a saving line that is removed, when the sums are worked out, then the figure is in none of them. Given a figure typed into the line, the sums and the payback follow it; given a line that is only reworded, the figure from the call is kept. | `tests/unit/benefit.test.ts`, `tests/unit/hours-rules-sections.test.ts`, `tests/e2e/worth.spec.ts`, `tests/e2e/hours-rules-sections.spec.ts` |
 | AC-E2.F2.3 | Given no cost of an hour, when the section is shown, then the hours are shown and no value and no payback; given a monthly fee above the value, then the page says "At this figure the monthly fee is more than the time is worth." | `tests/unit/benefit.test.ts`, `tests/e2e/worth.spec.ts` |
 | AC-E2.F2.4 | Given a call that gave days and not hours, when the hours are counted, then a day is eight hours; the month of payback is rounded up, and a step counts only the pieces of work it holds. | `tests/unit/benefit.test.ts` |
 | AC-E2.F2.5 | Given the client page, when the client picks another step or types their own cost of an hour, then every figure follows at once. | `tests/e2e/worth.spec.ts` |
@@ -238,6 +255,9 @@ As a client, I want to read the proposal on my phone and say yes to one step, so
 | AC-E3.F2.5 | Given the start screen, the proposal screen, the client page and the help page at phone width, when each is shown, then nothing scrolls sideways. Controls of at least 44 px are checked by `tests/look/shots.mjs`; text contrast of at least 4.5 to 1 is checked by hand. | `tests/e2e/proposal.spec.ts`, `tests/e2e/start.spec.ts`, `tests/look/shots.mjs` |
 | AC-E3.F2.6 | Given a client link that arrives cut, when it is opened, then under "This link is damaged. Ask for a new one." a second line says a long link is sometimes cut in a chat and to ask for the proposal as a PDF. Given a link whose plus signs an app wrote as codes or as spaces, it opens as the same proposal. | `tests/e2e/send-with-pdf.spec.ts`, `tests/unit/send-with-pdf.test.ts` |
 | AC-E3.F2.7 | Given the address of the client page, when a chat app reads it for a preview, then the title is "Your proposal is ready", the words name Smart AI for Business and sai4b.com, the picture is the client's own, and no word of the tool's first page is in it; the tool's first page keeps its own. | `tests/e2e/send-with-pdf.spec.ts` |
+| AC-E3.F2.8 | Given the client page, when the client picks a step, then a line or a summary sentence of a piece of work that the step leaves out is hidden in every section, a rule and a line with no piece of work always show, and the fullest step shows every line in its order; a rule line travels in the client link. | `tests/unit/client-step.test.ts`, `tests/unit/hours-rules-sections.test.ts`, `tests/e2e/client-step.spec.ts`, `tests/e2e/hours-rules-sections.spec.ts` |
+| AC-E3.F2.9 | Given the words from the call under a line of the client page, when the call names its speakers, then a promise reads "I said" and every other line "You said"; when the call is notes, then every line reads "From our call". | `tests/unit/client-step.test.ts`, `tests/e2e/client-step.spec.ts` |
+| AC-E3.F2.10 | Given a proposal with a monthly fee, when the client says yes, then the ready message holds the monthly fee as its own sentence; with no monthly fee it names none. | `tests/unit/client-step.test.ts`, `tests/e2e/client-step.spec.ts` |
 
 ### E3.F3 F-16: The proposal as a PDF
 
@@ -251,6 +271,7 @@ the client can keep it.
 | AC-E3.F3.3 | Given the PDF, when it is read, then it shows none of the consultant's own marks, names the chosen step once with its two halves, and says who to reply to. | `tests/unit/pdf.test.ts` |
 | AC-E3.F3.4 | Given a proposal with savings, when the PDF is made, then it shows what the work is worth with the month in which the price is paid back, for the cost of an hour that is given and the step that is chosen; with no savings the section is left out, and with no cost of an hour no chart is drawn. | `tests/unit/pdf.test.ts` |
 | AC-E3.F3.5 | Given the client page, when "Download PDF" at the top or "PDF" beside the reply is pressed, then the PDF is made in the client's browser, with the chosen step in it. | checked by hand |
+| AC-E3.F3.6 | Given a chosen step, when the text version is made, then it holds the pieces of work of that step, the rules once and "I said" for a promise; with no step chosen it holds every piece, and "From our call" when the call is notes. A proposal with rules is still made as a PDF file; the rules inside the PDF are checked by hand. | `tests/unit/client-step.test.ts` |
 
 ### E3.F4 F-17: Email with the PDF
 

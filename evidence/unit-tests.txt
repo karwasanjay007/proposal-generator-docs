@@ -5,15 +5,19 @@ Tools: vitest 4.1.12, node 25.9.0
 
 What it printed (the line naming the local folder is left out):
 
- Test Files  24 passed (24)
-      Tests  371 passed (371)
-   Duration  9.25s (transform 3.64s, setup 0ms, import 21.16s, tests 7.12s, environment 4ms)
+ Test Files  29 passed (29)
+      Tests  474 passed (474)
+   Duration  12.64s (transform 7.20s, setup 0ms, import 32.37s, tests 10.44s, environment 5ms)
 
-The 24 files, all in tests/unit:
-benefit, dates, doc, fit, help, limit, lines, link, model, one-paragraph, open-items, outside-visit, pdf, plain, prompt, provider, quotes, rate,
-redact, same-promise, sample-result, share, sums, test-set (each named <name>.test.ts)
+The 29 files, all in tests/unit:
+benefit, client-step, dates, doc, fit, help, hours-rules-sections, limit, lines, link, mail-file, model, one-
+paragraph, open-items, outside-visit, own-details, pdf, plain, prompt, provider, quotes, rate, redact, same-promise,
+sample-result, send-with-pdf, share, sums, test-set (each named <name>.test.ts)
 
-New in this version: benefit (the sums of "What it is worth to you"), pdf (the proposal as a PDF, read back page by
-page), same-promise (one promise once), share (the email and WhatsApp messages, read as received), outside-visit (the
-count once the lines not from the call are read, two years beside three, the sample's cost of an hour),
-one-paragraph (a call pasted with no line breaks is read sentence by sentence).
+Since the first release: benefit (the sums of "What it is worth to you"), pdf (the proposal as a PDF, read back page by
+page), same-promise (one promise once), share, send-with-pdf and mail-file (the messages and the email file, read as
+received), outside-visit (the count once the lines not from the call are read, two years beside three),
+one-paragraph (a call pasted with no line breaks), hours-rules-sections (time for several people, the cost of an
+hour said on the call, the client's rules, the needed sections, a promise already made, the proposal itself, a
+hoped-for result), client-step (the chosen step on the client page, "I said", the yes message), own-details (the
+sample never replaces the person's own details; "Start again").

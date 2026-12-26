@@ -17,8 +17,12 @@ release.
 
 | Suite | Where | Date | Command | Result |
 | --- | --- | --- | --- | --- |
-| Unit tests: the rules in code (lines, quotes, sums, dates, the link, the limits, the checks after the AI answers, the help page's checks, the PDF, the messages, what the work is worth, one promise once) | Local copy | 26 Dec 2026 | `npx vitest run` | 393 passed in 26 files (7:42 pm) |
-| Screen tests with the AI off: 68 tests, each at 375 px and at 1366 px | Local copy | 26 Dec 2026 | `MODEL_OFF=1 npx playwright test` | 88 passed at 5:26 pm, all the tests of that hour: the 48 of the first release, unchanged, and 40 since. After the first-screen change of 6:34 pm only what it touches was run: `first-screen.spec.ts`, `start.spec.ts` and `brief.spec.ts`, 18 passed. For the change of 7:35 pm, again only what it touches: the five points with `outside-visit`, `proposal`, `worth`, `draft` and `brief`, 54 passed; then sending, with `send-ways`, `client-link`, `five-points` and `brief`, 56 passed. The whole suite of 136 was not run in one go |
+| Unit tests: the rules in code (lines, quotes, sums, dates, the link, the limits, the checks after the AI answers, the help page's checks, the PDF, the messages, what the work is worth, one promise once, time for several people, the cost of an hour said on the call, the client's rules, the needed sections, the chosen step on the client page, the person's own details) | Local copy | 26 Dec 2026 | `npx vitest run` | 474 passed in 29 files |
+| Screen tests with the AI off: 84 tests in 17 files, each at 375 px and at 1366 px | Local copy | 26 Dec 2026 | `MODEL_OFF=1 npx playwright test` | 88 passed at 5:26 pm, all the tests of that hour: the 48 of the first release, unchanged, and 40 since. After the first-screen change of 6:34 pm only what it touches was run: `first-screen.spec.ts`, `start.spec.ts` and `brief.spec.ts`, 18 passed. For the change of 7:35 pm, again only what it touches: the five points with `outside-visit`, `proposal`, `worth`, `draft` and `brief`, 54 passed; then sending, with `send-ways`, `client-link`, `five-points` and `brief`, 56 passed. The whole suite of 168 was not run in one go For the change of 9:37 pm (time for several people, the client's rules, the needed sections, the person's own details) the files it touches were run in three groups, one at a time: 58, 50 and 34 passed. For the four corrections of 9:59 pm, `hours-rules-sections.spec.ts`, `proposal.spec.ts`, `brief.spec.ts` and `outside-visit.spec.ts`: 47 passed and one, which had timed out while the page loaded, passed when run alone |
+| A call with three people at four hours a week each, 18 pounds an hour, two rules and a promise taken back, with the real AI, five runs | Live link | 26 Dec 2026 | `node tests/look/rent-call-live.mjs <address> 5 <folder>` | 5 of 5: 576 hours and 10,368 pounds a year, pays for itself in 7 months, both rules in all three price steps, the three needed sections |
+| The sample call with the real AI, ten runs | Live link | 26 Dec 2026 | `node tests/look/sample-sections.mjs <address> 10 <folder>` | 10 of 10 hold "How I will do it", "What I need from you" and "What is not included" |
+| The whole flow twice in a row, with the real AI | Live link | 26 Dec 2026 | `LIVE=<address> npx playwright test --config playwright.live.config.ts tests/e2e/brief.spec.ts` | 2 passed. The test reads the number of price steps from the proposal: the real AI writes two or three pieces for the sample call |
+| A call with a promise that a rule already makes, two lines about sending the proposal itself and a problem with no wish behind it, with the real AI, two runs | Live link | 26 Dec 2026 | `node tests/look/follow-ups-live.mjs <address> 2 <folder>` | 2 of 2: the promise shows as already in the proposal, sending and writing up the proposal are not listed as promises, the connection is still a promise, and the result that rests on a problem alone is marked "Not from the call" |
 | The first screen on five phone sizes, 360 by 640 to 412 by 915 px | Live link | 26 Dec 2026 | `node tests/look/first-screen.mjs <address>` | FIRST SCREEN OK: the box and both buttons are seen without a scroll at every size. Before the change both buttons were 48 to 155 px below the first screen at the two smallest sizes |
 | Six visitors pressing "Try a sample call" at the same moment, with the real AI | Live link | 26 Dec 2026 | `node tests/look/many-at-once.mjs <address> <request> 6` | MANY AT ONCE OK: 6 of 6 got a proposal written by the AI, in 3.5 to 9.0 s |
 | Sending with the PDF, and the whole flow | Live link | 26 Dec 2026 | `npx playwright test --config playwright.live.config.ts tests/e2e/send-with-pdf.spec.ts tests/e2e/brief.spec.ts` | 15 passed at 7:38 pm: the WhatsApp message is short with no link, the email file and the three drafts are made, the preview of a client link speaks to the client, a cut link says what to ask for |
@@ -88,7 +92,8 @@ acceptance criteria and test is in [the epics](docs/epics.md).
   from the call, and it sometimes counts the three days of month-end close as time given back beside the ten
   hours a week, which moves the payback of the full step from month 12 to month 6. Each figure keeps its tick
   and the words said on the call, and removing the line takes it out of every sum.
-- The email carries no file: a mail link cannot. "Email" downloads the PDF and says to attach it.
+- A mail link carries no file. "Email" hands over the PDF itself: through the share sheet on a phone, and on a
+  computer as an email file that opens as a draft with the PDF attached.
 - The proposal is one page of sections on the screen. Its PDF has more pages (five for the sample), because it
   adds what the work is worth and the words from the call under each line.
 - If that key stops or runs out of credit, the product falls back to the plain message and the saved sample, and the
@@ -124,6 +129,8 @@ acceptance criteria and test is in [the epics](docs/epics.md).
   covered by unit tests only.
 - A real phone held in the hand. Phone results come from a browser set to 375 px.
 - The help bot under many visitors at once.
+- The second ask for an empty section on a user's own call with the real AI. The ask and the gap to fill are
+  covered by unit tests and by screen tests with the AI off.
 - The 3D scene on an old phone.
 - Colour contrast in every state by an automated scan. No scan is in the test folder; the screens were read by eye
   in light and in dark.

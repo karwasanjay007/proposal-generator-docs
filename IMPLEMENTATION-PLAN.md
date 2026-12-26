@@ -28,7 +28,7 @@ repository.
 
 ## Test it
 
-Unit tests, run with `npx vitest run` (26 files in `tests/unit`):
+Unit tests, run with `npx vitest run` (474 tests in 29 files in `tests/unit`):
 
 | Test file | What it proves |
 | --- | --- |
@@ -52,9 +52,12 @@ Unit tests, run with `npx vitest run` (26 files in `tests/unit`):
 | `pdf.test.ts` | The PDF is a PDF under 400 KB; a file name of safe characters only; money without a sign the fonts do not hold; the chosen step once; what the work is worth, with or without the cost of an hour |
 | `one-paragraph.test.ts` | A call pasted as one paragraph gives many numbered lines of whole sentences with every word kept; a long turn keeps its speaker; two promises that show the same words each say what would go in |
 | `outside-visit.test.ts` | The number of items once the lines not from the call are read; two years worked out beside three, and said first in the PDF; the sample's cost of an hour on the AI's sample only |
+| `hours-rules-sections.test.ts` | What a line of the call holds: a time for each person or a total, how many people, a rate, the cost of an hour, a rule. Four hours a week each for three people is 576 hours a year, also when the reply forgets the people; a total is not multiplied; one figure of the call counts once; an edited hours line gives the figure its text states. The client's rules are lines every step keeps. The three sections every proposal has, and the gap when one is empty |
+| `client-step.test.ts` | A chosen step shows only the lines of its pieces, and always a rule and a line with no piece; a rule line travels in the client link; the words behind a promise are labelled "I said", every other line "You said", and "From our call" when the call is notes; the yes message names the monthly fee when there is one |
+| `own-details.test.ts` | The sample call keeps the person's own details aside and a second press does not keep the sample's as theirs; "Start again" brings them back with an empty call and no proposal; a kept draft without the field still loads, and one that holds exactly the sample's details is read as holding none |
 
-Screen tests, run with `MODEL_OFF=1 npx playwright test` (14 files in `tests/e2e`; the command builds the app and
-starts it on port 3100; each test runs at 375 px and at 1366 px):
+Screen tests, run with `MODEL_OFF=1 npx playwright test` (168 tests in 17 files in `tests/e2e`; the command builds
+the app and starts it on port 3100; each of the 83 tests runs at 375 px and at 1366 px):
 
 | Test file | What it proves |
 | --- | --- |
@@ -65,7 +68,10 @@ starts it on port 3100; each test runs at 375 px and at 1366 px):
 | `send-with-pdf.spec.ts` | WhatsApp carries a short message and no link and the PDF beside it; Email gives an email file with the PDF and a draft in Gmail, Outlook or the mail app; on a phone the share sheet takes the PDF; the address and the number stay in the browser; the preview of a client link speaks to the client; a cut link says what to ask for |
 | `five-points.spec.ts` | The chart's line is one whole line; the lines not from the call are shown, then said to be read; an address that does not exist leads back; the consultant's own line says where it is from; two tabs show one draft |
 | `proposal.spec.ts` | The first promise shows without scrolling; a promise enters only after "Add it"; a tap on a tick shows the call; a changed price moves the total; nothing scrolls sideways |
-| `draft.spec.ts` | A reload keeps the proposal; "Start again" keeps the call in the box; a draft that cannot be read gives the empty start screen |
+| `draft.spec.ts` | A reload keeps the proposal; "Start again" asks first, then returns to the start screen with the box for the call empty; a draft that cannot be read gives the empty start screen |
+| `hours-rules-sections.spec.ts` | Three people at four hours a week each give 576 hours a year, their cost and the month the price pays back; the cost of an hour the client said is used and the page says where it came from; both rules are in all three price steps and never under "Taken out"; editing the hours line moves the payback and never removes it; a section the reply left empty is a gap to fill and the proposal cannot be approved without it; a promise the proposal already makes is not flagged as missing; the client sees the rules in every step |
+| `client-step.spec.ts` | The lowest step shows its own pieces, both rules, the promise as "I said" and the monthly fee in the yes; in notes mode the words behind a promise are "From our call" |
+| `start-again.spec.ts` | "Start again" asks first, then clears the call and gives back the details that were typed; with nothing typed, the sample then "Start again" leaves "Your details" empty; the headline says a client-ready proposal |
 | `no-model.spec.ts` | Each failure has its own plain message and a way on; the user's call stays in the box; the sample is offered |
 | `client-link.spec.ts` | A client opens the link, chooses a step and says yes; a damaged link; markup in a link is shown as text and never runs |
 | `help.spec.ts` | The foot link leads to the Help page with six common questions; an empty send; the assistant off; an answer shown as text |
@@ -206,6 +212,20 @@ Each phase ended in something that runs. The tests of a phase were written first
 | The chat button and its panel on the main page | `components/ChatBubble.tsx`, `app/layout.tsx` | `chat.spec.ts` |
 | One kit of parts for every screen, beside one sheet for each screen | `app/kit.css`, the `*.module.css` files in `components/` | `node tests/look/bounds.mjs` ends "BOUNDS OK" |
 | The moving picture at the head of the client page, with a still first frame | `components/HeroLoop.tsx`, `public/art/` | `node tests/look/motion-shot.mjs`; the screens read by eye |
+
+### Hours for several people, the client's rules and the sections every proposal has
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| A time given for each of several people is multiplied by the number of people the call names; a total is not | `readSaving` in `lib/doc.ts`, `lib/said-figures.ts`, `hoursPerYear` in `lib/sums.ts`, `saving.people` in `lib/schema.ts` | `hours-rules-sections.test.ts`, `hours-rules-sections.spec.ts` |
+| An edited line of time saved gives the figure its text states, and keeps the figure from the call when it states none | `savingsOf` in `lib/benefit.ts` | `hours-rules-sections.test.ts`, `hours-rules-sections.spec.ts` |
+| The cost of an hour the client said on the call, shown with the client's words | `hourCost` in `lib/schema.ts`, `lib/doc.ts`, `lib/said-figures.ts`, `components/Benefit.tsx` | `hours-rules-sections.spec.ts` |
+| The client's rules as lines of their own that every price step keeps | `rulesInEveryStep` in `lib/fit.ts`, `lib/doc.ts`, `lib/client.ts`, `components/ProposalView.tsx`, `components/PriceSteps.tsx`, `components/ClientProposal.tsx` | `hours-rules-sections.test.ts`, `client-step.test.ts`, `hours-rules-sections.spec.ts` |
+| A second ask for a section the reply left empty, at most twice within 30 seconds; the saved sample for the sample call | `app/api/proposal/route.ts`, `emptyParts` in `lib/doc.ts`, `buildMessages` in `lib/prompt.ts` | `hours-rules-sections.test.ts`, `prompt.test.ts`; `node tests/look/sample-sections.mjs` against a running app |
+| A gap to fill for an empty section, and Approve off until each has a line | `components/Gap.tsx`, `components/BeforeYouSend.tsx`, `components/Send.tsx`, `lib/open-items.ts` | `hours-rules-sections.spec.ts` |
+| The summary and the lines follow the chosen price step on the client page | `piece` in `lib/schema.ts`, `linesForStep` in `lib/client.ts`, `components/ClientProposal.tsx` | `client-step.test.ts`, `client-step.spec.ts` |
+| A promise the proposal already makes is shown as "Already in the proposal", last in the list | `lib/covered.ts`, `lib/open-items.ts`, `components/BeforeYouSend.tsx` | `hours-rules-sections.spec.ts` |
+| The person's own details kept aside while the sample call is shown; "Start again" asks first | `lib/draft.ts`, `components/ResultHead.tsx` | `own-details.test.ts`, `start-again.spec.ts`, `draft.spec.ts` |
 
 ### What was built differently from the first plan
 

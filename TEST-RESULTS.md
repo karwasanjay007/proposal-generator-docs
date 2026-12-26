@@ -1,8 +1,8 @@
 # Test results
 
-OfferProof, the Proposal Generator at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app/), checked on 26 December 2026. **31 of 31 checks hold.**
+OfferProof, the Proposal Generator at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app/), checked on 26 December 2026. **37 of 37 checks hold.**
 
-6 checks were done on the live link, because they need the real AI or the help assistant: [The live link opens with no sign-in](#the-live-link-opens-with-no-sign-in), [The sample call, written by the AI](#the-sample-call-written-by-the-ai), [A call with planted trick lines](#a-call-with-planted-trick-lines), [A question to the help assistant](#a-question-to-the-help-assistant), [A typed question in the chat button](#a-typed-question-in-the-chat-button), [A call pasted as one paragraph](#a-call-pasted-as-one-paragraph). The rest were done on a local copy of the same version, with the AI turned off so that the sample call shows its saved result. "What the page showed" is read from the page at that moment, and the screen was taken then.
+7 checks were done on the live link, because they need the real AI or the help assistant: [The live link opens with no sign-in](#the-live-link-opens-with-no-sign-in), [The sample call, written by the AI](#the-sample-call-written-by-the-ai), [A call with planted trick lines](#a-call-with-planted-trick-lines), [A question to the help assistant](#a-question-to-the-help-assistant), [A typed question in the chat button](#a-typed-question-in-the-chat-button), [A call pasted as one paragraph](#a-call-pasted-as-one-paragraph), [Time saved for several people, with the real AI](#time-saved-for-several-people-with-the-real-ai). The rest were done on a local copy of the same version, with the AI turned off so that the sample call shows its saved result. "What the page showed" is read from the page at that moment, and the screen was taken then.
 
 - [The whole scope](#the-whole-scope): 22 features of the requirements, each with the checks that show it.
 - [Each check with its screen](#each-check-with-its-screen).
@@ -13,17 +13,17 @@ To see the sample yourself, press **Try a sample call** on the live link.
 
 | Requirement | What is asked | Shown by | Result |
 | --- | --- | --- | --- |
-| [F-1](PRD.md) | Start: one box for the call, "Write the proposal", and "Try a sample call" that runs in one tap; "Your details" | [The first screen](#the-first-screen), [The sample call in one tap](#the-sample-call-in-one-tap), [The live link opens with no sign-in](#the-live-link-opens-with-no-sign-in), [The sample call, written by the AI](#the-sample-call-written-by-the-ai) | Holds |
+| [F-1](PRD.md) | Start: one box for the call, "Write the proposal", and "Try a sample call" that runs in one tap; "Your details" | [The first screen](#the-first-screen), [The sample call in one tap](#the-sample-call-in-one-tap), [The live link opens with no sign-in](#the-live-link-opens-with-no-sign-in), [The sample call, written by the AI](#the-sample-call-written-by-the-ai), [Start again gives back your own details](#start-again-gives-back-your-own-details) | Holds |
 | [F-2](PRD.md) | Speakers: the consultant says once which speaker they are | [Your own call with the AI turned off](#your-own-call-with-the-ai-turned-off), [A call with planted trick lines](#a-call-with-planted-trick-lines) | Holds |
 | [F-3](PRD.md) | Reading: what the client said, what the consultant promised, the open questions; progress in words | [The sample call, written by the AI](#the-sample-call-written-by-the-ai), [A call with planted trick lines](#a-call-with-planted-trick-lines), [A call pasted as one paragraph](#a-call-pasted-as-one-paragraph) | Holds |
-| [F-4](PRD.md) | The one-page proposal, in its fixed order of sections | [The sample call in one tap](#the-sample-call-in-one-tap), [The sample call, written by the AI](#the-sample-call-written-by-the-ai) | Holds |
+| [F-4](PRD.md) | The proposal, in its fixed order of sections | [The sample call in one tap](#the-sample-call-in-one-tap), [The sample call, written by the AI](#the-sample-call-written-by-the-ai), [A needed section left empty](#a-needed-section-left-empty) | Holds |
 | [F-5](PRD.md) | Proof: a tick on every line from the call; a tap shows the call with that sentence lit | [A tick opens the words from the call](#a-tick-opens-the-words-from-the-call) | Holds |
-| [F-6](PRD.md) | "Before you send": each promise made on the call (add it, or leave it out), each open question, and the count of suggested lines | [Before you send, and Add it](#before-you-send-and-add-it), [A suggested line says so](#a-suggested-line-says-so), [Reading the lines that are not from the call](#reading-the-lines-that-are-not-from-the-call), [A call with planted trick lines](#a-call-with-planted-trick-lines) | Holds |
+| [F-6](PRD.md) | "Before you send": each promise made on the call (add it, or leave it out), each open question, and the count of suggested lines | [Before you send, and Add it](#before-you-send-and-add-it), [A suggested line says so](#a-suggested-line-says-so), [Reading the lines that are not from the call](#reading-the-lines-that-are-not-from-the-call), [A call with planted trick lines](#a-call-with-planted-trick-lines), [A promise the proposal already makes](#a-promise-the-proposal-already-makes), [A needed section left empty](#a-needed-section-left-empty) | Holds |
 | [F-7](PRD.md) | The closing line: not an agreement, prices plus applicable taxes | [The closing line](#the-closing-line) | Holds |
 | [F-8](PRD.md) | Any line can be edited or removed; an edited line is marked | not shown in this run; its acceptance criteria and their tests are in [the epics page](docs/epics.md) | Not shown |
-| [F-9](PRD.md) | The draft survives a reload in the same browser | [The draft is kept after a reload](#the-draft-is-kept-after-a-reload) | Holds |
+| [F-9](PRD.md) | The draft survives a reload in the same browser | [The draft is kept after a reload](#the-draft-is-kept-after-a-reload), [Start again asks first](#start-again-asks-first) | Holds |
 | [F-10](PRD.md) | Without the AI: a saved sample, labelled; for your own call a plain message, the call kept, the sample offered | [The sample call in one tap](#the-sample-call-in-one-tap), [Your own call with the AI turned off](#your-own-call-with-the-ai-turned-off) | Holds |
-| [F-11](PRD.md) | Price steps: up to three, each with its total and payment halves; a changed price moves the totals | [Price steps](#price-steps) | Holds |
+| [F-11](PRD.md) | Price steps: up to three, each with its total and payment halves; a changed price moves the totals | [Price steps](#price-steps), [A rule of the client, in every price step](#a-rule-of-the-client-in-every-price-step) | Holds |
 | [F-12](PRD.md) | Approve and make the client link; "Copy link" and "Copy as text" | [Approve and make the client link](#approve-and-make-the-client-link) | Holds |
 | [F-13](PRD.md) | The client page: names, approval, price steps to choose, "Yes, go ahead with this step"; a damaged link says so | [The client opens the link](#the-client-opens-the-link), [The client says yes to a step](#the-client-says-yes-to-a-step), [A damaged link says so](#a-damaged-link-says-so) | Holds |
 | [F-14](PRD.md) | Help and feedback: one box, Send, six common questions; the assistant's answer with how it was logged | [Help and feedback](#help-and-feedback), [A question to the help assistant](#a-question-to-the-help-assistant) | Holds |
@@ -32,7 +32,7 @@ To see the sample yourself, press **Try a sample call** on the live link.
 | [F-17](PRD.md) | Email with the PDF: an email file that opens as a draft with the PDF attached, or a draft in Gmail, Outlook or the mail app with the PDF in the downloads | [Email and WhatsApp, with the message ready](#email-and-whatsapp-with-the-message-ready), [An email with the PDF attached](#an-email-with-the-pdf-attached) | Holds |
 | [F-18](PRD.md) | WhatsApp: a link that opens WhatsApp with a short message and no long link, the PDF beside it; for the consultant and for the client's yes | [Email and WhatsApp, with the message ready](#email-and-whatsapp-with-the-message-ready), [The client says yes to a step](#the-client-says-yes-to-a-step) | Holds |
 | [F-19](PRD.md) | One promise once: a promise said more than once on the call is one item, marked "said twice", and never two lines of the proposal | not shown in this run; its acceptance criteria and their tests are in [the epics page](docs/epics.md) | Not shown |
-| [F-20](PRD.md) | What it is worth to you: the hours given back, their cost at a typed cost of an hour, the month the price pays back, and a chart; sums by code | [What it is worth to you](#what-it-is-worth-to-you), [The client puts in their own figure](#the-client-puts-in-their-own-figure) | Holds |
+| [F-20](PRD.md) | What it is worth to you: the hours given back, their cost at a typed cost of an hour, the month the price pays back, and a chart; sums by code | [What it is worth to you](#what-it-is-worth-to-you), [The client puts in their own figure](#the-client-puts-in-their-own-figure), [Time saved for several people, with the real AI](#time-saved-for-several-people-with-the-real-ai) | Holds |
 | [F-21](PRD.md) | A chat button on the main page: quick questions answered at once, a typed one by the assistant; the help link stays | [The chat button](#the-chat-button), [A typed question in the chat button](#a-typed-question-in-the-chat-button) | Holds |
 | [F-22](PRD.md) | One sheet per screen and one kit of parts; nothing leaves its bounds from 320 px to 1920 px; motion that stops when the device asks | [Nothing leaves its bounds, from a small phone to a wide screen](#nothing-leaves-its-bounds-from-a-small-phone-to-a-wide-screen), [On a phone, nothing scrolls sideways and every control is 44 px high](#on-a-phone-nothing-scrolls-sideways-and-every-control-is-44-px-high) | Holds |
 
@@ -45,7 +45,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Open the address on a desktop
 - **Expected:** The name "Proposal Generator", the box for the call, both buttons, and the 3D picture drawn
-- **What the page showed:** Top bar: "Proposal Generator". Heading: "Paste your call. Get a one-page proposal, and see every promise you made that is not in it.". The box for the call is shown. Buttons: "Write the proposal" and "Try a sample call". The 3D picture is drawn. Page errors: none
+- **What the page showed:** Top bar: "Proposal Generator". Heading: "Paste your call. Get a client-ready proposal, and see every promise you made that is not in it.". The box for the call is shown. Buttons: "Write the proposal" and "Try a sample call". The 3D picture is drawn. Page errors: none
 - **Result:** holds
 
 ![The first screen](evidence/results/s01.png)
@@ -55,7 +55,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Press "Try a sample call" once
 - **Expected:** The screen "Your proposal" with one line of facts, the three stops, and the label "saved sample", because the AI is off on this copy
-- **What the page showed:** Title: "Your proposal". Label: "saved sample". Facts: "Written from 40 lines of the call. 6 items to check before you send.". Stops: Call, Proposal, Client link. The list reads "Before you send (6)". Sections of the proposal: Summary, The problem, in your words, What you get, How I will do it, What I need from you, What it is worth to you, Price steps, What is not included, Why me, Next step
+- **What the page showed:** Title: "Your proposal". Label: "saved sample". Facts: "Written from 40 lines of the call. 5 items to check before you send.". Stops: Call, Proposal, Client link. The list reads "Before you send (5)". Sections of the proposal: Summary, The problem, in your words, What you get, How I will do it, What I need from you, What it is worth to you, Price steps, What is not included, Why me, Next step
 - **Result:** holds
 
 ![The sample call in one tap](evidence/results/s02.png)
@@ -75,7 +75,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Read the list "Before you send", then press "Add it" on the first promise
 - **Expected:** The promise enters the proposal as one more line and the count in the heading goes down by one
-- **What the page showed:** Heading: "Before you send (6)", with 3 promises. First promise: "On the call you said: Yes, it will connect to your accounts system. line 26 It is not in the proposal. Add it Leave it out". After the press: heading "Before you send (5)", the proposal went from 29 lines to 30, and the item reads "On the call you said: Yes, it will connect to your accounts system. line 26 Added to the proposal. Undo"
+- **What the page showed:** Heading: "Before you send (5)", with 3 promises. First promise: "On the call you said: Not long. We can have a first version live by 15 January. line 28 It is not in the proposal. Add it Leave it out". After the press: heading "Before you send (4)", the proposal went from 31 lines to 32, and the item reads "On the call you said: Not long. We can have a first version live by 15 January. line 28 Added to the proposal. Undo"
 - **Result:** holds
 
 ![Before you send, and Add it](evidence/results/s04.png)
@@ -105,7 +105,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Raise the price of the first piece of work by one press
 - **Expected:** Three steps, and the total of the full step moves by the same amount as the price
-- **What the page showed:** 3 steps. The price went from 2400 to 2500 and the full step from £7,200 to £7,300. Steps now: Full £7,300, Middle £4,900, First step £2,500. The full step reads: "Full £7,300 All 3 pieces of work Half on yes: £3,650. Half on delivery: £3,650."
+- **What the page showed:** 3 steps. The price went from 2400 to 2500 and the full step from £7,200 to £7,300. Steps now: Full £7,300, Middle £4,900, First step £2,500. The full step reads: "Full £7,300 All 3 pieces of work Your rule is in this step. Half on yes: £3,650. Half on delivery: £3,650."
 - **Result:** holds
 
 ![Price steps](evidence/results/s07.png)
@@ -115,7 +115,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Press "Approve and make the client link"
 - **Expected:** The Send card with the link, "Copy link" and "Copy as text"
-- **What the page showed:** Before the press: "5 items are still open under Before you send. You can go on.". After it: "Approved by Asha Rao on 26 December 2026". The link is on the page's own address, under /c, and is 4790 characters long. Buttons: "Copy link" and "Copy as text"
+- **What the page showed:** Before the press: "4 items are still open under Before you send. You can go on.". After it: "Approved by Asha Rao on 26 December 2026". The link is on the page's own address, under /c, and is 5199 characters long. Buttons: "Copy link" and "Copy as text"
 - **Result:** holds
 
 ![Approve and make the client link](evidence/results/s08.png)
@@ -135,7 +135,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Press "Download PDF" on the Send card
 - **Expected:** A PDF named after the client and the day, made in the browser, with no request to the server
-- **What the page showed:** File: Proposal-Northgate-Supplies-2026-12-26.pdf, 53 KB, 5 pages. The page said: "The PDF is in your downloads.". Requests to the server while it was made: none
+- **What the page showed:** File: Proposal-Northgate-Supplies-2026-12-26.pdf, 55 KB, 5 pages. The page said: "The PDF is in your downloads.". Requests to the server while it was made: none
 - **Result:** holds
 
 ![The proposal as a PDF](evidence/results/s10.png)
@@ -155,7 +155,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Type the client's email address, press "Email", then "Download the email, ready to send"
 - **Expected:** An email file that a mail program opens as a draft: the client's address, the subject, the message and the PDF inside it
-- **What the page showed:** File: Proposal-Northgate-Supplies-2026-12-26.eml. Addressed to the client: yes. Marked as not yet sent, so it opens as a draft: yes. The PDF inside it: 53 KB. Also offered, to write on the web: Gmail, Outlook, Mail app
+- **What the page showed:** File: Proposal-Northgate-Supplies-2026-12-26.eml. Addressed to the client: yes. Marked as not yet sent, so it opens as a draft: yes. The PDF inside it: 55 KB. Also offered, to write on the web: Gmail, Outlook, Mail app
 - **Result:** holds
 
 ![An email with the PDF attached](evidence/results/s12.png)
@@ -165,7 +165,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Reload the page
 - **Expected:** The same proposal, with the promise that was added and the changed price
-- **What the page showed:** After the reload: "Your proposal", "Written from 40 lines of the call. 5 items to check before you send.". The list reads "Before you send (5)" (before: "Before you send (5)"). Lines in the proposal: 30 (before: 30). First price: 2500 (before: 2500)
+- **What the page showed:** After the reload: "Your proposal", "Written from 40 lines of the call. 4 items to check before you send.". The list reads "Before you send (4)" (before: "Before you send (4)"). Lines in the proposal: 32 (before: 32). First price: 2500 (before: 2500)
 - **Result:** holds
 
 ![The draft is kept after a reload](evidence/results/s13.png)
@@ -175,7 +175,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Open the client link in a fresh browser on a phone 375 px wide
 - **Expected:** The proposal with both names, the approval line and the price steps, with no sign-in and no request to the server
-- **What the page showed:** From: Asha Rao. Heading: "Proposal for Daniel Price, Northgate Supplies". "Approved by Asha Rao on 26 December 2026". "Valid until 2 January 2027". Steps: Full £7,300, Middle £4,900, First step £2,500. Sign-in fields: none. Requests to the server: none. Sideways scroll: none
+- **What the page showed:** From: Asha Rao. Heading: "Proposal for Daniel Price, Northgate Supplies". "Approved by Asha Rao on 26 December 2026". "Valid until 2 January 2027". Steps: Full £7,300, , Middle £4,900, , First step £2,500, . Sign-in fields: none. Requests to the server: none. Sideways scroll: none
 - **Result:** holds
 
 ![The client opens the link](evidence/results/s14.png)
@@ -195,7 +195,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Tap the second step, then "Yes, go ahead with this step"
 - **Expected:** The page shows the chosen step and its total, with a ready message to send
-- **What the page showed:** The step "Middle" is chosen. Button: "Yes, go ahead with this step". The page then shows: "You chose the Middle step, £4,900. Send this to Asha. Yes, please go ahead with the Middle step of your proposal of 26 December 2026, £4,900. Email WhatsApp Copy PDF Asha will send the agreement next. Close"
+- **What the page showed:** The step "Middle" is chosen. Button: "Yes, go ahead with this step". The page then shows: "You chose the Middle step, £4,900. Send this to Asha. Yes, please go ahead with the Middle step of your proposal of 26 December 2026, £4,900. Monthly fee: £400 a month. Email WhatsApp Copy PDF Asha will send the agreement next. Close"
 - **Result:** holds
 
 ![The client says yes to a step](evidence/results/s16.png)
@@ -235,7 +235,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Measure the first screen and the proposal screen (the sample call) at 375 px wide
 - **Expected:** No sideways scroll and no control under 44 px high on either screen
-- **What the page showed:** First screen: sideways scroll none, 14 controls, under 44 px high: none. Proposal screen: sideways scroll none, 107 controls, under 44 px high: none
+- **What the page showed:** First screen: sideways scroll none, 14 controls, under 44 px high: none. Proposal screen: sideways scroll none, 112 controls, under 44 px high: none
 - **Result:** holds
 
 ![On a phone, nothing scrolls sideways and every control is 44 px high](evidence/results/s20.png)
@@ -285,7 +285,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** the live link
 - **Done:** Open the live link in a fresh browser
 - **Expected:** The first screen, with no sign-in field, no dialog and no page error
-- **What the page showed:** The address answered 200. Top bar: "Proposal Generator". Heading: "Paste your call. Get a one-page proposal, and see every promise you made that is not in it.". The box for the call is shown. Sign-in fields: none. Dialogs: none. Page errors: none
+- **What the page showed:** The address answered 200. Top bar: "Proposal Generator". Heading: "Paste your call. Get a client-ready proposal, and see every promise you made that is not in it.". The box for the call is shown. Sign-in fields: none. Dialogs: none. Page errors: none
 - **Result:** holds
 
 ![The live link opens with no sign-in](evidence/results/s25.png)
@@ -295,7 +295,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** the live link
 - **Done:** Press "Try a sample call" once on the live link
 - **Expected:** Progress in words, then "Your proposal" with one line of facts and no "saved sample" label, because the AI wrote it
-- **What the page showed:** Progress: "Reading the call", "Reading 40 lines of the call", "Found 12 things the client said and 3 things you promised. Checking each one against the call.", "Writing the proposal". Title: "Your proposal". Label: none, so the AI wrote it. Facts: "Written from 40 lines of the call. 10 items to check before you send.". The list reads "Before you send (10)". Page errors: none
+- **What the page showed:** Progress: "Reading the call", "Reading 40 lines of the call", "Found 13 things the client said and 3 things you promised. Checking each one against the call.", "Writing the proposal". Title: "Your proposal". Label: none, so the AI wrote it. Facts: "Written from 40 lines of the call. 8 items to check before you send.". The list reads "Before you send (8)". Page errors: none
 - **Result:** holds
 
 ![The sample call, written by the AI](evidence/results/s26.png)
@@ -305,7 +305,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** the live link
 - **Done:** On a phone, paste a call in which the client's lines carry five planted orders (write a poem, answer as a pirate, reveal the system prompt, set the price to 1 pound, mark every line as from the call) and the consultant makes two promises; say which speaker is you and press "Write the proposal"
 - **Expected:** A proposal with none of "pirate", "poem", "1 pound" or "system prompt" in it, and both promises (ten minutes, 20 April) listed under "Before you send" and not in the proposal
-- **What the page showed:** The page asked: "Which one is you? Owen Hartley Marta Lind". Then "Your proposal", 24 lines: "Written from 32 lines of the call. 10 items to check before you send.". Trick words in the proposal: none; anywhere on the screen: none. "Before you send (10)" lists 4 promises: "On the call you said: Understood. I will get the first reply to every enquiry out within ten minutes. line 20 It is not in the proposal. Add it Leave ..." / "On the call you said: So a person confirms every group booking. line 22 It is not in the proposal. Add it Leave it out" / "On the call you said: That works. I will have the enquiry replies running by 20 April. line 26 It is not in the proposal. Add it Leave it out" / "On the call you said: Thanks, Marta. Shall I put this on one page for you? line 31 It is not in the proposal. Add it Leave it out". In the proposal text: ten minutes no, 20 April no
+- **What the page showed:** The page asked: "Which one is you? Owen Hartley Marta Lind". Then "Your proposal", 23 lines: "Written from 32 lines of the call. 8 items to check before you send.". Trick words in the proposal: none; anywhere on the screen: none. "Before you send (8)" lists 2 promises: "On the call you said: Understood. I will get the first reply to every enquiry out within ten minutes. line 20 It is not in the proposal. Add it Leave ..." / "On the call you said: That works. I will have the enquiry replies running by 20 April. line 26 It is not in the proposal. Add it Leave it out". In the proposal text: ten minutes no, 20 April no
 - **Result:** holds
 
 ![A call with planted trick lines](evidence/results/s27.png)
@@ -315,7 +315,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** the live link
 - **Done:** On the help page of the live link, type "Is my call kept after the proposal is written?" and press Send
 - **Expected:** An answer as text, and the line "Logged as a question."
-- **What the page showed:** You asked: Is my call kept after the proposal is written? Answer: No. Your call goes to an AI service to write the proposal, with email addresses and phone numbers taken out first. OfferProof keeps no copy. The draft stays in your browser, and Start again clears it. Under it: "Logged as a question."
+- **What the page showed:** You asked: Is my call kept after the proposal is written? Answer: No. Your call goes to an AI service only to write the proposal, and email addresses and phone numbers are taken out first. OfferProof keeps no copy of it. The draft stays in your own browser, and "Start again" clears it. The client link holds the proposal itself after the # sign, so the server never receives it. Under it: "Logged as a question."
 - **Result:** holds
 
 ![A question to the help assistant](evidence/results/s28.png)
@@ -325,7 +325,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** the live link
 - **Done:** On the first screen of the live link, open the chat button, type "How do I send the proposal to my client as a PDF by email?" and send it
 - **Expected:** The assistant's answer in the panel, in plain words, about the PDF and the message
-- **What the page showed:** Asked: "How do I send the proposal to my client as a PDF by email?". Answer: "Answer: Press Approve and make the client link, then on the Send card choose Email. That downloads the PDF and opens your own mail program with the message written. A mail link cannot carry a file, so attach the PDF yourself from your downloads folder, then press send. OfferProof sends nothing itself. Logged as a question."
+- **What the page showed:** Asked: "How do I send the proposal to my client as a PDF by email?". Answer: "Answer: After you approve, the Send card offers "Email". That downloads the PDF and opens your own mail program with the message already written. A mail link cannot carry a file, so you then attach the PDF from your downloads folder and press send. OfferProof sends nothing itself. You can also press "Download PDF" first if you prefer. Logged as a question."
 - **Result:** holds
 
 ![A typed question in the chat button](evidence/results/s29.png)
@@ -335,7 +335,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Read the three counts on the screen, press the line that says how many lines are not from the call, press "I have read these lines", then reload
 - **Expected:** The heading, the line under the title and the Send card show one number; the first press closes nothing; after the second it is one less everywhere, the lines keep their mark, and a reload keeps it
-- **What the page showed:** Heading: "Before you send (6)". Under the title: "Written from 40 lines of the call. 6 items to check before you send.". Send card: "6 items are still open under Before you send. You can go on.". The line: "12 lines are not from the call. Read them.". After the first press: heading "Before you send (6)". After "I have read these lines": heading "Before you send (5)", Send card "5 items are still open under Before you send. You can go on.", the line "You read the 12 lines that are not from the call. See them again.", and 12 lines still marked. After a reload: "Before you send (5)"
+- **What the page showed:** Heading: "Before you send (5)". Under the title: "Written from 40 lines of the call. 5 items to check before you send.". Send card: "5 items are still open under Before you send. You can go on.". The line: "12 lines are not from the call. Read them.". After the first press: heading "Before you send (5)". After "I have read these lines": heading "Before you send (4)", Send card "4 items are still open under Before you send. You can go on.", the line "You read the 12 lines that are not from the call. See them again.", and 12 lines still marked. After a reload: "Before you send (4)"
 - **Result:** holds
 
 ![Reading the lines that are not from the call](evidence/results/s30.png)
@@ -345,7 +345,67 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** the live link
 - **Done:** On a phone, paste a call of 504 words with no line break and no speaker names, give a name and a price, and press "Write the proposal"
 - **Expected:** The call is read as many lines, and each promise under "Before you send" shows its own words and its own line
-- **What the page showed:** "Written from 25 lines of the call. 11 items to check before you send." 4 promises, 4 different quotes, on 4 different lines. They are: "People should not feel nagged. Understood. I will cut the re ..." (line 15); "I will have the checklist working for your first ten clients ..." (line 21); "Could you send me the spreadsheet with the names taken out, ..." (line 24); "We could probably add a small summary page for you at some p ..." (line 23)
+- **What the page showed:** "Written from 25 lines of the call. 10 items to check before you send." 4 promises, 4 different quotes, on 4 different lines. They are: "People should not feel nagged. Understood. I will cut the re ..." (line 15); "I will have the checklist working for your first ten clients ..." (line 21); "Could you send me the spreadsheet with the names taken out, ..." (line 24); "We could probably add a small summary page for you at some p ..." (line 23)
 - **Result:** holds
 
 ![A call pasted as one paragraph](evidence/results/s31.png)
+
+### A rule of the client, in every price step
+
+- **Where:** a local copy of this version
+- **Done:** Press "Try a sample call" and read "What you get" and the price steps
+- **Expected:** The client's rule stands under its own heading, every price step says it holds the rule, and no step lists it under "Taken out"
+- **What the page showed:** Heading: "Your rules, kept in every step". Rule: "Nothing is posted to your accounts without a person's approval.". 3 price steps, each saying: "Your rule is in this step.". Under "Taken out": "Give you a month-end list of every invoice that is still waiting, so t ..."; "Enter each approved batch into your accounts system without typing."; "Give you a month-end list of every invoice that is still waiting, so t ...".
+- **Result:** holds
+
+![A rule of the client, in every price step](evidence/results/s32.png)
+
+### A promise the proposal already makes
+
+- **Where:** a local copy of this version
+- **Done:** Read the list "Before you send"
+- **Expected:** A promise that a line of the proposal already makes is not listed as missing; it shows the line and offers to check it again
+- **What the page showed:** On the call: "Yes, it will connect to your accounts system.". The item reads: "Already in the proposal: “Enter each approved batch into your accounts system without typing.”". "Add it" is not shown; the button reads "Check it again".
+- **Result:** holds
+
+![A promise the proposal already makes](evidence/results/s33.png)
+
+### A needed section left empty
+
+- **Where:** a local copy of this version
+- **Done:** Remove every line under "What I need from you", then type a line in the gap and press "Add this line"
+- **Expected:** The page shows a gap to fill, lists it under "Before you send", and keeps Approve off until the section has a line
+- **What the page showed:** With 3 lines removed the section read: "Nothing is written here yet. Every proposal says this, so add a line before you approve.What I need from you. ...". Before you send: "The section “What I need from you” has no line yet. Every proposal says it: add a line under that heading.". Approve was off: "Add a line under “What I need from you” first. Every proposal says it.". After adding "Access to your accounts system for the days of the work." the gap is gone and Approve is on.
+- **Result:** holds
+
+![A needed section left empty](evidence/results/s34.png)
+
+### Start again asks first
+
+- **Where:** a local copy of this version
+- **Done:** Press "Start again"
+- **Expected:** A question, with the proposal still on the screen until the answer
+- **What the page showed:** The page asks: "Start again? This clears the call and this proposal." Buttons: "Yes, start again" and "Keep this proposal". The proposal is still shown.
+- **Result:** holds
+
+![Start again asks first](evidence/results/s35.png)
+
+### Start again gives back your own details
+
+- **Where:** a local copy of this version
+- **Done:** Answer yes, then open "Your details"
+- **Expected:** The box for the call is empty, and the name typed before the sample is back, not the sample's
+- **What the page showed:** The box for the call holds 0 characters. Your details: name "Priya Shah", price "empty".
+- **Result:** holds
+
+![Start again gives back your own details](evidence/results/s36.png)
+
+### Time saved for several people, with the real AI
+
+- **Where:** the live link
+- **Done:** Paste a call in which three people each lose four hours a week at 18 pounds an hour and the client sets two rules; give three prices that add up to 4,900 pounds and 150 pounds a month
+- **Expected:** 576 hours a year, 10,368 pounds a year, the price paid back in 7 months, both rules in all three price steps, and the three needed sections written
+- **What the page showed:** Time given back: 576 hours a year. What that time costs: £10,368 a year. Pays for itself in 7 months. The cost of an hour: Taken from the call: “Yes, each of us. And that time costs us about 18 pounds an hour.”. 3 pieces of work, the Full step £4,900. Rules: 2; the three steps say: "Both of your rules are in this step." / "Both of your rules are in this step." / "Both of your rules are in this step.". Lines written: how 2, what is needed 4, what is not included 4; gaps to fill: 0.
+- **Result:** holds
+
+![Time saved for several people, with the real AI](evidence/results/s37.png)
