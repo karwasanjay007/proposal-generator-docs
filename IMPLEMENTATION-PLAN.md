@@ -51,7 +51,7 @@ Unit tests, run with `npx vitest run` (24 files in `tests/unit`):
 | `one-paragraph.test.ts` | A call pasted as one paragraph gives many numbered lines of whole sentences with every word kept; a long turn keeps its speaker; two promises that show the same words each say what would go in |
 | `outside-visit.test.ts` | The number of items once the lines not from the call are read; two years worked out beside three, and said first in the PDF; the sample's cost of an hour on the AI's sample only |
 
-Screen tests, run with `MODEL_OFF=1 npx playwright test` (11 files in `tests/e2e`; the command builds the app and
+Screen tests, run with `MODEL_OFF=1 npx playwright test` (12 files in `tests/e2e`; the command builds the app and
 starts it on port 3100; each test runs at 375 px and at 1366 px):
 
 | Test file | What it proves |
@@ -59,6 +59,7 @@ starts it on port 3100; each test runs at 375 px and at 1366 px):
 | `brief.spec.ts` | A stranger takes the whole flow twice in a row with no help; no password and no sign-in |
 | `outside-visit.spec.ts` | One count on the whole screen; reading the lines not from the call closes that item and a reload keeps it; two years said before three; the page cancels no request |
 | `start.spec.ts` | The start screen; one tap on the sample leads to the proposal, labelled as the saved sample |
+| `first-screen.spec.ts` | On a small phone the box and both buttons are on the first screen; the note about what is taken out follows them; a tall phone keeps the full picture |
 | `proposal.spec.ts` | The first promise shows without scrolling; a promise enters only after "Add it"; a tap on a tick shows the call; a changed price moves the total; nothing scrolls sideways |
 | `draft.spec.ts` | A reload keeps the proposal; "Start again" keeps the call in the box; a draft that cannot be read gives the empty start screen |
 | `no-model.spec.ts` | Each failure has its own plain message and a way on; the user's call stays in the box; the sample is offered |
@@ -108,7 +109,7 @@ Each phase ended in something that runs. The tests of a phase were written first
 | Quotes | `lib/quotes.ts` | `quotes.test.ts` |
 | Personal details, the word limit, the daily count | `lib/redact.ts`, `lib/limit.ts`, `lib/rate.ts` | `redact.test.ts`, `limit.test.ts`, `rate.test.ts` |
 | The route, with the AI off | `app/api/proposal/route.ts`, `lib/client.ts` | `no-model.spec.ts`; the route's longest run is 75 seconds |
-| Start screen and "Your details" | `components/Start.tsx`, `components/Details.tsx` | `start.spec.ts` |
+| Start screen and "Your details" | `components/Start.tsx`, `components/Details.tsx` | `start.spec.ts`, `first-screen.spec.ts` |
 | The draft in the browser | `lib/draft.ts` | `draft.spec.ts` |
 | Failure messages | `components/Notice.tsx`, `lib/messages.ts` | `no-model.spec.ts` |
 

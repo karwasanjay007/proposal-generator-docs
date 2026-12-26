@@ -130,6 +130,24 @@ Entries 6 to 9 were made on the first release (0.1.0) and are kept with their da
    14 lines of PASS; the test set once a call, promises found 10 of 10, faults 0 in 5 runs, median 3.4 s to
    "found" and 7.7 s to done; SET OK.
 
+5b-4. The first screen on a small phone, and several visitors at once
+   Date: 26 Dec 2026, 6:28 to 6:38 pm UK
+   Command: node tests/look/first-screen.mjs <the live address>
+   Printed at 6:29 pm, before the change: at 360 by 640 px "Write the proposal" ended 95 px and "Try a sample
+   call" 155 px below the first screen; at 375 by 667 px, 48 and 108 px below; on the first screen at 375 by
+   800, 390 by 844 and 412 by 915 px.
+   Printed at 6:35 pm, after the release of 6:34 pm: FIRST SCREEN OK, both buttons seen without a scroll at
+   every size (at the two smallest: the box 409 to 509 px, the buttons 527 to 575 and 587 to 635 px).
+   On a local copy: tests/e2e/first-screen.spec.ts was run against the code as it stood and 4 of its 5 tests
+   failed; on the changed code, with start.spec.ts and brief.spec.ts, 18 passed; bounds.mjs printed BOUNDS OK.
+   On the live link after the release: first-screen.spec.ts and brief.spec.ts at 375 px, 7 passed (30.0s).
+   The whole screen suite was not run again for this change.
+   Command: node tests/look/many-at-once.mjs <the live address> <the sample request> 6
+   Printed at 6:30 pm: six requests sent at the same moment; 6 of 6 got a proposal, 6 written by the AI, in
+   3.5, 4.1, 4.4, 5.7, 8.5 and 9.0 s; MANY AT ONCE OK
+   Command: node tests/results-md.mjs <local address> <the live address> <documents folder>
+   Printed at 6:38 pm: RESULTS OK (30 of 30)
+
 5c. Robot visit of the live link, after the last release of the day
    Date: 26 Dec 2026, early afternoon
    Command: node robot-visit.mjs <the live address> --path / --path /help

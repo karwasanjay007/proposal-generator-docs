@@ -18,7 +18,9 @@ release.
 | Suite | Where | Date | Command | Result |
 | --- | --- | --- | --- | --- |
 | Unit tests: the rules in code (lines, quotes, sums, dates, the link, the limits, the checks after the AI answers, the help page's checks, the PDF, the messages, what the work is worth, one promise once) | Local copy | 26 Dec 2026 | `npx vitest run` | 371 passed in 24 files |
-| Screen tests with the AI off: 44 tests, each at 375 px and at 1366 px | Local copy | 26 Dec 2026 | `MODEL_OFF=1 npx playwright test` | 88 passed: the 48 of the first release, unchanged, and 40 since |
+| Screen tests with the AI off: 49 tests, each at 375 px and at 1366 px | Local copy | 26 Dec 2026 | `MODEL_OFF=1 npx playwright test` | 88 passed at 5:26 pm, all the tests of that hour: the 48 of the first release, unchanged, and 40 since. After the first-screen change of 6:34 pm only what it touches was run: `first-screen.spec.ts`, `start.spec.ts` and `brief.spec.ts`, 18 passed |
+| The first screen on five phone sizes, 360 by 640 to 412 by 915 px | Live link | 26 Dec 2026 | `node tests/look/first-screen.mjs <address>` | FIRST SCREEN OK: the box and both buttons are seen without a scroll at every size. Before the change both buttons were 48 to 155 px below the first screen at the two smallest sizes |
+| Six visitors pressing "Try a sample call" at the same moment, with the real AI | Live link | 26 Dec 2026 | `node tests/look/many-at-once.mjs <address> <request> 6` | MANY AT ONCE OK: 6 of 6 got a proposal written by the AI, in 3.5 to 9.0 s |
 | Nothing outside its bounds: every screen at 320, 375, 768, 1366 and 1920 px, in light and in dark | Local copy | 26 Dec 2026 | `node tests/look/bounds.mjs <address>` | BOUNDS OK: nothing wider than the screen, no text cut off by its box, no press target under 44 px |
 | The PDF, downloaded in a real browser and read back | Local copy | 26 Dec 2026 | `node tests/look/pdf-try.mjs <address> <folder>` | The file downloaded and opened; 5 pages for the sample |
 | The PDF, downloaded in a real browser and read back | Live link | 26 Dec 2026 | `node tests/look/pdf-try.mjs <address> <folder>` | The file downloaded and opened; 5 pages for the sample |

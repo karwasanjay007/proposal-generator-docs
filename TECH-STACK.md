@@ -194,7 +194,7 @@ its saved result, so the main flow never stops for a visitor.
 | Live check | One short Playwright file | After a deploy only: the page answers, the sample runs once, the client link opens in a fresh browser |
 
 Full tests run on a local copy. The live link gets only the short check, so the free tier's request allowance is
-not spent on tests. The suite is 371 unit tests in 24 files and 88 screen tests (44 tests, each at 375 px and at
+not spent on tests. The suite is 371 unit tests in 24 files and 98 screen tests (49 tests, each at 375 px and at
 1366 px); the latest results are in [the report](REPORT.md).
 
 ## Security

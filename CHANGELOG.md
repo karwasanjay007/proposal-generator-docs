@@ -74,6 +74,8 @@ Corrected on the same day, after an outside visit of the live link (the version 
 - A call pasted as one paragraph, with no line breaks, is read sentence by sentence. Before, the whole of it
   was "line 1", and every promise under "Before you send" showed the same opening words.
 - Two promises that show the same words from the call each also say what would go into the proposal.
+- On a small phone the box and both buttons are on the first screen before any scroll. The note about what is
+  taken out of the call follows the buttons, and a short screen gets a lower picture above the headline.
 
 What did not change:
 

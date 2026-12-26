@@ -172,7 +172,7 @@ in front of the main flow.
 
 | ID | Feature | Stage |
 | --- | --- | --- |
-| F-1 | Start: one box for the call, "Write the proposal", and "Try a sample call", which fills everything and runs in one tap. "Your details", folded: name, how a client reaches you, usual price for one piece of work, currency, optional monthly fee, one proof line | 1 |
+| F-1 | Start: one box for the call, "Write the proposal", and "Try a sample call", which fills everything and runs in one tap. "Your details", folded: name, how a client reaches you, usual price for one piece of work, currency, optional monthly fee, one proof line. On a phone, down to a screen 360 px wide and 640 px high, the box and both buttons are on the first screen before any scroll; the note about what is taken out of the call follows the buttons | 1 |
 | F-2 | Speakers: labels in a transcript are shown and the consultant says once which one they are; text without labels is treated as notes, and the client page then says "From our call". A call pasted as one paragraph is still read sentence by sentence: a line longer than 300 characters is cut into pieces of whole sentences of up to 140 characters, each with its own number | 1 |
 | F-3 | Reading: what the client said (problem, numbers, wishes, limits), what the consultant promised (each firm or passing), and the questions the call did not answer, each with the place in the call it came from. Progress is shown in words while it works | 1 |
 | F-4 | The one-page proposal in the order of D-6; each piece of work starts with a verb and has its result and "done when" | 1 |

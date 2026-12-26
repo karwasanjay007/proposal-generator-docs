@@ -18,8 +18,8 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 | E2 | Price steps and what the work is worth | E2.F1 and E2.F2: 2 features, 13 criteria |
 | E3 | Approve, the client link and the ways to send it | E3.F1 to E3.F5: 5 features, 24 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 11 criteria |
-| E5 | The look | E5.F1 and E5.F2: 2 features, 10 criteria |
-| **Total** | Five epics | 24 features, 115 criteria |
+| E5 | The look | E5.F1 and E5.F2: 2 features, 11 criteria |
+| **Total** | Five epics | 24 features, 116 criteria |
 
 ## E1 The proposal from the call, with proof and "Before you send"
 
@@ -317,6 +317,7 @@ writes.
 | AC-E5.F1.4 | Given the help page on a phone and on a desktop, when it is opened, then it answers, shows six common questions and has no sideways scroll, no control under 44 px and no error. | `tests/look/help.mjs` |
 | AC-E5.F1.5 | Given the top bar and the footer, when the brand mark or the name is pressed, then https://www.sai4b.com opens in a new tab. | checked by hand |
 | AC-E5.F1.6 | Given a link to the product pasted into a chat, when its preview is drawn, then the share picture is a capture of the real first screen, made by `tests/look/share.mjs`. | `tests/look/share.mjs` |
+| AC-E5.F1.7 | Given a phone screen of 360 by 640, 375 by 667 or 390 by 664 px, when the start screen opens, then the box for the call and both buttons end on the first screen, each at least 44 px high, with no sideways scroll; the note about what is taken out is still on the page, after the buttons, and the box still names it; a taller phone keeps the full picture. | `tests/e2e/first-screen.spec.ts`; on the live link by `tests/look/first-screen.mjs` |
 
 ### E5.F2 F-22: One sheet, one kit, nothing outside its bounds
 
