@@ -7,8 +7,8 @@ whether each is met is in [the specification check](../SPEC-CHECK.md).
 
 The first three epics follow the three stages of the requirements; the fourth is the help page and the fifth is the
 look. Each feature here is one feature or one group of rules of the requirements, and its heading carries that id.
-A criterion with no automated test says "checked by hand". The scripts under `tests/set/` and `tests/look/` are run
-against a running copy of the product; the files under `tests/unit/` and `tests/e2e/` run on their own.
+A criterion with no automated test says "checked by hand". The scripts under `tests/set/` and `tests/look/`, and `tests/results-md.mjs`,
+which writes [the test results page](../TEST-RESULTS.md), are run against a running copy of the product; the files under `tests/unit/` and `tests/e2e/` run on their own.
 
 ## Epics at a glance
 

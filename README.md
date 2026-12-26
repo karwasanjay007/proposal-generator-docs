@@ -11,6 +11,7 @@ call and get a one-page proposal that shows every promise made on the call befor
 | Built by | Sanjay Karwa, [Smart AI for Business](https://www.sai4b.com) |
 | Made with | Next.js and React on one server route; nothing is kept in a database. See [the tech stack](TECH-STACK.md) |
 | Status | Version 0.1.0 is live and writes with real AI. See [the latest results](REPORT.md) |
+| Test results | [Each requirement done, with what the page showed and a screen of each](TEST-RESULTS.md): 21 of 21 checks hold |
 | Versions | 0.1.0 is the first release. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
@@ -72,6 +73,7 @@ each test file and the release steps are in [the implementation plan](IMPLEMENTA
 | --- | --- |
 | [PRD.md](PRD.md) | Who it is for, the problem, the requirements, what is out of scope |
 | [docs/epics.md](docs/epics.md) | Epics, features, stories and acceptance criteria, each with its test |
+| [TEST-RESULTS.md](TEST-RESULTS.md) | Each requirement done on the product: what was expected, what the page showed, the screen |
 | [docs/journeys.md](docs/journeys.md) | What a person does, step by step, each flow with its diagram |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | The parts, the files, how they talk, where it is hosted |
 | [TECH-STACK.md](TECH-STACK.md) | Each technology, why it was chosen, what it costs |
