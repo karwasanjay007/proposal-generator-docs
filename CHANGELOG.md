@@ -59,10 +59,23 @@ What changed in behaviour:
   in dark. The client page opens with a moving picture, which stays still on a narrow screen and when the device
   asks for less motion or less data.
 
+Corrected on the same day, after an outside visit of the live link (the version number stays 0.2.0):
+
+- The heading "Before you send", the line under the title and the Send card show one number. The Send card
+  had left out the line that counts the lines not from the call.
+- That line closes when it is pressed and the lines are read; before, it stayed open until every such line was
+  edited or removed. The lines keep their mark, and a reload keeps the item closed.
+- Under the chart, one line says how far ahead the client is after two years, the chart's span, and then after
+  three. The same line is in the PDF.
+- The sample call written by the AI carries the sample's cost of an hour, as the saved sample does, so the month
+  the price pays back shows after one tap.
+- The start screen no longer cancels a request that has already delivered its proposal.
+- One AI service is set, OpenRouter with `deepseek/deepseek-v4.1-flash`; the help bot uses the same.
+
 What did not change:
 
 - Every feature of the first release, and every requirement id.
-- Every test of the first release: its 48 screen tests pass unchanged beside 28 new ones.
+- Every test of the first release: its 48 screen tests pass unchanged beside 40 newer ones.
 - The address, the hosting and the settings.
 
 ## Version 0.1.0 (26 December 2026)

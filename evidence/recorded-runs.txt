@@ -5,9 +5,12 @@ Entries 6 to 9 were made on the first release (0.1.0) and are kept with their da
 1. Screen tests, on a local copy, AI switched off
    Date: 26 Dec 2026
    Command: MODEL_OFF=1 npx playwright test
-   Printed: 76 passed
-   What ran: the 38 tests of tests/e2e, each at 375 px (phone) and at 1366 px (desktop). The 24 tests of the first
-   release ran unchanged (48 runs); 14 tests are new (28 runs): chat.spec.ts 5, send-ways.spec.ts 4, worth.spec.ts 5.
+   Printed: 88 passed
+   What ran: the 44 tests of tests/e2e, each at 375 px (phone) and at 1366 px (desktop). The 24 tests of the first
+   release ran unchanged (48 runs); 20 tests are newer (40 runs): chat.spec.ts 5, send-ways.spec.ts 4,
+   worth.spec.ts 5, outside-visit.spec.ts 6.
+   Before the corrections of the afternoon, outside-visit.spec.ts was run on the code as it stood: 5 of its 6 tests
+   failed, as the outside visit had said; the sixth (no cancelled request) passed before and after.
    Tool: playwright 1.62.0
 
 2. Nothing leaves its bounds, on a local copy
@@ -73,12 +76,42 @@ Entries 6 to 9 were made on the first release (0.1.0) and are kept with their da
    privacy answered from the facts and logged as a question.
 
 5b. Every check of the test results page
-   Date: 26 Dec 2026, early afternoon
+   Date: 26 Dec 2026, 4:50 pm UK
    Command: node tests/results-md.mjs <local address> <the live address> <documents folder>
-   Printed: RESULTS OK (28 of 28)
-   23 checks on a local copy with the AI off; 5 on the live link: the sample call written by the AI, a call with
+   Printed: RESULTS OK (29 of 29)
+   24 checks on a local copy with the AI off; 5 on the live link: the sample call written by the AI, a call with
    planted trick lines, a question on the help page, a question typed into the chat button, the link opening with
-   no sign-in. The help bot answered through its backup model.
+   no sign-in. The AI and the help bot both answered with deepseek/deepseek-v4.1-flash on OpenRouter.
+
+5b-2. An outside visit of the live link, and the checks after its corrections
+   Date: 26 Dec 2026, 4:24 to 5:19 pm UK
+   The visit: a reviewer who had read only the organisers' rules took the whole flow three times in fresh
+   browsers (twice at 375 px, once at 1366 px) with the real AI: no error, no failed request, no sign-in, the
+   client link opened in a second fresh browser, the PDF downloaded each time (5 pages), the help assistant
+   answered in 3 s. It named two counts that differed, an item that never closed, two spans of years side by
+   side, and one request logged as cancelled after its proposal had arrived (once in three visits).
+   After the corrections were released (4:45 pm):
+   Command: node tests/look/outside-visit.mjs <the live address>
+   Printed at 4:46 pm: 14 lines of PASS, at 375 px and at 1366 px; a proposal in 6.9 s and 7.1 s
+   Printed at 4:55 pm: 13 lines of PASS and one FAIL: at 375 px the browser recorded the proposal request as
+   aborted, although the proposal was on the screen. The check was then made to note that record and count
+   every other failed request.
+   Printed at 5:18 pm: VISIT OK, 14 lines of PASS; a proposal in 7.1 s and 5.5 s
+   Command: node tests/look/stream-end.mjs <the live address> <visits>
+   Printed, 20 visits in three runs, nothing pressed after the sample and no reload: 17 requests finished and
+   3 were recorded as net::ERR_ABORTED, each one 0.1 to 0.7 s before the proposal showed; one request a visit,
+   answer 200 over h2. With the two runs of the visit above: 4 of 24.
+   On a local copy, behind tests/look/slow-end-proxy.mjs, which ends the request 1.5 or 4 s after its last piece:
+   every visit was recorded as aborted at the moment the request ended; the proxy's log shows the browser did
+   not close the request early; no call to cancel was made by the page (TRACE=1); a request sent from the first
+   screen and read to its end (13,465 bytes) was recorded the same way through the proxy and as finished
+   without it; curl ended cleanly both ways.
+   Command: npx playwright test --config playwright.live.config.ts tests/e2e/brief.spec.ts
+   Printed: 2 passed (24.5s)
+   Command: node robot-visit.mjs <the live address> --path / --path /help
+   Printed: ROBOT OK
+   Command: node tests/look/pdf-try.mjs <the live address> <folder>
+   Printed: the file saved; 5 pages
 
 5c. Robot visit of the live link, after the last release of the day
    Date: 26 Dec 2026, early afternoon

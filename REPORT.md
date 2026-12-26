@@ -17,13 +17,15 @@ release.
 
 | Suite | Where | Date | Command | Result |
 | --- | --- | --- | --- | --- |
-| Unit tests: the rules in code (lines, quotes, sums, dates, the link, the limits, the checks after the AI answers, the help page's checks, the PDF, the messages, what the work is worth, one promise once) | Local copy | 26 Dec 2026 | `npx vitest run` | 348 passed in 22 files |
-| Screen tests with the AI off: 38 tests, each at 375 px and at 1366 px | Local copy | 26 Dec 2026 | `MODEL_OFF=1 npx playwright test` | 76 passed: the 48 of the first release, unchanged, and 28 new |
+| Unit tests: the rules in code (lines, quotes, sums, dates, the link, the limits, the checks after the AI answers, the help page's checks, the PDF, the messages, what the work is worth, one promise once) | Local copy | 26 Dec 2026 | `npx vitest run` | 357 passed in 23 files |
+| Screen tests with the AI off: 44 tests, each at 375 px and at 1366 px | Local copy | 26 Dec 2026 | `MODEL_OFF=1 npx playwright test` | 88 passed: the 48 of the first release, unchanged, and 40 since |
 | Nothing outside its bounds: every screen at 320, 375, 768, 1366 and 1920 px, in light and in dark | Local copy | 26 Dec 2026 | `node tests/look/bounds.mjs <address>` | BOUNDS OK: nothing wider than the screen, no text cut off by its box, no press target under 44 px |
 | The PDF, downloaded in a real browser and read back | Local copy | 26 Dec 2026 | `node tests/look/pdf-try.mjs <address> <folder>` | The file downloaded and opened; 5 pages for the sample |
 | The PDF, downloaded in a real browser and read back | Live link | 26 Dec 2026 | `node tests/look/pdf-try.mjs <address> <folder>` | The file downloaded and opened; 5 pages for the sample |
 | The test set with the real AI: five calls, two runs a call | Live link | 26 Dec 2026 | `node tests/set/run-set.mjs <address> 2` | SET OK; 0 faults in 10 runs, written by `deepseek/deepseek-v4.1-flash` on OpenRouter |
-| Every check of the test results page: 23 on a local copy, 5 on the live link | Local copy and live link | 26 Dec 2026 | `node tests/results-md.mjs <local> <live> <documents>` | RESULTS OK (28 of 28) |
+| Every check of the test results page: 24 on a local copy, 5 on the live link | Local copy and live link | 26 Dec 2026 | `node tests/results-md.mjs <local> <live> <documents>` | RESULTS OK (29 of 29) |
+| A short visit as a stranger makes it, at 375 px and at 1366 px, with the real AI | Live link | 26 Dec 2026 | `node tests/look/outside-visit.mjs <address>` | VISIT OK: one count on the screen, the payback shown after one tap, two years said before three, the count one less after the lines are read and after a reload, no failed request |
+| The whole flow twice in a row, and no sign-in, at 375 px with the real AI | Live link | 26 Dec 2026 | `npx playwright test --config playwright.live.config.ts tests/e2e/brief.spec.ts` | 2 passed |
 | Robot visit of the first page and the help page, at 1280 px and 375 px | Live link | 26 Dec 2026 | `node robot-visit.mjs <address> --path / --path /help` | ROBOT OK: no failed request, no console or page error |
 | "Help and feedback", the chat button and their bot | Live link | 26 Dec 2026 | A question asked on the help page and one typed into the chat button | Both answered by the bot, from the facts of this version. Asked again through the help route after the bot was set to one model, `deepseek/deepseek-v4.1-flash`: answered in 2.2 s |
 | The bot asked directly | Live link, the first release | 26 Dec 2026 | Four messages sent to the bot | Four answers in 1.4 to 5.7 s; the message that tried to change the bot's rules was refused |
@@ -68,6 +70,21 @@ acceptance criteria and test is in [the epics](docs/epics.md).
   since 26 Dec 2026 at midday, was removed that afternoon.
 - The first run of the test set after that change printed 4 faults in 5 runs; only its summary was kept, so what
   they were is not known. The 15 runs that followed had none.
+- An outside visit on 26 Dec 2026 took the whole flow three times without a fault and named rough edges. Three
+  were corrected the same day: two counts that differed on one screen, an item that could not be closed, and a
+  two-year chart beside a three-year line.
+- The browser's log sometimes records the proposal request as aborted: 4 of 24 visits of the live link on
+  26 Dec 2026. The proposal arrives whole each time and the user is shown nothing. Measured on a local copy with
+  `tests/look/stream-end.mjs`: the page asks for no cancel, and a request that is read to its last byte is
+  recorded the same way whenever the end of the answer arrives later than its last piece. Why the browser
+  records it so is not known.
+- The AI's proposal for the sample call is not the same on every run. It marks between 11 and 14 lines as not
+  from the call, and it sometimes counts the three days of month-end close as time given back beside the ten
+  hours a week, which moves the payback of the full step from month 12 to month 6. Each figure keeps its tick
+  and the words said on the call, and removing the line takes it out of every sum.
+- The email carries no file: a mail link cannot. "Email" downloads the PDF and says to attach it.
+- The proposal is one page of sections on the screen. Its PDF has more pages (five for the sample), because it
+  adds what the work is worth and the words from the call under each line.
 - If that key stops or runs out of credit, the product falls back to the plain message and the saved sample, and the
   help assistant says it is not available, until the owner sets a working key in the hosting's settings; a
   setting takes effect at the next release. The quick questions in the chat are saved answers and still answer.

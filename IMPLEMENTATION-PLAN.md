@@ -28,7 +28,7 @@ repository.
 
 ## Test it
 
-Unit tests, run with `npx vitest run` (22 files in `tests/unit`):
+Unit tests, run with `npx vitest run` (23 files in `tests/unit`):
 
 | Test file | What it proves |
 | --- | --- |
@@ -48,13 +48,15 @@ Unit tests, run with `npx vitest run` (22 files in `tests/unit`):
 | `benefit.test.ts` | The hours given back come from the figure said on the call; a day is eight hours; the value, the month the price pays back and three years are worked out in code; the link carries the savings and the cost of an hour, and a link without them still opens |
 | `share.test.ts` | The email and the WhatsApp message as received: real line breaks, the greeting, the price steps, the two lines on worth, no long dash; a link too long for a mail link is left out and the message says where it is |
 | `pdf.test.ts` | The PDF is a PDF under 400 KB; a file name of safe characters only; money without a sign the fonts do not hold; the chosen step once; what the work is worth, with or without the cost of an hour |
+| `outside-visit.test.ts` | The number of items once the lines not from the call are read; two years worked out beside three, and said first in the PDF; the sample's cost of an hour on the AI's sample only |
 
-Screen tests, run with `MODEL_OFF=1 npx playwright test` (10 files in `tests/e2e`; the command builds the app and
+Screen tests, run with `MODEL_OFF=1 npx playwright test` (11 files in `tests/e2e`; the command builds the app and
 starts it on port 3100; each test runs at 375 px and at 1366 px):
 
 | Test file | What it proves |
 | --- | --- |
 | `brief.spec.ts` | A stranger takes the whole flow twice in a row with no help; no password and no sign-in |
+| `outside-visit.spec.ts` | One count on the whole screen; reading the lines not from the call closes that item and a reload keeps it; two years said before three; the page cancels no request |
 | `start.spec.ts` | The start screen; one tap on the sample leads to the proposal, labelled as the saved sample |
 | `proposal.spec.ts` | The first promise shows without scrolling; a promise enters only after "Add it"; a tap on a tick shows the call; a changed price moves the total; nothing scrolls sideways |
 | `draft.spec.ts` | A reload keeps the proposal; "Start again" keeps the call in the box; a draft that cannot be read gives the empty start screen |
@@ -118,7 +120,7 @@ Each phase ended in something that runs. The tests of a phase were written first
 | The request to the AI, streamed | `lib/model.ts` | `model.test.ts` |
 | The reply checked and built into the proposal | `lib/doc.ts` | `doc.test.ts` |
 | The proposal screen | `components/ProposalView.tsx`, `components/Line.tsx`, `components/ResultHead.tsx` | `proposal.spec.ts` |
-| "Before you send" | `components/BeforeYouSend.tsx`, `lib/open-items.ts` | `open-items.test.ts`, `proposal.spec.ts` |
+| "Before you send" | `components/BeforeYouSend.tsx`, `lib/open-items.ts`, `lib/seen.ts` | `open-items.test.ts`, `outside-visit.test.ts`, `proposal.spec.ts`, `outside-visit.spec.ts` |
 | The client's name field; the closing line | `components/ClientName.tsx`; the closing line is held in `lib/link.ts` and shown by the proposal screen | `proposal.spec.ts` |
 | Progress in words | `components/Progress.tsx` | `model.test.ts` |
 | The test set runner | `tests/set/run-set.mjs`, `tests/set/show.mjs` | SET OK on the live link |

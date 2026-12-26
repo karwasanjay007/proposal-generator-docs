@@ -14,12 +14,12 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F13: 13 features, 52 criteria |
-| E2 | Price steps and what the work is worth | E2.F1 and E2.F2: 2 features, 11 criteria |
+| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F13: 13 features, 54 criteria |
+| E2 | Price steps and what the work is worth | E2.F1 and E2.F2: 2 features, 13 criteria |
 | E3 | Approve, the client link and the ways to send it | E3.F1 to E3.F5: 5 features, 24 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 11 criteria |
 | E5 | The look | E5.F1 and E5.F2: 2 features, 10 criteria |
-| **Total** | Five epics | 24 features, 108 criteria |
+| **Total** | Five epics | 24 features, 112 criteria |
 
 ## E1 The proposal from the call, with proof and "Before you send"
 
@@ -98,6 +98,8 @@ proposal only when I decide it.
 | AC-E1.F6.3 | Given an unanswered question in the list, when the consultant types an answer, then one line enters the proposal before the fixed lines of the next step, and answering again replaces it. The mark "added by you" on that line is checked by hand. | `tests/unit/open-items.test.ts` |
 | AC-E1.F6.4 | Given a call in which the client's name and firm were said, when the proposal is written, then the one name field is filled from the call. | `tests/e2e/brief.spec.ts` |
 | AC-E1.F6.5 | Given the sample call, when its proposal is shown, then the list counts six items: three promises, two questions and one line counting the lines not from the call. | `tests/e2e/proposal.spec.ts`, `tests/unit/sample-result.test.ts` |
+| AC-E1.F6.6 | Given the proposal screen, when it is shown, then the heading "Before you send", the line under the title and the Send card show the same number. | `tests/e2e/outside-visit.spec.ts` |
+| AC-E1.F6.7 | Given lines that are not from the call, when the consultant presses the line that counts them, then the first of them is brought into view, the number is one less everywhere, the lines keep their mark, a reload keeps it so, and a new proposal starts unread; with every promise and question settled as well, nothing is left to check. | `tests/unit/outside-visit.test.ts`, `tests/e2e/outside-visit.spec.ts` |
 
 ### E1.F7 F-7: The closing line
 
@@ -196,6 +198,8 @@ that I can weigh the price.
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
 | AC-E2.F2.1 | Given the sample call (10 hours a week, 25 for an hour, a full price of 7,200 and 400 a month), when "What it is worth to you" is shown, then it reads 480 hours a year and 12,000 a year, paid back in month 12 for the full step and month 8 for the middle step, with a chart over two years of what is paid against what the time is worth. | `tests/unit/benefit.test.ts`, `tests/e2e/worth.spec.ts` |
+| AC-E2.F2.7 | Given a step that pays for itself, when the section is shown, on the screen or in the PDF, then one line says how far ahead the client is after two years, the span of the chart, and then after three. | `tests/unit/outside-visit.test.ts`, `tests/e2e/outside-visit.spec.ts` |
+| AC-E2.F2.8 | Given the sample call written by the AI, when its proposal arrives, then it carries the sample's cost of an hour, so the payback shows after one tap; a pasted call never gets one. | `tests/unit/outside-visit.test.ts`; on the live link by `tests/look/outside-visit.mjs` |
 | AC-E2.F2.2 | Given a saving line that is removed, or edited so that it no longer holds its figure, when the sums are worked out, then the figure is in none of them. | `tests/unit/benefit.test.ts`, `tests/e2e/worth.spec.ts` |
 | AC-E2.F2.3 | Given no cost of an hour, when the section is shown, then the hours are shown and no value and no payback; given a monthly fee above the value, then the page says "At this figure the monthly fee is more than the time is worth." | `tests/unit/benefit.test.ts`, `tests/e2e/worth.spec.ts` |
 | AC-E2.F2.4 | Given a call that gave days and not hours, when the hours are counted, then a day is eight hours; the month of payback is rounded up, and a step counts only the pieces of work it holds. | `tests/unit/benefit.test.ts` |

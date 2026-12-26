@@ -153,6 +153,7 @@ The diagram shows the parts of the browser app that take a proposal from the pag
 | `lib/dates.ts` | Dates for the proposal, all in UTC |
 | `lib/open-items.ts` | What the consultant does under "Before you send" |
 | `lib/draft.ts` | The draft kept in this browser |
+| `lib/seen.ts` | Whether the lines not from the call have been read, kept in this browser beside the draft |
 | `lib/link.ts` | The client link: what it holds, how it is packed and how it is checked |
 | `lib/share.ts` | The message for an approved proposal, the mail link (at most 1,900 characters; what is left out for length, in order: the lines on what the work is worth, the client link, the summary line), the `wa.me` link, and sharing a file where the device can |
 | `lib/pdf-file.ts` | Makes the PDF in the browser and names the file; loads the PDF library only when asked |
