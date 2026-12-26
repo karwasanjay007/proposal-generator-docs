@@ -1,0 +1,48 @@
+OfferProof 0.1.0: runs recorded when they were made
+Each entry gives the date, the command and the line it printed. These runs were not repeated to write this file.
+
+1. Screen tests, on a local copy, AI switched off
+   Date: 26 Dec 2026
+   Command: MODEL_OFF=1 npx playwright test
+   Printed: 48 passed
+   What ran: the 24 tests of tests/e2e, each at 375 px (phone) and at 1366 px (desktop). Tool: playwright 1.62.0
+
+2. The test set with the real AI, on the live link
+   Date: 26 Dec 2026
+   Command: node tests/set/run-set.mjs <the live address> 2
+   Printed: SET OK, on two runs of the command one after the other
+   Each run of the command: 5 calls, 2 runs a call, 10 runs
+     faults: 0 in 10 runs
+     planted promises found: 10 of 10
+     median time to the first "found": 4.9 s
+     median time to the finished proposal: 11.5 s
+     the call of 10,995 words: 27.5 s and 46.5 s
+   The run before the checks in lib/fit.ts were in place, same date, one run a call: SET FAILED, 2 of 5 calls
+   answered "model_failed" because the reply was over the limits. The checks were written for that.
+
+3. Robot visit of the live link
+   Date: 26 Dec 2026
+   Command: node robot-visit.mjs <the live address>
+   Printed:
+     PASS / at 1280 px: no failed requests
+     PASS / at 1280 px: no console or page errors
+     PASS / at 375 px: no failed requests
+     PASS / at 375 px: no console or page errors
+     ROBOT OK
+
+4. The Help and feedback page on the live link
+   Date: 26 Dec 2026
+   Checked: the page /help answers 200; a real question was answered on a phone width and on a desktop width.
+   The help bot, asked directly with four messages: 200 each time, in 1.4 to 5.7 s; four rows in its log; one
+   email, for the urgent message only, read as received with real line breaks; a message that tried to change
+   the bot's rules was refused.
+
+5. The look of the Help page, on a local copy
+   Date: 25 Dec 2026
+   Command: node tests/look/help.mjs <base address> <folder>
+   Printed: 200, six common questions, no sideways scroll, no control under 44 px, no errors, phone and desktop
+
+6. The look of the proposal screen, on the live link
+   Date: 25 Dec 2026
+   Command: node tests/look/result.mjs <the live address>
+   Printed: the 3D picture drawn, no errors, no sideways scroll

@@ -1,0 +1,20 @@
+@startuml j3-client-link
+!include c4-sequence.iuml
+title J3 The client opens the link
+actor "Client" as U <<person>>
+box "OfferProof"
+participant "Client page /c\napp/c/page.tsx" as W <<container>>
+participant "Link reader\nlib/link.ts" as K <<component>>
+end box
+== Open ==
+U -> W : open the client link on a phone
+W -> K : unpack what follows the # of the address
+alt the link reads and passes the shape check
+K --> W : the approved proposal
+W --> U : the proposal, "Approved by", the price steps, the words from the call
+else the link is cut or changed
+K --> W : nothing
+W --> U : the damaged link page
+end
+note over W : What follows the # never reaches a server, so no copy of the proposal is kept anywhere
+@enduml

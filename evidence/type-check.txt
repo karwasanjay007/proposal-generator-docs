@@ -1,0 +1,7 @@
+OfferProof 0.1.0: type check
+Run on a local copy, 26 Dec 2026
+Command: npx tsc --noEmit
+Tool: typescript 7.1.2
+
+What it printed: nothing (no error in any file)
+Exit code: 0

@@ -1,15 +1,24 @@
 @startuml c4-component
 !include <C4/C4_Component>
-title The product: components of the browser app (C4 level 3). Starter: rename and fill from the code
+title OfferProof: components of the proposal route (C4 level 3)
 
-Container_Boundary(web, "Browser app") {
-  Component(ui, "Screens", "JavaScript", "What the user sees and taps")
-  Component(logic, "Rules", "JavaScript", "The rules of the requirements")
-  Component(data, "Data access", "JavaScript", "Reads and writes the store")
+Container(web, "Browser app", "lib/client.ts", "Posts the call and reads the stream")
+Container_Boundary(api, "Proposal route (app/api/proposal/route.ts)") {
+  Component(input, "Input checks", "lib/limit.ts, lib/lines.ts, lib/redact.ts, lib/rate.ts", "Length, numbered lines, personal details replaced, the daily count")
+  Component(provider, "AI service choice", "lib/provider.ts", "The services that have a key, in the order they are asked")
+  Component(model, "Model request", "lib/model.ts, lib/prompt.ts, lib/schema.ts", "One streamed request with the reply shape")
+  Component(fit, "Reply fitting", "lib/fit.ts, lib/plain.ts", "Cuts a long reply to the limits, keeps promises and money out of the proposal parts")
+  Component(doc, "Proposal builder", "lib/doc.ts, lib/quotes.ts, lib/sums.ts, lib/dates.ts", "Checks the reply, pulls the quotes, does every sum and date")
+  Component(saved, "Saved sample", "lib/sample.ts, lib/sample-result.ts", "The result shown for the sample call without a model")
 }
-Container_Ext(api, "Server routes", "Serverless functions", "What the app calls")
+System_Ext(ai, "AI services", "OpenAI, then OpenRouter")
 
-Rel(ui, logic, "Uses")
-Rel(logic, data, "Uses")
-Rel(data, api, "Calls", "JSON over HTTPS")
+Rel(web, input, "Posts the call", "JSON")
+Rel(input, provider, "Then")
+Rel(provider, model, "Gives the service to ask")
+Rel(model, ai, "Asks", "HTTPS")
+Rel(model, fit, "Gives the reply")
+Rel(fit, doc, "Gives the fitted reply")
+Rel(provider, saved, "With no key, or the model off")
+Rel(doc, web, "Sends the proposal", "NDJSON stream")
 @enduml

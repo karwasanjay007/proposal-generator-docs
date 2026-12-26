@@ -1,14 +1,14 @@
 # OfferProof: product requirements
 
-This page describes version 0.1.0, the first version, not yet built.
+This page describes version 0.1.0, which is live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 | | |
 | --- | --- |
 | Product | OfferProof, a proposal generator |
 | Owner | Sanjay Karwa, Smart AI for Business |
-| Status | Requirement set signed off by the owner on 25 Dec 2026, after four independent reviews and one read of every page against the specification |
+| Status | Built and live. Whether each requirement is met is in [the specification check](SPEC-CHECK.md) |
 
-This document says what is being built and for whom. It never says how: no technology, vendor or tool names
+This document says what the product does and for whom. It never says how: no technology, vendor or tool names
 anywhere. How it is built is in [the tech stack](TECH-STACK.md).
 
 ## Assumptions and open questions
@@ -20,7 +20,7 @@ anywhere. How it is built is in [the tech stack](TECH-STACK.md).
   over a ready message. No record of it is kept.
 - [A-4] A client link cannot prove who made it. The Approve press is enforced on the consultant's page; the client page
   shows what the link holds and says who approved it and when.
-- No question is open. The owner confirmed A-2 and A-3 on 25 Dec 2026: today he copies his last proposal and
+- No question is open. The owner confirmed A-2 and A-3: today he copies his last proposal and
   changes it from his notes, about one to two hours; he prices a fixed amount for the build and a monthly fee; a
   client says yes by email or by a chat message.
 
@@ -52,10 +52,10 @@ Focus:
 
 | The specification asks for | Answered by |
 | --- | --- |
-| "A real, clear problem: a clear user, a real problem, your plan shows why it matters" | D-1; the problem line; the plan's three supporting points with public sources |
-| "It works, and it's live: the main flow runs start to end on your live link" | G-1, F-10, R-6, S-1, S-8, S-14 |
-| "Smart use of AI: AI does real work for the user, not just decoration" | F-3 to F-6; R-1, R-2: the model reads and words, code proves and counts |
-| Design and demo video: a clean, mobile-friendly design and a video that tells the story | G-8; the client page |
+| "A real, clear problem: a clear user, a real problem, your plan shows why it matters" | D-1; the problem line |
+| "It works, and it's live: the main flow runs start to end on your live link" | G-1, F-10, R-6, R-8, R-11, S-1, S-8, S-14 |
+| "Smart use of AI: AI does real work for the user, not just decoration" | F-3 to F-6; R-1, R-2, R-8 to R-10: the model reads and words; code proves, counts and holds the rules |
+| "Clean, mobile-friendly design" | G-8, G-12, F-15; the client page |
 
 The specification names the kind of product, so the words "Proposal Generator" stand on the first screen.
 
@@ -69,7 +69,7 @@ The specification names the kind of product, so the words "Proposal Generator" s
 | Does anything irreversible happen without a person? | No |
 
 The strongest reasons against: a model invents; it tidies quotes; it guesses sums; it can be slow; it can be steered
-by text in the call. Each is answered by a rule in code (R-1 to R-7). Verdict: go, with the model limited to reading
+by text in the call. Each is answered by a rule in code (R-1 to R-12). Verdict: go, with the model limited to reading
 and wording.
 
 ## Who it is for
@@ -84,9 +84,9 @@ and wording.
 
 | ID | Decision | What it settles | Source |
 | --- | --- | --- | --- |
-| D-1 | One type of user: an independent AI consultant who sends a one-page proposal after a client call | Wording, the sample call, the proposal's sections | Owner, 25 Dec 2026 |
+| D-1 | One type of user: an independent AI consultant who sends a one-page proposal after a client call | Wording, the sample call, the proposal's sections | Owner |
 | D-2 | One core feature and two small ones, no more in this version | Scope | The specification; owner, 25 Dec 2026 |
-| D-3 | The name is OfferProof, shown with the words "Proposal Generator" | The app, the hand-in | Owner, 25 Dec 2026; the organisers' rule on the twelve products |
+| D-3 | The name is OfferProof, shown with the words "Proposal Generator" | The name on every screen | Owner; the specification names the kind of product |
 | D-4 | No sign-in anywhere; a first visitor reaches a result with one tap on a sample call | First visit | The specification ("without your login") |
 | D-5 | The product keeps no copy of a call or a proposal. The draft stays in the browser; the client link holds the proposal in the part of the address that is never sent to a server | Privacy, cost, what the page says | Recommended; routine |
 | D-6 | The proposal is one page: summary; the problem in the client's words; one to three pieces of work, each with its result and "done when"; how and when; what I need from you; price steps; what is not included; why me; next step, payment schedule and validity | The shape of the output | Good practice for a short proposal: the problem in the client's words, results tied to numbers, fixed prices, a clear next step. A long document and an anchored discount are not used |
@@ -94,9 +94,12 @@ and wording.
 | D-8 | The proposal is never the agreement: no legal terms, no tax rate, "plus applicable taxes" | Limits of the output | Good practice |
 | D-9 | Nothing is shared before the consultant presses Approve | Human approval | Owner's practice: a person approves anything sent to a client |
 | D-10 | Prices are fixed per piece of work and typed by the consultant; a result is stated in hours or money only from the client's own numbers | Pricing | Owner's own offer; "sell a result" |
-| D-11 | The model never supplies a quote, a price, a total or a date sum; it returns where in the call each thing was said | Trust | Review, 25 Dec 2026 |
-| D-12 | A promise the consultant made on the call enters the proposal only on the consultant's press. The proposal is written from what the client said | The "Before you send" list is the same on every run, and a commitment is always a person's decision | Review, 25 Dec 2026; D-9 |
-| D-13 | Every line carries one of two marks: a tick (from the call) or "not from the call" (suggested). Nothing about the client is shown without a tick | What the user can trust at a glance | Review, 25 Dec 2026 |
+| D-11 | The model never supplies a quote, a price, a total or a date sum; it returns where in the call each thing was said | Trust | Owner |
+| D-12 | A promise the consultant made on the call enters the proposal only on the consultant's press. The proposal is written from what the client said | The "Before you send" list is the same on every run, and a commitment is always a person's decision | Owner; D-9 |
+| D-13 | Every line carries one of two marks: a tick (from the call) or "not from the call" (suggested). Nothing about the client is shown without a tick | What the user can trust at a glance | Owner |
+| D-14 | Two AI services can stand behind the product, one asked first and one second; either works alone | A key that stops does not stop the product | Owner |
+| D-15 | Help is a page behind a footer link, never a bubble over the tool. One help bot answers questions about the product and sorts feedback; an urgent message is passed on to the owner | Support with nothing in front of the main flow (D-4) | Owner |
+| D-16 | The look is designed from the first screen: depth, pictures made for the product, a 3D picture that shows the product's own idea, drawn icons. The tool stays on the first screen | The first impression; G-12 | Owner |
 
 ### What counts as the core and the two small features
 
@@ -109,24 +112,27 @@ and wording.
 The "Before you send" list is the proof view turned round: it shows what the proof found missing. It is one list on
 the same page, not a second tool.
 
+Beside these three the product has a Help and feedback page and a designed look. Neither stands in
+front of the main flow.
+
 ### Decisions the specification forces
 
 | Decision | Settled as | Why (quote the requirement) |
 | --- | --- | --- |
 | What a first-time visitor sees | The start screen: the product's name with "Proposal Generator", one line saying what it does, an empty box, "Try a sample call" and the main button | "The main flow runs start to end on your live link" |
-| Nothing stands in front of the main flow | No sign-in, dialog, splash, tour, cookie or chat pop-up | "It must work without your login" |
+| Nothing stands in front of the main flow | No sign-in, dialog, splash, tour, cookie or chat pop-up; help is a page behind a footer link | "It must work without your login" |
 | Each input check, no stricter than needed | Under about 40 words: a warning with a way on. Over the limit: a plain message asking for a shorter text; the end of a call is never cut | "Core feature first. Click through it like a new user." |
 | No confirmation dialogs | An edited line is marked "edited by you"; removing a line needs no dialog, and the draft can be written again from the call | Good practice |
 | Phone, light and dark | One column at 375 px; follows the device's light or dark setting; nothing scrolls sideways | "Clean, mobile-friendly design"; "a live link that opens on a phone" |
 | Pages that share data | The client link works on any device because the proposal is inside the link; the client page never reads the consultant's saved draft; drafts stay in one browser, and the page says so | "Every link must open for anyone" |
 | Inputs that vary by country | Currency is chosen from a list; the contact is one free line (an email address or a chat number) | Users anywhere |
-| A language model in the loop | The model reads and words. Code pulls every quote from the call, works out every sum, and decides what is "not from the call". The model never sees email addresses or phone numbers | "Smart use of AI: AI does real work for the user" |
+| A language model in the loop | The model reads and words. Code pulls every quote from the call, works out every sum, and decides what is "not from the call". Code also cuts a reply that is too long to the limits and keeps the consultant's promises and any amount of money out of the proposal parts. The model never sees email addresses or phone numbers | "Smart use of AI: AI does real work for the user" |
 
 ### Reference sites
 
 | Site | Use for | Do not use for |
 | --- | --- | --- |
-| Three current proposal tools that start from a call (named in the private field read) | One promise at the top; the proposal titled in the client's terms; one call line beside one proposal line | Their sign-up walls, long marketing pages and dense desks |
+| Three current proposal tools that start from a call | One promise at the top; the proposal titled in the client's terms; one call line beside one proposal line | Their sign-up walls, long marketing pages and dense desks |
 
 ### Parked
 
@@ -154,6 +160,8 @@ the same page, not a second tool.
 | G-9 | The page says truthfully where the call goes, what is taken out first, what still goes (names and company words), and that the product keeps no copy |
 | G-10 | Nothing is shared with a client before the consultant approves |
 | G-11 | The words on screen are plain: "proposal", "price steps", "not from the call". The voice is British English, "I" and "me", no jargon to a client |
+| G-12 | The look is designed on every screen: a navy head with a 3D picture on the start screen and on the proposal screen, pictures made for the product, and a drawn picture beside every heading of the proposal and of the client page. The 3D picture stops when it is off screen, shows one still frame when the device asks for less motion, and the page stands without it |
+| G-13 | No long dash anywhere a person reads, on a screen or in text the model writes; code takes one out of the model's text |
 
 ### Features
 
@@ -168,10 +176,12 @@ the same page, not a second tool.
 | F-7 | The proposal ends with one line: it is not an agreement, and prices are plus applicable taxes | 1 |
 | F-8 | Any line can be edited or removed; an edited line is marked "edited by you" | 1 |
 | F-9 | The draft and "Your details" survive a reload in the same browser | 1 |
-| F-10 | Without the model: for the sample call, a saved sample result, labelled; for the user's own call, a plain message, the pasted call kept, and the sample offered. One setting turns the model off | 1 |
+| F-10 | Without the model: for the sample call, a saved sample result, labelled; for the user's own call, a plain message, the pasted call kept, and the sample offered. One setting turns the model off, and with no key set the product takes the same path | 1 |
 | F-11 | Price steps: one step for each piece of work, up to three (one piece of work means one price and no steps); each lower step names what is taken out; each piece of work has one price, suggested from "Your details" and changeable; totals, the optional monthly line and the payment schedule (half on yes, half on delivery unless changed) follow | 2 |
 | F-12 | Approve and make the client link; it says how many items are still open; "Copy link" and "Copy as text" | 3 |
 | F-13 | Client page: names, "Approved by, on" and "valid until" at the top; summary and price steps first, each step a card the client taps to choose; proof folded behind a tap; one button, "Yes, go ahead with this step", which shows the chosen step and total on the page with ready messages by email or chat, and says the agreement follows; "Ask a question" uses the same buttons | 3 |
+| F-14 | Help and feedback: a page behind a footer link with one box ("Your question or feedback", up to 1,000 characters), "Send" and six common questions. The help bot's answer is shown as text, with one line on how the message was logged. When the help bot is not set or does not answer, a plain message points to the common questions and the text stays in the box. Up to 20 messages a day from one connection | 3 |
+| F-15 | The designed look of G-12; the head of the proposal screen (the title "Your proposal", one line of facts from the data, three stops: Call, Proposal, Client link); the brand mark and the owner's name, which open the owner's site in a new tab | 1 |
 
 ### Obligations
 
@@ -180,6 +190,9 @@ the same page, not a second tool.
   message when a limit is reached is plain and the sample still works.
 - The proposal states that it is not an agreement and that taxes are extra.
 - The page that is shown publicly holds only made-up names in its sample.
+- A message typed on the Help and feedback page goes to the help bot with email addresses and phone numbers
+  replaced first. The product's own server stores and logs nothing of it; the help bot keeps a log of the messages
+  it receives, for the owner.
 
 ### Scenarios
 
@@ -197,21 +210,27 @@ the same page, not a second tool.
 | S-10 | The model is not available or takes too long | "Try a sample call" or "Write the proposal" is pressed | The saved sample, labelled; or, for the user's own call, a plain message with the call kept and the sample offered; no blank screen |
 | S-11 | A draft on screen | The page is reloaded | The draft is still there |
 | S-12 | A transcript with timestamps, speaker labels and fillers | The proposal is written | The consultant is asked once which speaker they are; ticks open the right sentences; the client's lines are never listed as the consultant's promises |
-| S-13 | A call of 11,000 words with the price and dates in the last minutes | The proposal is written | The last minutes are read; the dates appear |
-| S-14 | The whole main flow | Run twice in a row by a stranger with no help, then by a reviewer who did not build it | It completes; the reviewer marks every "must" as pass, fail or not tested |
+| S-13 | A call of 11,000 words with the price and dates in the last minutes | The proposal is written | The last minutes are read; the promises made there are listed under "Before you send" |
+| S-14 | The whole main flow | Run twice in a row from a fresh browser with no help, on a phone and on a desktop | It completes both times, with no sign-in and no dialog |
+| S-15 | A reply from the model that is longer than the limits | It arrives | It is cut to the limits and the proposal is written; nothing is refused for length alone |
+| S-16 | A reply in which the model wrote a promised date, or an amount of money, into a proposal part | It arrives | The date is taken out and the line naming money is dropped; the promise still stands under "Before you send" |
+| S-17 | Two AI services set, and the first fails at once | A proposal is asked for | The second is asked in the same request; the consultant sees one wait |
+| S-18 | Any page | "Help and feedback" in the footer is pressed and a question is sent | The answer shows as text with how it was logged; with the help bot off, a plain message and the common questions |
 
 ### Beyond the specification
 
 | Extra or risk | Chosen, or how it is covered | Plan step |
 | --- | --- | --- |
 | The call's words behind every line, pulled by code | Chosen: it is what makes the model's work visible and trustworthy | Stage 1 |
-| The promise check | Chosen: no product in the field read does it, and plain proposal drafters already exist | Stage 1 |
-| Scope-removal price steps | Chosen: no product in the field read does it | Stage 2 |
-| Risk: the model is slow or fails during a live look | One request, asked once, shown as it arrives; R-6; then F-10. The sample call is run ten times before the video is recorded | Stage 1 |
+| The promise check | Chosen: none of the proposal tools read does it, and plain proposal drafters already exist | Stage 1 |
+| Scope-removal price steps | Chosen: none of the proposal tools read does it | Stage 2 |
+| The Help and feedback page and its help bot | Chosen: a visitor gets an answer, and the owner hears of a fault the same day | Stage 3 |
+| The designed look with a 3D picture | Chosen: a first-time visitor sees a finished product | Stage 1 |
+| Risk: the model is slow or fails during a live look | One request, shown as it arrives; R-6; a second AI service (R-11); then F-10 | Stage 1 |
 | Risk: the hosting cuts a long request | The request time limit is set and tested with the longest allowed call | Stage 1 |
 | Risk: a long link | The proposal is packed small; each quote is at most 140 characters; tested in a private window, through two chat apps and one mail app. If it still fails, a small store with an expiry replaces it and the privacy line changes with it | Stage 3 |
 | Risk: many visitors after a public post | A spending limit with automatic top-up off; a generous request limit; the sample falls back to its saved result | Stage 3 |
-| Risk: the live link asks a visitor to sign in | The hosting's access protection is off for the address handed in; checked in a private window | Stage 3 |
+| Risk: the live link asks a visitor to sign in | The hosting's access protection is off for the public address; checked in a private window | Stage 3 |
 
 ### Safety rules
 
@@ -222,10 +241,15 @@ Each rule is a plain function in code, checked outside the model.
 | R-1 | Proof | Any place in the call returned by the model | Code takes the words from that place itself, from the text in which personal details are already replaced; a place that does not exist makes the line "not from the call" |
 | R-2 | Sums | Any price, saving, schedule or date on screen | Worked out by code; a saving uses only the client's own numbers; a number from the model is never shown |
 | R-3 | Personal details | A call about to be sent | Email addresses and phone numbers are replaced with a marker |
-| R-4 | Limits | A request to write a proposal | Length capped with a plain message, never a silent cut; requests capped generously, with a plain message and the sample still working; an empty account has its own plain message |
+| R-4 | Limits | A request to write a proposal | A call over 12,000 words is refused whole with a plain message, never cut; 40 proposals a day from one connection, then a plain message, and the sample still works; an account with no credit has its own plain message |
 | R-5 | Approval | Making the client link | Only after the Approve press; the link carries who approved and when |
 | R-6 | Waiting | A request to the model | The reply is shown as it arrives; the wait ends after about 20 seconds for the sample call and about 60 for the user's own call, then F-10 |
 | R-7 | Link content | A client link being opened | Checked against a fixed shape and length; shown as text only; otherwise the damaged-link page |
+| R-8 | Fit | A reply from the model that is longer than the limits | Cut to the limits, not refused: a text ends after its last whole sentence, and the items the proposal rests on are kept first |
+| R-9 | Promises stay out | A date, a figure or a commitment that only the consultant's promise brought in, found in a proposal part | Taken out of that part; what the client also said stays; the promise waits under "Before you send" (D-12) |
+| R-10 | Money stays out | A line of a proposal part that names an amount of money | Dropped; every price is typed by the consultant (D-10) |
+| R-11 | Second service | The first AI service fails within 8 seconds and nothing has been shown yet | The second service, when one is set, is asked in the same request |
+| R-12 | Help messages | A message typed on the help page | Email addresses and phone numbers replaced; over 1,000 characters refused; the answer shown as text only, long dashes taken out, cut at 1,200 characters; 20 messages a day from one connection |
 
 ## Out of scope
 
@@ -241,11 +265,7 @@ Each rule is a plain function in code, checked outside the model.
 - Stage 1 is done when S-1 to S-6 and S-10 to S-13 pass on a phone.
 - Stage 2 is done when S-7 passes.
 - Stage 3 is done when S-8, S-9 and S-14 pass on the live link.
-- If time runs short, cut in this order: the second reading of the test set by a different model (a person reads the runs
-  instead), "Ask a question", "Copy as text", the speaker question of F-2 (the sample has it preset), F-9. Never
-  cut: G-1, G-3, G-4, F-6, F-10.
-- Parked from the first version after review: marks on vague words, and a draft pulled from the user's own call
-  without the model.
+- All three stages are live, with the Help and feedback page and the designed look beside them.
 
 ## Success measures
 
@@ -253,9 +273,9 @@ Each rule is a plain function in code, checked outside the model.
 | --- | --- | --- | --- |
 | Time from pasted call to a sendable proposal | One to two hours by hand (as reported by people who write proposals) | Under 5 minutes | Timed on the test calls |
 | Words shown as proof that are not in the call | Unknown with a general chatbot | None, ever | A check in code over every run of the test set |
-| Planted promises found | Not checked today | At least 9 of 10 | A test set of five calls with ten planted promises, written before the first run, one of them done by hand first as the standard; two runs, the lower counts; a different model grades, then a person reads every failure |
+| Planted promises found | Not checked today | At least 9 of 10 | The test set of five calls with ten planted promises; two runs of each call, checked in code, the lower counts; a person reads every failure. The latest result is in [the report](REPORT.md) |
 | First visit to first proposal on a phone | Not possible without an account in the tools read | One tap; what was found within about 5 seconds, the whole proposal within about 12 | The live link, in a private window, timed on ten runs |
-| The sample call | Not built | Both firm promises are listed on ten runs of ten | Run before the video is recorded |
+| The sample call | Not checked today | Both firm promises are listed on ten runs of ten | Ten runs on the live link |
 
 Each run of the test set is logged with the version of the instructions and the model used.
 
@@ -263,6 +283,6 @@ Each run of the test set is logged with the version of the instructions and the 
 
 | Item | Needed from | By when |
 | --- | --- | --- |
-| Sign-off of this requirement set | Owner | Given 25 Dec 2026 |
-| The model account's key, set in the hosting settings, with a spending limit and automatic top-up off | Owner | Before the first live run |
-| The hosting project, with access protection off for the public address | Owner's account | Before deployment |
+| A key for at least one AI service, set in the hosting settings, with a spending limit and automatic top-up off; the key of a second service is optional | Owner | Before a proposal can be written from a user's own call |
+| The help bot's address, set in the hosting settings | Owner | Before the help page can answer |
+| The hosting project, with access protection off for the public address | Owner's account | At every release |

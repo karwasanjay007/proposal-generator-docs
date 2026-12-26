@@ -1,6 +1,6 @@
 # OfferProof: tech stack
 
-This page describes version 0.1.0, the first version, not yet built.
+This page describes version 0.1.0, live at https://offerproof-ten.vercel.app.
 
 It says how [the requirements](PRD.md) are built. Vendor facts were read from the vendors' public documentation on
 25 Dec 2026; each one carries its source. A fact that could not be read that day says "not verified".
@@ -24,11 +24,11 @@ It says how [the requirements](PRD.md) are built. Vendor facts were read from th
 
 | Layer | Choice | Why | Cheaper or simpler alternative considered | Cost a month |
 | --- | --- | --- | --- | --- |
-| Front end | One Next.js app (App Router, TypeScript). Plain CSS with the brand tokens file (`brand/tokens.css` in the resources repository). Fraunces and Inter through `next/font`, which serves them from the app's own address. No UI kit | One code base for the pages and the server route; the owner's default hosting builds it without settings; the tokens already hold the colours for light and dark | A single static page with a separate function: fewer parts, but two things to deploy and no typed link between page and route. A UI kit: faster controls, but its look fights the brand and adds weight on a phone | 0 |
+| Front end | One Next.js app (App Router, TypeScript). Plain CSS with the brand tokens file (`brand/tokens.css` in the resources repository). Fraunces and Inter through `next/font`, which serves them from the app's own address. No UI kit. The 3D scene behind the start screen is drawn with three, loaded only in the browser | One code base for the pages and the server route; the owner's default hosting builds it without settings; the tokens already hold the colours for light and dark | A single static page with a separate function: fewer parts, but two things to deploy and no typed link between page and route. A UI kit: faster controls, but its look fights the brand and adds weight on a phone | 0 |
 | Back end | One server route in the same app, `app/api/proposal/route.ts`, on the Node.js runtime. It checks the input, takes out email addresses and phone numbers, numbers the lines, asks the model once, passes the reply on as it arrives, and checks the whole reply against the schema | The key must stay on a server; everything else can run in the browser | Calling the model from the browser: no server at all, but the key would be public | 0 |
 | Database and auth | None. The draft and "Your details" are in the browser's `localStorage`. The client link carries the approved proposal after the `#` of the address, packed with lz-string and checked on open with a zod schema | The part after `#` is never sent to a server, so the privacy line stays true; no account, no table, no security rules to get wrong | A small key-value store with an expiry: shorter links, but the product would then keep a copy and the privacy line would change. It is the next step if a long link fails in the chat and mail apps (PRD, "Risk: a long link") | 0 |
-| AI model | Through OpenRouter: one chat request with `response_format` of type `json_schema` and `strict: true`, temperature 0, reasoning off or at its lowest, provider preference `require_parameters: true`, streamed, stopped by the server after about 20 seconds for the sample call and about 60 for the user's own call. One model at run time; the candidates are in "The model" below | One account and one key for several makers, so the candidates can be compared on the test set with no second account. The schema makes the reply a shape code can check | One maker's own API: one fewer party sees the call, but comparing a second maker needs a second account and key | Under the owner's limit |
-| Automations | None | Nothing runs on a timer or in the background | | 0 |
+| AI model | OpenAI first, OpenRouter second, each through the same code: one chat request with `response_format` of type `json_schema` and `strict: true`, temperature 0, reasoning off or at its lowest, provider preference `require_parameters: true`, streamed, stopped by the server after about 20 seconds for the sample call and about 60 for the user's own call. The second service is asked only when the first fails within 8 seconds; the detail is in "The model" below | One account and one key for several makers, so the candidates can be compared on the test set with no second account. The schema makes the reply a shape code can check | One maker's own API: one fewer party sees the call, but comparing a second maker needs a second account and key | Under the owner's limit |
+| Automations | One: the help bot, an n8n workflow that the help route `app/api/help/route.ts` reaches at the address in `HELP_BOT_URL` | Help messages are answered, logged in a sheet and, when urgent, mailed to the owner, with no code in the app for the log or the mail ([the help bot](ARCHITECTURE.md#the-help-bot)) | A form that sends an email: no answer for the visitor | 0 |
 | Hosting | Vercel, Hobby plan, on the project's own `vercel.app` address. Never the owner's business domain | The owner's default; free; the hand-in asks for a `vercel.app` address | None simpler for a Next.js app | 0 |
 | Offline | Not asked for by the requirements. Not built | | | 0 |
 | Tests | Vitest for the code rules; Playwright for the main flow at 375 px in light and dark, the client link, the path without the model and the contrast check; a test set of five calls with ten planted promises. Full runs are local. The live link gets one short check after a deploy | Rules in code are quick to prove one by one; the flow is proved the way a stranger takes it | Checking by hand only: no install, but nothing proves the quotes and sums on every run | 0 |
@@ -55,32 +55,30 @@ read 25 Dec 2026):
 - Strictness varies: some endpoints enforce the schema exactly, others treat it as a strong hint. So the server
   checks every reply with the zod schema anyway, and a reply that fails counts as a failed model.
 
-Candidates. The second and third are from OpenRouter's models page filtered to "structured outputs" and sorted by
-price, as read on 25 Dec 2026 through a summary of the page. Prices are in US dollars for a million tokens. Each
-price is confirmed on the model's own page before the key is funded.
+**The first AI service is OpenAI with the model `gpt-4.1-mini`** (`lib/provider.ts`; the setting
+`OPENAI_MODEL_ID` replaces it). It is asked whenever `OPENAI_API_KEY` is set. **The second is OpenRouter with
+`deepseek/deepseek-v4.1-flash`**, asked when `OPENROUTER_API_KEY` is set. That model is the default in `lib/model.ts`; the
+setting `MODEL_ID` replaces it without a code change. Read from OpenRouter's public model list on 25 Dec 2026:
+context 1,048,576 tokens; 0.05 US dollars for a million input tokens and 0.24 for a million output tokens;
+structured outputs supported. A request to OpenRouter turns reasoning off (`reasoning.effort` set to "none"); if the
+model refuses that setting, the same request is sent once more without it. A request to OpenAI carries the same
+shape as a strict schema without the length limits, which that service refuses in a strict schema; the limits
+are then held in code (see "What code does with the reply" below).
 
-| Role | Model id | Input | Output | Context | Why |
-| --- | --- | --- | --- | --- | --- |
-| First candidate | The current small, fast model from Anthropic, through the same account. Id read from the account's model list in P0; not verified here | not verified | not verified | not verified | Small and fast, so the first result can reach a visitor's phone quickly |
-| Second candidate | `deepseek/deepseek-v4.1-flash-1214` | 0.02 | 0.10 | 1M | Among the lowest prices listed, with a dated version, so the version is fixed; the same family as the owner's default |
-| Third candidate | `openai/gpt-oss-120b` | 0.03 | 0.15 | 131.1K | A different maker, to compare on the same test set; the longest allowed call fits its context |
+**What the runs showed.** The model in use is measured with the test set of five calls on the live link; the
+figures and their date are in [the report](REPORT.md).
 
-Not verified: whether each candidate enforces the schema strictly at its providers; their reply times; whether
-any sends text to a provider that keeps it. The first two are measured by the test set. The third is read on the
-account's privacy settings by the owner before the privacy line (G-9) goes live.
-
-**The final pick: the model that passes the test set, then the fastest on the sample call, then the cheapest.**
-Speed comes before price because the first result must come fast on a visitor's phone, and the cost of a run is
-small. Filled in after the runs:
-
-| Model | Tests passed | Time | Cost |
+| Service | Model | Run with a real key | Result |
 | --- | --- | --- | --- |
-| The small, fast model from Anthropic (id from the account's model list) | | | |
-| `deepseek/deepseek-v4.1-flash-1214` | | | |
-| `openai/gpt-oss-120b` | | | |
+| OpenAI | `gpt-4.1-mini` | Yes, on the live link | Passes the test set; see [the report](REPORT.md) |
+| OpenRouter | `deepseek/deepseek-v4.1-flash` | No: its key is not set on the live link | Covered by unit tests with a stand-in for the network only |
 
-**One request, streamed.** At run time one model is asked, once. There is no second model behind it; the other
-candidates exist only in the table above. The reply comes in a fixed order: what the client said, what the
+A model is changed with a setting, not with code. A new model is accepted when it passes the test set, then by
+its speed on the sample call, then by its cost.
+
+**One request, streamed.** At run time the first service that has a key is asked, once. If it fails within 8
+seconds (a refused or used-up key) and a second service has a key, the same request goes to the second, once. A
+slow failure is not followed by a second request. The reply comes in a fixed order: what the client said, what the
 consultant promised, the open questions, then the proposal lines. So the page can show what was found while the
 proposal is still being written. The proposal itself is shown only when the whole reply has passed the schema
 check. The server's clock stops the wait after about 20 seconds for the sample call and about 60 for the user's own
@@ -90,10 +88,8 @@ log.
 
 **The speed aim for the sample call.** A first line of progress at once, from the code's own count ("Reading 42
 lines of the call"); what was found within about 5 seconds; the whole proposal within about 12. It is measured on
-ten runs on the live link. Not verified: that the chosen model streams a reply asked for with a JSON schema in a
-form the page can read as it arrives; slice 2.3 of the plan tests it first. If the reply cannot be read as it
-arrives, the page shows "Reading N lines of the call" and then "Writing the proposal", and never a number it does
-not have.
+ten runs on the live link, and the result is in [the report](REPORT.md). The reply is read as it arrives, so the
+page shows what was found while the proposal is still being written; it never shows a number it does not have.
 
 **What code does with the reply** (D-12, D-13):
 
@@ -127,7 +123,21 @@ turns the AI off (checklist row H3).
 **Four failure messages** (G-7), each worded differently and each with a way on: a missing setting; a slow or
 failed model; an empty account; an empty box.
 
-**Settings the app reads** (names only): `OPENROUTER_API_KEY`, `MODEL_ID`, `MODEL_OFF`.
+**After the reply** (`lib/fit.ts`). A reply over the limits is cut to them, not refused. A date, a figure or a
+commitment that only the consultant's promise brought in is taken out of the proposal parts, and a line naming an
+amount of money is dropped. Long dashes are taken out of every sentence (`lib/plain.ts`).
+
+**Settings the app reads** (names only; each is set in the hosting project and read on the server):
+
+| Setting | Needed | What it does |
+| --- | --- | --- |
+| `OPENAI_API_KEY` | One of the two keys | The key of the first AI service |
+| `OPENAI_MODEL_ID` | Optional | Replaces the first service's model, `gpt-4.1-mini` |
+| `OPENROUTER_API_KEY` | One of the two keys | The key of the second AI service |
+| `MODEL_ID` | Optional | Replaces the second service's default model |
+| `MODEL_OFF` | Optional | "1" turns the model and the help bot off |
+| `HELP_BOT_URL` | For the help page | The address of the help bot (an n8n workflow) |
+| `VERCEL_PROJECT_PRODUCTION_URL` | Set by the hosting | The live address, used in the page details for sharing |
 
 **Run log.** Each run of the test set is logged with the version of the instructions, the model id that answered,
 the time and the cost. The instructions carry a version number; one change at a time, then the whole set again.
@@ -182,7 +192,8 @@ not spent on tests.
 
 ## Security
 
-- Secrets: one key, `OPENROUTER_API_KEY`, in the hosting's environment settings for the server only. No variable
+- Secrets: the two keys, `OPENAI_API_KEY` and `OPENROUTER_API_KEY`, and the help bot's address, `HELP_BOT_URL`,
+  in the hosting's environment settings for the server only. No variable
   that starts `NEXT_PUBLIC_` holds it. It is never in the code, a file, a commit or a chat. The owner sets it.
 - Access control: there are no accounts and no stored data, so there is nothing to grant. The Approve press is
   enforced on the consultant's page; a client link cannot prove who made it (A-4).
@@ -211,10 +222,12 @@ How these parts fit together, with the diagrams, is in [the architecture](ARCHIT
 ## Not used, and why
 
 - A database and accounts: the first version keeps no copy and must open for anyone.
-- A UI kit or a CSS framework: the brand tokens and plain CSS are enough for four screens.
-- An automation tool: one request, made by one route, needs none.
+- A UI kit or a CSS framework: the brand tokens and plain CSS are enough for five screens.
+- An automation tool inside the proposal flow: one request, made by one route, needs none. The help bot is the
+  one automation, and it stands beside the tool.
 - A model library or a framework around the model: one `fetch` with a schema is simpler to time, test and read.
-- A second model at run time: the model is asked once; a second request would not fit the wait.
+- A second request after a slow failure: the reader has waited long enough. The second AI service is asked only
+  when the first fails at once.
 - A draft pulled from the user's own call without the model: parked in the requirements.
 - A service worker: offline use is not asked for.
 - Analytics: nothing about a visitor is collected in this version.

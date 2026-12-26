@@ -1,13 +1,15 @@
 @startuml c4-context
 !include <C4/C4_Context>
-title The product: system context (C4 level 1). Starter: rename and fill from the code
+title OfferProof: system context (C4 level 1)
 
-Person(user, "User", "Who comes to the product and what they come to do")
-System(product, "The product", "What it is, in one line")
-System_Ext(hosting, "Hosting", "Serves the site at its live address")
-System_Ext(service, "Outside service", "Each service the product calls, and what it sends there")
+Person(consultant, "Consultant", "Pastes a client call, checks the proposal, approves it and sends the client link")
+Person(client, "Client", "Opens the client link on a phone and reads the proposal")
+System(product, "OfferProof", "Turns a pasted client call into a one-page proposal that shows every promise made on the call")
+System_Ext(ai, "AI services", "OpenAI first, OpenRouter second. Receive the numbered call with personal details replaced")
+System_Ext(bot, "Help bot", "An n8n workflow. Receives one help message, answers it and logs it")
 
-Rel(user, product, "Uses", "browser")
-Rel(hosting, product, "Serves")
-Rel(product, service, "Calls", "HTTPS")
+Rel(consultant, product, "Uses", "browser")
+Rel(client, product, "Opens the client link", "browser")
+Rel(product, ai, "Asks for the reply", "HTTPS")
+Rel(product, bot, "Sends a help message", "HTTPS")
 @enduml

@@ -1,0 +1,71 @@
+@startuml data-browser
+!include c4-erd.iuml
+title OfferProof: where data is kept
+
+package "Browser storage: localStorage (each device)" <<browser>> {
+  entity "offerproof.draft.v1" as draft <<document>> {
+    * key : TEXT <<PK>>
+    --
+    * details : Details
+    * callText : TEXT
+      me : TEXT <<NULL>>
+      proposal : Proposal <<NULL>>
+    * call : CallLine[]
+      approved : name, date <<NULL>>
+  }
+  entity "Details" as details <<record>> {
+    * name : TEXT
+    * contact : TEXT
+    * price : NUMBER
+    * currency : GBP, USD, EUR, INR, AUD, CAD
+      monthly : NUMBER <<NULL>>
+    * proof : TEXT
+  }
+  entity "Proposal" as proposal <<record>> {
+    * client : name, firm
+    * lines : DocLine[]
+    * promises : PromiseState[]
+    * questions : QuestionState[]
+    * prices : NUMBER[]
+      monthly : NUMBER <<NULL>>
+    * currency : TEXT
+    * validDays : NUMBER
+    * madeOn : DATE
+    * source : model, saved sample
+    * speakerMode : speakers, notes
+  }
+}
+package "Browser storage: sessionStorage (one tab)" <<browser>> {
+  entity "offerproof-help-session" as session <<key>> {
+    * key : TEXT <<PK>>
+    --
+    * value : TEXT (a random id)
+  }
+}
+package "The client link (after the # of the address)" <<file>> {
+  entity "LinkPayload" as link <<document>> {
+    * v : 1
+    * consultant : name, contact
+    * client : name, firm
+    * lines : section, text, mark, quotes
+    * steps : PriceStep[]
+      monthly : NUMBER <<NULL>>
+    * currency : TEXT
+    * madeOn : DATE
+    * validUntil : DATE
+    * approved : name, date
+    * speakerMode : speakers, notes
+  }
+}
+draft ||--|| details : holds
+draft ||--o| proposal : holds
+proposal ||..o| link : packed on approval
+
+note bottom of draft : Read only by this browser.\nStays until the person clears it.
+note bottom of link : Read by whoever holds the link.\nNever sent to a server.
+legend right
+  <<PK>> the key the value is stored under
+  <<NULL>> may be empty
+  Solid line: held inside. Dotted line: made from, by value
+endlegend
+@enduml

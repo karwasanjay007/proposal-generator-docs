@@ -1,18 +1,37 @@
 @startuml j1-first-visit
 !include c4-sequence.iuml
-title J1 The first visit. Starter: rename and fill from the live link
-actor "User" as U <<person>>
-box "The product"
-participant "Browser app" as W <<container>>
-participant "Server routes" as A <<container>>
-database "Store" as S <<store>>
+title J1 From a pasted call to a sent proposal
+actor "Consultant" as U <<person>>
+box "OfferProof"
+participant "Browser app\napp/page.tsx" as W <<container>>
+database "Browser storage\nofferproof.draft.v1" as S <<store>>
+participant "Proposal route\napp/api/proposal/route.ts" as A <<container>>
 end box
-== First visit ==
-U -> W : open the live link
-W --> U : what the first screen shows, in its own words
-U -> W : the first thing the user does
-W -> A : what the app asks the server for
-A -> S : what is read or written
-A --> W : what comes back
-W --> U : what the user sees, in its own words
+participant "OpenAI\ngpt-4.1-mini" as O <<external>>
+participant "OpenRouter" as R <<external>>
+== Paste the call ==
+U -> W : open the live link, paste the call or take the sample call
+W -> S : keep the draft on this device
+W -> A : post the call and "Your details"
+A -> A : check the length, number the lines, replace emails and phone numbers
+A --> W : "reading", with the count of lines
+alt no key is set, or MODEL_OFF is 1
+A --> W : the saved sample, or the notice that the AI is not available
+else a key is set
+A -> O : one streamed request with the reply shape
+opt OpenAI fails within 8 seconds and OpenRouter has a key
+A -> R : the same request, once
+end
+A --> W : "found", then "writing"
+A -> A : lib/fit.ts cuts the reply to the limits, keeps promises and money out
+A -> A : lib/doc.ts checks the reply, pulls the quotes, does the sums
+A --> W : "done", with the proposal
+end
+note over A : Nothing of the call or the proposal is logged or stored on the server
+== Settle and send ==
+W --> U : "Your proposal" with "Before you send"
+U -> W : settle each promise and question, edit lines, set the price steps
+W -> S : keep every change
+U -> W : approve under "Send"
+W --> U : the "Client link", holding the proposal after the # of the address
 @enduml

@@ -1,17 +1,25 @@
 @startuml c4-container
 !include <C4/C4_Container>
-title The product: containers (C4 level 2). Starter: rename and fill from the code
+title OfferProof: containers (C4 level 2)
 
-Person(user, "User", "Who uses it")
-System_Boundary(sys, "The product") {
-  Container(web, "Browser app", "HTML, CSS, JavaScript", "The pages the user sees")
-  Container(api, "Server routes", "Serverless functions", "What runs on the server, and why it must")
-  ContainerDb(store, "Store", "Where data is kept", "What is kept, and who can read it")
+Person(consultant, "Consultant", "Writes and sends the proposal")
+Person(client, "Client", "Reads the proposal")
+System_Boundary(sys, "OfferProof") {
+  Container(web, "Browser app", "Next.js, React, three", "The start screen, the proposal, Send, the client page /c and Help /help")
+  ContainerDb(store, "Browser storage", "localStorage, sessionStorage", "The draft and the help session id, on this device only")
+  Container(api, "Proposal route", "app/api/proposal/route.ts", "Checks, numbers and redacts the call, asks an AI service, builds the proposal in code")
+  Container(help, "Help route", "app/api/help/route.ts", "Checks one help message and passes it to the help bot")
 }
-System_Ext(service, "Outside service", "What the server sends there")
+System_Ext(openai, "OpenAI", "First AI service, model gpt-4.1-mini")
+System_Ext(router, "OpenRouter", "Second AI service, asked when the first fails at once")
+System_Ext(bot, "Help bot", "An n8n workflow at the address in HELP_BOT_URL")
 
-Rel(user, web, "Uses", "HTTPS")
-Rel(web, api, "Calls", "JSON over HTTPS")
-Rel(api, store, "Reads and writes")
-Rel(api, service, "Calls", "HTTPS")
+Rel(consultant, web, "Uses", "HTTPS")
+Rel(client, web, "Opens the client link", "HTTPS")
+Rel(web, store, "Reads and writes")
+Rel(web, api, "Posts the call", "NDJSON stream")
+Rel(web, help, "Posts a message", "JSON")
+Rel(api, openai, "Asks once", "HTTPS")
+Rel(api, router, "Asks on a quick failure", "HTTPS")
+Rel(help, bot, "Asks once", "HTTPS")
 @enduml

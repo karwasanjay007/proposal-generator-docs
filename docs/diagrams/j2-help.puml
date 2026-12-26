@@ -1,0 +1,31 @@
+@startuml j2-help
+!include c4-sequence.iuml
+title J2 Help and feedback
+actor "Visitor" as U <<person>>
+box "OfferProof"
+participant "Help page /help\ncomponents/Help.tsx" as W <<container>>
+participant "Help route\napp/api/help/route.ts" as A <<container>>
+end box
+participant "Help bot\n(an n8n workflow)" as B <<external>>
+database "Help log\n(a sheet)" as L <<store>>
+actor "Owner" as O <<person>>
+== Ask ==
+U -> W : open "Help and feedback" from the footer, type under "Your question or feedback"
+W -> A : post the message and the session id
+A -> A : check the text (1,000 characters at most) and the daily count of 20
+alt HELP_BOT_URL is not set, or MODEL_OFF is 1
+A --> W : the notice that the assistant is not available
+else the setting is there
+A -> B : post the message and the session id, wait at most 18 seconds
+B -> B : the agent (gpt-4.1-mini, a memory of 5) answers in a fixed shape
+B --> A : answer, category, urgency
+A --> W : the answer and one line on how it was logged
+W --> U : "You asked" and "Answer", as text
+end
+== Log ==
+B -> L : one row for the message
+opt urgency is High
+B -> O : one email
+end
+note over B : The model has no tools. The email goes to one fixed address, so no message can make the bot write to anyone else
+@enduml

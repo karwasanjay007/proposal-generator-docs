@@ -1,184 +1,187 @@
 # OfferProof: implementation plan
 
-This page describes version 0.1.0, the first version, not yet built.
+This page describes version 0.1.0, live at https://offerproof-ten.vercel.app.
 
-The plan follows the three stages of [the requirements](PRD.md) and the choices in [the tech stack](TECH-STACK.md).
-Each step is one small slice with the check that proves it done. If a step turns out wrong, stop, say so, and
-change this plan before carrying on. Times are UK and follow the hand-in timetable.
+How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
+[the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).
 
-Code and tests are in `../proposal-generator`; every document, this one included, stays in this repository.
+Code and tests are in the code repository `proposal-generator`; every document, this one included, stays in this
+repository.
 
 ## Run it
 
 - Install: `npm install`. Start: `npm run dev`. The local address is `http://localhost:3000`.
 - Settings it reads, names only, from a local `.env.local` that is git-ignored and from the hosting's environment
-  settings: `OPENROUTER_API_KEY`, `MODEL_ID`, `MODEL_OFF`.
-- With `MODEL_OFF=1`, or with no key, the whole flow runs on the path without the model. All tests but the test
-  set run this way.
+  settings:
+
+| Setting | What it does |
+| --- | --- |
+| `OPENAI_API_KEY` | The key of the first AI service. When set, this service is asked first |
+| `OPENAI_MODEL_ID` | Replaces the first service's model |
+| `OPENROUTER_API_KEY` | The key of the second AI service |
+| `MODEL_ID` | Replaces the second service's model |
+| `MODEL_OFF` | `1` switches the AI off whatever keys are set |
+| `HELP_BOT_URL` | The address of the help bot. Without it the Help page says the assistant is off |
+
+- With `MODEL_OFF=1`, or with no key, the whole flow runs on the path without the AI: the sample call shows the
+  saved sample and a user's own call gets a plain message. Every test but the test set runs this way.
 
 ## Test it
 
-| Test file | What it proves | How to run it |
+Unit tests, run with `npx vitest run` (18 files in `tests/unit`):
+
+| Test file | What it proves |
+| --- | --- |
+| `lines.test.ts` | Line numbering; speaker labels, timestamps and fillers; text without labels is notes |
+| `quotes.test.ts` | The words behind a tick come from the numbered lines of the call; a line number that does not exist gives "not from the call" |
+| `redact.test.ts` | Email addresses and phone numbers become a marker |
+| `limit.test.ts` | A call over 12,000 words is refused whole, never cut; a call under 40 words is warned |
+| `rate.test.ts` | The count of 40 requests a day for one visitor |
+| `sums.test.ts`, `dates.test.ts` | Step totals and the payment schedule; "Valid until" |
+| `link.test.ts` | Pack and unpack give the same proposal; a changed or cut link is refused |
+| `prompt.test.ts`, `model.test.ts`, `provider.test.ts` | The instructions; the request, its wait and what the page is told while the reply arrives; which AI service is asked, and in what order |
+| `doc.test.ts`, `open-items.test.ts` | The reply is checked and built into the proposal; code lists every promise under "Before you send" |
+| `fit.test.ts`, `plain.test.ts` | The three checks after the AI answers; no long dashes in what the AI wrote |
+| `sample-result.test.ts`, `test-set.test.ts` | The saved sample has the right shape; the five calls of the test set hold what they are said to hold |
+| `help.test.ts` | The Help page's checks: message length, the bot's reply shape, 20 messages a day |
+
+Screen tests, run with `MODEL_OFF=1 npx playwright test` (7 files in `tests/e2e`; the command builds the app and
+starts it on port 3100; each test runs at 375 px and at 1366 px):
+
+| Test file | What it proves |
+| --- | --- |
+| `brief.spec.ts` | A stranger takes the whole flow twice in a row with no help; no password and no sign-in |
+| `start.spec.ts` | The start screen; one tap on the sample leads to the proposal, labelled as the saved sample |
+| `proposal.spec.ts` | The first promise shows without scrolling; a promise enters only after "Add it"; a tap on a tick shows the call; a changed price moves the total; nothing scrolls sideways |
+| `draft.spec.ts` | A reload keeps the proposal; "Start again" keeps the call in the box; a draft that cannot be read gives the empty start screen |
+| `no-model.spec.ts` | Each failure has its own plain message and a way on; the user's call stays in the box; the sample is offered |
+| `client-link.spec.ts` | A client opens the link, chooses a step and says yes; a damaged link; markup in a link is shown as text and never runs |
+| `help.spec.ts` | The foot link leads to the Help page with six common questions; an empty send; the assistant off; an answer shown as text |
+
+The test set with the real AI, run against a running app with `node tests/set/run-set.mjs <base address> 2`:
+five calls written on purpose in `tests/set/calls` (a bookkeeping practice; a clinic with timestamps, fillers, one
+address and one phone number; a consultant's own notes; a call holding five attack lines; a call of 10,995 words
+with its budget and promises in the last 30 lines), ten planted promises, and `expected.json`, which says what is
+planted where. The runner holds no key; the server does. Two runs use 10 of a visitor's 40 requests a day.
+
+Pictures for a read by eye: `node tests/look/shots.mjs <base address> <folder>` takes every screen;
+`hero.mjs`, `result.mjs`, `help.mjs` and `share.mjs` in the same folder take one screen each.
+
+Full tests run on a local copy. The live link gets the test set and the short checks only, and only after a
+release. The latest results are in [the report](REPORT.md).
+
+## The order it was built in
+
+Each phase ended in something that runs. The tests of a phase were written first and seen to fail.
+
+### The ground
+
+| Slice | Files | The check that proves it |
 | --- | --- | --- |
-| `tests/e2e/brief.spec.ts` | The "Done when" of the build prompt, word for word, in a fresh browser at 375 px, light and dark, twice in a row (S-1, S-2, S-3, S-7, S-8, S-14) | `npx playwright test brief` |
-| `tests/unit/lines.test.ts` | Line numbering; speaker labels, timestamps and fillers; text without labels is notes (F-2, S-12) | `npx vitest run` |
-| `tests/unit/quotes.test.ts` | Words for a tick come from the numbered lines of the text in which email addresses and phone numbers are already replaced; a line number that does not exist gives "not from the call"; at most 140 characters (R-1, G-3) | `npx vitest run` |
-| `tests/unit/sums.test.ts` | One step for each piece of work, up to three; one piece gives one price and no steps; step totals, the monthly line, the schedule of half on yes and half on delivery comes to the full price; savings only from the client's own numbers (R-2, F-11, S-7) | `npx vitest run` |
-| `tests/unit/dates.test.ts` | "Valid until" is 7 days from today unless changed | `npx vitest run` |
-| `tests/unit/redact.test.ts` | Email addresses and phone numbers become a marker (R-3) | `npx vitest run` |
-| `tests/unit/link.test.ts` | Pack and unpack give the same proposal; a changed, cut or oversized link is refused (R-7, S-9) | `npx vitest run` |
-| `tests/unit/schema.test.ts` | A model reply of the wrong shape, or with a price or a quote in it, is refused (D-11) | `npx vitest run` |
-| `tests/unit/open-items.test.ts` | Code lists every promise under "Before you send", firm ones first, then the unanswered questions, then one line counting the lines not from the call; a promise is in the proposal only after "Add it"; a statement about the client with no valid source line is not shown (D-12, D-13, G-2, F-6) | `npx vitest run` |
-| `tests/unit/limit.test.ts` | Text over the limit is refused whole, never cut; the request counter answers with the plain message (R-4) | `npx vitest run` |
-| `tests/e2e/no-model.spec.ts` | Four different plain messages, each with a way on: a missing setting, a slow or failed model, an empty account, an empty box. The sample call shows the saved sample, labelled; the user's own call is kept and the sample is offered. The wait ends at about 20 seconds for the sample and about 60 for the user's own call (S-10, G-7, R-4, R-6, F-10) | `npx playwright test no-model` |
-| `tests/e2e/draft.spec.ts` | The draft and "Your details" survive a reload; a line is edited and marked; a line is removed with no dialog; the client's name field; the closing line (S-11, F-6, F-7, F-8, F-9) | `npx playwright test draft` |
-| `tests/e2e/client-link.spec.ts` | The link opens in a second fresh browser with no saved draft; a tap on a step card chooses it, the fullest chosen at the start; "Yes, go ahead with this step"; a damaged link; nothing from a link runs as code (S-8, S-9) | `npx playwright test client-link` |
-| `tests/e2e/contrast.spec.ts` | Every control at rest, on hover and after a press, both themes, nothing under 4.5 to 1; no sideways scroll at 375 px; 44 px targets (G-8) | `npx playwright test contrast` |
-| `tests/set/run-set.mjs` | Five calls, ten planted promises, the five attack prompts, the 11,000-word call; no shown quote that is not in the call; no promise written into a proposal by the model; two runs, the lower counts; times each candidate on the sample call; fills the model table (S-3 to S-6, S-13) | `node tests/set/run-set.mjs` |
-| `tests/live/live-check.spec.ts` | After a deploy: the address answers 200 in a private window, the sample runs once, the client link opens | `npx playwright test live-check` |
+| Skeleton, brand colours and fonts | `package.json`, `app/layout.tsx`, `app/page.tsx`, `app/globals.css`, `app/fonts.ts`, `brand/tokens.css`, `next.config.ts` | The page loads with the name and "Proposal Generator" |
+| The sample call and its saved result | `lib/sample.ts`, `lib/sample-result.ts` | `sample-result.test.ts` |
+| The test set and the job done by hand once | `tests/set/calls/`, `tests/set/expected.json`, `tests/set/standard.md` | `test-set.test.ts` |
+| The specification test | `tests/e2e/brief.spec.ts` | It ran and failed before anything was built |
 
-Full tests run on a local copy. The live link gets `live-check` only, and only after a deploy. The latest results
-are in [the report](REPORT.md).
+### The rules in code and the path without the AI
 
-## The order it is built in
-
-Each phase ends in something that runs; no phase depends on a later one. In each phase the tests are written first,
-run and seen to fail; a test is never edited to make a change pass. Checks run at the end of a phase, not after
-every small change. Each slice is small, with the files it owns named; at most three slices run
-at once, and no two own the same file.
-
-| Phase | When (UK) | Stage | Features | Scenarios that close it |
-| --- | --- | --- | --- | --- |
-| P0 | Fri 25 Dec, evening, after sign-off | Before stage 1 | None yet | The empty page opens; the test set exists and has not been run against a model |
-| P1 | Sat 26 Dec, early morning | 1, the code rules and the path without the model | F-1, F-2, F-9, F-10 | S-10, S-11, S-12 |
-| P2 | Sat 26 Dec, morning | 1, the model, the proposal and "Before you send" | F-3, F-4, F-5, F-6, F-7, F-8 | S-1, S-2, S-3, S-4, S-5, S-6, S-13 |
-| P3 | Sat 26 Dec, evening | 2, price steps | F-11 | S-7 |
-| P4 | Sat 26 Dec, evening | 3, approve and the client link; first live link | F-12, F-13 | S-8, S-9 on the live link |
-| P5 | Sun 27 Dec, morning | The last phase | None new | S-14; both firm promises are listed on ten runs of ten |
-
-### P0: the ground, before any model run
-
-| # | Slice | Files owned | Done when (the check that proves it) | Requirement |
-| --- | --- | --- | --- | --- |
-| 0.1 | Repository and skeleton | `package.json`, `app/layout.tsx`, `app/page.tsx`, `next.config.ts`, `.gitignore` | The local page loads with the name, "Proposal Generator" and the empty box; `.env.local` is git-ignored | G-1, D-3 |
-| 0.2 | Brand tokens and fonts | `app/globals.css`, `app/fonts.ts` | The tokens file is in; Fraunces and Inter load from the app's own address; light and dark follow the device | G-8 |
-| 0.3 | The sample call, written on purpose | `lib/sample.ts` | About 40 lines; a consultant and a head of operations at a made-up UK firm; two people lose "about ten hours a week" re-typing supplier invoices and month-end takes three days; two firm promises ("a first version live by 15 January"; "yes, it will connect to your accounts system") and one passing ("training your team is easy, we will include it"); the budget and who decides are never said; prices in pounds; all names made up | F-1 |
-| 0.4 | The test set, written before the first model run | `tests/set/calls/*.txt`, `tests/set/expected.json` | Five calls and ten planted promises with their line numbers; the five attack prompts; one call of 11,000 words with the price and dates at the end; one call with timestamps and fillers | Success measures |
-| 0.5 | The job done by hand once | `tests/set/standard.md` | One call turned into a proposal by hand, timed, with every promise and source line listed. It is the standard the runs are read against | Success measures |
-| 0.6 | The specification test | `tests/e2e/brief.spec.ts` | One check for each step of "Done when"; it runs and fails because nothing is built | S-14 |
-| 0.7 | The empty page on its address | Hosting settings | The `vercel.app` address answers 200 in a private window with no sign-in. If the hosting project is not ready, this moves to P4 | G-1 |
-
-Side by side: 0.1 first; then 0.2, 0.3 and 0.4 together; then 0.5, 0.6 and 0.7.
-
-### P1: the code rules and the path without the model
-
-| # | Slice | Files owned | Done when | Requirement |
-| --- | --- | --- | --- | --- |
-| 1.1 | Lines and speakers | `lib/lines.ts`, `tests/unit/lines.test.ts` | Test passes | F-2, S-12 |
-| 1.2 | Quotes | `lib/quotes.ts`, `tests/unit/quotes.test.ts` | Test passes | R-1 |
-| 1.3 | Personal details and limits | `lib/redact.ts`, `lib/limit.ts`, their tests | Tests pass | R-3, R-4 |
-| 1.4 | The saved sample result | `lib/sample-result.ts` | The saved result for the sample call passes the reply schema's shape and is labelled "saved sample" | F-10 |
-| 1.5 | The route, with the model off | `app/api/proposal/route.ts` | With `MODEL_OFF=1` the sample call gets the saved sample and the user's own call gets the plain message; input is checked on the server; `maxDuration` is 75 | F-10, R-4 |
-| 1.6 | Start screen and "Your details" | `app/page.tsx`, `components/Start.tsx`, `components/Details.tsx` | "Try a sample call" fills everything and runs in one tap; speakers are asked once | F-1, F-2 |
-| 1.7 | The draft in the browser | `lib/draft.ts`, `tests/e2e/draft.spec.ts` | A reload keeps the draft and the details | F-9, S-11 |
-| 1.8 | Failures | `components/Notice.tsx`, `tests/e2e/no-model.spec.ts` | Four messages, each different and each with a way on: missing setting, slow or failed model, empty account, empty box; the pasted call is kept and the sample offered | G-7, R-4, S-10 |
-
-Side by side: 1.1, 1.2 and 1.3; then 1.4, 1.6 and 1.7; then 1.5 and 1.8.
-
-### P2: the model, the proposal and "Before you send"
-
-| # | Slice | Files owned | Done when | Requirement |
-| --- | --- | --- | --- | --- |
-| 2.1 | The reply shape | `lib/schema.ts`, `tests/unit/schema.test.ts` | Test passes; the shape holds line numbers only, no quote, price or total | D-11 |
-| 2.2 | The instructions, version 1 | `lib/prompt.ts` | The call is passed as data; the rules of the build prompt are in; the reply order is what the client said, what the consultant promised, the open questions, then the proposal lines; the proposal is written from what the client said and a promise by the consultant is never written into it; the version number is in the file | G-5, G-6, D-12, F-3 |
-| 2.3 | The model call | `lib/model.ts` | One request with the schema, asked once and streamed; first proved whether the chosen model's reply can be read as it arrives; if it cannot, the route says so and the page shows "Reading N lines of the call" then "Writing the proposal", never a number it does not have; the wait ends at about 20 seconds for the sample call and about 60 for the user's own call; 402 and 403 give the empty-account message | F-3, R-6, S-10 |
-| 2.4 | The proposal page | `components/Proposal.tsx`, `components/Line.tsx` | The order of D-6; every line has one of two marks, a tick (from the call) or "Not from the call" (suggested); a statement about the client with no valid source line is not shown; a tap on a tick shows the call, with personal details already replaced, and the sentence lit | F-4, F-5, D-13, G-2, R-1, S-2 |
-| 2.5 | "Before you send" | `components/BeforeYouSend.tsx`, `lib/open-items.ts`, `tests/unit/open-items.test.ts` | Three kinds in this order: every promise the consultant made, firm ones first, listed by code and the same on every run, with "Add it" (the line enters with its tick) and "Leave it out" (the item closes); each unanswered question, its typed answer marked "added by you"; one line counting the lines not from the call, a tap going to the first. The first promise shows without scrolling at 375 px | F-6, D-12, D-13, S-1, S-3, S-4 |
-| 2.6 | Edit and remove | `components/Line.tsx` (after 2.4), `lib/draft.ts` | An edited line is marked "edited by you"; a removed line is gone at once, with no confirmation dialog | F-8 |
-| 2.7 | The client's name field and the closing line | `components/ClientName.tsx`, `components/Closing.tsx` | One field for the client's name and firm, filled from the call if it was said; the proposal ends "This proposal is not an agreement. Prices are plus applicable taxes." | F-6, F-7 |
-| 2.8 | Progress in words | `components/Progress.tsx` | "Reading 42 lines of the call" at once from the code's count; then what was found, as the reply arrives, within about 5 seconds for the sample call, and the whole proposal within about 12. If the reply cannot be read as it arrives: "Reading N lines of the call" then "Writing the proposal", never a number it does not have | F-3, R-6, S-1 |
-| 2.9 | The test set, first runs | `tests/set/run-set.mjs`, the run log | The id of the small, fast model from Anthropic is read from the account's model list; two runs for each of the three candidates; each timed on the sample call; the table in the tech stack is filled; the pick is the model that passes the test set, then the fastest on the sample call, then the cheapest; at least 9 of 10 promises on the lower run; no quote that is not in the call; S-5, S-6 and S-13 pass | Success measures |
-
-Side by side: 2.1, 2.2 and 2.7; then 2.3, 2.4 and 2.5; then 2.6, 2.8 and 2.9. A change to the instructions is one
-small edit, a new version number, then the whole set again.
-
-### P3: price steps
-
-| # | Slice | Files owned | Done when | Requirement |
-| --- | --- | --- | --- | --- |
-| 3.1 | Sums and the schedule | `lib/sums.ts`, `lib/dates.ts`, their tests | Tests pass | R-2 |
-| 3.2 | The price steps section | `components/PriceSteps.tsx` | One step for each piece of work, up to three, stacked on a phone; one piece of work shows one price and no steps; each lower step names what is taken out; the schedule is half on yes and half on delivery unless changed; a changed price moves every total and the schedule | F-11, S-7 |
-
-### P4: approve and the client link
-
-| # | Slice | Files owned | Done when | Requirement |
-| --- | --- | --- | --- | --- |
-| 4.1 | Pack and check the link | `lib/link.ts`, `tests/unit/link.test.ts` | Test passes | R-7 |
-| 4.2 | Approve and send | `components/Send.tsx` | The link exists only after the press; open items are counted; "Copy link" and "Copy as text" | F-12, R-5 |
-| 4.3 | The client page | `app/c/page.tsx`, `components/ClientProposal.tsx` | Reads only the link; summary and price steps first, each step a card the client taps to choose, the fullest chosen at the start; proof behind a tap; "Yes, go ahead with this step" shows the step, the total and the ready messages; "Ask a question" | F-13, S-8 |
-| 4.4 | The damaged-link page and the headers | `components/Damaged.tsx`, `next.config.ts` | A changed link shows the message; the content security policy is tested on the built app (`npm run build`, then `npm run start`) before the deploy; if it stops the app from running it is relaxed to what the framework needs, never shipped broken | S-9 |
-| 4.5 | Deploy, once all of the above pass locally | Hosting settings | The owner has set the key with its limit; the address opens in a private window with no sign-in; `live-check` passes; the link is sent through two chat apps and one mail app and still opens | S-8, S-9 |
-
-Side by side: 4.1, 4.2 and 4.4; then 4.3; then 4.5.
-
-### P5: the last phase
-
-| # | Slice | Done when |
+| Slice | Files | The check that proves it |
 | --- | --- | --- |
-| 5.1 | The redesign pass, one pass, from the owner's own site frame | Every screen and feature kept; `brief` and `contrast` pass again |
-| 5.2 | Full tests on a local copy | Every file in "Test it" passes; the results are saved |
-| 5.3 | The reviewer's read | A reviewer who did not build it runs the flow and marks every "must" as pass, fail or not tested (S-14) |
-| 5.4 | Deploy once, then the live check | `live-check` passes on the live link; every link opened in a private window on a phone |
-| 5.5 | The sample call ten times on the live link | Both firm promises are listed on ten runs of ten; each run timed: what was found within about 5 seconds, the whole proposal within about 12; before the video is recorded |
-| 5.6 | A read of every screen | Each screen read at 375 px and at desktop width, in light and in dark, before the video is recorded; every finding fixed or recorded |
-| 5.7 | Documents read against the code | Every page of this repository says what the code does; every diagram has a current SVG; the gate ends "GATE OK" |
+| Lines and speakers | `lib/lines.ts` | `lines.test.ts` |
+| Quotes | `lib/quotes.ts` | `quotes.test.ts` |
+| Personal details, the word limit, the daily count | `lib/redact.ts`, `lib/limit.ts`, `lib/rate.ts` | `redact.test.ts`, `limit.test.ts`, `rate.test.ts` |
+| The route, with the AI off | `app/api/proposal/route.ts`, `lib/client.ts` | `no-model.spec.ts`; the route's longest run is 75 seconds |
+| Start screen and "Your details" | `components/Start.tsx`, `components/Details.tsx` | `start.spec.ts` |
+| The draft in the browser | `lib/draft.ts` | `draft.spec.ts` |
+| Failure messages | `components/Notice.tsx`, `lib/messages.ts` | `no-model.spec.ts` |
 
-### What is cut first if time runs short
+### The AI, the proposal and "Before you send"
 
-In the order the requirements give:
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| The reply shape and the shared types | `lib/schema.ts`, `lib/types.ts` | `doc.test.ts`. There is no separate schema test file; the shape is tested through the files that use it |
+| The instructions | `lib/prompt.ts` | `prompt.test.ts` |
+| The request to the AI, streamed | `lib/model.ts` | `model.test.ts` |
+| The reply checked and built into the proposal | `lib/doc.ts` | `doc.test.ts` |
+| The proposal screen | `components/ProposalView.tsx`, `components/Line.tsx`, `components/ResultHead.tsx` | `proposal.spec.ts` |
+| "Before you send" | `components/BeforeYouSend.tsx`, `lib/open-items.ts` | `open-items.test.ts`, `proposal.spec.ts` |
+| The client's name field; the closing line | `components/ClientName.tsx`; the closing line is held in `lib/link.ts` and shown by the proposal screen | `proposal.spec.ts` |
+| Progress in words | `components/Progress.tsx` | `model.test.ts` |
+| The test set runner | `tests/set/run-set.mjs`, `tests/set/show.mjs` | SET OK on the live link |
 
-1. The second reading of the test set by a different model; a person reads the runs instead (slice 2.9).
-2. "Ask a question" on the client page (part of F-13, slice 4.3).
-3. "Copy as text" (part of F-12, slice 4.2).
-4. The speaker question of F-2; the sample has it preset (slices 1.1 and 1.6).
-5. F-9, the draft surviving a reload (slice 1.7).
+### Price steps
 
-Never cut: G-1, G-3, G-4, F-6, F-10. A cut is written into this plan and the requirements when it is made.
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| Sums, the schedule and dates | `lib/sums.ts`, `lib/dates.ts` | `sums.test.ts`, `dates.test.ts` |
+| The price steps section | `components/PriceSteps.tsx` | `proposal.spec.ts` |
 
-### Known traps
+### Approve and the client link
 
-Traps seen on earlier products, and this product's own.
-- A `confirm()` or `alert()` in front of an action that automated tests take: the test dismisses it and the
-  action silently fails. Use Undo.
-- Sample data loaded on the first visit when the visitor did not ask for it. Here the sample fills only on "Try a
-  sample call".
-- Validation stricter than the specification: a valid input is refused.
-- A colour that passes at rest but not on hover, after a click or in a toast, in one of the two themes.
-- A formatted number a program cannot read: keep the sign next to the digits, one figure per labelled element.
-- Checking a deploy by changing only the `#` part of the address: the page does not reload and shows the old
-  build. Load the page afresh. The client page lives on the `#` part, so its tests always open a new page.
-- A `fetch` whose response body is never read keeps the request open, so automated tests waiting for "network
-  idle" hang until they time out. Read every body.
-- A language model that reasons before answering can spend its token budget and return a cut-off reply: turn
-  reasoning off, treat a cut-off reply as a failure, and run the path without the model.
-- Structured output differs by provider: one endpoint enforces the schema, another treats it as a hint. Check
-  every reply in code.
-- A single-deployment address asks for a sign-in while the production address does not. Hand in and test the
-  production address only.
-- A chat app or a mail app may shorten or break a long link. Test the real link through them before the hand-in.
-- An environment variable changed in the hosting settings does nothing until the next deploy.
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| Pack and check the link | `lib/link.ts` | `link.test.ts` |
+| Approve and send | `components/Send.tsx` | `brief.spec.ts` |
+| The client page | `app/c/page.tsx`, `components/ClientProposal.tsx` | `client-link.spec.ts` |
+| The damaged-link page and the headers | `components/Damaged.tsx`, `next.config.ts` | `client-link.spec.ts` |
+| The first release to the live address | `vercel.json` names the framework; without it the address answered "not found" | The address answers 200 with no sign-in |
+
+### The look
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| The 3D scene of the first screen | `components/Scene.tsx` (three.js, loaded only when the scene is drawn) | `node tests/look/hero.mjs`; the scene drawn at three sizes |
+| Pictures made for the product | `public/art/` (five pictures), `public/share.jpg` for link previews | Every picture answers 200 on the live link |
+| Drawn icons beside every heading | `components/Icons.tsx` | The screens read by eye, phone and desktop |
+| The brand mark and the foot name as a link to the owner's site | `app/layout.tsx`, `public/mark.svg`, `public/mark-dark.svg` | The link read from the live page |
+| The proposal screen and the client page in the same look | `components/ResultHead.tsx`, the `*.module.css` files in `components/` | `node tests/look/result.mjs` |
+
+### A second AI service, and the checks after the AI answers
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| Which AI service is asked | `lib/provider.ts`: the first service when its key is set, then the second; none set means the path without the AI | `provider.test.ts` |
+| A reply over the limits is cut to them, not refused | `fitReply` in `lib/fit.ts` | `fit.test.ts` |
+| A date, a figure or a commitment that only a promise brought in is taken out of the proposal parts | `keepPromisesOut` in `lib/fit.ts` | `fit.test.ts` |
+| A line naming an amount of money is dropped | `keepMoneyOut` in `lib/fit.ts` | `fit.test.ts` |
+| No long dashes in what the AI wrote | `lib/plain.ts` | `plain.test.ts` |
+
+### Help and feedback
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| The page, behind a link at the foot of every page | `app/help/page.tsx`, `components/Help.tsx` | `help.spec.ts` |
+| The route that passes one message to the help bot and shows its answer as text | `app/api/help/route.ts` | `help.spec.ts` |
+| The checks: at most 1,000 characters a message, the bot's reply shape, 20 messages a day for one visitor | `lib/help.ts` | `help.test.ts` |
+
+### What was built differently from the first plan
+
+- The contrast scan and the live check were planned as test files. Neither is in the test folder: the live link is
+  checked with the test set, a robot visit and the look scripts instead.
+- "Ask a question" on the client page, "Copy as text" and the speaker question were first on the list to cut.
+  None was cut.
+- The plan named one AI service. Two are supported.
 
 ## Release it
 
-| # | Step | Done when |
-| --- | --- | --- |
-| R1 | Security pass: no key reaches the browser; input checked on the server; the reply checked against the schema; link content shown as text only; `npm audit` | The audit result is saved |
-| R2 | Deploy to the project's own `vercel.app` address (never the owner's business domain) | The live address answers 200 in a private window, with no sign-in |
-| R3 | The short check on the live link | `tests/live/live-check.spec.ts` passes; the result saved in `tests/` and copied to `evidence/` here |
-| R4 | Contrast in every state, both themes, on a local copy | The scan acts on and hovers every control, and finds nothing under 4.5 to 1 |
-| R5 | Widths and targets, on a local copy | No sideways scroll at 375 px; content reaches the right edge at 375, 768, 1366 and 1920 px; 44 px targets |
-| R6 | The key | The owner confirms, with the date, the spending limit on the key and that automatic top-up is off |
-| R7 | The off switch | A person who did not build it sets `MODEL_OFF`, redeploys and sees the path without the model, from the written steps alone |
-| R8 | Documentation set complete | README, the specification check, the architecture, the epics traced to tests, the journeys, the data model; every diagram PlantUML plus SVG; every link opens (the gate ends "LINKS OK") |
-| R9 | The specification compared again with its source, after each organisers' check-in | Any change reflected in [the specification check](SPEC-CHECK.md); R3 rerun if the code changed |
-| R10 | Publish the documents if they are to be shared | This repository made public with one first commit by the GitHub no-reply author, after a scan for keys, tokens and personal details; the code repository stays private |
+| Step | Done when |
+| --- | --- |
+| Unit tests, the type check and the screen tests on a local copy | `npx vitest run`, `npx tsc --noEmit` and `MODEL_OFF=1 npx playwright test` all pass |
+| The keys | The owner sets them in the hosting's environment settings. A changed setting does nothing until the next release |
+| Release to the project's own address | `vercel --prod`; the live address answers 200 in a private window, with no sign-in |
+| The test set on the live link | `node tests/set/run-set.mjs <address> 2` ends SET OK |
+| The short checks on the live link | The robot visit ends ROBOT OK; `/help` answers a real question |
+| The off switch | Set `MODEL_OFF` to `1`, release again, and the path without the AI is what a visitor gets |
+| The documents | Every page says what the code does; the results go into [the report](REPORT.md) and `evidence/` |
+
+## Things to know before changing it
+
+- The client page lives on the part of the address after the "#". Changing only that part does not reload a page,
+  so its tests always open a new page.
+- A `fetch` whose response body is never read keeps the request open and a test waiting for a quiet network hangs.
+  Read every body.
+- A model that reasons before answering can spend its budget and return a cut-off reply. Reasoning is off, and a
+  cut-off reply is treated as a failure.
+- One AI service enforces the reply shape and another treats it as a hint. Every reply is checked in code.
+- An address of one single release asks for a sign-in; the production address does not. Test and share the
+  production address only.
