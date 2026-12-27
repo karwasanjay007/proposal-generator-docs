@@ -4,7 +4,7 @@ title OfferProof: system context (C4 level 1)
 
 Person(consultant, "Consultant", "Pastes a client call, checks the proposal, approves it and sends the client link")
 Person(client, "Client", "Opens the client link on a phone, reads the proposal and asks about it")
-System(product, "OfferProof", "Turns a pasted client call into a one-page proposal that shows every promise made on the call")
+System(product, "OfferProof", "Turns a pasted client call into a client-ready proposal that shows every promise made on the call")
 System_Ext(ai, "AI service", "OpenRouter, model deepseek/deepseek-v4.1-flash. Receives the numbered call, or a typed question with the proposal, with personal details replaced")
 System_Ext(bot, "Help bot", "An n8n workflow. Receives one help message, answers it and logs it")
 

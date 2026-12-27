@@ -36,7 +36,7 @@ Focus:
 - The problem: proposals are written from memory, so promises made on the call go missing.
 - The root cause: the call and the proposal are two separate texts, written hours apart, and nothing connects a line
   of one to a line of the other. So nobody can see what was left out or what was added.
-- What the product does: writes a one-page proposal from the call, shows the words from the call behind every line,
+- What the product does: writes a client-ready proposal from the call, shows the words from the call behind every line,
   and lists what to settle before sending, led by every promise the consultant made on the call. A promise is
   never dropped and never slips in unseen: the consultant adds it or leaves it out.
 - What the consultant decides: every item on that list, every price, and the Approve press. The product drafts; the
@@ -44,7 +44,7 @@ Focus:
 
 | Stage | What the user can do at the end of it |
 | --- | --- |
-| 1 | Paste a call, get a one-page proposal with the call's words behind every line, and settle the "Before you send" list |
+| 1 | Paste a call, get a client-ready proposal with the call's words behind every line, and settle the "Before you send" list |
 | 2 | Set three price steps that take scope out instead of lowering the price, and show what the work is worth and when the price pays for itself |
 | 3 | Approve the proposal, send it as a PDF, by email or by chat with the message already written, and give the client a link that opens on a phone, to ask about the proposal and to say yes |
 
@@ -84,12 +84,12 @@ and wording.
 
 | ID | Decision | What it settles | Source |
 | --- | --- | --- | --- |
-| D-1 | One type of user: an independent AI consultant who sends a one-page proposal after a client call | Wording, the sample call, the proposal's sections | Owner |
+| D-1 | One type of user: an independent AI consultant who sends a client-ready proposal after a client call | Wording, the sample call, the proposal's sections | Owner |
 | D-2 | One core feature and two small ones, no more in this version | Scope | The specification; owner, 25 Dec 2026 |
 | D-3 | The name is OfferProof, shown with the words "Proposal Generator" | The name on every screen | Owner; the specification names the kind of product |
 | D-4 | No sign-in anywhere; a first visitor reaches a result with one tap on a sample call | First visit | The specification ("without your login") |
 | D-5 | The product keeps no copy of a call or a proposal. The draft stays in the browser; the client link holds the proposal in the part of the address that is never sent to a server, so opening a link sends the proposal nowhere; the PDF is made in the browser. Only a question the client types sends the proposal, to be answered | Privacy, cost, what the page says | Recommended; routine |
-| D-6 | The proposal is one page: summary; the problem in the client's words; one to three pieces of work, each with its result and "done when"; how and when; what I need from you; price steps; what is not included; why me; next step, payment schedule and validity | The shape of the output | Good practice for a short proposal: the problem in the client's words, results tied to numbers, fixed prices, a clear next step. A long document and an anchored discount are not used |
+| D-6 | The proposal is client-ready, in this order: summary; the problem in the client's words; one to three pieces of work, each with its result and "done when"; how and when; what I need from you; price steps; what is not included; why me; next step, payment schedule and validity | The shape of the output | Good practice for a short proposal: the problem in the client's words, results tied to numbers, fixed prices, a clear next step. A long document and an anchored discount are not used |
 | D-7 | A lower price always names what is taken out; there is no discount | Price steps | Owner's standing rule on price |
 | D-8 | The proposal is never the agreement: no legal terms, no tax rate, "plus applicable taxes" | Limits of the output | Good practice |
 | D-9 | Nothing is shared before the consultant presses Approve | Human approval | Owner's practice: a person approves anything sent to a client |
@@ -176,7 +176,7 @@ in front of the main flow.
 | F-1 | Start: one box for the call, "Write the proposal", and "Try a sample call", which fills everything and runs in one tap. "Your details", folded: name, how a client reaches you, usual price for one piece of work, currency, optional monthly fee, one proof line. The headline promises a client-ready proposal. "Try a sample call" puts the sample's details in and keeps the person's own details aside; they come back on "Start again" or when the person writes their own call. On a phone, down to a screen 360 px wide and 640 px high, the box and both buttons are on the first screen before any scroll; the note about what is taken out of the call follows the buttons | 1 |
 | F-2 | Speakers: labels in a transcript are shown and the consultant says once which one they are; text without labels is treated as notes, and the client page then says "From our call". A call pasted as one paragraph is still read sentence by sentence: a line longer than 300 characters is cut into pieces of whole sentences of up to 140 characters, each with its own number | 1 |
 | F-3 | Reading: what the client said (problem, numbers, wishes, limits), the rules the client set for the work (up to six), the cost of an hour when the client said one, for how many people a time was given, what the consultant promised (each firm or passing), and the questions the call did not answer, each with the place in the call it came from. A promise the consultant took back or corrected later in the call is not a promise; only what still stands at the end of the call is listed. Progress is shown in words while it works | 1 |
-| F-4 | The one-page proposal in the order of D-6; each piece of work starts with a verb and has its result and "done when". Every proposal holds "How I will do it", "What I need from you" and "What is not included" (R-16). The client's rules stand under "Your rules, kept in every step" (R-15) | 1 |
+| F-4 | The client-ready proposal in the order of D-6; each piece of work starts with a verb and has its result and "done when". Every proposal holds "How I will do it", "What I need from you" and "What is not included" (R-16). The client's rules stand under "Your rules, kept in every step" (R-15) | 1 |
 | F-5 | Proof: a tick on every line from the call; a tap shows the call with that sentence lit | 1 |
 | F-6 | The client's name and firm in one field, filled from the call if it was said. "Before you send": one list above the proposal holding, in this order, each promise the consultant made on the call, firm ones first (add it, or leave it out), each unanswered question (answer in a line; it enters the proposal marked "added by you") and one line counting the suggested lines that are not from the call. That line brings the first of them into view; the item closes when the consultant then presses "I have read these lines". The lines keep their mark. Two promises that show the same words from the call each also say what would go into the proposal, so no two items look the same. A promise the proposal already makes is not listed as missing: it shows "Already in the proposal" with the line that says it and the button "Check it again", and such promises stand last among the promises; a date or a figure is never taken as already said (R-17, R-21). A needed section with no line is an item of the list, with a gap to fill (R-16). The heading, the line under the title and the Send card show the same number | 1 |
 | F-7 | The proposal ends with one line: it is not an agreement, and prices are plus applicable taxes | 1 |
@@ -224,7 +224,7 @@ in front of the main flow.
 
 | ID | Given | When | Then |
 | --- | --- | --- | --- |
-| S-1 | A first visitor on a phone | Presses "Try a sample call" | Progress is shown in words, then a one-page proposal; the first promise the consultant made is at the top without scrolling, on every run |
+| S-1 | A first visitor on a phone | Presses "Try a sample call" | Progress is shown in words, then a client-ready proposal; the first promise the consultant made is at the top without scrolling, on every run |
 | S-2 | A proposal on screen | Taps a tick | The call is shown with that sentence lit, word for word |
 | S-3 | A call in which the consultant promised a date | The proposal is written | The date is not in the proposal; "Before you send" lists the promise with the words said; "Add it" puts it in the proposal with its tick; "Leave it out" closes the item |
 | S-4 | A call that never mentions a budget | The proposal is written | No budget sentence appears; the question is under "Before you send"; a typed answer appears marked "added by you" |

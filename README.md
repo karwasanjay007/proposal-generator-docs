@@ -1,7 +1,7 @@
 # Proposal Generator
 
 OfferProof is a Proposal Generator for an independent AI consultant: paste the notes or the transcript of a client
-call and get a one-page proposal that shows every promise made on the call before it is sent, says what the work is
+call and get a client-ready proposal that shows every promise made on the call before it is sent, says what the work is
 worth to the client, and goes out as a PDF, an email, a WhatsApp message or a link.
 
 | | |
@@ -26,7 +26,9 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 4. Tap a tick on any line. The call opens with the sentence it came from lit.
 5. Look at "What it is worth to you". The saved sample shows 480 hours a year given back, £12,000 a year as what
    that time costs today, and "12 months" as the time in which the price pays for itself, with a chart. Type 50 as
-   the cost of an hour: the figures change to £24,000 and "5 months".
+   the cost of an hour: the figures change to £24,000 and "5 months". A proposal the AI writes for the same call
+   shows the same hours and the same £12,000. Its price follows the pieces of work it writes: with two, £4,800 and
+   "8 months", the usual case; with three, £7,200 and "12 months".
 6. Change a price in the price steps. The totals move with it, and so does the month in which the price pays for
    itself.
 7. Tap "Approve and make the client link". The Send card offers "Download PDF", "Email", "WhatsApp" and

@@ -25,6 +25,7 @@ release.
 | Text contrast on seven screens, in light and in dark | Local copy | 27 Dec 2026 | `node tests/look/contrast.mjs <address>` | CONTRAST OK: every text measured has at least 4.5 to 1, or 3 to 1 when large. Text over a picture is counted, not measured |
 | The chat's panel at 320, 390 and 1440 px, in light and in dark | Local copy | 27 Dec 2026 | `node tests/look/ask-shots.mjs <address> <folder>` | ASK OK: nothing cut, no control under 44 px |
 | A call with three people at four hours a week each, 18 pounds an hour, two rules and a promise taken back, with the real AI, five runs | Live link | 26 Dec 2026 | `node tests/look/rent-call-live.mjs <address> 5 <folder>` | 5 of 5: 576 hours and 10,368 pounds a year, pays for itself in 7 months, both rules in all three price steps, the three needed sections |
+| The sample call's figures and the chat's answer about a promise that was not added, with the real AI, six runs | Live link | 27 Dec 2026 | `node tests/look/sample-figures-live.mjs <address> 6` | 480 hours in all six; 8 months in five, 12 months in one. "Is training included?": "The proposal does not say." in all six |
 | The sample call with the real AI, ten runs | Live link | 26 Dec 2026 | `node tests/look/sample-sections.mjs <address> 10 <folder>` | 10 of 10 hold "How I will do it", "What I need from you" and "What is not included" |
 | The whole flow twice in a row, with the real AI | Live link | 26 Dec 2026 | `LIVE=<address> npx playwright test --config playwright.live.config.ts tests/e2e/brief.spec.ts` | 2 passed. The test reads the number of price steps from the proposal: the real AI writes two or three pieces for the sample call |
 | A call with a promise that a rule already makes, two lines about sending the proposal itself and a problem with no wish behind it, with the real AI, two runs | Live link | 26 Dec 2026 | `node tests/look/follow-ups-live.mjs <address> 2 <folder>` | 2 of 2: the promise shows as already in the proposal, sending and writing up the proposal are not listed as promises, the connection is still a promise, and the result that rests on a problem alone is marked "Not from the call" |
@@ -99,9 +100,9 @@ acceptance criteria and test is in [the epics](docs/epics.md).
   recorded the same way whenever the end of the answer arrives later than its last piece. Why the browser
   records it so is not known.
 - The AI's proposal for the sample call is not the same on every run. It marks between 11 and 14 lines as not
-  from the call, and it sometimes counts the three days of month-end close as time given back beside the ten
-  hours a week, which moves the payback of the full step from month 12 to month 6. Each figure keeps its tick
-  and the words said on the call, and removing the line takes it out of every sum.
+  from the call, and it writes the work as two pieces or as three. With two the full step is £4,800 and pays for
+  itself in 8 months; with three it is £7,200 and 12 months, as in the saved sample. In six runs on 27 Dec 2026 it
+  was two pieces five times and three once, with 480 hours and £12,000 a year each time.
 - A mail link and a chat link carry words, never a file. On a phone the share sheet takes the message and the PDF
   together. On a computer the PDF goes to the downloads beside the open message, to attach by hand, or "Email" gives
   an email file that already holds it.

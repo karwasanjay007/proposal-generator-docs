@@ -30,7 +30,7 @@ setting anything up.
 
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
-| AC-E1.F1.1 | Given a first visitor on a phone with no sign-in, when "Try a sample call" is pressed, then progress is shown in words, a one-page proposal follows, and the first promise the consultant made is at the top without scrolling, on every run. | `tests/e2e/brief.spec.ts`, `tests/e2e/proposal.spec.ts` |
+| AC-E1.F1.1 | Given a first visitor on a phone with no sign-in, when "Try a sample call" is pressed, then progress is shown in words, a client-ready proposal follows, and the first promise the consultant made is at the top without scrolling, on every run. | `tests/e2e/brief.spec.ts`, `tests/e2e/proposal.spec.ts` |
 | AC-E1.F1.2 | Given the start screen, when it opens, then it shows the box for the call, "Write the proposal", "Try a sample call" and the folded "Your details"; one tap on the sample fills them and leads to the proposal. | `tests/e2e/start.spec.ts` |
 | AC-E1.F1.3 | Given an empty box, when "Write the proposal" is pressed, then a plain message of its own is shown and nothing is sent. | `tests/e2e/no-model.spec.ts` |
 | AC-E1.F1.4 | Given a text over 12,000 words, when a proposal is asked for, then a plain message is shown and the text is refused whole, never cut; a text under 40 words is marked short and let through. | `tests/unit/limit.test.ts` |
@@ -72,9 +72,9 @@ nothing said on the call is lost.
 | AC-E1.F3.9 | Given six short calls from six trades (a marketing agency, a law firm, a builder's notes with no names or figures, an online shop in US dollars with time stamps and three speakers, a charity, a clinic), each with its expected answers, when each is sent to a running address, then a table of expected and got is written and every row is as expected. | `tests/unit/unseen-live.test.ts` with `tests/fixtures/unseen-calls.json` |
 | AC-E1.F3.10 | Given a line the consultant said with "might", "could", "maybe", "probably", "I will try" or "we can look at", when the call is read, then the promise is listed as said in passing, also when the consultant added that it is no promise. | `tests/unit/unseen-live.test.ts` with `tests/fixtures/unseen-calls.json` |
 
-### E1.F4 F-4: The one-page proposal
+### E1.F4 F-4: The client-ready proposal
 
-As a consultant, I want a one-page proposal written from the call, so that I can send it the same day.
+As a consultant, I want a client-ready proposal written from the call, so that I can send it the same day.
 
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
