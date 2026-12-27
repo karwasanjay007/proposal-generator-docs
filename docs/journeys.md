@@ -1,6 +1,6 @@
 # Proposal Generator: user journeys
 
-This page describes OfferProof version 0.2.0, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.3.0, live at https://offerproof-ten.vercel.app.
 
 Each diagram is PlantUML in `diagrams/` with its SVG beside it. The parts named in the diagrams are described in
 [the architecture](../ARCHITECTURE.md).
@@ -22,8 +22,8 @@ Each diagram is PlantUML in `diagrams/` with its SVG beside it. The parts named 
    8 seconds, once.
 9. The route answers "found", then "writing".
 10. `lib/fit.ts` cuts the reply to the limits and keeps promises and money out of the proposal parts.
-11. `lib/doc.ts` checks the reply, pulls the quotes, does the sums and joins a promise that was said twice into one
-    item.
+11. `lib/doc.ts` checks the reply, pulls the quotes, reads each time in the client's own words, does the sums and joins
+    a promise that was said twice into one item.
 12. The route answers "done", with the proposal.
 13. The page shows "Your proposal" with "Before you send".
 14. The consultant settles each promise and question, edits lines and sets the price steps.
@@ -55,16 +55,16 @@ Each diagram is PlantUML in `diagrams/` with its SVG beside it. The parts named 
 The round chat button at the bottom right of the tool, "Ask the assistant", takes the same journey from its own
 small panel: it posts to the same help route with the same session id, and shows each answer as text. It also
 offers four quick questions whose saved answers need no request. The button is not shown on the help page or on the
-client page.
+client page, which has a chat of its own ([J5](#j5-the-client-asks-about-the-proposal)).
 
 ## J3 The client opens the link
 
 ![J3 The client opens the link](diagrams/j3-client-link.svg)
 
-1. The client opens the client link on a phone.
+1. The client opens the client link on a phone or a computer.
 2. The client page unpacks what follows the `#` of the address.
 3. If the link is cut or changed, nothing comes back.
-4. The page shows the damaged link page.
+4. The page shows the damaged link page, which says to ask the sender for the PDF.
 5. If the link reads and passes the shape check, the approved proposal comes back.
 6. The page shows the proposal, "Approved by", what the work is worth, the price steps and the words from the call.
 7. To keep a copy, the client presses "Download PDF".
@@ -72,17 +72,25 @@ client page.
 9. The file comes back.
 10. The page says "The PDF is in your downloads."
 11. To say yes, the client chooses a price step and presses "Yes, go ahead with this step".
-12. The page shows the message "Yes, please go ahead with ..." with the step and its price, and four ways to send
-    it: "Email", "WhatsApp", "Copy" and "PDF".
-13. The client presses "Email" or "WhatsApp".
-14. Their own mail program or WhatsApp opens with the message ready, addressed to the consultant's contact when
-    the link holds one.
-15. Or the client presses "PDF".
-16. The page asks the PDF maker for the file with the chosen step and today's date in it.
-17. The file is handed to the phone's share sheet where the phone can do that, and downloaded elsewhere.
+12. The page asks the PDF maker for the file with the chosen step and today's date in it.
+13. The file comes back, ready to hand over.
+14. The page shows the message "Yes, please go ahead with ..." with the step and its price, and four ways to send it:
+    "Email", "WhatsApp", "Copy" and "PDF". The proposal goes with every one of them as a PDF.
+15. On a phone that can share a file, the client presses "Email" or "WhatsApp".
+16. The share sheet hands over the message and the PDF together, and the client picks the app and the person.
+17. On a computer, the client presses "Email" or "WhatsApp".
+18. Their own mail program or WhatsApp opens with the message ready, addressed to the consultant's contact when the
+    link holds one.
+19. The PDF goes to the downloads, and the page says to attach it.
+20. After "Email", the client may press "Get the email with the PDF already attached".
+21. The page gives an email file that holds the message and the PDF. A mail program opens it as a draft.
+22. Or the client presses "Copy".
+23. The message is copied and the PDF goes to the downloads, to attach.
+24. Or the client presses "PDF".
+25. The PDF is handed to the share sheet where the device can do that, and downloaded elsewhere.
 
-The page sends nothing itself: the client presses send in their own app. A question goes the same way, from the
-second button under the proposal.
+The page sends nothing itself: the client presses send in their own app. A question for the consultant goes by the
+same four ways, from "Ask a question" ([J5](#j5-the-client-asks-about-the-proposal)).
 
 ## J4 The consultant sends the proposal
 
@@ -93,25 +101,63 @@ This journey starts on the live link once a proposal is on the page: take the sa
 1. The consultant presses "Approve and make the client link".
 2. Send asks `lib/link.ts` to pack the approved proposal.
 3. The packed text comes back; it is what follows the `#` of the client link.
-4. The page shows the "Client link" and four ways to send: "Download PDF", "Email", "WhatsApp", and "Share with
-   PDF" on a device that can share a file or "Copy message" on one that cannot.
-5. The consultant presses "Download PDF".
-6. Send asks the PDF maker for the file. The PDF library and the fonts are loaded at this press, not before.
-7. The file comes back, named for the client and the date.
-8. The page says "The PDF is in your downloads."
-9. The consultant presses "Email".
-10. Send asks the PDF maker for the file.
-11. The file goes to the downloads.
-12. Send asks `lib/share.ts` for the mail link, which may be at most 1,900 characters long.
-13. If the message with the client link fits, the mail link carries it.
-14. If it is too long, the mail link leaves the client link out; the link is inside the PDF.
-15. The consultant's own mail program opens with the subject and the message ready. It carries no address: the
-    consultant picks the client there.
-16. The page says "Your email opened with the message. Attach the PDF from your downloads."
-17. The consultant presses "WhatsApp".
-18. Send asks `lib/share.ts` for the message with the client link.
-19. A `wa.me` link comes back.
-20. WhatsApp opens with the message ready; the consultant picks the client and presses send there.
+4. Send asks `lib/share.ts` for the messages.
+5. One comes back for an email and a short one for WhatsApp. Neither holds the client link, which a chat app can cut;
+   both say that the link is in the PDF.
+6. Send asks the PDF maker for the file, so that it is ready when a button is pressed.
+7. The file comes back, named for the client and the date, with the client link inside it.
+8. The page shows the "Client link" and four ways to send: "Download PDF", "Email", "WhatsApp", and "Share with PDF"
+   in a browser that has a share sheet or "Copy message" in one that has none. The client's email address and
+   WhatsApp number can be typed above them; both stay in this browser.
+9. The consultant presses "Download PDF".
+10. The page says "The PDF is in your downloads."
+11. The consultant presses "Email".
+12. On a phone that can share a file, the share sheet hands over the message and the PDF together.
+13. On a computer, the PDF goes to the downloads and the page opens the ways to write the email.
+14. The consultant presses "Download the email, ready to send".
+15. The page gives an email file with the client's address, the message and the PDF in it. A mail program opens it as
+    a draft.
+16. Or the consultant presses "Gmail", "Outlook" or "Mail app".
+17. A draft opens there with the address and the message ready, and the consultant attaches the PDF from the
+    downloads.
+18. The consultant presses "WhatsApp".
+19. On a phone that can share a file, the share sheet hands over the short message and the PDF together.
+20. On a computer, WhatsApp opens with the short message ready, in the client's own chat when a number was typed.
+21. The PDF goes to the downloads, to attach.
 
-Nothing is made or shared before the approve press, and nothing is sent from the product: each way opens the
-consultant's own app. The server receives no proposal at any step.
+"Share with PDF" hands the message and the PDF to any app of the share sheet. "Copy message" copies the message
+and puts the PDF in the downloads. "Copy link" and "Copy as text" copy words only. Nothing is made or shared before the approve press, and nothing is sent from the product: the
+consultant presses send. The server receives no proposal at any step of this journey.
+
+## J5 The client asks about the proposal
+
+![J5 The client asks about the proposal](diagrams/j5-client-chat.svg)
+
+This journey starts on the client page: approve a proposal, then press "Open the client page".
+
+1. The client presses "Ask a question".
+2. The page opens "Ask about this proposal", with up to five quick questions and a box to type in. A quick question
+   that the proposal has no line for is not offered.
+3. The client presses a quick question, such as "What does it cost?".
+4. The chat asks `lib/ask.ts` for the lines of the proposal that answer it.
+5. The answer and its lines come back. "What do I get?" follows the price step the client has chosen.
+6. The page shows the answer at once, with its lines under "From the proposal".
+7. The client types a question of up to 500 characters and presses "Ask".
+8. The chat posts the question, up to 3 earlier ones and the proposal to the ask route. The consultant's contact is
+   blanked first. The route takes an email address or a phone number out of the question.
+9. If no AI is set, or the visitor has asked 40 typed questions today, the route answers with a notice.
+10. Otherwise the route asks `lib/ask.ts` to turn the proposal into numbered lines.
+11. The numbered lines come back.
+12. The route sends OpenRouter one request with the question and the lines, and waits at most 14 seconds.
+13. The reply says whether the proposal answers the question, which lines do, and gives a short answer.
+14. The route asks `lib/ask.ts` to check each statement of the answer against those lines: words, figures and "not".
+15. The answer comes back when the check holds. When it does not hold, the lines come back alone, under "This is what
+    the proposal says about it." When the proposal does not hold the answer, "The proposal does not say." comes back.
+16. The route gives the chat the result, or a notice when the AI fails.
+17. The page shows the answer with its lines. For a question the proposal does not answer, and for a notice, it shows
+    a plain message and a button, "Send it to" with the consultant's first name.
+18. The client presses that button.
+19. The page opens the four ways to send of [J3](#j3-the-client-opens-the-link), with the question already in the
+    message and the proposal as a PDF.
+
+"Send a question to" the consultant, under the chat, opens the same four ways at any time.

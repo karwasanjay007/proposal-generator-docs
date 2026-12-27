@@ -1,20 +1,20 @@
-OfferProof 0.2.0: unit tests
-Run on a local copy, 26 Dec 2026
+OfferProof 0.3.0: unit tests
+Run on a local copy, 27 Dec 2026
 Command: npx vitest run
 Tools: vitest 4.1.12, node 25.9.0
 
 What it printed (the line naming the local folder is left out):
 
- Test Files  31 passed | 2 skipped (33)
-      Tests  517 passed | 11 skipped (528)
+ Test Files  34 passed | 2 skipped (36)
+      Tests  661 passed | 11 skipped (672)
 
 The skipped files are proof-live.test.ts and unseen-live.test.ts: they ask a live address and run only when one is
 given.
 
-The 31 files, all in tests/unit:
-benefit, client-step, dates, doc, fit, generic, help, hours-rules-sections, limit, lines, link, mail-file, model, one-
-paragraph, open-items, outside-visit, own-details, pdf, plain, prompt, proof, provider, quotes, rate, redact, same-promise,
-sample-result, send-with-pdf, share, sums, test-set (each named <name>.test.ts)
+The 34 files, all in tests/unit:
+ask, ask-check, benefit, client-step, dates, doc, fit, generic, help, hours-rules-sections, limit, lines, link,
+mail-file, model, one-paragraph, open-items, outside-visit, own-details, pdf, plain, prompt, proof, provider, quotes,
+rate, redact, same-promise, sample-result, send-with-pdf, share, sums, test-set, times (each named <name>.test.ts)
 
 Since the first release: benefit (the sums of "What it is worth to you"), pdf (the proposal as a PDF, read back page by
 page), same-promise (one promise once), share, send-with-pdf and mail-file (the messages and the email file, read as
@@ -29,3 +29,6 @@ generic (the rules that hold for a call of any trade: time by the day, week, mon
 figure could be for each person or for all together; "Done when" as one sentence; the free first verb of a title; a
 rule needs a line that states a condition; a promise said in answer to a rule; a promise listed again as a wish; a
 thing named in two words; a sentence stitched from words of other lines keeps no tick).
+times (a time said in minutes, in days or in words; the unit from the client's own words; a figure no person can work).
+ask (the client's chat: the numbered lines, the quick questions, the question as typed, the server route).
+ask-check (28 answers that say more or other than their line are not shown, 12 good ones are; the chosen step).

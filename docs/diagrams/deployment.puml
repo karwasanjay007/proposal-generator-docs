@@ -8,6 +8,7 @@ Deployment_Node(device, "A person's device", "Phone or computer") {
 Deployment_Node(host, "Vercel", "offerproof-ten.vercel.app") {
   Container(files, "Pages and files", "Next.js build", "The pages, the pictures in public/art, the marks")
   Container(api, "Proposal route", "Node.js function, 75 s", "Reads OPENROUTER_API_KEY and the model settings")
+  Container(ask, "Question route", "Node.js function, 30 s", "Reads the same key and model settings")
   Container(help, "Help route", "Node.js function, 30 s", "Reads HELP_BOT_URL")
 }
 Deployment_Node(out, "Outside services", "Reached from the server only") {
@@ -17,7 +18,9 @@ Deployment_Node(out, "Outside services", "Reached from the server only") {
 
 Rel(web, files, "Loads", "HTTPS")
 Rel(web, api, "Posts the call", "HTTPS")
+Rel(web, ask, "Posts a typed question with the proposal", "HTTPS")
 Rel(web, help, "Posts a help message", "HTTPS")
 Rel(api, ai, "Asks", "HTTPS")
+Rel(ask, ai, "Asks", "HTTPS")
 Rel(help, bot, "Asks", "HTTPS")
 @enduml

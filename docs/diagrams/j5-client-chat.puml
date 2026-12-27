@@ -1,0 +1,43 @@
+@startuml j5-client-chat
+!include c4-sequence.iuml
+title J5 The client asks about the proposal
+actor "Client" as U <<person>>
+box "OfferProof"
+participant "Chat on the client page\ncomponents/AskProposal.tsx" as W <<container>>
+participant "Ask route\napp/api/ask/route.ts" as A <<container>>
+participant "Lines and checks\nlib/ask.ts" as K <<component>>
+end box
+participant "OpenRouter\ndeepseek-v4.1-flash" as R <<external>>
+== Open the chat ==
+U -> W : press "Ask a question"
+W --> U : "Ask about this proposal", up to five quick questions and a box to type in
+== A quick question ==
+opt the client presses a quick question
+U -> W : press "What does it cost?"
+W -> K : find the lines of the proposal that answer it
+K --> W : the answer and its lines
+W --> U : the answer at once, with its lines
+end
+note over W : A quick question is answered in the browser. No request and no AI
+== A typed question ==
+U -> W : type a question, press "Ask"
+W -> A : post the question, up to 3 earlier ones and the proposal without the contact
+alt no AI is set, or the visitor has asked 40 today
+A --> W : the notice
+else the AI is asked
+A -> K : turn the proposal into numbered lines
+K --> A : the numbered lines
+A -> R : one request with the question and the lines
+R --> A : whether they answer it, the line numbers, a short answer
+A -> K : check each statement against those lines: words, figures, "not"
+K --> A : the answer, the lines alone, or "The proposal does not say."
+A --> W : the result, or the notice when the AI fails
+end
+W --> U : the answer with its lines, or a plain message with "Send it to" the consultant
+note over A : Nothing of the question or the proposal is stored or logged
+== On to the consultant ==
+opt the client presses "Send it to" the consultant
+U -> W : press "Send it to" the consultant
+W --> U : Email, WhatsApp, Copy and PDF, with the question in the message
+end
+@enduml

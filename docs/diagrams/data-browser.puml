@@ -91,7 +91,7 @@ proposal ||--o{ promise : holds
 proposal ||..o| link : packed on approval
 
 note bottom of draft : Read only by this browser.\nStays until the person clears it.
-note bottom of link : Read by whoever holds the link.\nNever sent to a server.
+note bottom of link : Read by whoever holds the link.\nOpening it sends nothing to a server.\nA question the client types sends it,\nwithout the contact, to be answered.\nNo copy is kept.
 legend right
   <<PK>> the key the value is stored under
   <<NULL>> may be empty

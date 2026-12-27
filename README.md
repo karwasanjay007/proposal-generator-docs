@@ -10,10 +10,10 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 | Documents | This repository |
 | Code | `proposal-generator` (private) |
 | Built by | Sanjay Karwa, [Smart AI for Business](https://www.sai4b.com) |
-| Made with | Next.js and React on one server route; nothing is kept in a database. See [the tech stack](TECH-STACK.md) |
-| Status | Version 0.2.0 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
+| Made with | Next.js and React on three server routes; nothing is kept in a database. See [the tech stack](TECH-STACK.md) |
+| Status | Version 0.3.0 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
 | Test results | [Each requirement done, with what the page showed and a screen of each](TEST-RESULTS.md) |
-| Versions | 0.2.0 is on the live link; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
+| Versions | 0.3.0 is on the live link; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 
@@ -30,13 +30,18 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 6. Change a price in the price steps. The totals move with it, and so does the month in which the price pays for
    itself.
 7. Tap "Approve and make the client link". The Send card offers "Download PDF", "Email", "WhatsApp" and
-   "Copy message". Press "Download PDF": the page says "The PDF is in your downloads." Open the file: it holds the
-   whole proposal, the words from the call under each line, the price steps and a link to the client page.
+   "Share with PDF" (or "Copy message" where the browser has no share sheet). Press
+   "Download PDF": the page says "The PDF is in your downloads." Open the file: it holds the whole proposal, the
+   words from the call under each line, the price steps and a link to the client page.
 8. Tap "Copy link" and open the link in another browser. The client sees the summary, what the work is worth and
    the price steps, taps a step and then "Yes, go ahead with this step", and sends the answer by "Email",
-   "WhatsApp", "Copy" or "PDF".
-9. Back on the first screen, press the round chat button and tap a quick question: the answer shows at once.
-   "Help and feedback" at the foot of any page holds the same questions on a page of its own.
+   "WhatsApp", "Copy" or "PDF". The proposal goes with each one as a PDF.
+9. On the same client page press "Ask a question", then "What does it cost?". The answer shows at once, with the
+   lines of the proposal it came from. Then type a question of your own, such as "When do I have to pay?". One that
+   the proposal does not answer, such as "Can I have 20% off?", gets "The proposal does not say." and a button that
+   sends it to the consultant.
+10. Back on the first screen, press the round chat button and tap a quick question: the answer shows at once.
+    "Help and feedback" at the foot of any page holds the same questions on a page of its own.
 
 ## What Proposal Generator supports
 
@@ -48,7 +53,7 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | Requirement | Feature | Supported |
 | --- | --- | --- |
 | F-1 | One tap on "Try a sample call" fills the box and runs the whole flow | Yes |
-| F-2 | A call of any trade and in any form, with speaker labels, timestamps, fillers or more than two speakers, is read line by line; the page asks once which speaker is you; text without labels is taken as notes | Yes |
+| F-2 | A call of any trade and in any form, with speaker labels, timestamps, fillers or more than two speakers, is read line by line; the page asks once which speaker is you, unless the name in "Your details" says it; text without labels is taken as notes | Yes |
 | F-3 | Real AI reads the call and writes the proposal, with progress in words while it works | Yes |
 | F-4, F-5 | Every line of the proposal carries a tick (from the call) or "Not from the call"; a tap on a tick shows the words of the call | Yes |
 | F-6 | "Before you send" lists every promise made on the call, the unanswered questions and a count of the lines not from the call; a promise enters the proposal only after "Add it". A promise is shown as "Already in the proposal" only when a piece of work or a rule of the client says the same thing; a promise of a date or a figure never is | Yes |
@@ -57,9 +62,9 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | F-8 | A line can be edited (marked "edited by you") or removed | Yes |
 | F-9 | The draft and "Your details" survive a reload; "Start again" asks first, then returns to the start with the box for the call empty and the details that were typed | Yes |
 | F-10 | With the AI off or failing, a plain message says which of the cases it is and offers the saved sample | Yes |
-| F-11 | Up to three price steps, one for each piece of work; a changed price moves every total | Yes |
-| F-20 | "What it is worth to you": the hours given back each year from the figures said on the call, by the day, the week, the month or the year, what that time costs at a cost of an hour the consultant types, the month in which the price pays for itself, and a chart; every sum is worked out in code | Yes |
-| F-20 | When a figure could be for each person or for all of them together, it is counted once and the first item under "Before you send" asks which it is | Yes |
+| F-11 | Up to three price steps, one for each piece of work; a changed price moves every total, and a price that is not valid says so | Yes |
+| F-20 | "What it is worth to you": the hours given back each year from the figures said on the call, in minutes, hours or days, by the day, the week, the month or the year, what that time costs at a cost of an hour the consultant types, the month in which the price pays for itself, and a chart; every sum is worked out in code | Yes |
+| F-20 | When a figure could be for each person or for all of them together, it is counted once and the first item under "Before you send" asks which it is; a figure no person can work is asked about and never shown | Yes |
 
 **Sending it and the client's answer**
 
@@ -67,16 +72,17 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | --- | --- | --- |
 | F-12 | Approve, then "Copy link" or "Copy as text" | Yes |
 | F-16 | "Download PDF": the proposal as a PDF made in the browser, with every section, the words from the call under each line, the price steps, the chosen step and a link to the client page | Yes |
-| F-17 | "Email": the PDF is downloaded and the consultant's own mail program opens with the message written; the consultant attaches the PDF and presses send | Yes; not opened in a real mail program in a test |
-| F-18 | "WhatsApp" opens with the message written; "Copy message" copies it; on a device that can share a file, "Share with PDF" passes the message and the PDF together | Yes; not opened on a real phone in a test |
-| F-13 | The client opens the link with no sign-in, chooses a step and says yes by "Email", "WhatsApp", "Copy" or "PDF"; a damaged link says so; nothing in a link runs as code | Yes |
-| F-20 | The client sees "What it is worth to you" for the step they choose and can put in their own cost of an hour; the same figures stand in the PDF and in two lines of the messages | Yes |
+| F-17 | "Email" carries the message and the proposal as a PDF. On a phone the share sheet hands both to the mail app. On a computer the PDF is downloaded, and the consultant takes an email file that already holds it or a draft in Gmail, Outlook or the mail app to attach it to | Yes; not opened in a real mail program in a test |
+| F-18 | "WhatsApp" carries a short message and the proposal as a PDF: together through the share sheet on a phone, and on a computer with the PDF in the downloads to attach. "Share with PDF" passes both to any app; where the browser has no share sheet, "Copy message" copies the words and puts the PDF in the downloads | Yes; not opened on a real phone in a test |
+| F-13 | The client opens the link with no sign-in, chooses a step and says yes by "Email", "WhatsApp", "Copy" or "PDF", each with the proposal as a PDF; a damaged link says so and asks for the PDF; nothing in a link runs as code | Yes |
+| F-23 | The client asks about the proposal in a chat on their page. Every answer comes from the proposal and shows its lines; a question the proposal does not answer goes to the consultant, already written in the message | Yes; a typed question needs the AI, the quick questions do not |
+| F-20 | The client sees "What it is worth to you" for the step they choose and can put in their own cost of an hour; a cheaper step that leaves work out claims neither the whole hours nor a payback; the same figures stand in the PDF and in two lines of the messages | Yes |
 
 **Help and the look**
 
 | Requirement | Feature | Supported |
 | --- | --- | --- |
-| F-21 | A round chat button on the main page opens the help assistant; six quick questions are answered at once from saved answers | Yes; a typed question needs the help bot |
+| F-21 | A round chat button on the main page opens the help assistant; four quick questions are answered at once from saved answers | Yes; a typed question needs the help bot |
 | F-22 | One sheet of styles for each screen and one kit of parts; nothing leaves its bounds from 320 to 1920 px wide, in light and dark; a moving picture at the head of the client page | Yes |
 
 **Beyond the specification**
@@ -127,12 +133,13 @@ Every diagram is PlantUML source with its SVG beside it.
 - No account, no sign-in and no database. The draft and "Your details" stay in your own browser.
 - The call you paste goes to the server once, and from there to the AI service, to write the proposal.
 - Email addresses and phone numbers in the call are replaced by a marker before anything is shown or put in a link.
-- The client link holds the proposal itself, in the part of the address after the "#". The server never receives
-  that part.
+- The client link holds the proposal itself, in the part of the address after the "#". Opening the link sends the
+  proposal to no server.
+- A question the client types on that page is sent with the proposal, without the consultant's contact, to an AI
+  service to be answered. No copy is kept. A quick question there sends nothing.
 - The PDF is made in your own browser. No request carries the proposal to make it.
-- "Email", "WhatsApp" and "Share with PDF" open your own app with the message ready. The product sends nothing;
-  you press send.
-- A message sent on "Help and feedback" or typed in the chat goes to the help bot, which keeps a log of it for the
-  owner. A quick question is answered from saved answers and sends nothing.
+- The ways to send open your own app or put a file in your downloads. The product sends nothing; you press send.
+- A message sent on "Help and feedback" or typed in the chat on the first screen goes to the help bot, which keeps a
+  log of it for the owner. A quick question there is answered from saved answers and sends nothing.
 
 The details are in [where data is kept](docs/data-model.md).

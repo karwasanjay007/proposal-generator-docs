@@ -9,16 +9,16 @@ participant "PDF maker\nlib/pdf-file.ts" as P <<component>>
 end box
 participant "The client's own\nmail program or WhatsApp" as M <<external>>
 == Open ==
-U -> W : open the client link on a phone
+U -> W : open the client link on a phone or a computer
 W -> K : unpack what follows the # of the address
 alt the link is cut or changed
 K --> W : nothing
-W --> U : the damaged link page
+W --> U : the damaged link page, which says to ask for the PDF
 else the link reads and passes the shape check
 K --> W : the approved proposal
 W --> U : the proposal, "Approved by", what the work is worth, the price steps, the words from the call
 end
-note over W : What follows the # never reaches a server, so no copy of the proposal is kept anywhere
+note over W : Opening the link sends the proposal to no server: it stands after the #
 == Keep a copy ==
 opt the client wants the proposal as a file
 U -> W : press "Download PDF"
@@ -28,14 +28,26 @@ W --> U : "The PDF is in your downloads."
 end
 == Say yes ==
 U -> W : choose a price step, press "Yes, go ahead with this step"
+W -> P : make the PDF with the chosen step and today's date
+P --> W : the file, ready to hand over
 W --> U : the message "Yes, please go ahead with ...", and four ways: Email, WhatsApp, Copy, PDF
-alt Email or WhatsApp
+alt Email or WhatsApp on a phone that can share a file
+U -> W : press "Email" or "WhatsApp"
+W -> M : the share sheet hands over the message and the PDF together
+else Email or WhatsApp on a computer
 U -> W : press "Email" or "WhatsApp"
 W -> M : open it with the message ready, addressed to the consultant
+W --> U : the PDF in the downloads, to attach
+opt after Email
+U -> W : press "Get the email with the PDF already attached"
+W --> U : an email file that holds the message and the PDF
+end
+else Copy
+U -> W : press "Copy"
+W --> U : the message copied, the PDF in the downloads
 else PDF
 U -> W : press "PDF"
-W -> P : make the PDF with the chosen step and today's date
-P --> W : the file, shared where the phone can, downloaded elsewhere
+W --> U : the PDF, shared where the device can, downloaded elsewhere
 end
 note over M : The page sends nothing itself. The client presses send in their own app
 @enduml

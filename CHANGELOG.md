@@ -6,19 +6,43 @@ This is the only page that tells the history; every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.2.0 | The version on the live link | The branch `main`, these documents |
+| 0.3.0 | The version on the live link | The branch `main`, these documents |
 | 0.1.0 | The first release, kept for comparison | The branch `first-release-0.1.0` |
 
 What differs between the two:
 
-| | 0.1.0, the first release | 0.2.0, on the live link |
+| | 0.1.0, the first release | 0.3.0, on the live link |
 | --- | --- | --- |
 | Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". WhatsApp and Email take a short message and the PDF, never the long link; Email also gives an email file with the PDF attached |
-| The client's yes | "Email", "WhatsApp" or "Copy" | The same three, and "PDF"; the client can also download the proposal as a PDF |
+| The client's yes | "Email", "WhatsApp" or "Copy" | The same three, and "PDF"; each one carries the proposal as a PDF |
+| The client's question | A line to send to the consultant | A chat that answers from the proposal at once, with its lines; what the proposal does not say goes to the consultant |
 | What the work is worth | Not shown | "What it is worth to you", with a chart, in the proposal, on the client page, in the PDF and in the messages |
 | A promise said twice | Two items under "Before you send" | One item, marked "said twice" |
 | Help | The "Help and feedback" page | The same page, and a chat button on the main page |
 | The look | Each screen styled on its own | One sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page |
+
+## Version 0.3.0 (27 December 2026)
+
+Released to the same address, [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+
+What a user can now do:
+
+- As the client, press "Ask a question" and chat about the proposal. Five quick questions are answered at once in the
+  browser. A typed question is answered by the AI from the proposal alone, with the lines it came from under it.
+- Send a question that the proposal does not answer to the consultant with one press; the question is already in the
+  message.
+- Send a yes or a question with the proposal attached, whichever way is chosen: "Email", "WhatsApp", "Copy" or "PDF". On
+  a computer, "Email" also offers an email file that already holds the PDF.
+- As the consultant, press "Copy message" and find the PDF in the downloads beside it.
+
+What changed in behaviour:
+
+- Code checks each answer of the chat against the lines it names. A statement is shown only when one of those lines holds
+  its words, its figures with their units, and its "not"; otherwise the lines are shown in its place.
+- Opening a client link still sends the proposal to no server. A typed question now sends it, without the consultant's
+  contact, to be answered; no copy is kept.
+- When a browser refuses the clipboard, "Copy" says so and still hands over the PDF.
+- The address `/VERSION` gives the version of the live link.
 
 ## Version 0.2.0 (26 December 2026)
 
@@ -145,12 +169,29 @@ stays 0.2.0):
 - With the real AI on the live link: six calls from six trades, written with their expected answers before the
   rules were changed, 6 of 6; the sample five times, 5 of 5.
 
+Corrected on 27 December 2026 (the version number stays 0.2.0):
+
+- A time said in minutes is counted as minutes. "90 minutes a day each" for four people is 1,440 hours a year; it had
+  been counted as 90 hours a day. The unit and the period are now read by code from the client's own words, in digits
+  or in words ("ninety minutes", "half an hour", "an hour and a half"), whatever the AI returned.
+- A figure no person can work, over 12 hours a day or 60 hours a week, is not shown. The first item under "Before you
+  send" asks for the hours a year, and the answer becomes the hours line.
+- Two people named without a number ("she and her sister") count as two: the page asks whether the time is for each.
+- A cheaper price step no longer claims the hours of the whole work. It reads "Part of 480 hours a year", and the
+  payback is shown for the full step only, on the client page and in the PDF.
+- A price, a fee or a number of days that is not valid says so under its box, with the number still used.
+- "What is not included" no longer repeats a rule of the client.
+- A damaged client link says "Ask for the proposal as a PDF", in the heading as in the text.
+- The picture on the first screen and the picture shown with a shared link carry no prices.
+- When the name in "Your details" is a speaker of the call, the page no longer asks "Which one is you?".
+- The instructions (version "10") changed in one thing: they name the minutes among the units of time.
+
 What did not change:
 
 - Every feature of the first release, and every requirement id.
-- The 48 screen tests of the first release pass beside 36 newer ones. Three of them follow a requirement that
-  changed: the headline's wording, "Start again" asking first and clearing the call, and the number of price steps
-  read from the proposal.
+- The 48 screen tests of the first release pass beside 39 newer ones. Five of them follow a requirement that
+  changed: the headline's wording, "Start again" asking first and clearing the call, the number of price steps
+  read from the proposal, the heading of a damaged link, and the speaker known by the name.
 - The address, the hosting and the settings.
 
 ## Version 0.1.0 (26 December 2026)

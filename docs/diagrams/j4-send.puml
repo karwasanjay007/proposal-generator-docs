@@ -12,30 +12,37 @@ participant "The consultant's own\nmail program or WhatsApp" as X <<external>>
 == Approve ==
 U -> W : press "Approve and make the client link"
 W -> K : pack the approved proposal
-K --> W : the text that follows the # of the client link
+K --> W : the packed text
+W -> M : write the messages
+M --> W : one for an email and a short one for WhatsApp, both without the long link
+W -> P : make the PDF in this browser
+P --> W : the file, with the client link inside it
 W --> U : the "Client link" and four ways to send: Download PDF, Email, WhatsApp, and Share with PDF or Copy message
 note over W : Nothing is made or shared before this press. The server receives no proposal
 == Download PDF ==
 U -> W : press "Download PDF"
-W -> P : make the PDF (the library and the fonts are loaded now)
-P --> W : the file, named for the client and the date
 W --> U : "The PDF is in your downloads."
 == Email ==
 U -> W : press "Email"
-W -> P : make the PDF
-P --> W : the file, which goes to the downloads
-W -> M : the mail link, at most 1,900 characters
-alt the message with the client link fits
-M --> W : a mail link with the client link in the message
-else it is too long
-M --> W : a mail link without the client link, which is inside the PDF
+alt a phone that can share a file
+W -> X : the share sheet hands over the message and the PDF together
+else a computer
+W --> U : the PDF in the downloads, and the ways to write the email
+alt the email file
+U -> W : press "Download the email, ready to send"
+W --> U : an email file with the address, the message and the PDF in it
+else a draft on the web or in the mail app
+U -> W : press "Gmail", "Outlook" or "Mail app"
+W -> X : open a draft with the address and the message ready
 end
-W -> X : open the mail program with the subject and the message ready
-W --> U : "Your email opened with the message. Attach the PDF from your downloads."
+end
 == WhatsApp ==
 U -> W : press "WhatsApp"
-W -> M : the message with the client link
-M --> W : a wa.me link
-W -> X : open WhatsApp with the message ready
-note over X : The consultant picks the client and presses send there
+alt a phone that can share a file
+W -> X : the share sheet hands over the short message and the PDF together
+else a computer
+W -> X : open WhatsApp with the short message ready
+W --> U : the PDF in the downloads, to attach
+end
+note over X : The consultant checks the message and presses send there
 @enduml

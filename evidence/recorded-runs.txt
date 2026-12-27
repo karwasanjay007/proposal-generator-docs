@@ -1,6 +1,6 @@
-OfferProof 0.2.0: runs recorded when they were made
+OfferProof 0.3.0: runs recorded when they were made
 Each entry gives the date, the command and the line it printed. These runs were not repeated to write this file.
-Entries 6 to 9 were made on the first release (0.1.0) and are kept with their dates; they were not run again.
+Entries 6 to 9 were made on the first release (0.1.0), and entries 1 to 5 and 10 to 19 on 0.2.0; all are kept with their dates.
 
 1. Screen tests, on a local copy, AI switched off
    Date: 26 Dec 2026
@@ -287,3 +287,21 @@ Entries 6 to 9 were made on the first release (0.1.0) and are kept with their da
    Printed: 34 passed
    Command: npx playwright test tests/e2e/proposal.spec.ts tests/e2e/five-points.spec.ts
    Printed: 22 passed
+
+20. Version 0.3.0: the screen tests, on a local copy with the AI off
+   Date: 27 Dec 2026
+   Command: npx playwright test
+   Printed: 194 passed, 2 failed (a page that had not loaded in time, and a test over its 30 seconds); both passed
+   when run alone, three times and twice.
+   After the check of an answer was made strict, every file was run again on the final version, in three groups:
+   Printed: 8 passed; 112 passed; 96 passed.
+
+21. The client's chat with the real AI, on the live link
+   Date: 27 Dec 2026
+   Command: node tests/look/ask-live.mjs <the live address> <a client link>
+   Printed: ALL PASS, 30 of 30: fifteen questions, each asked twice. The answers are in last-ask-live.txt.
+
+22. Contrast, and the chat's panel at three widths, on a local copy
+   Date: 27 Dec 2026
+   Command: node tests/look/contrast.mjs <address>; node tests/look/ask-shots.mjs <address> <folder>
+   Printed: CONTRAST OK; ASK OK.

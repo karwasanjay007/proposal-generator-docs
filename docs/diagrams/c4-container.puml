@@ -3,11 +3,12 @@
 title OfferProof: containers (C4 level 2)
 
 Person(consultant, "Consultant", "Writes and sends the proposal")
-Person(client, "Client", "Reads the proposal")
+Person(client, "Client", "Reads the proposal and asks about it")
 System_Boundary(sys, "OfferProof") {
   Container(web, "Browser app", "Next.js, React, three", "The start screen, the proposal, Send, the client page /c and Help /help")
   ContainerDb(store, "Browser storage", "localStorage, sessionStorage", "The draft and the help session id, on this device only")
   Container(api, "Proposal route", "app/api/proposal/route.ts", "Checks, numbers and redacts the call, asks an AI service, builds the proposal in code")
+  Container(ask, "Question route", "app/api/ask/route.ts", "Checks a client's question, asks an AI service, checks the answer against the proposal")
   Container(help, "Help route", "app/api/help/route.ts", "Checks one help message and passes it to the help bot")
 }
 System_Ext(router, "OpenRouter", "The AI service in use, model deepseek/deepseek-v4.1-flash")
@@ -18,8 +19,11 @@ Rel(consultant, web, "Uses", "HTTPS")
 Rel(client, web, "Opens the client link", "HTTPS")
 Rel(web, store, "Reads and writes")
 Rel(web, api, "Posts the call", "NDJSON stream")
+Rel(web, ask, "Posts a typed question with the proposal", "JSON")
 Rel(web, help, "Posts a message", "JSON")
 Rel(api, router, "Asks once", "HTTPS")
 Rel(api, openai, "Asks first, only with its key set", "HTTPS")
+Rel(ask, router, "Asks once", "HTTPS")
+Rel(ask, openai, "Asks first, only with its key set", "HTTPS")
 Rel(help, bot, "Asks once", "HTTPS")
 @enduml

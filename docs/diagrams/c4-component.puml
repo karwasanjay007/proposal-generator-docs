@@ -1,13 +1,14 @@
 @startuml c4-component
 !include <C4/C4_Component>
 LAYOUT_TOP_DOWN()
-title OfferProof: components of the browser app and the proposal route (C4 level 3)
+title OfferProof: components of the browser app, the proposal route and the question route (C4 level 3)
 
 Container_Boundary(web, "Browser app") {
   Component(screens, "Tool screens", "app/page.tsx, lib/client.ts, lib/draft.ts", "Posts the call, reads the stream, keeps the draft")
   Component(worth, "What it is worth", "components/Benefit.tsx, lib/benefit.ts", "Time given back, its cost, the month the price pays back")
   Component(send, "Send", "components/Send.tsx, lib/link.ts, lib/share.ts", "Approve, the client link, the message for mail and WhatsApp")
   Component(pdf, "PDF maker", "lib/pdf-file.ts, components/pdf/ProposalDocument.tsx", "The proposal as a PDF, made in the browser on a press")
+  Component(asker, "Client's chat", "components/AskProposal.tsx, lib/ask.ts", "Quick questions answered in the browser; a typed question goes to the question route")
   Component(chat, "Chat button", "components/ChatBubble.tsx, lib/faq.ts", "Quick questions and one message at a time to the help route")
 }
 Container_Boundary(api, "Proposal route (app/api/proposal/route.ts)") {
@@ -15,8 +16,13 @@ Container_Boundary(api, "Proposal route (app/api/proposal/route.ts)") {
   Component(provider, "AI service choice", "lib/provider.ts", "The service that has a key; with two keys, the order they are asked")
   Component(model, "Model request", "lib/model.ts, lib/prompt.ts, lib/schema.ts", "One streamed request with the reply shape")
   Component(fit, "Reply fitting", "lib/fit.ts, lib/plain.ts", "Cuts a long reply to the limits, keeps promises and money out of the proposal parts")
-  Component(doc, "Proposal builder", "lib/doc.ts, lib/quotes.ts, lib/sums.ts, lib/dates.ts, lib/same-promise.ts", "Checks the reply, pulls the quotes, does every sum and date, joins a promise said twice")
+  Component(doc, "Proposal builder", "lib/doc.ts, lib/quotes.ts, lib/sums.ts, lib/dates.ts, lib/times.ts, lib/same-promise.ts", "Checks the reply, pulls the quotes, reads each time in the client's words, does every sum and date, joins a promise said twice")
   Component(saved, "Saved sample", "lib/sample.ts, lib/sample-result.ts", "The result shown for the sample call without a model")
+}
+Container_Boundary(ask, "Question route (app/api/ask/route.ts)") {
+  Component(qcheck, "Question check", "lib/ask.ts, lib/link.ts, lib/redact.ts, lib/rate.ts", "Length, shape, personal details replaced, the daily count, the proposal as numbered lines")
+  Component(qmodel, "Question request", "lib/ask-model.ts, lib/provider.ts", "One request with a fixed reply shape")
+  Component(acheck, "Answer check", "lib/ask.ts, lib/ask-check.ts", "Shows an answer only when the lines it names hold it")
 }
 Container(help, "Help route", "app/api/help/route.ts", "Passes a message to the help bot")
 System_Ext(ai, "AI service", "OpenRouter, model deepseek/deepseek-v4.1-flash")
@@ -27,6 +33,11 @@ Rel(screens, send, "Then")
 Rel(send, pdf, "Asks for the file")
 Rel(send, apps, "Opens with the message ready", "mailto, wa.me")
 Rel(chat, help, "Posts a message", "JSON")
+Rel(asker, qcheck, "Posts a typed question with the proposal", "JSON")
+Rel(qcheck, qmodel, "Then")
+Rel(qmodel, ai, "Asks", "HTTPS")
+Rel(qmodel, acheck, "Gives the reply")
+Rel(acheck, asker, "Sends the answer and its lines", "JSON")
 Rel(screens, input, "Posts the call", "JSON")
 Rel(input, provider, "Then")
 Rel(provider, model, "Gives the service to ask")
@@ -35,4 +46,5 @@ Rel(model, fit, "Gives the reply")
 Rel(fit, doc, "Gives the fitted reply")
 Rel(provider, saved, "With no key, or the model off")
 Rel(doc, screens, "Sends the proposal", "NDJSON stream")
+scale max 1290 width
 @enduml

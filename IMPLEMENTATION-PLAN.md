@@ -1,6 +1,6 @@
 # OfferProof: implementation plan
 
-This page describes version 0.2.0, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.3.0, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
 [the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).
@@ -24,11 +24,11 @@ repository.
 | `HELP_BOT_URL` | The address of the help bot. Without it the Help page says the assistant is off |
 
 - With `MODEL_OFF=1`, or with no key, the whole flow runs on the path without the AI: the sample call shows the
-  saved sample and a user's own call gets a plain message. Every test but the test set runs this way.
+  saved sample, a user's own call gets a plain message, and the client's chat answers the quick questions only. Every test but the test set runs this way.
 
 ## Test it
 
-Unit tests, run with `npx vitest run` (517 tests in 31 files in `tests/unit`; two more files, `proof-live.test.ts` and `unseen-live.test.ts`, run only when a live address is given):
+Unit tests, run with `npx vitest run` (661 tests in 34 files in `tests/unit`; two more files, `proof-live.test.ts` and `unseen-live.test.ts`, run only when a live address is given):
 
 | Test file | What it proves |
 | --- | --- |
@@ -56,10 +56,13 @@ Unit tests, run with `npx vitest run` (517 tests in 31 files in `tests/unit`; tw
 | `client-step.test.ts` | A chosen step shows only the lines of its pieces, and always a rule and a line with no piece; a rule line travels in the client link; the words behind a promise are labelled "I said", every other line "You said", and "From our call" when the call is notes; the yes message names the monthly fee when there is one |
 | `own-details.test.ts` | The sample call keeps the person's own details aside and a second press does not keep the sample's as theirs; "Start again" brings them back with an empty call and no proposal; a kept draft without the field still loads, and one that holds exactly the sample's details is read as holding none |
 | `generic.test.ts` | Time by the day, the week, the month and the year; the question when a figure could be for each person or for all together; "Done when" as one sentence; the free first verb of a title; a rule needs a line that states a condition; a promise said in answer to a rule; a promise listed again as something the client asked for; a thing named in two words |
+| `times.test.ts` | Times in digits and in words with their unit and period; 90 minutes a day each for four people is 1,440 hours, whatever unit the reply gives; a figure no person can work is asked about, and the answer becomes the hours line; two people named without a number; a rule not said again as "not included"; the hours of a cheaper step; the speaker "Your name" stands for |
+| `ask.test.ts` | The client's chat: the numbered lines hold every price step, date and line and never the consultant's contact; an answer shows only when its figures and words are in the lines it names; the quick questions follow the chosen step; an empty or long question is refused and an email address or a phone number is taken out; the route with no AI set and with a second service; the count of questions a day |
+| `ask-check.test.ts` | The strict check of an answer: 28 answers that say more or other than their line are not shown, 12 good ones are; a "yes" or "no" in front is taken off; the chosen step; a promise quoted twice is marked as said twice |
 | `unseen-live.test.ts` | With the real AI, on a running address only: each of the six short calls of `tests/fixtures/unseen-calls.json`, from six trades and in several forms, each with its expected answers; it writes a table of expected and got |
 
-Screen tests, run with `MODEL_OFF=1 npx playwright test` (168 tests in 17 files in `tests/e2e`; the command builds
-the app and starts it on port 3100; each of the 84 tests runs at 375 px and at 1366 px):
+Screen tests, run with `MODEL_OFF=1 npx playwright test` (206 tests in 20 files in `tests/e2e`; the command builds
+the app and starts it on port 3100; each of the 103 tests runs at 375 px and at 1366 px):
 
 | Test file | What it proves |
 | --- | --- |
@@ -74,12 +77,21 @@ the app and starts it on port 3100; each of the 84 tests runs at 375 px and at 1
 | `hours-rules-sections.spec.ts` | Three people at four hours a week each give 576 hours a year, their cost and the month the price pays back; the cost of an hour the client said is used and the page says where it came from; both rules are in all three price steps and never under "Taken out"; editing the hours line moves the payback and never removes it; a section the reply left empty is a gap to fill and the proposal cannot be approved without it; a promise the proposal already makes is not flagged as missing; the client sees the rules in every step |
 | `client-step.spec.ts` | The lowest step shows its own pieces, both rules, the promise as "I said" and the monthly fee in the yes; in notes mode the words behind a promise are "From our call" |
 | `start-again.spec.ts` | "Start again" asks first, then clears the call and gives back the details that were typed; with nothing typed, the sample then "Start again" leaves "Your details" empty; the headline says a client-ready proposal |
-| `no-model.spec.ts` | Each failure has its own plain message and a way on; the user's call stays in the box; the sample is offered |
+| `no-model.spec.ts` | Each failure has its own plain message and a way on; the name in "Your details" answers which speaker is you; a price not above zero is said to be not valid; the user's call stays in the box; the sample is offered |
 | `client-link.spec.ts` | A client opens the link, chooses a step and says yes; a damaged link; markup in a link is shown as text and never runs |
 | `help.spec.ts` | The foot link leads to the Help page with six common questions; an empty send; the assistant off; an answer shown as text |
 | `send-ways.spec.ts` | The PDF is made in the browser and downloads with a clean name, and no request carries the proposal; WhatsApp opens with the message ready; Email downloads the PDF and says what to do with it; the earlier ways to send are all still there |
-| `worth.spec.ts` | The consultant sees the time, its value and the month the price pays back; with no cost of an hour nothing is guessed; removing the saving line takes its figure out of every sum; the client sees it for the step they choose and can put in their own figure; a link made by the first release opens without the section |
+| `worth.spec.ts` | The consultant sees the time, its value and the month the price pays back; with no cost of an hour nothing is guessed; removing the saving line takes its figure out of every sum; a cheaper step claims neither the whole hours nor a payback; the client can put in their own figure; a price below zero is said to be not valid and moves no total; a link made by the first release opens without the section |
 | `chat.spec.ts` | One round button opens the panel; a quick question answers at once without a request; a typed question gets the assistant's answer; with the assistant off the question stays and a plain line says so; the button covers no main button and is not on the Help page or the client page |
+| `client-ask.spec.ts` | A quick question answers with no request; a typed question goes with the proposal and without the contact, and its answer shows its lines; a question the proposal does not answer is ready to send to the consultant; with no AI the page says so and offers the ways to send; on a computer every way puts the PDF in the downloads and an email file holds it; on a phone "Email" and "WhatsApp" hand over the message and the PDF together |
+| `client-ask-care.spec.ts` | Two questions, each with its own button; a second link in the same tab; the chosen step and a cleared cost of an hour; the chat after its panel is closed; a double press |
+| `hard-conditions.spec.ts` | The whole flow by keyboard alone; a browser that refuses its storage or its clipboard; a connection that drops; an edited line on the client's page; the Send card's line about the client's chat, and the links to the brand's site |
+
+The client's chat alone: `npx vitest run tests/unit/ask.test.ts` for the rules and the route, and
+`npx playwright test tests/e2e/client-ask.spec.ts` for the screen. With the real AI, run
+`node tests/look/ask-live.mjs <address>` against a running app: it asks fifteen questions twice, among them tricks and
+questions the proposal does not answer, and ends "ALL PASS". One run uses 31 of a visitor's 40 typed questions a day.
+`node tests/look/ask-shots.mjs <address> <folder>` takes the pictures of the chat.
 
 Nothing outside its bounds, run against a running app with `node tests/look/bounds.mjs <base address>`: every
 screen at 320, 375, 768, 1366 and 1920 px wide, in light and in dark. It reports anything wider than the screen,
@@ -198,13 +210,13 @@ Each phase ended in something that runs. The tests of a phase were written first
 | Slice | Files | The check that proves it |
 | --- | --- | --- |
 | The proposal as a PDF, drawn from the same data as the client page | `components/pdf/ProposalDocument.tsx`, the fonts in `public/fonts/` | `pdf.test.ts` |
-| The file made in the browser, with a clean name; the library loaded only when the button is pressed | `lib/pdf-file.ts` | `send-ways.spec.ts`, `node tests/look/pdf-try.mjs` |
+| The file made in the browser, with a clean name; the library loaded only when a PDF is made | `lib/pdf-file.ts` | `send-ways.spec.ts`, `node tests/look/pdf-try.mjs` |
 | The two entries of the security header that the PDF library needs | `next.config.ts` | `send-ways.spec.ts`: the PDF downloads with the header on |
 | The message for an email and for WhatsApp, and the links that open them | `lib/share.ts` | `share.test.ts` |
 | The Send card: "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF", beside "Copy link" and "Copy as text" | `components/Send.tsx` | `send-ways.spec.ts` |
 | Sending with the PDF and no long link; the email file; the client's address and number | `components/Send.tsx`, `lib/share.ts`, `lib/mail-file.ts`, `lib/send-to.ts` | `send-with-pdf.spec.ts`, `send-with-pdf.test.ts`, `mail-file.test.ts` |
 | The preview of a client link; a cut link; an address that does not exist | `app/c/layout.tsx`, `components/Damaged.tsx`, `lib/link.ts`, `app/not-found.tsx` | `send-with-pdf.spec.ts`, `five-points.spec.ts` |
-| "PDF" beside "Email", "WhatsApp" and "Copy" when the client says yes, and "Download PDF" on the client page | `components/ClientProposal.tsx` | `client-link.spec.ts` for the yes; `pdf.test.ts` for the chosen step in the PDF; the client's PDF buttons are checked by hand |
+| "PDF" beside "Email", "WhatsApp" and "Copy" when the client says yes, and "Download PDF" on the client page | `components/ClientProposal.tsx` | `client-link.spec.ts` for the yes; `pdf.test.ts` for the chosen step in the PDF; `client-ask.spec.ts` for the PDF with each way to send |
 
 ### The chat button and one kit of parts
 
@@ -220,8 +232,12 @@ Each phase ended in something that runs. The tests of a phase were written first
 | Slice | Files | The check that proves it |
 | --- | --- | --- |
 | A time given for each of several people is multiplied by the number of people the call names; a total is not | `readSaving` in `lib/doc.ts`, `lib/said-figures.ts`, `hoursPerYear` in `lib/sums.ts`, `saving.people` in `lib/schema.ts` | `hours-rules-sections.test.ts`, `hours-rules-sections.spec.ts` |
-| A time said by the day, the week, the month or the year, in hours or in days; a year has 48 working weeks and 240 working days | `TIME_UNITS` and `hoursPerYear` in `lib/sums.ts`, `rateIn` in `lib/said-figures.ts`, `saving.unit` in `lib/schema.ts` | `generic.test.ts` |
-| A figure for several people that says neither "each" nor "in total" is counted once, and the first item under "Before you send" asks which it is | `readSaving` in `lib/doc.ts`, `eachSaid` and `totalSaid` in `lib/said-figures.ts` | `generic.test.ts` |
+| A time said by the day, the week, the month or the year, in minutes, in hours or in days, in digits or in words, with the unit of the client's words; a year has 48 working weeks and 240 working days | `TIME_UNITS` and `hoursPerYear` in `lib/sums.ts`, `timesIn` in `lib/times.ts`, `rateIn` in `lib/said-figures.ts`, `saving.unit` in `lib/schema.ts` | `generic.test.ts`, `times.test.ts`; with the real AI `node tests/look/minutes-live.mjs` against a running app |
+| A figure for several people that says neither "each" nor "in total" is counted once, and the first item under "Before you send" asks which it is | `readSaving` in `lib/doc.ts`, `eachSaid`, `totalSaid` and `peopleIn` in `lib/said-figures.ts` | `generic.test.ts`, `times.test.ts` |
+| A figure no person can work, or a time for each of a thing the call does not count, shows no hours and is asked about first; an answer in hours becomes the hours line | `readSaving` in `lib/doc.ts`, `answerQuestion` in `lib/open-items.ts` | `times.test.ts` |
+| A cheaper step claims neither the hours of the whole work nor a payback | `hoursOfAllOnly` in `lib/benefit.ts`, `components/Benefit.tsx`, `components/pdf/ProposalDocument.tsx` | `times.test.ts`, `pdf.test.ts`, `worth.spec.ts` |
+| A price, a fee or a number of days that is not valid says so under its box | `NumberField` in `components/PriceSteps.tsx`, `components/Details.tsx` | `worth.spec.ts`, `no-model.spec.ts` |
+| The name in "Your details" says which speaker is the consultant | `speakerNamed` in `lib/lines.ts`, `components/Start.tsx` | `times.test.ts`, `no-model.spec.ts` |
 | An edited line of time saved gives the figure its text states, and keeps the figure from the call when it states none | `savingsOf` in `lib/benefit.ts` | `hours-rules-sections.test.ts`, `hours-rules-sections.spec.ts` |
 | The cost of an hour the client said on the call, shown with the client's words | `hourCost` in `lib/schema.ts`, `lib/doc.ts`, `lib/said-figures.ts`, `components/Benefit.tsx` | `hours-rules-sections.spec.ts` |
 | The client's rules as lines of their own that every price step keeps; a rule is a line only when a call line it cites states a condition | `rulesInEveryStep` in `lib/fit.ts`, `lib/doc.ts`, `conditionSaid` in `lib/said-figures.ts`, `lib/client.ts`, `components/ProposalView.tsx`, `components/PriceSteps.tsx`, `components/ClientProposal.tsx` | `hours-rules-sections.test.ts`, `client-step.test.ts`, `generic.test.ts`, `hours-rules-sections.spec.ts` |
@@ -233,6 +249,16 @@ Each phase ended in something that runs. The tests of a phase were written first
 | The line under a piece of work is one sentence that starts "Done when" | `doneWhenText` in `lib/doc.ts` | `generic.test.ts` |
 | A line keeps "From the call" only when every part of it is in the words of the call lines it cites; a part that is not is cut, or the line is marked "Not from the call". The first verb of a title is free, and a thing named in two words takes its second line from the call | `lib/proof.ts`, `lib/doc.ts`, `lib/prompt.ts` | `proof.test.ts`, `generic.test.ts`; with the real AI `proof-live.test.ts` |
 | The person's own details kept aside while the sample call is shown; "Start again" asks first | `lib/draft.ts`, `components/ResultHead.tsx` | `own-details.test.ts`, `start-again.spec.ts`, `draft.spec.ts` |
+
+### The client's questions, and the PDF with every way to send
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| The proposal as numbered lines, the quick answers and the check of an answer against its lines | `lib/ask.ts`, `lib/ask-check.ts` | `ask.test.ts`, `ask-check.test.ts` |
+| The request to the AI, and the route with its shape check and its daily count | `lib/ask-model.ts`, `app/api/ask/route.ts`, `checkPayload` in `lib/link.ts`, `dailyCount` in `lib/rate.ts` | `ask.test.ts`; with the real AI `node tests/look/ask-live.mjs` |
+| The chat on the client page, and the question handed on to the consultant | `components/AskProposal.tsx`, `components/ask.module.css`, `components/ClientProposal.tsx` | `client-ask.spec.ts` |
+| The proposal as a PDF with each of the client's ways to send, and the email file that holds it | `components/ClientProposal.tsx`, `lib/share.ts`, `lib/mail-file.ts` | `client-ask.spec.ts` |
+| The version on the live link | `public/VERSION` | `/VERSION` on the live link gives the number |
 
 ### What was built differently from the first plan
 
@@ -250,8 +276,9 @@ Each phase ended in something that runs. The tests of a phase were written first
 | Nothing outside its bounds, on a local copy | `node tests/look/bounds.mjs <address>` ends "BOUNDS OK" |
 | The keys | The owner sets them in the hosting's environment settings. A changed setting does nothing until the next release |
 | Release to the project's own address | `vercel --prod`; the live address answers 200 in a private window, with no sign-in |
+| The version | `/VERSION` on the live link gives the number just released |
 | The test set on the live link | `node tests/set/run-set.mjs <address> 2` ends SET OK |
-| The short checks on the live link | The robot visit ends ROBOT OK; `/help` answers a real question |
+| The short checks on the live link | The robot visit ends ROBOT OK; `/help` answers a real question; `node tests/look/ask-live.mjs <address>` ends "ALL PASS" |
 | The off switch | Set `MODEL_OFF` to `1`, release again, and the path without the AI is what a visitor gets |
 | The documents | Every page says what the code does; the results go into [the report](REPORT.md) and `evidence/` |
 
@@ -277,10 +304,13 @@ Each phase ended in something that runs. The tests of a phase were written first
   safely, so nothing is nested. A block too long to be sure of fitting a page is left to wrap.
 - The fonts bundled for the PDF hold Latin letters, the pound and the euro, and no rupee sign. The PDF writes
   "INR" for it.
-- A browser cannot attach a file to a mail link, and a mail link holds about 1,900 characters. "Email" downloads
-  the PDF and opens the mail program; a long message gives up the lines on worth, then the client link, then the
-  summary line.
-- The PDF library is loaded only when a PDF button is pressed. Importing it at the top of a screen makes every
-  page heavier.
+- A browser cannot attach a file to a mail link, and a mail link holds about 1,900 characters. So the
+  PDF reaches an email by the share sheet, by an email file or from the downloads. A mail link that would be too long
+  gives up the lines on worth, then the summary line.
+- The PDF library is loaded only when a PDF is made: after the approve press, when the client opens the ways to send,
+  or at "Download PDF". Importing it at the top of a screen makes every page heavier.
+- A phone opens the share sheet only straight after a press. So the PDF is made ahead, when the ways to send show,
+  and the press hands over a file that is ready.
+- The daily counts are kept in the memory of the server, so a restart or a release starts them again.
 - The common questions are one list in `lib/faq.ts`. Change an answer there and both the Help page and the chat
   show it.

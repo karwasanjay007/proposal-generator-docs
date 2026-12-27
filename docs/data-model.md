@@ -1,6 +1,6 @@
 # Proposal Generator: data model
 
-This page describes OfferProof version 0.2.0, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.3.0, live at https://offerproof-ten.vercel.app.
 
 The product has no database. Everything it keeps is on the person's own device or inside the client link.
 
@@ -13,12 +13,31 @@ The product has no database. Everything it keeps is on the person's own device o
 | The client's email address and WhatsApp number, when typed on the Send card | The browser's `localStorage`, key `offerproof.sendto.v1` | This browser only; they are in no link, message or PDF | Until "Start again", a new proposal, or the person clears it |
 | The help session id | The browser's `sessionStorage`, key `offerproof-help-session` | This tab only | Until the tab is closed |
 | The approved proposal | Inside the client link, after the `#` of the address, packed with lz-string | Whoever holds the link | As long as the link is kept |
-| The daily counts (40 proposals, 20 help messages) | The server's memory, by visitor address | The server | Until the server restarts, a day at most |
+| The client's questions and the answers | The open client page, in the browser's memory | This page only | Until the page is closed or loaded again |
+| The daily counts (40 proposals, 40 typed questions, 20 help messages) | The server's memory, by visitor address | The server | Until the server restarts, a day at most |
 | A help message, its category and its urgency | A row in the help bot's sheet | The owner | Until the owner deletes it |
 
-The call and the proposal are never logged or stored on the server. When a proposal cannot be written, the server
-log holds only the kind of failure, never a word of the call or of the reply. The call goes to an AI service with
+The call, the proposal and a client's question are never logged or stored on the server. When a proposal cannot be
+written or a question cannot be answered, the server log holds only the kind of failure, never a word of the call, the
+question, the proposal or the reply. The call goes to an AI service with
 email addresses and phone numbers already replaced.
+
+## What travels in a question
+
+Opening a client link sends the proposal to no server: it stands after the `#` of the address, which a browser keeps to
+itself. A quick question sends nothing either. Only a question the client types on the client page is sent, to
+`/api/ask`, with what is needed to answer it:
+
+| Field | What it holds | Rule |
+| --- | --- | --- |
+| `question` | The question as typed | 500 characters at most; an email address or a phone number in it is replaced on the server before the AI service sees it |
+| `earlier` | The client's earlier questions in this chat | The last 3 at most, so that "it" or "that" can be understood; treated like the question |
+| `proposal` | The content of the link | `consultant.contact` is blanked in the browser; checked on the server for the same shape and limits as a link |
+| `proposal.hourCost` | The cost of an hour shown on the page | The client's own figure when they typed one, otherwise the one in the link; absent when there is none |
+
+The server reads it to answer, and the AI service receives the proposal as numbered lines with the question and the
+earlier questions. OfferProof keeps no copy. The consultant does not see a question unless the client sends it to them.
+The answer comes back with the lines of the proposal it rests on, 4 at most.
 
 ## Entities
 
@@ -52,16 +71,16 @@ email addresses and phone numbers already replaced.
 | Link | `lines`, `steps` | lists | At most 80 lines of 600 characters, 3 quotes of 140 characters a line, 3 price steps |
 | Link | `madeOn`, `validUntil` | dates | Worked out in code |
 | Reply | `summary` | list of sentences | Each sentence carries `piece`: 0 for the job as a whole, 1 to 3 for the one piece of work it is about |
-| Reply | `work[].saving.unit` | `hours_per_day`, `hours_per_week`, `hours_per_month`, `hours_per_year`, `days_per_week`, `days_per_month`, `days_per_year` or `none` | The unit of the time the client said, beside its `amount`; `none` when the call gave no number. Code makes it a figure a year: a year has 48 working weeks and 240 working days |
+| Reply | `work[].saving.unit` | `minutes_per_day`, `minutes_per_week`, `minutes_per_month`, `minutes_per_year`, `hours_per_day`, `hours_per_week`, `hours_per_month`, `hours_per_year`, `days_per_week`, `days_per_month`, `days_per_year` or `none` | The unit of the time the client said, beside its `amount`; `none` when the call gave no number. Code takes the unit and the period from the client's own words when they differ, and makes it a figure a year: a year has 48 working weeks and 240 working days |
 | Reply | `work[].saving.people` | number, or absent | How many people the time is for, when the client gave it for each of them; 1 when it is a total. Code multiplies only when the call line says "each" and the call names how many |
 | Reply | `hourCost` | an amount and the items it rests on, or absent | What an hour of the work costs the client, only when the client said it; amount 0 otherwise. Code keeps it only when the call line holds the number and an hour word |
 | Reply | `rules` | list, or absent | What the client set as a rule; at most 6. A rule becomes a line only when a call line it cites states a condition |
 | Reply | `covered` | list of `{ promise, kind: "work" or "rule", n }`, or absent | The last field of the reply: for a promise, the one piece of work or the one rule, by its number, that the model takes to say it. Code checks every entry against that line; an entry alone never marks a promise |
 | Link | `savings` | list, or absent | For each piece of work, the time the client said, as a number a year in hours or days; at most 3 entries; only savings that still stand in the proposal |
-| Link | `hourCost` | number, or absent | Carried only when the proposal holds a figure above zero, said on the call or typed by the consultant; the client can try another figure on their own page, and that figure is not kept |
+| Link | `hourCost` | number, or absent | Carried only when the proposal holds a figure above zero, said on the call or typed by the consultant; the client can try another figure on their own page, and that figure is not kept, though it travels with a typed question |
 
 The PDF of a proposal is made in the browser from the link's content and saved or shared by the person; the
 product keeps no copy of it. Nothing new is stored for the chat button: it uses the help session id above.
 
-The types are in `lib/types.ts`; the link's shape and limits are in `lib/link.ts`; the shape of the model's reply
+The types are in `lib/types.ts`; the shape of a question's answer is in `lib/ask.ts`; the link's shape and limits are in `lib/link.ts`; the shape of the model's reply
 is in `lib/schema.ts`. How the parts use them is in [the architecture](../ARCHITECTURE.md).

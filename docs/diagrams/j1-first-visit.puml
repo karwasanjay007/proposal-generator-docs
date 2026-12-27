@@ -21,7 +21,7 @@ A -> R : one streamed request with the reply shape
 note right of A : With a key for OpenAI set as well (none is), OpenAI is asked first\nand OpenRouter only when it fails within 8 seconds
 A --> W : "found", then "writing"
 A -> A : lib/fit.ts cuts the reply to the limits, keeps promises and money out
-A -> A : lib/doc.ts checks the reply, pulls the quotes, does the sums, joins a promise said twice
+A -> A : lib/doc.ts checks the reply, pulls the quotes, reads the times said, does the sums, joins a promise said twice
 A --> W : "done", with the proposal
 end
 note over A : Nothing of the call or the proposal is logged or stored on the server
