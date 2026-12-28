@@ -5,7 +5,7 @@
 | | |
 | --- | --- |
 | Live link | [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app) |
-| Version | 0.4.1 |
+| Version | 0.4.2 |
 | Last full run on a local copy | 28 Dec 2026: every unit test and every screen test of this version |
 | Last run with the real AI on the live link | 28 Dec 2026: the live checks of [the test results](TEST-RESULTS.md) |
 | The AI service on the live link | One, OpenRouter; it answers every kind of request. See [known limits](#known-limits) |
@@ -18,12 +18,12 @@ latest run of its kind, with its date.
 
 | Suite | Where | Date | Command | Result |
 | --- | --- | --- | --- | --- |
-| Unit tests: the rules in code | Local copy | 28 Dec 2026 | `npx vitest run` | 702 passed in 36 files; four more files run only with a live address |
-| Screen tests with the AI off: 111 tests in 21 files, each at 375 px and at 1366 px | Local copy | 28 Dec 2026 | `MODEL_OFF=1 npx playwright test` | All 222 pass. In the one long run 219 passed and 3 failed: one new test looked for an element by a wrong name, at both widths, and one test ran out of time beside other work. The test was corrected and all three passed when run again |
-| What the consultant only said they would check: six calls from six trades, answers written first, two runs each | The released code on a trial address, with the real AI | 28 Dec 2026 | `LIVE=<address> RUNS=2 npx vitest run tests/unit/follow-up-live.test.ts` | 12 of 12: the pond, the pension file and the automatic replies are no work and stay promises; a study the client asked for, a thing agreed later and a piece whose date was open stay in the work |
-| What the consultant turned down, and the price said: six calls from six trades, answers written first, two runs each | The released code on a trial address, with the real AI | 28 Dec 2026 | `LIVE=<address> RUNS=2 npx vitest run tests/unit/declined-live.test.ts` | 12 of 12 |
+| Unit tests: the rules in code | Local copy | 28 Dec 2026 | `npx vitest run` | 705 passed in 36 files; four more files run only with a live address |
+| Screen tests with the AI off: 112 tests in 21 files, each at 375 px and at 1366 px | Local copy | 28 Dec 2026 | `MODEL_OFF=1 npx playwright test` | All 224 pass. The long run was made on 0.4.1: 219 passed and 3 failed (one new test looked for an element by a wrong name, at both widths, and one ran out of time beside other work); the test was corrected and all three passed when run again. On 0.4.2 the tests of the changed code were run: 28, of which 4 ran out of time beside other work and passed alone |
+| What the consultant only said they would check: six calls from six trades, answers written first | The released code on a trial address, with the real AI | 28 Dec 2026 | `LIVE=<address> npx vitest run tests/unit/follow-up-live.test.ts` | 6 of 6, and 12 of 12 in two runs on 0.4.1: the pond, the pension file and the automatic replies are no work and stay promises; a study the client asked for, a thing agreed later and a piece whose date was open stay in the work |
+| What the consultant turned down, and the price said: six calls from six trades, answers written first, two runs each | The released code on a trial address, with the real AI | 28 Dec 2026 | `LIVE=<address> RUNS=2 npx vitest run tests/unit/declined-live.test.ts` | 12 of 12, on 0.4.1 |
 | Six other calls from six trades, each with its expected answers written before the rules were changed | The released code on a trial address, with the real AI | 28 Dec 2026 | `LIVE=<address> npx vitest run tests/unit/unseen-live.test.ts` | 6 of 6 |
-| The test set with the real AI: five calls | The released code on a trial address | 28 Dec 2026 | `node tests/set/run-set.mjs <address> 1` | Every planted promise found: 10 of 10, and 8 of 8 when four of the five calls were run again. The script printed 1 fault; [what it was](#the-test-set-with-the-real-ai) |
+| The test set with the real AI: five calls | The released code on a trial address | 28 Dec 2026 | `node tests/set/run-set.mjs <address> 1` | On 0.4.1, whose instructions to the AI are the same. Every planted promise found: 10 of 10, and 8 of 8 when four of the five calls were run again. The script printed 1 fault; [what it was](#the-test-set-with-the-real-ai) |
 | Every check of the test results page | Local copy and live link | 28 Dec 2026 | `node tests/results-md.mjs <local> <live> <documents>` | RESULTS OK (53 of 53) |
 | Robot visit of the first page and the help page, at 1280 px and 375 px | Live link | 28 Dec 2026 | `node robot-visit.mjs <address> --path / --path /help` | ROBOT OK: no failed request, no console or page error |
 | Nothing outside its bounds: every screen at 320, 375, 768, 1366 and 1920 px, in light and in dark | Local copy | 28 Dec 2026 | `node tests/look/bounds.mjs <address>` | BOUNDS OK: nothing wider than the screen, no text cut off by its box, no press target under 44 px |
@@ -126,7 +126,7 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 
 ## Not tested
 
-- The whole test set twice on this version: one whole run and four of the five calls again.
+- The test set on 0.4.2: it ran on 0.4.1, and nothing the AI is asked has changed since.
 - The client's page with the browser tests on this version's live link: they ran on 0.4.0 the same day. The live checks
   of the test results open a client link on this version.
 - "Email", "WhatsApp" and "Share with PDF" on a real phone, and in a real mail program. The tests read the link, the

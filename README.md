@@ -11,7 +11,7 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 | Code | `proposal-generator` (private) |
 | Built by | Sanjay Karwa, [Smart AI for Business](https://www.sai4b.com) |
 | Made with | Next.js and React on three server routes; nothing is kept in a database. See [the tech stack](TECH-STACK.md) |
-| Status | Version 0.4.1 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
+| Status | Version 0.4.2 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
 | Test results | [Each requirement done, with what the page showed and a screen of each](TEST-RESULTS.md) |
 | Versions | 0.3.0 is on the live link; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
 

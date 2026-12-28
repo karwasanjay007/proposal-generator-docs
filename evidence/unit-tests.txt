@@ -1,4 +1,4 @@
-OfferProof 0.4.1: unit tests
+OfferProof 0.4.2: unit tests
 Run on a local copy, 28 Dec 2026
 Command: npx vitest run
 Tools: vitest 4.1.12, node 25.9.0
@@ -6,7 +6,7 @@ Tools: vitest 4.1.12, node 25.9.0
 What it printed (the line naming the local folder is left out):
 
  Test Files  36 passed | 4 skipped (40)
-      Tests  702 passed | 23 skipped (725)
+      Tests  705 passed | 23 skipped (728)
 
 The skipped files are proof-live.test.ts, unseen-live.test.ts, declined-live.test.ts and follow-up-live.test.ts: they ask a live address and run only when one is
 given.

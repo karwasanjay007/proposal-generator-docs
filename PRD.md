@@ -1,6 +1,6 @@
 # OfferProof: product requirements
 
-This page describes version 0.4.1, which is live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.4.2, which is live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 | | |
 | --- | --- |
@@ -69,7 +69,7 @@ The specification names the kind of product, so the words "Proposal Generator" s
 | Does anything irreversible happen without a person? | No |
 
 The strongest reasons against: a model invents; it tidies quotes; it guesses sums; it can be slow; it can be steered
-by text in the call or in a question. Each is answered by a rule in code (R-1 to R-12, R-36 to R-41, R-43). Verdict: go, with the model limited to reading
+by text in the call or in a question. Each is answered by a rule in code (R-1 to R-12, R-36 to R-41, R-43, R-44). Verdict: go, with the model limited to reading
 and wording.
 
 ## Who it is for
@@ -348,6 +348,7 @@ Each rule is a plain function in code, checked outside the model.
 | R-41 | The price said | An amount, or "no monthly fee", that the consultant said on the call as the price of this work | Taken only from a line the consultant spoke that holds that amount, in figures or in words; what the consultant usually asks, or asks for an hour, is not taken. Compared with the full step and the monthly fee. A difference is one item to decide. Used, it is shared over the pieces of work by their own prices and adds up exactly |
 | R-42 | The share of the time saved | The share the consultant picks under "What it is worth to you" | 100 per cent until a person changes it. Every figure is worked out from the share, and the screen, the client page, the PDF and the messages say the share whenever it is less than all |
 | R-43 | Only to be checked | A piece of work the client asked about and the consultant only offered to look into | It is taken out when the consultant's own sentence says so and no sentence of theirs agrees to it or names an amount for it. In doubt the work stays. When the AI listed no promise for it, the consultant's sentence becomes the promise |
+| R-44 | A promise in two parts | An open promise with two deeds joined by "and", of which one title of the work holds the first or the second | The item names the title and the part that is still missing. The promise stays open and goes in whole. With a "not", a condition, a date or a figure, nothing is said about parts |
 
 ## Out of scope
 

@@ -1,6 +1,6 @@
 # OfferProof: epics, features and acceptance criteria
 
-This page describes version 0.4.1, the live version.
+This page describes version 0.4.2, the live version.
 
 Each acceptance criterion names the test that checks it. Requirements are in [the PRD](../PRD.md#requirements);
 whether each is met is in [the specification check](../SPEC-CHECK.md).
@@ -14,12 +14,12 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F16: 16 features, 101 criteria |
+| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F16: 16 features, 103 criteria |
 | E2 | Price steps and what the work is worth | E2.F1 and E2.F2: 2 features, 28 criteria |
 | E3 | Approve, the client link with its chat, and the ways to send it | E3.F1 to E3.F6: 6 features, 53 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 11 criteria |
 | E5 | The look | E5.F1 and E5.F2: 2 features, 12 criteria |
-| **Total** | Five epics | **28** features, **205** criteria |
+| **Total** | Five epics | **28** features, **207** criteria |
 
 ## E1 The proposal from the call, with proof and "Before you send"
 
@@ -128,6 +128,7 @@ proposal only when I decide it.
 | AC-E1.F6.14 | Given a promise the consultant said within two lines after the client's rule on the call, when it names the same things as the rule, then it reads "Already in the proposal", also when the model named no line; said elsewhere or before the rule with no line named, or naming another thing, it is still on the list. | `tests/unit/generic.test.ts` |
 | AC-E1.F6.15 | Given a promise of the consultant that the model also returned as something the client asked for, when the reply arrives, then a piece of work whose title is the promise and a sentence about the client that rests only on the consultant's own line are taken out, also with no name given for the consultant, and the promise stays on the list; a piece the client asked for in their own line stays. | `tests/unit/generic.test.ts` |
 | AC-E1.F6.16 | Given a promise to do something ("I will set it up on both shop phones myself") beside a rule about the same thing ("It must work on the shop phones"), when the list is built, then the promise is still shown as missing, also when it was said right after the rule; a promise to keep to the rule reads "Already in the proposal". A promise that names a figure in words, a place or a person that the line does not name is still shown as missing. | `tests/unit/scope.test.ts`; with the real AI by `tests/set/run-set.mjs` |
+| AC-E1.F6.17 | Given "I will automate the weekly reconciliation and flag mismatches for human review" and a piece of work "Automate the weekly reconciliation of orders in Excel", when the list is shown, then the promise is open, the item names that title and says that "flag mismatches for human review" is still missing, and "Add it" puts the whole promise in; "the report and the dashboard" is not read as two parts. | `tests/unit/follow-up.test.ts`, `tests/e2e/decisions.spec.ts` |
 
 ### E1.F7 F-7: The closing line
 
@@ -245,6 +246,7 @@ something we did not agree.
 | AC-E1.F16.2 | Given that call and a reply of the AI that lists no promise for it, when the proposal is built, then the consultant's own sentence is listed as the promise. | `tests/unit/follow-up.test.ts` |
 | AC-E1.F16.3 | Given a study the client asked for, a thing first checked and then agreed, or a date that is to be confirmed, when the proposal is written, then the work stays. | `tests/unit/follow-up.test.ts` |
 | AC-E1.F16.4 | Given six calls from six trades with what must stay and what must go written first, when each is sent to a running address, then only what was to be checked is out of the work. | `tests/unit/follow-up-live.test.ts` with `tests/fixtures/follow-up-calls.json` |
+| AC-E1.F16.5 | Given a summary sentence "You asked for ..." about a thing that is only to be checked, when the proposal is built, then the sentence is left out. | `tests/unit/follow-up.test.ts` |
 
 ## E2 Price steps and what the work is worth
 

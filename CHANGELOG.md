@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.4.1 | The version on the live link | The branch `main`, these documents |
+| 0.4.2 | The version on the live link | The branch `main`, these documents |
 | 0.1.0 | The first release, kept for comparison | The branch `first-release-0.1.0` |
 
 What differs between the two:
 
-| | 0.1.0, the first release | 0.4.1, on the live link |
+| | 0.1.0, the first release | 0.4.2, on the live link |
 | --- | --- | --- |
 | Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". WhatsApp and Email take a short message and the PDF, never the long link; Email also gives an email file with the PDF attached |
 | The client's yes | "Email", "WhatsApp" or "Copy" | The same three, and "PDF"; each one carries the proposal as a PDF |
@@ -22,6 +22,15 @@ What differs between the two:
 | A proposal that says two different things | Could be approved | Waits for a decision: one thing both in and out, or a price that is not the one said on the call |
 | Help | The "Help and feedback" page | The same page, and a chat button on the main page |
 | The look | Each screen styled on its own | One sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page |
+
+## Version 0.4.2 (28 December 2026)
+
+Released to the same address, [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+
+- A promise with two parts, of which the proposal already holds one, says which part is there and which is still missing.
+  "Add it" puts the whole promise in, in the consultant's words.
+- When the AI gives no usable "Done when", the line names the result that is checked, by a check agreed beforehand.
+- A wish that is only to be checked no longer stands in the summary as something the client asked for.
 
 ## Version 0.4.1 (28 December 2026)
 

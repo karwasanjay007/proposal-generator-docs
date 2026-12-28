@@ -1,6 +1,6 @@
 # OfferProof: implementation plan
 
-This page describes version 0.4.1, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.4.2, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
 [the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).
@@ -28,7 +28,7 @@ repository.
 
 ## Test it
 
-Unit tests, run with `npx vitest run` (702 tests in 36 files in `tests/unit`; four more files, `proof-live.test.ts`, `unseen-live.test.ts`, `declined-live.test.ts` and `follow-up-live.test.ts`, run only when a live address is given):
+Unit tests, run with `npx vitest run` (705 tests in 36 files in `tests/unit`; four more files, `proof-live.test.ts`, `unseen-live.test.ts`, `declined-live.test.ts` and `follow-up-live.test.ts`, run only when a live address is given):
 
 | Test file | What it proves |
 | --- | --- |
@@ -65,8 +65,8 @@ Unit tests, run with `npx vitest run` (702 tests in 36 files in `tests/unit`; fo
 | `follow-up.test.ts` | What the consultant only said they would check is no work and stays a promise; a study the client asked for and a thing agreed later stay; the line of time saved has one meaning on every page |
 | `follow-up-live.test.ts` | With the real AI, on a running address only: the six calls of `tests/fixtures/follow-up-calls.json`, each with its answers written first |
 
-Screen tests, run with `MODEL_OFF=1 npx playwright test` (222 tests in 21 files in `tests/e2e`; the command builds
-the app and starts it on port 3100; each of the 111 tests runs at 375 px and at 1366 px):
+Screen tests, run with `MODEL_OFF=1 npx playwright test` (224 tests in 21 files in `tests/e2e`; the command builds
+the app and starts it on port 3100; each of the 112 tests runs at 375 px and at 1366 px):
 
 | Test file | What it proves |
 | --- | --- |
@@ -280,6 +280,13 @@ Each phase ended in something that runs. The tests of a phase were written first
 | A thing the consultant only offered to check stays a promise and has no price | `lib/scope.ts`, `lib/doc.ts`, `lib/prompt.ts` | `follow-up.test.ts`; with the real AI `follow-up-live.test.ts` |
 | Today's time, the share and the saving in one line, on every page | `lib/benefit.ts`, `lib/link.ts`, `components/ProposalView.tsx` | `follow-up.test.ts`, `decisions.spec.ts` |
 | The name and the price asked for as soon as a call is pasted | `components/Start.tsx` | `decisions.spec.ts` |
+
+### A promise that is partly there, and what is checked at the end
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| The part of a promise that is still missing | `lib/covered.ts`, `components/BeforeYouSend.tsx` | `follow-up.test.ts`, `decisions.spec.ts` |
+| The plain "Done when" names the result that is checked | `lib/fit.ts` | `follow-up.test.ts` |
 
 ### What was built differently from the first plan
 
