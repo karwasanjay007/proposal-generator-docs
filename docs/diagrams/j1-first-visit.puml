@@ -32,6 +32,10 @@ opt the proposal says two different things
 W --> U : both sides, with the words of the call. Approve is off
 U -> W : choose which one is right
 end
+opt payment terms, tax or a share of the time were said on the call
+W --> U : each term, with the words of the call. Approve is off
+U -> W : say yes, or keep the usual terms
+end
 U -> W : settle each promise and question, edit lines, set the price steps
 W --> U : "Time given back", from the hours the client said on the call
 opt the consultant types what an hour of this work costs the client

@@ -1,6 +1,6 @@
 # Proposal Generator: specification check
 
-This page describes version 0.4.2, the live version.
+This page describes version 0.4.4, the live version.
 
 The specification is the document Proposal Generator, shown as OfferProof, is built against. It is kept word for
 word in the code repository, which stays private, and this page rates the product against it, requirement by

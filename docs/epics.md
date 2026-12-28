@@ -1,6 +1,6 @@
 # OfferProof: epics, features and acceptance criteria
 
-This page describes version 0.4.2, the live version.
+This page describes version 0.4.4, the live version.
 
 Each acceptance criterion names the test that checks it. Requirements are in [the PRD](../PRD.md#requirements);
 whether each is met is in [the specification check](../SPEC-CHECK.md).
@@ -14,12 +14,12 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F16: 16 features, 103 criteria |
+| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F18: 18 features, 128 criteria |
 | E2 | Price steps and what the work is worth | E2.F1 and E2.F2: 2 features, 28 criteria |
-| E3 | Approve, the client link with its chat, and the ways to send it | E3.F1 to E3.F6: 6 features, 53 criteria |
+| E3 | Approve, the client link with its chat, and the ways to send it | E3.F1 to E3.F6: 6 features, 56 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 11 criteria |
 | E5 | The look | E5.F1 and E5.F2: 2 features, 12 criteria |
-| **Total** | Five epics | **28** features, **207** criteria |
+| **Total** | Five epics | **30** features, **235** criteria |
 
 ## E1 The proposal from the call, with proof and "Before you send"
 
@@ -128,7 +128,7 @@ proposal only when I decide it.
 | AC-E1.F6.14 | Given a promise the consultant said within two lines after the client's rule on the call, when it names the same things as the rule, then it reads "Already in the proposal", also when the model named no line; said elsewhere or before the rule with no line named, or naming another thing, it is still on the list. | `tests/unit/generic.test.ts` |
 | AC-E1.F6.15 | Given a promise of the consultant that the model also returned as something the client asked for, when the reply arrives, then a piece of work whose title is the promise and a sentence about the client that rests only on the consultant's own line are taken out, also with no name given for the consultant, and the promise stays on the list; a piece the client asked for in their own line stays. | `tests/unit/generic.test.ts` |
 | AC-E1.F6.16 | Given a promise to do something ("I will set it up on both shop phones myself") beside a rule about the same thing ("It must work on the shop phones"), when the list is built, then the promise is still shown as missing, also when it was said right after the rule; a promise to keep to the rule reads "Already in the proposal". A promise that names a figure in words, a place or a person that the line does not name is still shown as missing. | `tests/unit/scope.test.ts`; with the real AI by `tests/set/run-set.mjs` |
-| AC-E1.F6.17 | Given "I will automate the weekly reconciliation and flag mismatches for human review" and a piece of work "Automate the weekly reconciliation of orders in Excel", when the list is shown, then the promise is open, the item names that title and says that "flag mismatches for human review" is still missing, and "Add it" puts the whole promise in; "the report and the dashboard" is not read as two parts. | `tests/unit/follow-up.test.ts`, `tests/e2e/decisions.spec.ts` |
+| AC-E1.F6.17 | Given "I will automate the weekly reconciliation and flag mismatches for human review" and a piece of work "Automate the weekly reconciliation of orders in Excel", when the list is shown, then the promise is open, the item names that title and says that "flag mismatches for human review" is still missing, and "Add it" puts in only that part; "the report and the dashboard" is not read as two parts. | `tests/unit/follow-up.test.ts`, `tests/e2e/decisions.spec.ts` |
 
 ### E1.F7 F-7: The closing line
 
@@ -137,7 +137,7 @@ As a consultant, I want the proposal to say what it is not, so that a client doe
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
 | AC-E1.F7.1 | Given a written proposal, when its end is read, then one line says that it is not an agreement. | `tests/e2e/proposal.spec.ts` |
-| AC-E1.F7.2 | Given a written proposal, when its end is read, then the same line says that prices are plus applicable taxes. | `tests/e2e/proposal.spec.ts` |
+| AC-E1.F7.2 | Given a written proposal, when its end is read, then the same line says that prices are plus applicable taxes, unless another tax wording was agreed. | `tests/e2e/proposal.spec.ts` |
 
 ### E1.F8 F-8: Edit and remove
 
@@ -247,6 +247,47 @@ something we did not agree.
 | AC-E1.F16.3 | Given a study the client asked for, a thing first checked and then agreed, or a date that is to be confirmed, when the proposal is written, then the work stays. | `tests/unit/follow-up.test.ts` |
 | AC-E1.F16.4 | Given six calls from six trades with what must stay and what must go written first, when each is sent to a running address, then only what was to be checked is out of the work. | `tests/unit/follow-up-live.test.ts` with `tests/fixtures/follow-up-calls.json` |
 | AC-E1.F16.5 | Given a summary sentence "You asked for ..." about a thing that is only to be checked, when the proposal is built, then the sentence is left out. | `tests/unit/follow-up.test.ts` |
+
+### E1.F17 F-27: The agreed terms are one record
+
+As a consultant, I want the terms my client and I agreed on the call to read the same in every part of the proposal, so that I
+never send one that contradicts itself.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E1.F17.1 | Given a call in which 25% upfront and 75% on acceptance was agreed for £3,600, when the proposal is built, then the price steps, the "Next step", the client page, the PDF, the copied text and the chat's lines say 25% on yes (£900) and 75% on acceptance (£2,700), and none says half and half. | `tests/unit/terms.test.ts`, `tests/e2e/terms.spec.ts` |
+| AC-E1.F17.2 | Given a term read from the call that is not the usual one, when "Before you send" is shown, then it stands there with the words of the call, "Yes, that is right" and a second choice, and Approve is off until one is pressed. | `tests/unit/terms.test.ts`, `tests/e2e/terms.spec.ts` |
+| AC-E1.F17.3 | Given a plan of three payments or a payment each month, when the proposal is built, then no plan is guessed and the consultant is asked to set it. | `tests/unit/terms.test.ts` |
+| AC-E1.F17.4 | Given "No VAT is to be added" or "£5,000 including VAT", when the consultant says yes, then the closing line says that no tax is added, or that the prices include it, and never that it comes on top. | `tests/unit/terms.test.ts`, `tests/e2e/terms.spec.ts` |
+| AC-E1.F17.5 | Given ten hours a week at £40 and "we expect to save only half of that time", when the proposal is built, then it counts 240 hours and £9,600 a year, not 480 hours. | `tests/unit/terms.test.ts` |
+| AC-E1.F17.6 | Given a sentence about the client's own customers or staff, another bidder, an old system, a feature of the tool, a plan that was refused or one that was taken back, when the call is read, then no term comes from it. | `tests/unit/terms.test.ts` |
+| AC-E1.F17.7 | Given a line of the proposal that names other payment or tax terms than the record, when it is read, then it is one decision: use what the line says, or take the line out. | `tests/unit/terms.test.ts` |
+| AC-E1.F17.8 | Given a test with a number in it that both sides agreed on the call, when the proposal is built, then "Done when" gives that test in the words said; a test one side refused or never answered is not used. | `tests/unit/terms.test.ts` |
+| AC-E1.F17.9 | Given a summary whose every sentence is about a thing that was turned down, when the proposal is built, then the summary is written from the pieces of work and from what was turned down. | `tests/unit/terms.test.ts` |
+| AC-E1.F17.10 | Given a promise that itself leaves a thing out ("I will keep CSV export out of the work"), when it stands beside "CSV export" under "What is not included", then no clash is shown. | `tests/unit/terms.test.ts` |
+| AC-E1.F17.11 | Given a thing that is not part of the work, when the questions are listed, then none asks about it. | `tests/unit/terms.test.ts` |
+
+### E1.F18 F-28: The time saved is never assumed
+
+As a consultant, I want to be asked how much of the time my work saves when the call does not say it, so that the sums my
+client reads never claim more than we agreed.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E1.F18.1 | Given ten hours a week and "reduce the work from 10 hours to 3 hours a week", when the proposal is built, then it counts 70 per cent, 336 hours a year and not 480, also when the AI names the 3 or the 7 hours as the time. | `tests/unit/savings.test.ts`, `tests/e2e/savings.spec.ts` |
+| AC-E1.F18.2 | Given "by a quarter", "to a quarter", "ten hours by three", "three out of ten hours" or "the entire activity", when the call is read, then the share is 25, 75, 30, 30 or 100 per cent. | `tests/unit/savings.test.ts` |
+| AC-E1.F18.3 | Given time said on the call and no share of it, when "Before you send" is shown, then it asks how much of the time the work saves, with "All of it" and "A part: set how much", and Approve is off until there is an answer. | `tests/unit/savings.test.ts`, `tests/e2e/savings.spec.ts` |
+| AC-E1.F18.4 | Given a line that speaks of a saving in words that cannot be read for certain, when the question is asked, then the words of that line stand beside it. | `tests/unit/savings.test.ts` |
+| AC-E1.F18.5 | Given a line of the proposal that says 70 per cent and sums that count 100, when the proposal is shown, then it is one decision: use what the line says, or take the line out. | `tests/unit/savings.test.ts` |
+| AC-E1.F18.6 | Given a term and then "No reporting dashboard" or "No payments will be sent", when the call is read, then the term stands; after "No, sorry" or "I can't promise that" it does not. | `tests/unit/savings.test.ts` |
+| AC-E1.F18.7 | Given a firm promise with a day or a test in it that is not in the proposal, when the proposal comes from a call, then it stands before the other promises and Approve is off until it is added or left out. | `tests/unit/savings.test.ts`, `tests/e2e/savings.spec.ts` |
+| AC-E1.F18.8 | Given a summary that tells only the problem, when the proposal is built, then it closes with the pieces of work. | `tests/unit/savings.test.ts`, `tests/unit/follow-up.test.ts` |
+| AC-E1.F18.9 | Given "I will build a ticket classifier" on the call, when a piece of work has that title, then it is marked "From the call" with that line; a question or a refusal does not count. | `tests/unit/savings.test.ts` |
+| AC-E1.F18.10 | Given the saved sample, when it is opened, then none of these questions is asked. | `tests/unit/savings.test.ts` |
+| AC-E1.F18.11 | Given terms and then "No, that's fine", or "Any objection?" and "No", when the call is read, then the terms stand; after "Do you accept?" and "No" they do not. | `tests/unit/other-trades.test.ts` |
+| AC-E1.F18.12 | Given "Half now, half when it is done" or "Pay nothing until it is accepted", when the call is read, then it is a payment plan of half and half on delivery, or of all on acceptance. | `tests/unit/other-trades.test.ts` |
+| AC-E1.F18.13 | Given an older tool's saving, a wait, errors or people going from 10 to 3, two shares in one sentence, or days against hours, when the call is read, then no share is taken from it; a corrected figure replaces the first. | `tests/unit/other-trades.test.ts` |
+| AC-E1.F18.14 | Given a test in figures and the answer "We want all 50", when the proposal is built, then that test is not called agreed. | `tests/unit/other-trades.test.ts` |
 
 ## E2 Price steps and what the work is worth
 
@@ -394,6 +435,9 @@ decide without waiting for a reply.
 | AC-E3.F6.16 | Given another client link opened in the same tab, when its page shows, then nothing of the first one is there: no chat, no chosen step, and the PDF is the second proposal's. | `tests/e2e/client-ask-care.spec.ts` |
 | AC-E3.F6.17 | Given a client who has chosen a cheaper step or cleared the cost of an hour, when a question is typed, then the step goes with it, the AI is not given the lines of the work that step takes out, and the cleared cost is not sent. A question that failed stays in the box. | `tests/e2e/client-ask-care.spec.ts`, `tests/unit/ask-check.test.ts` |
 | AC-E3.F6.18 | Given a double press on a way to send, when the file comes, then it comes once. | `tests/e2e/client-ask-care.spec.ts` |
+| AC-E3.F6.19 | Given a proposal with two different payment terms or tax statements, when the client asks about them, then the answer says so, names both lines and sends the client to the consultant. | `tests/unit/terms.test.ts` |
+| AC-E3.F6.20 | Given a date that depends on files by 1 March, when the client asks about sending them on 10 March, then the answer says that the date would have to be confirmed again, and shows the condition. | `tests/unit/terms.test.ts` |
+| AC-E3.F6.21 | Given a line that says 70 per cent of the time is saved and sums that count all of it, when the client asks how many hours they save, then the answer gives both figures in hours and sends the client to the consultant. | `tests/unit/savings.test.ts` |
 
 ## E4 Help and feedback
 

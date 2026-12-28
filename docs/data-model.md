@@ -1,6 +1,6 @@
 # Proposal Generator: data model
 
-This page describes OfferProof version 0.4.2, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.4.4, live at https://offerproof-ten.vercel.app.
 
 The product has no database. Everything it keeps is on the person's own device or inside the client link.
 
@@ -68,10 +68,13 @@ The answer comes back with the lines of the proposal it rests on, 4 at most.
 | Proposal | `saidPrice` | amount, monthly, line, words and state, or absent | The price the consultant said on the call, set by code only when the consultant's own line holds it. `monthly` is 0 when "no monthly fee" was said and empty when nothing was. The state is open until the consultant uses it or keeps the other price |
 | Proposal | `bothRight` | list of pairs of lines, or absent | Each pair the consultant said is right as it stands. A pair counts only while both lines keep their words |
 | Proposal | `savedShare` | number from 10 to 100, or absent | How much of the time said on the call the work saves; absent means all of it |
+| Proposal | `terms` | the part paid on yes in per cent, "delivery" or "acceptance", and the tax wording, or absent | How the price is paid and what is said about tax; absent means half on yes, half on delivery, plus taxes |
+| Proposal | `termsSaid` | list, or absent | Each term as it was said on the call: its kind, the words, the line number and its state. The state is open until the consultant confirms it or keeps their own. A share nobody said is kept here too, marked as assumed |
 | Proposal | `validDays`, `madeOn` | number, date | 7 days unless changed |
 | Proposal | `source` | model or saved sample | Where the result came from |
 | Link | `consultant`, `client`, `approved` | names, contact, date | Checked for shape and length when the link is opened |
 | Link | `lines`, `steps` | lists | At most 80 lines of 600 characters, 3 quotes of 140 characters a line, 3 price steps |
+| Link | `terms` | the same three values, or absent | Only when they are not the usual ones |
 | Link | `madeOn`, `validUntil` | dates | Worked out in code |
 | Reply | `summary` | list of sentences | Each sentence carries `piece`: 0 for the job as a whole, 1 to 3 for the one piece of work it is about |
 | Reply | `work[].saving.unit` | `minutes_per_day`, `minutes_per_week`, `minutes_per_month`, `minutes_per_year`, `hours_per_day`, `hours_per_week`, `hours_per_month`, `hours_per_year`, `days_per_week`, `days_per_month`, `days_per_year` or `none` | The unit of the time the client said, beside its `amount`; `none` when the call gave no number. Code takes the unit and the period from the client's own words when they differ, and makes it a figure a year: a year has 48 working weeks and 240 working days |

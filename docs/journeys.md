@@ -1,6 +1,6 @@
 # Proposal Generator: user journeys
 
-This page describes OfferProof version 0.4.2, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.4.4, live at https://offerproof-ten.vercel.app.
 
 Each diagram is PlantUML in `diagrams/` with its SVG beside it. The parts named in the diagrams are described in
 [the architecture](../ARCHITECTURE.md).
@@ -29,13 +29,16 @@ Each diagram is PlantUML in `diagrams/` with its SVG beside it. The parts named 
 13. The page shows "Your proposal" with "Before you send".
 14. When the proposal says two different things (one thing both in and out, or a price that is not the one said on the
     call), the first items of "Before you send" ask for a decision, and Approve is off until each has one.
-15. The consultant settles each promise and question, edits lines and sets the price steps.
-16. When the client gave a time figure on the call, the page shows "Time given back", worked out from that figure.
-17. The consultant may type what an hour of this work costs the client, and how much of that time the work saves.
-18. The page then shows "What that time costs today" and "Pays for itself in".
-19. The browser app keeps every change.
-20. The consultant presses "Approve and make the client link".
-21. The page shows the "Client link", which holds the proposal after the `#` of the address, and the ways to send
+15. When payment terms, tax or a share of the time saved were said on the call, each stands there with the words said.
+    When time was said and no share, the page asks how much of it the work saves. Approve is off.
+16. The consultant says yes to each, or keeps the usual terms.
+17. The consultant settles each promise and question, edits lines and sets the price steps.
+18. When the client gave a time figure on the call, the page shows "Time given back", worked out from that figure.
+19. The consultant may type what an hour of this work costs the client, and how much of that time the work saves.
+20. The page then shows "What that time costs today" and "Pays for itself in".
+21. The browser app keeps every change.
+22. The consultant presses "Approve and make the client link".
+23. The page shows the "Client link", which holds the proposal after the `#` of the address, and the ways to send
     it, which are in [J4](#j4-the-consultant-sends-the-proposal).
 
 ## J2 Help and feedback
@@ -151,16 +154,18 @@ This journey starts on the client page: approve a proposal, then press "Open the
 9. If no AI is set, or the visitor has asked 40 typed questions today, the route answers with a notice.
 10. Otherwise the route asks `lib/ask.ts` to turn the proposal into numbered lines.
 11. The numbered lines come back.
-12. The route sends OpenRouter one request with the question and the lines, and waits at most 14 seconds.
-13. The reply says whether the proposal answers the question, which lines do, and gives a short answer.
-14. The route asks `lib/ask.ts` to check each statement of the answer against those lines: words, figures and "not".
-15. The answer comes back when the check holds. When it does not hold, the lines come back alone, under "This is what
+12. When the proposal gives two different terms or two figures for the time saved, or the day in the question is later than the one a condition sets, the
+    route answers by itself, with the lines, and the AI is not asked.
+13. The route sends OpenRouter one request with the question and the lines, and waits at most 14 seconds.
+14. The reply says whether the proposal answers the question, which lines do, and gives a short answer.
+15. The route asks `lib/ask.ts` to check each statement of the answer against those lines: words, figures and "not".
+16. The answer comes back when the check holds. When it does not hold, the lines come back alone, under "This is what
     the proposal says about it." When the proposal does not hold the answer, "The proposal does not say." comes back.
-16. The route gives the chat the result, or a notice when the AI fails.
-17. The page shows the answer with its lines. For a question the proposal does not answer, and for a notice, it shows
+17. The route gives the chat the result, or a notice when the AI fails.
+18. The page shows the answer with its lines. For a question the proposal does not answer, and for a notice, it shows
     a plain message and a button, "Send it to" with the consultant's first name.
-18. The client presses that button.
-19. The page opens the four ways to send of [J3](#j3-the-client-opens-the-link), with the question already in the
+19. The client presses that button.
+20. The page opens the four ways to send of [J3](#j3-the-client-opens-the-link), with the question already in the
     message and the proposal as a PDF.
 
 "Send a question to" the consultant, under the chat, opens the same four ways at any time.

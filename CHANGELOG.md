@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.4.2 | The version on the live link | The branch `main`, these documents |
+| 0.4.4 | The version on the live link | The branch `main`, these documents |
 | 0.1.0 | The first release | [The commit `05432ca`](https://github.com/karwasanjay007/proposal-generator-docs/tree/05432ca582ffa63168a3de7384eb45c89cb83ce6) of this repository |
 
 What differs between the two:
 
-| | 0.1.0, the first release | 0.4.2, on the live link |
+| | 0.1.0, the first release | 0.4.4, on the live link |
 | --- | --- | --- |
 | Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". WhatsApp and Email take a short message and the PDF, never the long link; Email also gives an email file with the PDF attached |
 | The client's yes | "Email", "WhatsApp" or "Copy" | The same three, and "PDF"; each one carries the proposal as a PDF |
@@ -20,8 +20,61 @@ What differs between the two:
 | A promise said twice | Two items under "Before you send" | One item, marked "said twice", in other words too |
 | What was refused, or only to be checked | Could become a piece of work with a price | Never priced: a refusal stands under "What is not included", a check stays a promise |
 | A proposal that says two different things | Could be approved | Waits for a decision: one thing both in and out, or a price that is not the one said on the call |
+| Terms agreed on the call | Always half on yes and half on delivery, with tax on top | The payment plan, the tax and the share of the time saved are read from the call, wait for the consultant's yes, and read the same in every part |
 | Help | The "Help and feedback" page | The same page, and a chat button on the main page |
 | The look | Each screen styled on its own | One sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page |
+
+## Version 0.4.4 (28 December 2026)
+
+Released to the same address, [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+
+What a user can now do:
+
+- See the share of the time saved read from more ways of saying it: "from 10 hours to 3" counts 70%, "the 12 hours by 3" 25%,
+  "to a quarter" 75%, "by a quarter" 25%.
+- Be asked "How much of the time does this work save?" when nobody said it on the call. Before, all of it was counted without a
+  question. Approve is off until there is an answer.
+- Decide on a promise with a day or a test in it before the approval: add it, or leave it out.
+- As a client, be told by the chat when the proposal gives two different figures for the time saved.
+
+What changed in behaviour:
+
+- A line of the proposal that names another share of the time than the sums count is a decision before Approve.
+- "No reporting dashboard" after a price or a saving no longer takes that price wording or that saving back.
+- "£4,800 including VAT" is read at once, also when the same line speaks of other things.
+- A summary that tells only the problem closes with the work: "This work is to build a ticket classifier."
+- A title that one line of the call holds whole is marked "From the call", with that line.
+- "At least 98 of the 100 test payments are matched" is read as the test both sides agreed.
+- "No, that's fine" and a "No" after "Any objection?" are a yes, so the terms before them stand.
+- "Half now, half when it is done" and "nothing until it is accepted" are read as payment plans.
+- A test is not taken as agreed when the other side asks for another figure.
+- What an older tool saved, how the client is paid by others, and errors or people going "from 10 to 3" are no terms of this
+  work. A corrected figure ("to 6, not 3") replaces the first one.
+- The saved sample asks nothing new.
+
+## Version 0.4.3 (28 December 2026)
+
+Released to the same address, [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+
+What a user can now do:
+
+- Have the terms agreed on the call in the proposal: how the price is paid ("25% upfront and 75% on acceptance"), what is said
+  about tax, and how much of the time the work saves. Each one waits for the consultant's yes, with the words of the call
+  beside it, and Approve is off until it has one.
+- Set the part paid on yes, whether the rest is due on delivery or on acceptance, and the tax wording under "Price steps".
+- See the test both sides agreed on the call as the "Done when" of the work.
+- As a client, be told when the proposal gives two different payment terms or two statements about tax, and what a late file
+  means for a date that depends on it.
+
+What changed in behaviour:
+
+- The price steps, the "Next step", the client page, the PDF, the copied text and the chat take the terms from one record.
+- A plan that does not fit two payments is never guessed. It is a decision for the consultant.
+- When every sentence of the summary was about a thing that is not in the work, the summary is written from the work that is.
+- "I will keep the export out of the work" is no longer read as a clash with "Export" under "What is not included".
+- Nobody is asked about a thing that is not part of the work.
+- "Add it" on a promise that is partly in the proposal puts in only the part that is missing.
+- "Before you send" says first how many items must be settled before the approval, and how many can wait.
 
 ## Version 0.4.2 (28 December 2026)
 

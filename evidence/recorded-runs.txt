@@ -83,3 +83,17 @@ Only the latest run of each kind is kept.
    Command: node tests/look/sample-figures-live.mjs <the live address> 6
    Printed: runs 1, 2, 4, 5 and 6: full 4,800 pounds, 480 hours, pays in 8 months. Run 3: full 7,200 pounds,
    480 hours, pays in 12 months. "Is training included?": "The proposal does not say." in all six.
+
+13. Four negotiated calls from four trades, two runs each, on a trial address with the code of 0.4.3
+   Date: 28 Dec 2026
+   Printed, the same in both runs: invoices: 25% on yes, 75% on acceptance, no tax added, 50% of the time, the test with
+   12 duplicates in 100 invoices as "Done when". Support desk: the usual halves, plus taxes, nothing asked. Damp in rented
+   flats: 20% on yes, 80% on delivery, tax included. Clinic: 60% of the time; the plan of three payments is asked about.
+
+14. How much of the time is saved: twelve calls, on a trial address with the code of 0.4.4
+   Date: 28 Dec 2026
+   Printed: from 10 hours to 3: 70%, VAT included. Only half of that time: 50%, no tax added.
+   The 12 hours by 3: 25%, plus VAT. To a quarter: 75%, VAT included. No share said: asked.
+   Law firm, "to 3", then "sorry, I meant to 6", and "No, that's fine": 40%, 30% on yes, VAT included. Bakery, an old till that
+   saved half: its own third, 33%, half and half. School, clashes from 10 to 2: no share taken from it, asked; nothing to pay
+   until it is accepted; the test the client did not accept is not used. The four calls of run 13 again: the same terms.

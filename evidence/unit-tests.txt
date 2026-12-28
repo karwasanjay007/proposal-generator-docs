@@ -1,17 +1,17 @@
-OfferProof 0.4.2: unit tests
+OfferProof 0.4.4: unit tests
 Run on a local copy, 28 Dec 2026
 Command: npx vitest run
 Tools: vitest 4.1.12, node 25.9.0
 
 What it printed (the line naming the local folder is left out):
 
- Test Files  36 passed | 4 skipped (40)
-      Tests  705 passed | 23 skipped (728)
+ Test Files  39 passed | 4 skipped (43)
+      Tests  875 passed | 23 skipped (898)
 
 The skipped files are proof-live.test.ts, unseen-live.test.ts, declined-live.test.ts and follow-up-live.test.ts: they ask a live address and run only when one is
 given.
 
-The 34 files, all in tests/unit:
+The 39 files, all in tests/unit:
 ask, ask-check, benefit, client-step, dates, doc, fit, generic, help, hours-rules-sections, limit, lines, link,
 mail-file, model, one-paragraph, open-items, outside-visit, own-details, pdf, plain, prompt, proof, provider, quotes,
 rate, redact, same-promise, sample-result, send-with-pdf, share, sums, test-set, times (each named <name>.test.ts)
@@ -34,3 +34,4 @@ ask (the client's chat: the numbered lines, the quick questions, the question as
 ask-check (28 answers that say more or other than their line are not shown, 12 good ones are; the chosen step).
 scope (what was turned down, one thing both in and out, the price said, two promises that are one, the share of the time).
 follow-up (what is only to be checked is no work and stays a promise; one meaning for the time saved on every page).
+terms (the agreed payment plan, tax, share of the time and acceptance test, one record in every part, the PDF among them), savings (how much of the time is saved, never assumed).

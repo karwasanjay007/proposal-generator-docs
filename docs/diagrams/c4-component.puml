@@ -17,13 +17,13 @@ Container_Boundary(api, "Proposal route (app/api/proposal/route.ts)") {
   Component(model, "Model request", "lib/model.ts, lib/prompt.ts, lib/schema.ts", "One streamed request with the reply shape")
   Component(fit, "Reply fitting", "lib/fit.ts, lib/plain.ts", "Cuts a long reply to the limits, keeps promises and money out of the proposal parts")
   Component(doc, "Proposal builder", "lib/doc.ts, lib/quotes.ts, lib/sums.ts, lib/dates.ts, lib/times.ts, lib/same-promise.ts", "Checks the reply, pulls the quotes, reads each time in the client's words, does every sum and date, joins a promise said twice")
-  Component(scope, "Scope and price check", "lib/scope.ts, lib/said-price.ts", "Keeps out what the consultant turned down; reads the price said on the call")
+  Component(scope, "Scope, price and terms", "lib/scope.ts, lib/said-price.ts, lib/terms.ts", "Keeps out what the consultant turned down; reads the price and the terms said on the call")
   Component(saved, "Saved sample", "lib/sample.ts, lib/sample-result.ts", "The result shown for the sample call without a model")
 }
 Container_Boundary(ask, "Question route (app/api/ask/route.ts)") {
   Component(qcheck, "Question check", "lib/ask.ts, lib/link.ts, lib/redact.ts, lib/rate.ts", "Length, shape, personal details replaced, the daily count, the proposal as numbered lines")
   Component(qmodel, "Question request", "lib/ask-model.ts, lib/provider.ts", "One request with a fixed reply shape")
-  Component(acheck, "Answer check", "lib/ask.ts, lib/ask-check.ts", "Shows an answer only when the lines it names hold it")
+  Component(acheck, "Answer check", "lib/ask.ts, lib/ask-check.ts, lib/ask-care.ts", "Shows an answer only when the lines it names hold it; answers two kinds of question itself")
 }
 Container(help, "Help route", "app/api/help/route.ts", "Passes a message to the help bot")
 System_Ext(ai, "AI service", "OpenRouter, model deepseek/deepseek-v4.1-flash")

@@ -11,7 +11,7 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 | Code | `proposal-generator` (private) |
 | Built by | Sanjay Karwa, [Smart AI for Business](https://www.sai4b.com) |
 | Made with | Next.js and React on three server routes; nothing is kept in a database. See [the tech stack](TECH-STACK.md) |
-| Status | Version 0.4.2 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
+| Status | Version 0.4.4 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
 | Test results | [Each requirement done, with what the page showed and a screen of each](TEST-RESULTS.md) |
 | Versions | 0.3.0 is on the live link; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
 
@@ -64,6 +64,8 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | F-24 | What the consultant turned down on the call is no piece of work and has no price: it stands under "What is not included" with the words said | Yes |
 | F-25 | One thing both in and out of the proposal, or a price that is not the one said on the call, stops the approval until the consultant decides it | Yes |
 | F-26 | What the consultant only said they would check stays a promise to settle, never work with a price | Yes |
+| F-27 | The payment plan, the tax and the share of the time saved that were agreed on the call wait for the consultant's yes and then read the same in every part; a test agreed on the call is the "Done when" | Yes |
+| F-28 | The consultant is asked how much of the time the work saves when the call does not say it, and decides on each promise with a day or a test before the approval | Yes |
 | F-7 | A field for the client's name and firm, and the closing line that the proposal is not an agreement | Yes |
 | F-8 | A line can be edited (marked "edited by you") or removed | Yes |
 | F-9 | The draft and "Your details" survive a reload; "Start again" asks first, then returns to the start with the box for the call empty and the details that were typed | Yes |

@@ -1,6 +1,6 @@
 # OfferProof: product requirements
 
-This page describes version 0.4.2, which is live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.4.4, which is live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 | | |
 | --- | --- |
@@ -69,7 +69,7 @@ The specification names the kind of product, so the words "Proposal Generator" s
 | Does anything irreversible happen without a person? | No |
 
 The strongest reasons against: a model invents; it tidies quotes; it guesses sums; it can be slow; it can be steered
-by text in the call or in a question. Each is answered by a rule in code (R-1 to R-12, R-36 to R-41, R-43, R-44). Verdict: go, with the model limited to reading
+by text in the call or in a question. Each is answered by a rule in code (R-1 to R-12, R-36 to R-41, R-43 to R-50). Verdict: go, with the model limited to reading
 and wording.
 
 ## Who it is for
@@ -91,7 +91,7 @@ and wording.
 | D-5 | The product keeps no copy of a call or a proposal. The draft stays in the browser; the client link holds the proposal in the part of the address that is never sent to a server, so opening a link sends the proposal nowhere; the PDF is made in the browser. Only a question the client types sends the proposal, to be answered | Privacy, cost, what the page says | Recommended; routine |
 | D-6 | The proposal is client-ready, in this order: summary; the problem in the client's words; one to three pieces of work, each with its result and "done when"; how and when; what I need from you; price steps; what is not included; why me; next step, payment schedule and validity | The shape of the output | Good practice for a short proposal: the problem in the client's words, results tied to numbers, fixed prices, a clear next step. A long document and an anchored discount are not used |
 | D-7 | A lower price always names what is taken out; there is no discount | Price steps | Owner's standing rule on price |
-| D-8 | The proposal is never the agreement: no legal terms, no tax rate, "plus applicable taxes" | Limits of the output | Good practice |
+| D-8 | The proposal is never the agreement: no legal terms, no tax rate, "plus applicable taxes" unless the consultant confirms another wording from the call | Limits of the output | Good practice |
 | D-9 | Nothing is shared before the consultant presses Approve | Human approval | Owner's practice: a person approves anything sent to a client |
 | D-10 | Prices are fixed per piece of work and typed by the consultant; a result is stated in hours only from the client's own numbers, and in money only with the cost of an hour that the client said on the call or a person types | Pricing | Owner's own offer; "sell a result" |
 | D-11 | The model never supplies a quote, a price, a total or a date sum; it returns where in the call each thing was said. In an answer to a client it may only repeat what the proposal holds | Trust | Owner |
@@ -180,7 +180,7 @@ in front of the main flow.
 | F-4 | The client-ready proposal in the order of D-6; each piece of work starts with a verb and has its result and "done when". Every proposal holds "How I will do it", "What I need from you" and "What is not included" (R-16). The client's rules stand under "Your rules, kept in every step" (R-15) | 1 |
 | F-5 | Proof: a tick on every line from the call; a tap shows the call with that sentence lit | 1 |
 | F-6 | The client's name and firm in one field, filled from the call if it was said. "Before you send": one list above the proposal holding, in this order, each promise the consultant made on the call, firm ones first (add it, or leave it out), each unanswered question (answer in a line; it enters the proposal marked "added by you") and one line counting the suggested lines that are not from the call. That line brings the first of them into view; the item closes when the consultant then presses "I have read these lines". The lines keep their mark. Two promises that show the same words from the call each also say what would go into the proposal, so no two items look the same. A promise the proposal already makes is not listed as missing: it shows "Already in the proposal" with the line that says it and the button "Check it again", and such promises stand last among the promises; a date or a figure is never taken as already said (R-17, R-21). A needed section with no line is an item of the list, with a gap to fill (R-16). The heading, the line under the title and the Send card show the same number | 1 |
-| F-7 | The proposal ends with one line: it is not an agreement, and prices are plus applicable taxes | 1 |
+| F-7 | The proposal ends with one line: it is not an agreement, and prices are plus applicable taxes, unless another tax wording was agreed on the call | 1 |
 | F-8 | Any line can be edited or removed; "Edit" puts the cursor in the box, at the end of the line; an edited line is marked "edited by you", and that mark and the mark "From the call" sit side by side | 1 |
 | F-9 | The draft and "Your details" survive a reload in the same browser. A second tab of that browser shows the same draft and follows a change made in the first. "Start again" asks first ("Start again? This clears the call and this proposal."); on yes the call and the proposal are cleared and the person's own details stay | 1 |
 | F-10 | Without the model: for the sample call, a saved sample result, labelled; for the user's own call, a plain message, the pasted call kept, and the sample offered. One setting turns the model off, and with no key set the product takes the same path | 1 |
@@ -200,13 +200,15 @@ in front of the main flow.
 | F-24 | What the consultant turned down: a thing the client asked for and the consultant refused on the call is no piece of work, has no price and is no promise. It stands under "What is not included" with a tick and the consultant's words, on the screen, on the client page ("I said") and in the PDF (R-39) | 1 |
 | F-25 | Decide before it goes out: "Before you send" starts with what the proposal says in two ways. One thing both in and out names the two lines and offers "Not included: take the work and its price out", "Included: take out the line that says it is not" and "Both are right". A price or a monthly fee that is not the one said on the call stands beside the words of the call, with "Use what I said on the call" and "Keep the proposal's price". Approve is off until each is decided; one that comes up after the approval takes the client link back until it is decided (R-40, R-41) | 1 |
 | F-26 | What the consultant only said they would check ("I'll check feasibility and get back to you") is no piece of work and has no price. It stays a promise under "Before you send". It is work only when the consultant agreed to it or named a price for it, or the client asked for that study itself (R-43) | 1 |
+| F-27 | The agreed terms are one record: the payment plan, what is said about tax, the share of the time saved and the acceptance test are read from the call. Each term that is not the usual one waits under "Before you send" for the consultant's yes, with the words said, and Approve is off until then. The price steps, the "Next step", the client page, the PDF, the copied text and the chat all take them from that record (R-45 to R-48) | 1 |
+| F-28 | The time saved is never assumed: when nobody said how much of the time the work saves, the consultant is asked, and Approve is off until there is an answer. A promise with a day or a test in it is added or left out before the approval too (R-49, R-50) | 1 |
 
 ### Obligations
 
 - Email addresses and phone numbers are replaced with a marker before the call reaches the model.
 - The product keeps no copy of a call, a proposal or a client's question. Limits on length and on requests protect the model budget; the
   message when a limit is reached is plain and the sample still works.
-- The proposal states that it is not an agreement and that taxes are extra.
+- The proposal states that it is not an agreement, and says one thing about tax.
 - Opening a client link sends the proposal to no server. Making the PDF, downloading it or sharing it sends no request
   that carries the proposal, and neither does a quick question.
 - A question the client types sends the question and the proposal, with the words from the call it shows, to the
@@ -346,9 +348,15 @@ Each rule is a plain function in code, checked outside the model.
 | R-39 | A thing turned down | A thing the model names as turned down on the call | It counts only when a line the consultant spoke refuses it, when that line or one of the two before it names the thing, and when the consultant did not agree to it later. "Not a problem" and "I don't see why not" are no refusals, and "we could maybe look at that later" is a promise in passing. The only piece of work is never taken out by the code: the consultant is asked |
 | R-40 | Both in and out | A title, a step or an added promise that names the very thing a line of "What is not included" leaves out, whoever wrote either line | One item at the top of "Before you send"; Approve is off until it is decided. "Both are right" holds until one of the two lines changes. A suggested line never leaves out what the consultant promised |
 | R-41 | The price said | An amount, or "no monthly fee", that the consultant said on the call as the price of this work | Taken only from a line the consultant spoke that holds that amount, in figures or in words; what the consultant usually asks, or asks for an hour, is not taken. Compared with the full step and the monthly fee. A difference is one item to decide. Used, it is shared over the pieces of work by their own prices and adds up exactly |
-| R-42 | The share of the time saved | The share the consultant picks under "What it is worth to you" | 100 per cent until a person changes it. Every figure is worked out from the share, and the screen, the client page, the PDF and the messages say the share whenever it is less than all |
+| R-42 | The share of the time saved | The share the consultant picks under "What it is worth to you" | The share read from the call, or 100 per cent; either waits for the consultant's yes (R-45, R-49). Every figure is worked out from the share, and the screen, the client page, the PDF and the messages say the share whenever it is less than all |
 | R-43 | Only to be checked | A piece of work the client asked about and the consultant only offered to look into | It is taken out when the consultant's own sentence says so and no sentence of theirs agrees to it or names an amount for it. In doubt the work stays. When the AI listed no promise for it, the consultant's sentence becomes the promise |
-| R-44 | A promise in two parts | An open promise with two deeds joined by "and", of which one title of the work holds the first or the second | The item names the title and the part that is still missing. The promise stays open and goes in whole. With a "not", a condition, a date or a figure, nothing is said about parts |
+| R-44 | A promise in two parts | An open promise with two deeds joined by "and", of which one title of the work holds the first or the second | The item names the title and the part that is still missing. The promise stays open, and only the missing part goes in. With a "not", a condition, a date or a figure, nothing is said about parts |
+| R-45 | A term said on the call | A payment plan, a tax wording or a share of the time saved, in a sentence about this work | The last one that was not refused or taken back. It is used in the draft and never confirmed by itself: the consultant says yes or no. A plan that does not fit two payments is not guessed |
+| R-46 | One record of the terms | Every part that names the payment, the tax or the saving | Worked out from the one record. A line that names other terms is a decision before Approve |
+| R-47 | The acceptance test | A sentence with a test and a number about the work, agreed by both sides | It is the "Done when" of the piece it speaks of, in the words said |
+| R-48 | A question that needs care | A client's question about terms that differ, or about a day later than the one a condition sets | Answered by code with the lines, before the AI is asked, and the client is sent to the consultant |
+| R-49 | The share nobody said | Time said on the call and no share that can be read for certain | All of the time is counted in the draft, and the consultant is asked. A line that names another share than the sums is a decision |
+| R-50 | A promise with a day or a test | A firm promise that is not in the proposal and names a date, a number of days or weeks, an acceptance or a sign-off | Decided before Approve. The saved sample only shows it |
 
 ## Out of scope
 

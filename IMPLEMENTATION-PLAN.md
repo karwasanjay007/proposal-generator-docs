@@ -1,6 +1,6 @@
 # OfferProof: implementation plan
 
-This page describes version 0.4.2, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.4.4, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
 [the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).
@@ -28,7 +28,7 @@ repository.
 
 ## Test it
 
-Unit tests, run with `npx vitest run` (705 tests in 36 files in `tests/unit`; four more files, `proof-live.test.ts`, `unseen-live.test.ts`, `declined-live.test.ts` and `follow-up-live.test.ts`, run only when a live address is given):
+Unit tests, run with `npx vitest run` (875 tests in 39 files in `tests/unit`; four more files, `proof-live.test.ts`, `unseen-live.test.ts`, `declined-live.test.ts` and `follow-up-live.test.ts`, run only when a live address is given):
 
 | Test file | What it proves |
 | --- | --- |
@@ -63,10 +63,13 @@ Unit tests, run with `npx vitest run` (705 tests in 36 files in `tests/unit`; fo
 | `scope.test.ts` | What the consultant turned down is no work and stands once with its words; one thing both in and out waits for a decision; the price said beside the price asked; two promises in other words are one; a date goes with its year; the share of the time saved |
 | `declined-live.test.ts` | With the real AI, on a running address only: the six calls of `tests/fixtures/declined-calls.json`, from six trades, with what was turned down and the price said, each with its answers written first |
 | `follow-up.test.ts` | What the consultant only said they would check is no work and stays a promise; a study the client asked for and a thing agreed later stay; the line of time saved has one meaning on every page |
+| `terms.test.ts` | The agreed terms: a payment plan, a tax wording and a share of the time read from sentences of several trades, and none read from sentences that only look like one; one record in the page, the link, the PDF, the copied text and the chat's lines; the acceptance test; a summary about the work that stands; the two answers that need no AI; the sample asks nothing |
+| `savings.test.ts` | How much of the time the work saves: ways of saying it, a reply about something else, the share nobody said, a line that names another share, two figures in the chat, a promise with a day or a test, the title from the call; the sample asks nothing new |
+| `other-trades.test.ts` | Sentences from a law firm, a bakery, a school, a garage and a charity: a No that means yes, payment plans in other words, shares that are not of the time, a corrected figure, a test the other side did not accept |
 | `follow-up-live.test.ts` | With the real AI, on a running address only: the six calls of `tests/fixtures/follow-up-calls.json`, each with its answers written first |
 
-Screen tests, run with `MODEL_OFF=1 npx playwright test` (224 tests in 21 files in `tests/e2e`; the command builds
-the app and starts it on port 3100; each of the 112 tests runs at 375 px and at 1366 px):
+Screen tests, run with `MODEL_OFF=1 npx playwright test` (236 tests in 23 files in `tests/e2e`; the command builds
+the app and starts it on port 3100; each of the 118 tests runs at 375 px and at 1366 px):
 
 | Test file | What it proves |
 | --- | --- |
@@ -78,6 +81,8 @@ the app and starts it on port 3100; each of the 112 tests runs at 375 px and at 
 | `five-points.spec.ts` | The chart's line is one whole line; the lines not from the call are shown, then said to be read; an address that does not exist leads back; the consultant's own line says where it is from; two tabs show one draft |
 | `proposal.spec.ts` | The first promise shows without scrolling; a promise enters only after "Add it"; a tap on a tick shows the call; a changed price moves the total; nothing scrolls sideways |
 | `decisions.spec.ts` | One thing both in and out, or a price that is not the one said, keeps Approve off until it is decided; one that comes up after the approval takes the link back; the share of the time saved reaches the client page; every new control is at least 44 px high |
+| `terms.spec.ts` | Each agreed term waits for a yes and Approve is off until then; a term changed against the call comes back as a decision; the client's page reads the same terms |
+| `savings.spec.ts` | A share nobody said is asked for and a choice settles it; a promise with a day is decided first; ten hours down to three counts 70 per cent on the client's page |
 | `draft.spec.ts` | A reload keeps the proposal; "Start again" asks first, then returns to the start screen with the box for the call empty; a draft that cannot be read gives the empty start screen |
 | `hours-rules-sections.spec.ts` | Three people at four hours a week each give 576 hours a year, their cost and the month the price pays back; the cost of an hour the client said is used and the page says where it came from; both rules are in all three price steps and never under "Taken out"; editing the hours line moves the payback and never removes it; a section the reply left empty is a gap to fill and the proposal cannot be approved without it; a promise the proposal already makes is not flagged as missing; the client sees the rules in every step |
 | `client-step.spec.ts` | The lowest step shows its own pieces, both rules, the promise as "I said" and the monthly fee in the yes; in notes mode the words behind a promise are "From our call" |
@@ -287,6 +292,18 @@ Each phase ended in something that runs. The tests of a phase were written first
 | --- | --- | --- |
 | The part of a promise that is still missing | `lib/covered.ts`, `components/BeforeYouSend.tsx` | `follow-up.test.ts`, `decisions.spec.ts` |
 | The plain "Done when" names the result that is checked | `lib/fit.ts` | `follow-up.test.ts` |
+
+### The agreed terms, one record
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| Payment plan, tax and share of the time read from the call, each waiting for a yes | `lib/terms.ts`, `components/BeforeYouSend.tsx` | `terms.test.ts`, `terms.spec.ts` |
+| The same terms in the price steps, the client page, the PDF, the copied text and the chat | `lib/sums.ts`, `lib/link.ts`, `lib/ask.ts`, `components/PriceSteps.tsx`, `components/ClientProposal.tsx`, `components/pdf/ProposalDocument.tsx` | `terms.test.ts`, `terms.spec.ts` |
+| The acceptance test as "Done when", and a summary about the work that stands | `lib/terms.ts`, `lib/doc.ts` | `terms.test.ts` |
+| Two answers of the client's chat without the AI | `lib/ask-care.ts`, `app/api/ask/route.ts` | `terms.test.ts` |
+| The share nobody said is asked, and a line with another share is a decision | `lib/terms.ts`, `components/BeforeYouSend.tsx` | `savings.test.ts`, `savings.spec.ts` |
+| A promise with a day or a test is decided before the approval | `lib/open-items.ts`, `components/Send.tsx` | `savings.test.ts`, `savings.spec.ts` |
+| The title from the call, the time of today, and a summary that closes with the work | `lib/doc.ts` | `savings.test.ts` |
 
 ### What was built differently from the first plan
 

@@ -27,6 +27,9 @@ A --> W : the notice
 else the AI is asked
 A -> K : turn the proposal into numbered lines
 K --> A : the numbered lines
+opt two terms differ, or the day asked about is too late
+A --> W : the answer by code, with the lines
+end
 A -> R : one request with the question and the lines
 R --> A : whether they answer it, the line numbers, a short answer
 A -> K : check each statement against those lines: words, figures, "not"
