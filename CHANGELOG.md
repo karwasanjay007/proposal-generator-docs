@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.5.0 | The version on the live link | The branch `main`, these documents |
+| 0.5.1 | The version on the live link | The branch `main`, these documents |
 | 0.1.0 | The first release | [The commit `05432ca`](https://github.com/karwasanjay007/proposal-generator-docs/tree/05432ca582ffa63168a3de7384eb45c89cb83ce6) of this repository |
 
 What differs between the two:
 
-| | 0.1.0, the first release | 0.5.0, on the live link |
+| | 0.1.0, the first release | 0.5.1, on the live link |
 | --- | --- | --- |
 | Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". WhatsApp and Email take a short message and the PDF, never the long link; Email also gives an email file with the PDF attached |
 | The client's yes | "Email", "WhatsApp" or "Copy" | The same three, and "PDF"; each one carries the proposal as a PDF |
@@ -25,7 +25,16 @@ What differs between the two:
 | A change after the approval | The link was made again with the change in it, under the old approval | The approval no longer stands: nothing is offered to send until it is approved again |
 | Which copy is the approved one | Not shown | One reference on the proposal, the client's page, the PDF, the copied text and the client's yes; a proof report and a box that compares a reference |
 | Help | The "Help and feedback" page | The same page, and a chat button on the main page |
-| The look | Each screen styled on its own, no menu | A menu, a longer first page and a full foot; one sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page |
+| The look | Each screen styled on its own, no menu | A menu, a longer first page and a full foot; one sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page and one on the first page |
+
+## Version 0.5.1 (28 December 2026)
+
+Released to the same address, [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app). Only the first page changed.
+
+- Beside "Why your client can trust it", loose pages come together into one finished proposal, once, when a visitor reaches it on a
+  wide screen. On a phone, and when the device asks for less motion or less data, the finished proposal stands still.
+- "What happens to your call" has a picture for each step, and the last part of the page shows the finished proposal beside "Go to the box".
+- The picture stands beside the words, or above them on a phone, and no longer behind them.
 
 ## Version 0.5.0 (28 December 2026)
 

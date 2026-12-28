@@ -1,6 +1,6 @@
 # Proposal Generator: architecture
 
-This page describes OfferProof version 0.5.0, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.5.1, live at https://offerproof-ten.vercel.app.
 
 | | |
 | --- | --- |
@@ -55,7 +55,7 @@ This page describes OfferProof version 0.5.0, live at https://offerproof-ten.ver
 | AD-4 | One AI service is set on the live link: OpenRouter with `deepseek/deepseek-v4.1-flash`. The code can ask two in a fixed order (`lib/provider.ts`): when a key for OpenAI is set as well, it is asked first and OpenRouter only when it fails within 8 seconds | One key to keep in credit; a second service can be put in front with a setting and no code change; a slow failure is not made longer | Two services always set |
 | AD-5 | With no key, or with the model off, the sample call shows a saved result and the user's own call gets a plain notice | The first screen always works | An error page |
 | AD-6 | Help is its own page behind a link in the bar and in the foot, and a round chat button at the bottom right of the tool opens the same assistant in a small panel. Both post to the one help route, and the help bot's address is a server setting | Nothing stands in front of the tool, the client page stays free of it, and the address is never in the page | A chat panel that opens by itself on every screen |
-| AD-7 | The 3D scene, the pictures and the moving picture at the head of the client page are decoration only: hidden from a screen reader, holding no control and no fact | The tool works the same without them. With reduced motion the scene stays still, and the moving picture stays a still on a phone, with reduced motion or with data saving on | Controls inside the scene |
+| AD-7 | The 3D scene, the pictures and the two moving pictures (the client page, the first page) are decoration only: hidden from a screen reader, holding no control and no fact | The tool works the same without them. With reduced motion the scene stays still, and each moving picture stays a still on a phone, with reduced motion or with data saving on | Controls inside the scene |
 | AD-8 | The PDF is made in the browser (`lib/pdf-file.ts`), and its library is loaded only after a proposal is approved or the client opens the ways to send | Making the file sends the proposal nowhere, and the pages stay light | Making the PDF on the server: every download would send the proposal there |
 | AD-9 | The product sends nothing. A mail link, a `wa.me` link, a draft address of Gmail (`mail.google.com`) or of Outlook on the web (`outlook.office.com`), an email file with the PDF attached (`lib/mail-file.ts`) or the device's share sheet opens the person's own app with the message ready (`lib/share.ts`). A message carries no client link; the PDF goes with it | No address of a client reaches the server, the one the consultant may type stays in the browser, and no mail service is needed; the person sees the message before it goes | A mail service that sends for the consultant |
 | AD-10 | What the work is worth is worked out in code (`lib/benefit.ts`) from two things only: the time the client said on the call, and the cost of an hour, which the client said on the call or a person types. Code checks both against the words of the call (`lib/said-figures.ts`) | No figure is estimated by the model | Letting the model estimate the saving in money |
@@ -139,7 +139,7 @@ The proposal route and the question route:
 | `components/SiteFooter.tsx` | The foot of every page: Product, Help and Trust with their links, the year and the version. On a client's page it is one line. The documents open at github.com |
 | `components/Start.tsx` | The start screen: one box for the call, two buttons, "Your details" folded under them. When a call names its speakers, the name in "Your details" answers which one is the consultant, and the page asks only when it matches none or more than one. `FrontMore` stands under it |
 | `components/FrontMore.tsx` | The first page under the three steps: "See it on the sample call" with three real screens, "Why your client can trust it", "What happens to your call", "Common questions" and "Go to the box" |
-| `components/FrontLoop.tsx` | The picture behind "Why your client can trust it", hidden from a screen reader |
+| `components/FrontLoop.tsx` | The moving picture beside "Why your client can trust it": it plays once when it comes into view on a screen at least 980 px wide; a still on a phone, with reduced motion or with data saving on, and when the film cannot be had. Hidden from a screen reader |
 | `components/Scene.tsx` | The 3D scene behind the start screen, drawn with three: pages of a call that gather into one proposal. It shows no price |
 | `components/Details.tsx` | "Your details": typed once, kept in this browser. A price or a monthly fee that is not valid is named beside its box |
 | `components/Progress.tsx` | What the server has done so far, in words |
@@ -241,7 +241,8 @@ The proposal route and the question route:
 
 The pictures made for the look are in `public/art` (`stage.webp`, `sculpture.webp`, `call.webp`, `promise.webp`,
 `link.webp`), with the moving picture of the client page as `sculpture-loop.webm` and `sculpture-loop.mp4` and its
-still as `sculpture-loop.webp`. The three screens on the first page are in `public/screens` (`words.webp`, `promises.webp`,
+still as `sculpture-loop.webp`. The first page adds its own moving picture (`together.webm`, `together.mp4`, its still `together.webp`) and four pictures
+(`before.webp`, `during.webp`, `after.webp`, `finished.webp`). The three screens on the first page are in `public/screens` (`words.webp`, `promises.webp`,
 `client.webp`). The fonts of the PDF are in `public/fonts` (`Fraunces-SemiBold.ttf`,
 `Inter-Regular.ttf`, `Inter-Italic.ttf`, `Inter-SemiBold.ttf`). The marks and the two sharing pictures (`share.jpg`, `share-client.jpg`) are in `public`,
 with `public/VERSION`, which gives the version at `/VERSION` on the live link.
@@ -313,8 +314,9 @@ Where each piece of data is kept, its fields and who can read it: [the data mode
 - Accessibility: "Skip to the page" is the first thing the Tab key reaches, the menu opens and closes by keyboard, one label for each field, decoration hidden from a screen reader, light and dark following the
   device with no theme switch.
 - Performance: the 3D library is loaded only in the browser, after the page is shown; with reduced motion the scene
-  does not move. The PDF library is loaded only after a proposal is approved or the client opens the ways to send. The moving picture is not fetched
-  until it plays, and it plays only on a screen at least 600 px wide with no request for less motion or less data.
+  does not move. The PDF library is loaded only after a proposal is approved or the client opens the ways to send. The moving picture of the client page is not fetched
+  until it plays, and it plays only on a screen at least 600 px wide with no request for less motion or less data. The one on the first page (about 140 KB) is fetched
+  only when its part of the page is near, on a screen at least 980 px wide, under the same two conditions.
 - Three limits a day for one visitor, each counted apart: 40 proposals from the visitor's own calls, 40 typed questions
   on client pages and 20 help messages. The sample call and the quick questions are never counted.
 

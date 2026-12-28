@@ -1,6 +1,6 @@
 # OfferProof: epics, features and acceptance criteria
 
-This page describes version 0.5.0, the live version.
+This page describes version 0.5.1, the live version.
 
 Each acceptance criterion names the test that checks it. Requirements are in [the PRD](../PRD.md#requirements);
 whether each is met is in [the specification check](../SPEC-CHECK.md).
@@ -18,8 +18,8 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 | E2 | Price steps and what the work is worth | E2.F1 and E2.F2: 2 features, 28 criteria |
 | E3 | Approve, the client link with its chat, the ways to send it, and the proof of what was approved | E3.F1 to E3.F7: 7 features, 79 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 11 criteria |
-| E5 | The look, the menu and the first page | E5.F1 to E5.F3: 3 features, 20 criteria |
-| **Total** | Five epics | **34** features, **284** criteria |
+| E5 | The look, the menu and the first page | E5.F1 to E5.F3: 3 features, 23 criteria |
+| **Total** | Five epics | **34** features, **287** criteria |
 
 ## E1 The proposal from the call, with proof and "Before you send"
 
@@ -578,3 +578,6 @@ and see what happens to my call before I paste it.
 | AC-E5.F3.6 | Given a computer screen of 1366 by 768 px, when the first page opens, then "Write the proposal" and "Try a sample call" are seen without a scroll. | `tests/e2e/site.spec.ts` |
 | AC-E5.F3.7 | Given the first page, the help page and an address that does not exist, when each is opened, then nothing scrolls sideways. | `tests/e2e/site.spec.ts` |
 | AC-E5.F3.8 | Given the first page, when the Tab key is pressed once, then "Skip to the page" shows and leads past the menu; until then it is not seen and covers nothing. | `tests/e2e/site.spec.ts` |
+| AC-E5.F3.9 | Given a screen at least 980 px wide, when "Why your client can trust it" comes into view, then loose pages come together into one finished proposal, once, in no more than five seconds, and the finished proposal stays; nothing of the film is fetched before. | `tests/e2e/front-pictures.spec.ts` |
+| AC-E5.F3.10 | Given a phone, a device that asks for less motion or for less data, or a film that cannot be had, when the same part comes into view, then a still of the finished proposal stands there and nothing breaks. | `tests/e2e/front-pictures.spec.ts` |
+| AC-E5.F3.11 | Given "What happens to your call" and the last part of the first page, when they are reached, then each of the four pictures loads and is hidden from a screen reader, and "Go to the box" leads back to the box for the call. | `tests/e2e/front-pictures.spec.ts` |

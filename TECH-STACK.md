@@ -1,6 +1,6 @@
 # OfferProof: tech stack
 
-This page describes version 0.5.0, live at https://offerproof-ten.vercel.app.
+This page describes version 0.5.1, live at https://offerproof-ten.vercel.app.
 
 It says how [the requirements](PRD.md) are built. Vendor facts were read from the vendors' public documentation on
 25 Dec 2026; each one carries its source. A fact that could not be read that day says "not verified".
@@ -218,15 +218,15 @@ its saved result, so the main flow never stops for a visitor.
 | Kind | Tool | What it covers |
 | --- | --- | --- |
 | Code rules | Vitest | Line numbering and speakers; quote pulling from the text with personal details already replaced; sums and the payment schedule; savings from the client's own numbers; what the work is worth and when the price pays back (`benefit.test.ts`); one promise said twice as one item (`same-promise.test.ts`); hours for several people, the cost of an hour said on the call, the client's rules and the three sections every proposal has (`hours-rules-sections.test.ts`); the client's chat: the numbered lines, the quick questions and the check of an answer (`ask.test.ts`); times in digits and in words (`times.test.ts`); the lines of a chosen price step, whose words stand behind a line and the yes message (`client-step.test.ts`); the person's own details kept aside from the sample's (`own-details.test.ts`); the message, the mail link's length rule and the `wa.me` link (`share.test.ts`); the PDF is made, is small, and its name and its money are safe (`pdf.test.ts`); the validity date; personal-detail markers; packing and checking the link; the reply schema; the limits; the reference (`reference.test.ts`), an approval that ends with a change (`approval.test.ts`), what the client asked for (`asked.test.ts`), the state and the counts (`ready.test.ts`), the reading as a client (`client-read.test.ts`), the proof report (`proof-report.test.ts`) and the foot of every PDF page (`pdf-foot.test.ts`) |
-| Main flow | Playwright | The "Done when" of the build prompt at 375 px, in light and in dark, twice in a row; the client link in a fresh browser; a damaged link; the path with the model off; a reload; the ways to send and the client's yes (`send-ways.spec.ts`); what the work is worth (`worth.spec.ts`); the chat button (`chat.spec.ts`); hours for several people, the rules in every step and the gap of an empty section (`hours-rules-sections.spec.ts`); the client page for a chosen step (`client-step.spec.ts`); the client's chat (`client-ask.spec.ts`); "Start again" (`start-again.spec.ts`); the bar, the first page and the foot (`site.spec.ts`); the checks, the reference and the proof report (`proof.spec.ts`) |
+| Main flow | Playwright | The "Done when" of the build prompt at 375 px, in light and in dark, twice in a row; the client link in a fresh browser; a damaged link; the path with the model off; a reload; the ways to send and the client's yes (`send-ways.spec.ts`); what the work is worth (`worth.spec.ts`); the chat button (`chat.spec.ts`); hours for several people, the rules in every step and the gap of an empty section (`hours-rules-sections.spec.ts`); the client page for a chosen step (`client-step.spec.ts`); the client's chat (`client-ask.spec.ts`); "Start again" (`start-again.spec.ts`); the bar, the first page and the foot (`site.spec.ts`), and its moving picture (`front-pictures.spec.ts`); the checks, the reference and the proof report (`proof.spec.ts`) |
 | Contrast | Playwright with a contrast scan | Every control at rest, on hover and after a press, both themes, nothing under 4.5 to 1 |
 | Bounds | A script with Playwright, `tests/look/bounds.mjs` | Every screen at 320, 375, 768, 1366 and 1920 px, in light and dark: nothing wider than the screen, no text cut off by its box, no press target under 44 px |
 | The test set | A script that calls the route | Five calls with ten planted promises, written before the first model run; one call done by hand first as the standard; two runs, the lower counts; the five attack prompts; no shown quote that is not in the call |
 | Live check | One short Playwright file | After a deploy only: the page answers, the sample runs once, the client link opens in a fresh browser |
 
 Full tests run on a local copy. The live link gets only the short check, so the free tier's request allowance is
-not spent on tests. The suite is 1,016 unit tests in 48 files, with 23 more in 4 files that need the real AI, and 278 screen tests in 26
-files (139 tests, each at 375 px and at 1366 px); the latest results are in [the report](REPORT.md).
+not spent on tests. The suite is 1,016 unit tests in 48 files, with 23 more in 4 files that need the real AI, and 290 screen tests in 27
+files (145 tests, each at 375 px and at 1366 px); the latest results are in [the report](REPORT.md).
 
 ## Security
 

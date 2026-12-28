@@ -1,6 +1,6 @@
 # OfferProof: implementation plan
 
-This page describes version 0.5.0, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.5.1, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
 [the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).
@@ -77,8 +77,8 @@ Unit tests, run with `npx vitest run` (1,016 tests in 48 files in `tests/unit`; 
 | `review-0.5.0.test.ts` | Hard cases of the three checks: words that turn a meaning, a space nobody can see, a line past the limits, an exclusion the AI only suggested |
 | `orders.test.ts` | An order planted in the call is no request of the client; ten real wishes with the same words stay |
 
-Screen tests, run with `MODEL_OFF=1 npx playwright test --workers=1` (278 tests in 26 files in `tests/e2e`; the command
-builds the app and starts it on port 3100; each of the 139 tests runs at 375 px and at 1366 px):
+Screen tests, run with `MODEL_OFF=1 npx playwright test --workers=1` (290 tests in 27 files in `tests/e2e`; the command
+builds the app and starts it on port 3100; each of the 145 tests runs at 375 px and at 1366 px):
 
 | Test file | What it proves |
 | --- | --- |
@@ -105,6 +105,7 @@ builds the app and starts it on port 3100; each of the 139 tests runs at 375 px 
 | `client-ask.spec.ts` | A quick question answers with no request; a typed question goes with the proposal and without the contact, and its answer shows its lines; a question the proposal does not answer is ready to send to the consultant; with no AI the page says so and offers the ways to send; on a computer every way puts the PDF in the downloads and an email file holds it; on a phone "Email" and "WhatsApp" hand over the message and the PDF together |
 | `client-ask-care.spec.ts` | Two questions, each with its own button; a second link in the same tab; the chosen step and a cleared cost of an hour; the chat after its panel is closed; a double press |
 | `site.spec.ts` | The menu leads to every section and each heading lands below the bar; the phone menu by keyboard; the first button of a page is still its own; the bar while a proposal is open; the example pictures are real files; the box and both buttons without a scroll on a laptop; no page scrolls sideways; the way past the menu for the Tab key |
+| `front-pictures.spec.ts` | On a wide screen the pages come together once and the finished proposal stays; on a phone, with less motion, with data saving on and with no film to be had, the still stands; the four pictures load and the way back to the box works |
 | `proof.spec.ts` | The strip from ready to approved to changed; what the client asked for, with its line one press away; the same reference on the client's page, with no menu; a reference compared however it is typed; the proof report named after the reference; an approval after a reload; a change in one tab takes the approval back in the other; a promise with a day in it stands first on a phone |
 | `live-flow.spec.ts` | One proposal from the press to the client's yes, with everything open settled first; written for the live link and the real AI, it passes on the saved sample too |
 | `hard-conditions.spec.ts` | The whole flow by keyboard alone; a browser that refuses its storage or its clipboard; a connection that drops; an edited line on the client's page; the Send card's line about the client's chat, and the links to the brand's site |
@@ -332,7 +333,7 @@ Each phase ended in something that runs. The tests of a phase were written first
 | Slice | Files | The check that proves it |
 | --- | --- | --- |
 | The menu, which turns into the way around an open proposal, and the full foot; the client's page has neither | `components/SiteHeader.tsx`, `components/SiteFooter.tsx`, `lib/where.ts`, `components/site.module.css` | `site.spec.ts`, `proof.spec.ts` |
-| The first page under the three steps: real screens, trust, what happens to the call, common questions | `components/FrontMore.tsx`, `components/FrontLoop.tsx`, `public/screens/`, `tests/look/screens.mjs` | `site.spec.ts`; `node tests/look/bounds.mjs` ends "BOUNDS OK" |
+| The first page under the three steps: real screens, trust with its moving picture, what happens to the call, common questions | `components/FrontMore.tsx`, `components/FrontLoop.tsx`, `public/screens/`, `public/art/`, `tests/look/screens.mjs` | `site.spec.ts`, `front-pictures.spec.ts`; `node tests/look/bounds.mjs` ends "BOUNDS OK" |
 | "Ready to send?": one state and four counts | `lib/ready.ts`, `components/Ready.tsx` | `ready.test.ts`, `proof.spec.ts` |
 | What the client asked for, beside its answers | `lib/asked.ts`, `lib/doc.ts`, `components/Checks.tsx` | `asked.test.ts`, `review-0.5.0.test.ts`, `proof.spec.ts` |
 | "Read it as your client" | `lib/client-read.ts`, `components/Checks.tsx` | `client-read.test.ts` |

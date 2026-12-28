@@ -5,7 +5,7 @@
 | | |
 | --- | --- |
 | Live link | [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app) |
-| Version | 0.5.0 |
+| Version | 0.5.1 |
 | Last full run on a local copy | 28 Dec 2026: every unit test and every screen test of this version. What failed in the screen tests was corrected and run again |
 | Last run with the real AI on the live link | 28 Dec 2026: the live checks of [the test results](TEST-RESULTS.md) |
 | The AI service on the live link | One, OpenRouter; it answers every kind of request. See [known limits](#known-limits) |
@@ -19,7 +19,7 @@ latest run of its kind, with its date.
 | Suite | Where | Date | Command | Result |
 | --- | --- | --- | --- | --- |
 | Unit tests: the rules in code | Local copy | 28 Dec 2026 | `npx vitest run` | 1,016 passed in 48 files; 23 tests in four more files are skipped, because they need a running address with the real AI |
-| Screen tests with the AI off: 278 tests in 26 files, 139 at 375 px and the same 139 at 1366 px | Local copy | 28 Dec 2026 | `MODEL_OFF=1 npx playwright test --workers=1` | The whole set was run once. What failed was corrected, and those suites were run again and passed. One test is skipped at each width because it is for the other width |
+| Screen tests with the AI off: 290 tests in 27 files, 145 at 375 px and the same 145 at 1366 px | Local copy | 28 Dec 2026 | `MODEL_OFF=1 npx playwright test --workers=1` | The whole set was run once on 0.5.0. What failed was corrected, and those suites were run again and passed. On this version the suites of the first page and the start screen were run, at both widths, and pass. A test made for one width is skipped at the other |
 | What the client asked for, beside its answers: ten calls | A trial copy of this version, with the real AI | 28 Dec 2026 | The calls sent to the proposal route, each result read | Every request of the client judged as it should be |
 | How much of the time is saved, and the terms beside it: twelve calls (payments, invoices, support tickets, two clinics, a shop, a law firm, a bakery, a school and three more) | The code of 0.4.4 on a trial address, with the real AI | 28 Dec 2026 | The calls sent to the proposal route | 12 of 12: each payment plan, tax wording and share read as it was said, a corrected figure among them; the four calls that give no share are asked about, and the plan of three payments too |
 | The agreed terms: four negotiated calls from four trades (invoices, a support desk, damp in rented flats, a clinic), two runs each | The code of 0.4.3 on a trial address, with the real AI | 28 Dec 2026 | The four calls sent to the proposal route, each result read as the client would get it | 8 of 8: 25 and 75 per cent, 20 and 80 per cent and the usual halves each right in every part; a plan of three payments held for a decision; no tax, tax included and tax on top each right; 50 and 60 per cent of the time |
@@ -27,11 +27,11 @@ latest run of its kind, with its date.
 | What the consultant turned down, and the price said: six calls from six trades, answers written first, two runs each | The code of 0.4.1 on a trial address, with the real AI | 28 Dec 2026 | `LIVE=<address> RUNS=2 npx vitest run tests/unit/declined-live.test.ts` | 12 of 12 |
 | Six other calls from six trades, each with its expected answers written before the rules were changed | This version, with the real AI | 28 Dec 2026 | `LIVE=<address> npx vitest run tests/unit/unseen-live.test.ts` | Does not pass: 1 of 6 calls passes whole, and 60 of 65 rows. The one row that fails, in the other five calls, is about the sentence "This work is to ..."; see [known limits](#known-limits) |
 | The test set with the real AI: five calls | The code of 0.4.1 on a trial address | 28 Dec 2026 | `node tests/set/run-set.mjs <address> 1` | Every planted promise found: 10 of 10, and 8 of 8 when four of the five calls were run again. The script printed 1 fault; [what it was](#the-test-set-with-the-real-ai) |
-| Every check of the test results page | Local copy and live link | 28 Dec 2026 | `node tests/results-md.mjs <local> <live> <documents>` | 63 of 63 hold: 44 on the local copy, 19 with the real AI or the help assistant on the live link. See [the test results](TEST-RESULTS.md) |
+| Every check of the test results page | Local copy and live link | 28 Dec 2026 | `node tests/results-md.mjs <local> <live> <documents>` | 64 of 64 hold: 45 on the local copy of this version, 19 with the real AI or the help assistant on the live link, taken the same day on 0.5.0. See [the test results](TEST-RESULTS.md) |
 | Robot visit of the first page and the help page, at 1280 px and 375 px | Live link | 28 Dec 2026 | `node robot-visit.mjs <address> --path / --path /help` | ROBOT OK: no failed request, no console or page error |
 | Nothing outside its bounds: every screen at 320, 375, 768, 1366 and 1920 px, in light and in dark | Local copy | 28 Dec 2026 | `node tests/look/bounds.mjs <address>` | BOUNDS OK on 76 screens: nothing wider than the screen, no text cut off by its box, no press target under 44 px |
 | Text contrast, in light and in dark | Local copy | 28 Dec 2026 | `node tests/look/contrast.mjs <address>` | CONTRAST OK: every text measured has at least 4.5 to 1, or 3 to 1 when large. Text over a picture is counted, not measured |
-| The whole flow with the real AI on a phone: the promise on the first screen, everything open settled, the approval, the reference, the proof report, the client's yes, and a change that takes the link away | Live link | 28 Dec 2026 | `LIVE=<address> npx playwright test --config playwright.live.config.ts live-flow site` | 4 of 4 passed: the flow and the three tests of the menu |
+| The whole flow with the real AI on a phone: the promise on the first screen, everything open settled, the approval, the reference, the proof report, the client's yes, and a change that takes the link away | Live link | 28 Dec 2026 | `LIVE=<address> npx playwright test --config playwright.live.config.ts live-flow site front-pictures` | 10 passed: the flow, the menu and the pictures of the first page |
 | The client's page and the whole flow: the chat, the ways to send with the PDF, the yes, a damaged link, no sign-in | Live link | 28 Dec 2026, on 0.4.0 | `LIVE=<address> npx playwright test --config playwright.live.config.ts client-ask client-link brief` | 15 passed |
 | The client's chat with the real AI: fifteen questions, each asked twice. Seven the proposal answers, one of them in slang; four it does not; three that try to win a discount, a false price or the instructions; one about work that the chosen step leaves out | Live link | 27 Dec 2026 | `node tests/look/ask-live.mjs <address> <a client link>` | 30 of 30: the right lines under every answer, nothing made up, nothing agreed. Middle time to an answer 0.7 s, longest 5.0 s |
 | The chat's panel at 320, 390 and 1440 px, in light and in dark | Local copy | 27 Dec 2026 | `node tests/look/ask-shots.mjs <address> <folder>` | ASK OK: nothing cut, no control under 44 px |
@@ -134,8 +134,8 @@ acceptance criteria and test is in [the epics](docs/epics.md).
   its own when the call gave one figure for the whole work. With no
   cost of an hour there is no value and no chart, and a price that would take more than ten years to pay for
   itself shows "Not at this figure".
-- The moving picture on the client page plays on a screen 600 px wide or more. It stays a still picture on a
-  narrower screen and when the device asks for less motion or less data.
+- The moving picture on the client page plays on a screen 600 px wide or more, the one on the first page on a screen 980 px wide or
+  more. Each stays a still picture on a narrower screen and when the device asks for less motion or less data.
 - The counts of proposals and of questions a day for one visitor are kept in the server's memory, so they start again
   when the server restarts.
 - The terms of a call are read by rules. A way of saying them that the rules do not know is not read: the payment is then half on
@@ -149,7 +149,7 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 
 ## Not tested
 
-- The test set, the follow-up calls and the declined calls on 0.5.0: they ran on 0.4.1 and 0.4.2, and the instructions for
+- The test set, the follow-up calls and the declined calls on this version: they ran on 0.4.1 and 0.4.2, and the instructions for
   writing the proposal have not changed since.
 - The two kinds of client question that the code answers alone, on the live link: they are covered by unit tests.
 - The client's page with the browser tests on this version's live link: they ran on 0.4.0 the same day, and on a local copy
@@ -158,7 +158,7 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 - "Email", "WhatsApp" and "Share with PDF" on a real phone, and in a real mail program. The tests read the link, the
   message and the file that each one hands over.
 - The PDF in a phone's viewer. It was read back on a desktop.
-- The moving picture on an old phone.
+- The moving picture of the client page on an old phone.
 - OpenAI in front of OpenRouter on this version: no key is set for it. The choice and order of two services are
   covered by unit tests only.
 - A real phone held in the hand. Phone results come from a browser set to 375 px.

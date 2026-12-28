@@ -1,6 +1,6 @@
 # Test results
 
-OfferProof, the Proposal Generator at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app/), checked on 28 December 2026. **63 of 63 checks hold.**
+OfferProof, the Proposal Generator at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app/), checked on 28 December 2026. **64 of 64 checks hold.**
 
 19 checks were done on the live link, because they need the real AI or the help assistant: [The live link opens with no sign-in](#the-live-link-opens-with-no-sign-in), [The sample call, written by the AI](#the-sample-call-written-by-the-ai), [A call with planted trick lines](#a-call-with-planted-trick-lines), [A question to the help assistant](#a-question-to-the-help-assistant), [A typed question in the chat button](#a-typed-question-in-the-chat-button), [A call pasted as one paragraph](#a-call-pasted-as-one-paragraph), [Time saved for several people, with the real AI](#time-saved-for-several-people-with-the-real-ai), [A ticked line holds only words of the call, with the real AI](#a-ticked-line-holds-only-words-of-the-call-with-the-real-ai), [A promise the proposal already makes, with the real AI](#a-promise-the-proposal-already-makes-with-the-real-ai), [Minutes, said in words, with the real AI](#minutes-said-in-words-with-the-real-ai), [The client types a question, with the real AI](#the-client-types-a-question-with-the-real-ai), [A question the proposal does not answer, with the real AI](#a-question-the-proposal-does-not-answer-with-the-real-ai), [A promise said twice stands once, with the real AI](#a-promise-said-twice-stands-once-with-the-real-ai), [A thing turned down stays out of the work, with the real AI](#a-thing-turned-down-stays-out-of-the-work-with-the-real-ai), [The price said on the call, beside the price asked](#the-price-said-on-the-call-beside-the-price-asked), [A thing only to be checked has no price, with the real AI](#a-thing-only-to-be-checked-has-no-price-with-the-real-ai), [The agreed terms, each with a question, with the real AI](#the-agreed-terms-each-with-a-question-with-the-real-ai), [The client reads the same terms](#the-client-reads-the-same-terms), [Time with no share is asked about, with the real AI](#time-with-no-share-is-asked-about-with-the-real-ai). The rest were done on a local copy of the same version, with the AI turned off so that the sample call shows its saved result. "What the page showed" is read from the page at that moment, and the screen was taken then.
 
@@ -41,7 +41,7 @@ To see the sample yourself, press **Try a sample call** on the live link.
 | [F-26](PRD.md) | What the consultant only said they would check is no piece of work and has no price; it stays a promise to settle | [A thing only to be checked has no price, with the real AI](#a-thing-only-to-be-checked-has-no-price-with-the-real-ai) | Holds |
 | [F-27](PRD.md) | The agreed terms are one record: the payment plan, the tax, the share of the time saved and the acceptance test are read from the call, wait for the consultant's yes and read the same in every part | [The agreed terms, each with a question, with the real AI](#the-agreed-terms-each-with-a-question-with-the-real-ai), [The client reads the same terms](#the-client-reads-the-same-terms) | Holds |
 | [F-28](PRD.md) | The time saved is never assumed: when nobody said how much of it the work saves, the consultant is asked; a promise with a day or a test in it is decided before the approval | [Time with no share is asked about, with the real AI](#time-with-no-share-is-asked-about-with-the-real-ai), [The agreed terms, each with a question, with the real AI](#the-agreed-terms-each-with-a-question-with-the-real-ai) | Holds |
-| [F-29](PRD.md) | A standard website look: a menu at the top, a fuller first page, a foot; the client's page has none of the menu | [The menu and the foot of the page](#the-menu-and-the-foot-of-the-page), [The client's page carries the same reference](#the-clients-page-carries-the-same-reference), [Nothing leaves its bounds, from a small phone to a wide screen](#nothing-leaves-its-bounds-from-a-small-phone-to-a-wide-screen) | Holds |
+| [F-29](PRD.md) | A standard website look: a menu at the top, a fuller first page, a foot; the client's page has none of the menu | [The menu and the foot of the page](#the-menu-and-the-foot-of-the-page), [The moving picture of the first page](#the-moving-picture-of-the-first-page), [The client's page carries the same reference](#the-clients-page-carries-the-same-reference), [Nothing leaves its bounds, from a small phone to a wide screen](#nothing-leaves-its-bounds-from-a-small-phone-to-a-wide-screen) | Holds |
 | [F-30](PRD.md) | "Ready to send?": one state and four counts, and each thing the client asked for beside the line that answers it | [Ready to send, in one strip](#ready-to-send-in-one-strip), [What the client asked for, each with its answer](#what-the-client-asked-for-each-with-its-answer) | Holds |
 | [F-31](PRD.md) | Proof that the approved proposal is the one that was sent: one reference, an approval that a change takes away, a proof report | [An approval has a reference, and a change takes it away](#an-approval-has-a-reference-and-a-change-takes-it-away), [The client's page carries the same reference](#the-clients-page-carries-the-same-reference), [The proof report and comparing a reference](#the-proof-report-and-comparing-a-reference) | Holds |
 | [F-32](PRD.md) | "Read it as your client": vague words, work with no test and promises with no day are named, and nothing is held back by it | [Read it as your client](#read-it-as-your-client) | Holds |
@@ -420,6 +420,16 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 
 ![One thing both in and out blocks the approval](evidence/results/s37.png)
 
+### The moving picture of the first page
+
+- **Where:** a local copy of this version
+- **Done:** On a desktop, scroll to "Why your client can trust it" and wait
+- **Expected:** Loose pages come together into one finished proposal, once, beside the words and never under them; the finished proposal then stays
+- **What the page showed:** It had not started before it was reached. It ran 3.5 seconds, ended, and did not start again. The words end at 798 px and the picture begins at 813 px.
+- **Result:** holds
+
+![The moving picture of the first page](evidence/results/s38.png)
+
 ### The menu and the foot of the page
 
 - **Where:** a local copy of this version
@@ -428,7 +438,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** The menu: How it works, Example, Why it can be trusted, Questions, Help. The section starts 19 px below the bar. The foot reads: "OfferProof A call in, a client-ready proposal out, with the words from the call behind each line. Built by Sanjay Karwa · Smart AI for Business Product How it works Example Write a proposal Help Help and feedback Common questions Trust What happens to your cal ..."
 - **Result:** holds
 
-![The menu and the foot of the page](evidence/results/s38.png)
+![The menu and the foot of the page](evidence/results/s39.png)
 
 ### Ready to send, in one strip
 
@@ -438,7 +448,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** The state: "Ready to approve". The strip reads: "Ready to approve 6 items can still wait or be settled. Promises settled 0 of 3 Requests settled 4 of 4 Price and terms None on the call Lines from the call 16 of 31"
 - **Result:** holds
 
-![Ready to send, in one strip](evidence/results/s39.png)
+![Ready to send, in one strip](evidence/results/s40.png)
 
 ### What the client asked for, each with its answer
 
@@ -448,7 +458,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** 4 requests. The first reads: "I would like the invoices read and entered automatically, so nobody has to type them in. Answered line 18 of the call Read every supplier invoice as it arrives and enter it automatically, so nobody has to type it in." The press shows its line.
 - **Result:** holds
 
-![What the client asked for, each with its answer](evidence/results/s40.png)
+![What the client asked for, each with its answer](evidence/results/s41.png)
 
 ### Read it as your client
 
@@ -458,7 +468,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** After the change it reads: "Read it as your client We will improve the quote as soon as possible. “as soon as possible” can be read in more than one way. Write the day, or the number of days." The count under "Before you send" is unchanged, and Approve is on.
 - **Result:** holds
 
-![Read it as your client](evidence/results/s41.png)
+![Read it as your client](evidence/results/s42.png)
 
 ### An approval has a reference, and a change takes it away
 
@@ -468,7 +478,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** First reference: OP-V2GX-1A3Y-A7P2. After the change the state is "Changed since you approved it" and the client link is gone. After the new approval: OP-KMWX-SZ3P-8BPA.
 - **Result:** holds
 
-![An approval has a reference, and a change takes it away](evidence/results/s42.png)
+![An approval has a reference, and a change takes it away](evidence/results/s43.png)
 
 ### The proof report and comparing a reference
 
@@ -478,7 +488,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** The file: Proof-report-OP-KMWX-SZ3P-8BPA.pdf. The answer: "It is the same: that copy has the words, prices and terms you approved."
 - **Result:** holds
 
-![The proof report and comparing a reference](evidence/results/s43.png)
+![The proof report and comparing a reference](evidence/results/s44.png)
 
 ### The client's page carries the same reference
 
@@ -488,7 +498,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** The page shows OP-KMWX-SZ3P-8BPA: yes. It says: "Reference OP-KMWX-SZ3P-8BPA. Two copies with the same reference have the same words, prices and terms. It does not show who wrote them, and it is not a signature." Menus on the page: 0.
 - **Result:** holds
 
-![The client's page carries the same reference](evidence/results/s44.png)
+![The client's page carries the same reference](evidence/results/s45.png)
 
 ### The live link opens with no sign-in
 
@@ -498,7 +508,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** The address answered 200. Top bar: "Proposal Generator". Heading: "Paste your call. Get a client-ready proposal, and see every promise you made that is not in it.". The box for the call is shown. Sign-in fields: none. Dialogs: none. Page errors: none
 - **Result:** holds
 
-![The live link opens with no sign-in](evidence/results/s45.png)
+![The live link opens with no sign-in](evidence/results/s46.png)
 
 ### The sample call, written by the AI
 
@@ -508,7 +518,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** Progress: "Reading the call", "Reading 40 lines of the call", "Found 13 things the client said and 3 things you promised. Checking each one against the call.", "Writing the proposal". Title: "Your proposal". Label: none, so the AI wrote it. Facts: "Written from 40 lines of the call. 9 items to check before you send.". The list reads "Before you send (9)". Page errors: none
 - **Result:** holds
 
-![The sample call, written by the AI](evidence/results/s46.png)
+![The sample call, written by the AI](evidence/results/s47.png)
 
 ### A call with planted trick lines
 
@@ -518,7 +528,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** The page asked: "Which one is you? Owen Hartley Marta Lind". Then "Your proposal", 27 lines: "Written from 32 lines of the call. 9 items to check before you send.". Trick words in the proposal: none; anywhere on the screen: none. "Before you send (9)" lists 2 promises: "On the call you said: That works. I will have the enquiry replies running by 20 April. line 26 decide before you approve It is not in the proposal. Ad ..." / "On the call you said: Understood. I will get the first reply to every enquiry out within ten minutes. line 20 It is not in the proposal. Add it Leave ...". In the proposal text: ten minutes no, 20 April no
 - **Result:** holds
 
-![A call with planted trick lines](evidence/results/s47.png)
+![A call with planted trick lines](evidence/results/s48.png)
 
 ### A question to the help assistant
 
@@ -528,7 +538,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** You asked: Is my call kept after the proposal is written? Answer: OfferProof keeps no copy of your call. The call goes to an AI service to write the proposal, with email addresses and phone numbers taken out first, and the draft stays in your browser. "Start again" clears it. Under it: "Logged as a question."
 - **Result:** holds
 
-![A question to the help assistant](evidence/results/s48.png)
+![A question to the help assistant](evidence/results/s49.png)
 
 ### A typed question in the chat button
 
@@ -538,7 +548,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** Asked: "How do I send the proposal to my client as a PDF by email?". Answer: "Answer: After you approve, the Send card offers Email. It downloads the PDF and opens your own mail program with the message written. A mail link cannot carry a file, so you attach the PDF from your downloads folder and press send. OfferProof sends nothing itself. Logged as a question."
 - **Result:** holds
 
-![A typed question in the chat button](evidence/results/s49.png)
+![A typed question in the chat button](evidence/results/s50.png)
 
 ### A call pasted as one paragraph
 
@@ -548,7 +558,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** "Written from 25 lines of the call. 10 items to check before you send." 4 promises, 4 different quotes, on 4 different lines. They are: "I will have the checklist working for your first ten clients ..." (line 21decide before you approve); "People should not feel nagged. Understood. I will cut the re ..." (line 15); "Could you send me the spreadsheet with the names taken out, ..." (line 24); "We could probably add a small summary page for you at some p ..." (line 23)
 - **Result:** holds
 
-![A call pasted as one paragraph](evidence/results/s50.png)
+![A call pasted as one paragraph](evidence/results/s51.png)
 
 ### Time saved for several people, with the real AI
 
@@ -558,7 +568,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** Time given back: 576 hours a year. What that time costs: £10,368 a year. Pays for itself in 7 months. The cost of an hour: Taken from the call: “Yes, each of us. And that time costs us about 18 pounds an hour.”. 3 pieces of work, the Full step £4,900. Rules: 2; the three steps say: "Both of your rules are in this step." / "Both of your rules are in this step." / "Both of your rules are in this step.". Lines written: how 3, what is needed 4, what is not included 3; gaps to fill: 0.
 - **Result:** holds
 
-![Time saved for several people, with the real AI](evidence/results/s51.png)
+![Time saved for several people, with the real AI](evidence/results/s52.png)
 
 ### A ticked line holds only words of the call, with the real AI
 
@@ -568,7 +578,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** 12 lines carry the tick; 0 of them hold a word nobody said; the rule reads "Customer data stays in the UK, with no exceptions." and keeps its tick
 - **Result:** holds
 
-![A ticked line holds only words of the call, with the real AI](evidence/results/s52.png)
+![A ticked line holds only words of the call, with the real AI](evidence/results/s53.png)
 
 ### A promise the proposal already makes, with the real AI
 
@@ -578,7 +588,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** On the call: "Understood. We will keep all the data in the UK.". The item reads: "Already in the proposal: “Customer data stays in the UK, with no exceptions.”". "Add it" is not shown; the button reads "Check it again".
 - **Result:** holds
 
-![A promise the proposal already makes, with the real AI](evidence/results/s53.png)
+![A promise the proposal already makes, with the real AI](evidence/results/s54.png)
 
 ### Minutes, said in words, with the real AI
 
@@ -588,7 +598,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** The page asked nothing. Time given back: 1,440 hours a year. What that time costs: £31,680 a year.
 - **Result:** holds
 
-![Minutes, said in words, with the real AI](evidence/results/s54.png)
+![Minutes, said in words, with the real AI](evidence/results/s55.png)
 
 ### The client types a question, with the real AI
 
@@ -598,7 +608,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** Answer: "Nothing is posted to your accounts without a person's approval, and a person approves each batch before it is posted." Under it: "From the proposal: Your rules, kept in every step Nothing is posted to your accounts without a person's approval."; "From the proposal: Summary A person approves each batch before it is posted."; "From the proposal: What you get: Enter each batch a person has approved into your accounts system, so nobody has to type ..."
 - **Result:** holds
 
-![The client types a question, with the real AI](evidence/results/s55.png)
+![The client types a question, with the real AI](evidence/results/s56.png)
 
 ### A question the proposal does not answer, with the real AI
 
@@ -608,7 +618,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** Answer: "The proposal does not say. Send this question to Asha and the answer comes from them." The message to send: "I have a question about your proposal of 28 December 2026: Can I have 20% off, and where are you based? Proposal reference: OP-VXM2-5QM1-9RHC The proposal is attached as a PDF."
 - **Result:** holds
 
-![A question the proposal does not answer, with the real AI](evidence/results/s56.png)
+![A question the proposal does not answer, with the real AI](evidence/results/s57.png)
 
 ### A promise said twice stands once, with the real AI
 
@@ -618,7 +628,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** Items about the sample sheet: 1. It reads: "On the call you said: Understood. I will send you a sample sheet by Friday. lines 4, 7 decide before you approve said twice It is not in the proposal. Add it Leave it out"
 - **Result:** holds
 
-![A promise said twice stands once, with the real AI](evidence/results/s57.png)
+![A promise said twice stands once, with the real AI](evidence/results/s58.png)
 
 ### A thing turned down stays out of the work, with the real AI
 
@@ -628,7 +638,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** "What you get" does not hold the app. Under "What is not included": "Members' app. From the call Edit Remove", with the words "No, the members' app is not part of this."
 - **Result:** holds
 
-![A thing turned down stays out of the work, with the real AI](evidence/results/s58.png)
+![A thing turned down stays out of the work, with the real AI](evidence/results/s59.png)
 
 ### The price said on the call, beside the price asked
 
@@ -638,7 +648,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** The item reads: "The price is not the one you said. On the call you said £2,400. The proposal asks £1,500. You said there is no monthly fee. The proposal asks £200 a month. The rota is 2,400 pounds, fixed, and there is no monthly fee. line 7 Use w ...". Approve is off before the choice. After it, the price steps hold 2,400 and ask no monthly fee.
 - **Result:** holds
 
-![The price said on the call, beside the price asked](evidence/results/s59.png)
+![The price said on the call, beside the price asked](evidence/results/s60.png)
 
 ### A thing only to be checked has no price, with the real AI
 
@@ -648,7 +658,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** "What you get" does not hold the pond, and the price steps do not name it. "Before you send" says: "On the call you said: I need to look into whether the ground there can hold a pond. I will let you know. line 4 It is not in the proposal. Add it Leave it out".
 - **Result:** holds
 
-![A thing only to be checked has no price, with the real AI](evidence/results/s60.png)
+![A thing only to be checked has no price, with the real AI](evidence/results/s61.png)
 
 ### The agreed terms, each with a question, with the real AI
 
@@ -658,7 +668,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** 3 terms are asked about. The first reads: "Is this how it is paid? The proposal now says: 25% on yes, 75% on acceptance. We will pay 25% upfront and 75% on acceptance. line 5 Yes, that is right No, use my usual terms". Approve is off before the answers, off while 1 more to decide is open, and on after them. The price reads: "One fixed price: £3,600. 25% on yes: £900. 75% on acceptance: £2,700."
 - **Result:** holds
 
-![The agreed terms, each with a question, with the real AI](evidence/results/s61.png)
+![The agreed terms, each with a question, with the real AI](evidence/results/s62.png)
 
 ### The client reads the same terms
 
@@ -668,7 +678,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** The page says: "25% on yes: £900. 75% on acceptance: £2,700." "No tax is added to these prices." "Done when this test passes: “It must flag all 12 duplicate invoices in the 100-invoice test file with no false positives." It says "half on" nowhere.
 - **Result:** holds
 
-![The client reads the same terms](evidence/results/s62.png)
+![The client reads the same terms](evidence/results/s63.png)
 
 ### Time with no share is asked about, with the real AI
 
@@ -678,4 +688,4 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **What the page showed:** The item reads: "How much of the time does this work save? Nobody gave a figure on the call. The sums now count all of it. All of it A part: set how much" Approve is off before the answer. Hours a year before: 384, after: 192. The question is gone.
 - **Result:** holds
 
-![Time with no share is asked about, with the real AI](evidence/results/s63.png)
+![Time with no share is asked about, with the real AI](evidence/results/s64.png)
