@@ -1,6 +1,6 @@
 # Proposal Generator: data model
 
-This page describes OfferProof version 0.3.0, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.4.1, live at https://offerproof-ten.vercel.app.
 
 The product has no database. Everything it keeps is on the person's own device or inside the client link.
 
@@ -56,7 +56,7 @@ The answer comes back with the lines of the proposal it rests on, 4 at most.
 | Details | `price`, `monthly` | number | The usual price for one piece of work; the monthly price may be empty |
 | Details | `currency` | GBP, USD, EUR, INR, AUD or CAD | |
 | Proposal | `lines` | list | Each line has one mark: from the call, not from the call, added by you, edited by you, or the consultant's own |
-| Proposal line | `role` | title, result, saving, doneWhen, promise, answer or rule, or absent | Its place inside a piece of work, or where it came from. A line with the role "rule" is something the client set as a rule for the work: its section is "work", its id is `rule-N`, it has no `work` index and it is part of every price step |
+| Proposal line | `role` | title, result, saving, doneWhen, promise, answer, rule or declined, or absent | Its place inside a piece of work, or where it came from. A line with the role "rule" is something the client set as a rule for the work: its section is "work", its id is `rule-N`, it has no `work` index and it is part of every price step. A line with the role "declined" is something the consultant turned down on the call: its section is "notIncluded", its id is `declined-N`, and it carries the consultant's words |
 | Proposal line | `work` | number from 0, or absent | The piece of work the line belongs to. On a summary line: the one piece the sentence is about, so a price step without that piece does not show it. A line with no index belongs to every step |
 | Proposal line | `figure` | a yearly number and its unit (hours or days), or absent | Only on a saving, and only when the call itself holds the number; worked out in code. A time the client gave for each of several people is multiplied by the number of people the call names; a total is not |
 | Proposal | `promises`, `questions` | list | The items under "Before you send", each with its state |
@@ -65,6 +65,9 @@ The answer comes back with the lines of the proposal it rests on, 4 at most.
 | Proposal | `hourCost` | number, or empty | What an hour of the client's work costs: said by the client on the call, or typed by the consultant; never estimated by the model |
 | Proposal | `hourCostSaid` | the amount, the words and the line number, or empty | Set only when the client said the cost of an hour on the call; the words are pulled from that line by code |
 | Proposal | `prices`, `monthly`, `currency` | numbers, text | One fixed price for each piece of work |
+| Proposal | `saidPrice` | amount, monthly, line, words and state, or absent | The price the consultant said on the call, set by code only when the consultant's own line holds it. `monthly` is 0 when "no monthly fee" was said and empty when nothing was. The state is open until the consultant uses it or keeps the other price |
+| Proposal | `bothRight` | list of pairs of lines, or absent | Each pair the consultant said is right as it stands. A pair counts only while both lines keep their words |
+| Proposal | `savedShare` | number from 10 to 100, or absent | How much of the time said on the call the work saves; absent means all of it |
 | Proposal | `validDays`, `madeOn` | number, date | 7 days unless changed |
 | Proposal | `source` | model or saved sample | Where the result came from |
 | Link | `consultant`, `client`, `approved` | names, contact, date | Checked for shape and length when the link is opened |
@@ -75,9 +78,12 @@ The answer comes back with the lines of the proposal it rests on, 4 at most.
 | Reply | `work[].saving.people` | number, or absent | How many people the time is for, when the client gave it for each of them; 1 when it is a total. Code multiplies only when the call line says "each" and the call names how many |
 | Reply | `hourCost` | an amount and the items it rests on, or absent | What an hour of the work costs the client, only when the client said it; amount 0 otherwise. Code keeps it only when the call line holds the number and an hour word |
 | Reply | `rules` | list, or absent | What the client set as a rule; at most 6. A rule becomes a line only when a call line it cites states a condition |
+| Reply | `declined` | list of `{ text, lines }`, or absent | What the consultant turned down on the call; at most 6. Code keeps an entry only when the consultant's own line refuses it |
+| Reply | `quoted` | an amount, a monthly amount or empty, and lines, or absent | The price the consultant said on the call. Code keeps it only when the consultant's own line holds that amount |
 | Reply | `covered` | list of `{ promise, kind: "work" or "rule", n }`, or absent | The last field of the reply: for a promise, the one piece of work or the one rule, by its number, that the model takes to say it. Code checks every entry against that line; an entry alone never marks a promise |
 | Link | `savings` | list, or absent | For each piece of work, the time the client said, as a number a year in hours or days; at most 3 entries; only savings that still stand in the proposal |
 | Link | `hourCost` | number, or absent | Carried only when the proposal holds a figure above zero, said on the call or typed by the consultant; the client can try another figure on their own page, and that figure is not kept, though it travels with a typed question |
+| Link | `savedShare` | number, or absent | Carried only when the consultant set it below 100 |
 
 The PDF of a proposal is made in the browser from the link's content and saved or shared by the person; the
 product keeps no copy of it. Nothing new is stored for the chat button: it uses the help session id above.

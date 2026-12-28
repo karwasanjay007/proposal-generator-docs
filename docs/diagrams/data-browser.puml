@@ -36,11 +36,14 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     * madeOn : DATE
     * source : model, saved sample
     * speakerMode : speakers, notes
+      saidPrice : amount, monthly, line, state <<NULL>>
+      bothRight : TEXT[] <<NULL>>
+      savedShare : NUMBER <<NULL>>
   }
   entity "DocLine" as line <<record>> {
     * id : TEXT
     * section : TEXT
-      role : title, result, saving, doneWhen, promise, answer, rule <<NULL>>
+      role : title, result, saving, doneWhen, promise, answer, rule, declined <<NULL>>
       work : NUMBER <<NULL>>
     * text : TEXT
     * mark : call, suggested, added, edited, yours
@@ -82,6 +85,7 @@ package "The client link (after the # of the address)" <<file>> {
     * speakerMode : speakers, notes
       savings : work, perYear, unit [] <<NULL>>
       hourCost : NUMBER <<NULL>>
+      savedShare : NUMBER <<NULL>>
   }
 }
 draft ||--|| details : holds

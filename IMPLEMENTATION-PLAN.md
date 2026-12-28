@@ -1,6 +1,6 @@
 # OfferProof: implementation plan
 
-This page describes version 0.3.0, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.4.1, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
 [the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).
@@ -28,7 +28,7 @@ repository.
 
 ## Test it
 
-Unit tests, run with `npx vitest run` (661 tests in 34 files in `tests/unit`; two more files, `proof-live.test.ts` and `unseen-live.test.ts`, run only when a live address is given):
+Unit tests, run with `npx vitest run` (702 tests in 36 files in `tests/unit`; four more files, `proof-live.test.ts`, `unseen-live.test.ts`, `declined-live.test.ts` and `follow-up-live.test.ts`, run only when a live address is given):
 
 | Test file | What it proves |
 | --- | --- |
@@ -60,9 +60,13 @@ Unit tests, run with `npx vitest run` (661 tests in 34 files in `tests/unit`; tw
 | `ask.test.ts` | The client's chat: the numbered lines hold every price step, date and line and never the consultant's contact; an answer shows only when its figures and words are in the lines it names; the quick questions follow the chosen step; an empty or long question is refused and an email address or a phone number is taken out; the route with no AI set and with a second service; the count of questions a day |
 | `ask-check.test.ts` | The strict check of an answer: 28 answers that say more or other than their line are not shown, 12 good ones are; a "yes" or "no" in front is taken off; the chosen step; a promise quoted twice is marked as said twice |
 | `unseen-live.test.ts` | With the real AI, on a running address only: each of the six short calls of `tests/fixtures/unseen-calls.json`, from six trades and in several forms, each with its expected answers; it writes a table of expected and got |
+| `scope.test.ts` | What the consultant turned down is no work and stands once with its words; one thing both in and out waits for a decision; the price said beside the price asked; two promises in other words are one; a date goes with its year; the share of the time saved |
+| `declined-live.test.ts` | With the real AI, on a running address only: the six calls of `tests/fixtures/declined-calls.json`, from six trades, with what was turned down and the price said, each with its answers written first |
+| `follow-up.test.ts` | What the consultant only said they would check is no work and stays a promise; a study the client asked for and a thing agreed later stay; the line of time saved has one meaning on every page |
+| `follow-up-live.test.ts` | With the real AI, on a running address only: the six calls of `tests/fixtures/follow-up-calls.json`, each with its answers written first |
 
-Screen tests, run with `MODEL_OFF=1 npx playwright test` (206 tests in 20 files in `tests/e2e`; the command builds
-the app and starts it on port 3100; each of the 103 tests runs at 375 px and at 1366 px):
+Screen tests, run with `MODEL_OFF=1 npx playwright test` (222 tests in 21 files in `tests/e2e`; the command builds
+the app and starts it on port 3100; each of the 111 tests runs at 375 px and at 1366 px):
 
 | Test file | What it proves |
 | --- | --- |
@@ -73,6 +77,7 @@ the app and starts it on port 3100; each of the 103 tests runs at 375 px and at 
 | `send-with-pdf.spec.ts` | WhatsApp carries a short message and no link and the PDF beside it; Email gives an email file with the PDF and a draft in Gmail, Outlook or the mail app; on a phone the share sheet takes the PDF; the address and the number stay in the browser; the preview of a client link speaks to the client; a cut link says what to ask for |
 | `five-points.spec.ts` | The chart's line is one whole line; the lines not from the call are shown, then said to be read; an address that does not exist leads back; the consultant's own line says where it is from; two tabs show one draft |
 | `proposal.spec.ts` | The first promise shows without scrolling; a promise enters only after "Add it"; a tap on a tick shows the call; a changed price moves the total; nothing scrolls sideways |
+| `decisions.spec.ts` | One thing both in and out, or a price that is not the one said, keeps Approve off until it is decided; one that comes up after the approval takes the link back; the share of the time saved reaches the client page; every new control is at least 44 px high |
 | `draft.spec.ts` | A reload keeps the proposal; "Start again" asks first, then returns to the start screen with the box for the call empty; a draft that cannot be read gives the empty start screen |
 | `hours-rules-sections.spec.ts` | Three people at four hours a week each give 576 hours a year, their cost and the month the price pays back; the cost of an hour the client said is used and the page says where it came from; both rules are in all three price steps and never under "Taken out"; editing the hours line moves the payback and never removes it; a section the reply left empty is a gap to fill and the proposal cannot be approved without it; a promise the proposal already makes is not flagged as missing; the client sees the rules in every step |
 | `client-step.spec.ts` | The lowest step shows its own pieces, both rules, the promise as "I said" and the monthly fee in the yes; in notes mode the words behind a promise are "From our call" |
@@ -259,6 +264,22 @@ Each phase ended in something that runs. The tests of a phase were written first
 | The chat on the client page, and the question handed on to the consultant | `components/AskProposal.tsx`, `components/ask.module.css`, `components/ClientProposal.tsx` | `client-ask.spec.ts` |
 | The proposal as a PDF with each of the client's ways to send, and the email file that holds it | `components/ClientProposal.tsx`, `lib/share.ts`, `lib/mail-file.ts` | `client-ask.spec.ts` |
 | The version on the live link | `public/VERSION` | `/VERSION` on the live link gives the number |
+
+### What was turned down, and the decisions before a proposal goes out
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| What the consultant refused stays out of the work, with the words | `lib/scope.ts`, `lib/doc.ts`, `lib/prompt.ts`, `lib/schema.ts` | `scope.test.ts`; with the real AI `declined-live.test.ts` |
+| One thing both in and out, and the price said beside the price asked; Approve off until each is decided | `lib/scope.ts`, `lib/said-price.ts`, `components/BeforeYouSend.tsx`, `components/Send.tsx` | `scope.test.ts`, `decisions.spec.ts` |
+| The share of the time saved, on every page and in every message | `lib/benefit.ts`, `components/Benefit.tsx`, `lib/link.ts`, `lib/share.ts` | `scope.test.ts`, `decisions.spec.ts` |
+
+### What is only to be checked, and one meaning for the time saved
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| A thing the consultant only offered to check stays a promise and has no price | `lib/scope.ts`, `lib/doc.ts`, `lib/prompt.ts` | `follow-up.test.ts`; with the real AI `follow-up-live.test.ts` |
+| Today's time, the share and the saving in one line, on every page | `lib/benefit.ts`, `lib/link.ts`, `components/ProposalView.tsx` | `follow-up.test.ts`, `decisions.spec.ts` |
+| The name and the price asked for as soon as a call is pasted | `components/Start.tsx` | `decisions.spec.ts` |
 
 ### What was built differently from the first plan
 

@@ -1,6 +1,6 @@
 # Proposal Generator: user journeys
 
-This page describes OfferProof version 0.3.0, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.4.1, live at https://offerproof-ten.vercel.app.
 
 Each diagram is PlantUML in `diagrams/` with its SVG beside it. The parts named in the diagrams are described in
 [the architecture](../ARCHITECTURE.md).
@@ -23,16 +23,19 @@ Each diagram is PlantUML in `diagrams/` with its SVG beside it. The parts named 
 9. The route answers "found", then "writing".
 10. `lib/fit.ts` cuts the reply to the limits and keeps promises and money out of the proposal parts.
 11. `lib/doc.ts` checks the reply, pulls the quotes, reads each time in the client's own words, does the sums and joins
-    a promise that was said twice into one item.
+    a promise that was said twice into one item. `lib/scope.ts` keeps out of the work what the consultant turned down on
+    the call, and `lib/said-price.ts` reads the price said.
 12. The route answers "done", with the proposal.
 13. The page shows "Your proposal" with "Before you send".
-14. The consultant settles each promise and question, edits lines and sets the price steps.
-15. When the client gave a time figure on the call, the page shows "Time given back", worked out from that figure.
-16. The consultant may type what an hour of this work costs the client.
-17. The page then shows "What that time costs today" and "Pays for itself in".
-18. The browser app keeps every change.
-19. The consultant presses "Approve and make the client link".
-20. The page shows the "Client link", which holds the proposal after the `#` of the address, and the ways to send
+14. When the proposal says two different things (one thing both in and out, or a price that is not the one said on the
+    call), the first items of "Before you send" ask for a decision, and Approve is off until each has one.
+15. The consultant settles each promise and question, edits lines and sets the price steps.
+16. When the client gave a time figure on the call, the page shows "Time given back", worked out from that figure.
+17. The consultant may type what an hour of this work costs the client, and how much of that time the work saves.
+18. The page then shows "What that time costs today" and "Pays for itself in".
+19. The browser app keeps every change.
+20. The consultant presses "Approve and make the client link".
+21. The page shows the "Client link", which holds the proposal after the `#` of the address, and the ways to send
     it, which are in [J4](#j4-the-consultant-sends-the-proposal).
 
 ## J2 Help and feedback

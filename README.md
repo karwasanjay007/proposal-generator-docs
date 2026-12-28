@@ -11,7 +11,7 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 | Code | `proposal-generator` (private) |
 | Built by | Sanjay Karwa, [Smart AI for Business](https://www.sai4b.com) |
 | Made with | Next.js and React on three server routes; nothing is kept in a database. See [the tech stack](TECH-STACK.md) |
-| Status | Version 0.3.0 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
+| Status | Version 0.4.1 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
 | Test results | [Each requirement done, with what the page showed and a screen of each](TEST-RESULTS.md) |
 | Versions | 0.3.0 is on the live link; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
 
@@ -22,7 +22,8 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 2. Tap "Try a sample call". The page says how many lines of the call it is reading, then what it found, then
    shows the proposal. When the AI service is not answering, the same tap shows the saved sample and says so.
 3. Look at "Before you send". It lists every promise the consultant made on the call. Tap "Add it" on one and
-   the line enters the proposal with its tick; "Leave it out" closes the item.
+   the line enters the proposal with its tick; "Leave it out" closes the item. When a proposal says two different
+   things, that comes first in the list, and it cannot be approved until you decide.
 4. Tap a tick on any line. The call opens with the sentence it came from lit.
 5. Look at "What it is worth to you". The saved sample shows 480 hours a year given back, £12,000 a year as what
    that time costs today, and "12 months" as the time in which the price pays for itself, with a chart. Type 50 as
@@ -60,6 +61,9 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | F-4, F-5 | Every line of the proposal carries a tick (from the call) or "Not from the call"; a tap on a tick shows the words of the call | Yes |
 | F-6 | "Before you send" lists every promise made on the call, the unanswered questions and a count of the lines not from the call; a promise enters the proposal only after "Add it". A promise is shown as "Already in the proposal" only when a piece of work or a rule of the client says the same thing; a promise of a date or a figure never is | Yes |
 | F-19 | A promise said more than once on the call is one item under "Before you send", marked "said twice", so one press settles it | Yes |
+| F-24 | What the consultant turned down on the call is no piece of work and has no price: it stands under "What is not included" with the words said | Yes |
+| F-25 | One thing both in and out of the proposal, or a price that is not the one said on the call, stops the approval until the consultant decides it | Yes |
+| F-26 | What the consultant only said they would check stays a promise to settle, never work with a price | Yes |
 | F-7 | A field for the client's name and firm, and the closing line that the proposal is not an agreement | Yes |
 | F-8 | A line can be edited (marked "edited by you") or removed | Yes |
 | F-9 | The draft and "Your details" survive a reload; "Start again" asks first, then returns to the start with the box for the call empty and the details that were typed | Yes |

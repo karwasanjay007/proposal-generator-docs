@@ -1,6 +1,6 @@
 # OfferProof: tech stack
 
-This page describes version 0.3.0, live at https://offerproof-ten.vercel.app.
+This page describes version 0.4.1, live at https://offerproof-ten.vercel.app.
 
 It says how [the requirements](PRD.md) are built. Vendor facts were read from the vendors' public documentation on
 25 Dec 2026; each one carries its source. A fact that could not be read that day says "not verified".
@@ -224,7 +224,7 @@ its saved result, so the main flow never stops for a visitor.
 | Live check | One short Playwright file | After a deploy only: the page answers, the sample runs once, the client link opens in a fresh browser |
 
 Full tests run on a local copy. The live link gets only the short check, so the free tier's request allowance is
-not spent on tests. The suite is 661 unit tests in 34 files, with a few more that run only with a key, and 206 screen tests in 20 files (103 tests, each at
+not spent on tests. The suite is 702 unit tests in 36 files, with a few more that run only with a key, and 222 screen tests in 21 files (111 tests, each at
 375 px and at 1366 px); the latest results are in [the report](REPORT.md).
 
 ## Security

@@ -6,20 +6,48 @@ This is the only page that tells the history; every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.3.0 | The version on the live link | The branch `main`, these documents |
+| 0.4.1 | The version on the live link | The branch `main`, these documents |
 | 0.1.0 | The first release, kept for comparison | The branch `first-release-0.1.0` |
 
 What differs between the two:
 
-| | 0.1.0, the first release | 0.3.0, on the live link |
+| | 0.1.0, the first release | 0.4.1, on the live link |
 | --- | --- | --- |
 | Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". WhatsApp and Email take a short message and the PDF, never the long link; Email also gives an email file with the PDF attached |
 | The client's yes | "Email", "WhatsApp" or "Copy" | The same three, and "PDF"; each one carries the proposal as a PDF |
 | The client's question | A line to send to the consultant | A chat that answers from the proposal at once, with its lines; what the proposal does not say goes to the consultant |
 | What the work is worth | Not shown | "What it is worth to you", with a chart, in the proposal, on the client page, in the PDF and in the messages |
-| A promise said twice | Two items under "Before you send" | One item, marked "said twice" |
+| A promise said twice | Two items under "Before you send" | One item, marked "said twice", in other words too |
+| What was refused, or only to be checked | Could become a piece of work with a price | Never priced: a refusal stands under "What is not included", a check stays a promise |
+| A proposal that says two different things | Could be approved | Waits for a decision: one thing both in and out, or a price that is not the one said on the call |
 | Help | The "Help and feedback" page | The same page, and a chat button on the main page |
 | The look | Each screen styled on its own | One sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page |
+
+## Version 0.4.1 (28 December 2026)
+
+Released to the same address, [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+
+What a user can now do:
+
+- See what they turned down on the call stay out of the work. It has no price and stands under "What is not included"
+  with their words.
+- Leave a thing they only said they would check ("I'll check feasibility and get back to you") as a promise to
+  settle. It is no piece of work and takes no share of the price.
+- Decide before a proposal goes out: one thing both in and out of it, or a price that is not the one said on the
+  call, comes first under "Before you send", with both sides shown. Approve is off until each is decided, and
+  "Use what I said on the call" sets the price in one press.
+- Say how much of the time the work saves, from all of it down to 10 per cent. The line of time saved then says what
+  the work takes today, the share and what is left, on the screen, on the client page, in the PDF and in the messages.
+- See that a name and a price are needed as soon as a call is pasted, and open the boxes with one press.
+
+What changed in behaviour:
+
+- One promise said in two ways is one item, in the wording that says more.
+- A promise to do something is no longer taken as covered by a rule about the same thing.
+- A date keeps its year and a figure keeps its small word when a line is cut to what the call holds.
+- A promise in passing ("we might add it, but I am not promising that") is always listed as a promise in passing.
+- When the AI gives no usable "Done when", the line asks the client to check the work against the proposal and confirm
+  in writing.
 
 ## Version 0.3.0 (27 December 2026)
 

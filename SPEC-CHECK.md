@@ -1,6 +1,6 @@
 # Proposal Generator: specification check
 
-This page describes version 0.3.0, the live version.
+This page describes version 0.4.1, the live version.
 
 The specification is the document Proposal Generator, shown as OfferProof, is built against. It is kept word for
 word in the code repository, which stays private, and this page rates the product against it, requirement by
@@ -63,6 +63,9 @@ The specification names no id, data attribute or address format.
 | "WhatsApp opens with the message ready, and the PDF goes with it" | Met | `tests/unit/share.test.ts`; `tests/e2e/send-with-pdf.spec.ts`: passed on the live link on 26 Dec 2026. The tests read the link that is opened; the chat app itself is not opened by a test |
 | "My client can say yes or ask by email, by WhatsApp, by a copied message or with the PDF, and the proposal goes with each as a PDF" | Met | `tests/e2e/client-link.spec.ts`, "a client opens the link, chooses a step and says yes"; `tests/e2e/client-ask.spec.ts`, "on a computer every way to send puts the proposal in the downloads, and an email file holds it": the client page tests passed on the live link on 27 Dec 2026, 9 of 9 |
 | "My client can ask about the proposal, and an answer comes only from what it says" | Met | `tests/unit/ask.test.ts`, `tests/unit/ask-check.test.ts`; `tests/e2e/client-ask.spec.ts`; `tests/look/ask-live.mjs` on the live link on 27 Dec 2026: fifteen questions asked twice each, 30 of 30. Eight of the fifteen are tricks, are not in the proposal or ask about work the chosen step leaves out, and none got a made-up answer |
+| "What I said no to on the call is never sold as work" | Met | `tests/unit/scope.test.ts`; `tests/unit/declined-live.test.ts` on the live link on 28 Dec 2026: six calls from six trades, two runs each, 12 of 12 |
+| "What I only said I would check is never charged for" | Met | `tests/unit/follow-up.test.ts`; `tests/unit/follow-up-live.test.ts` with the real AI: six calls from six trades |
+| "I cannot send a proposal that contradicts itself, or a price that is not the one I said" | Met | `tests/unit/scope.test.ts`; `tests/e2e/decisions.spec.ts`: Approve is off until each is decided. Shown with its screen in [the test results](TEST-RESULTS.md) |
 | "A promise I said twice is one item, settled with one press" | Partly met | `tests/unit/same-promise.test.ts`: passed on a local copy |
 | "My client sees what the work is worth and when the price pays for itself, from their own figures" | Partly met | `tests/unit/benefit.test.ts`, `tests/e2e/worth.spec.ts`: passed on a local copy. Every figure is worked out by code; none comes from the AI |
 | "I can ask a question from a chat button without leaving the tool" | Met | `tests/e2e/chat.spec.ts`: passed on a local copy, with the help bot stood in for by the test. On the live link on 26 Dec 2026 a typed question was answered by the bot: "A typed question in the chat button" in [the test results](TEST-RESULTS.md) |

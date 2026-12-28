@@ -1,27 +1,33 @@
-OfferProof 0.3.0: runs recorded when they were made
+OfferProof 0.4.1: runs recorded when they were made
 Each entry gives the date, the command and the line it printed. These runs were not repeated to write this file.
-Entries 6 to 9 were made on the first release (0.1.0), and entries 1 to 5 and 10 to 19 on 0.2.0; all are kept with their dates.
+Only the latest run of each kind is kept.
 
 1. Screen tests, on a local copy, AI switched off
-   Date: 26 Dec 2026
+   Date: 28 Dec 2026
    Command: MODEL_OFF=1 npx playwright test
-   Printed: 88 passed
-   What ran: the 44 tests of tests/e2e, each at 375 px (phone) and at 1366 px (desktop). The 24 tests of the first
-   release ran unchanged (48 runs); 20 tests are newer (40 runs): chat.spec.ts 5, send-ways.spec.ts 4,
-   worth.spec.ts 5, outside-visit.spec.ts 6.
-   Before the corrections of the afternoon, outside-visit.spec.ts was run on the code as it stood: 5 of its 6 tests
-   failed, as the outside visit had said; the sixth (no cancelled request) passed before and after.
-   Tool: playwright 1.62.0
+   Printed: 219 passed, 3 failed. The three: one new test looked for an element by a wrong name (at two widths), and
+   one test ran out of time beside other work. The test was corrected; run again:
+   Command: npx playwright test decisions.spec     Printed: 16 passed
+   Command: npx playwright test send-with-pdf.spec -g "Email hands the mail app"     Printed: passed at both widths
 
-2. Nothing leaves its bounds, on a local copy
-   Date: 26 Dec 2026
-   Command: node tests/look/bounds.mjs <base address>
-   Printed: BOUNDS OK
-   What ran: the first screen, the chat panel open, the proposal with a name of over 80 characters, the Send
-   card, the client page, the client's yes and the help page, at 320, 375, 768, 1366 and 1920 px, in light and
-   dark; it looks for anything wider than the screen, text cut off by its box and a press target under 44 px.
+2. The follow-up calls, the turned-down calls and the other calls, with the real AI, on a trial address
+   Date: 28 Dec 2026
+   Command: LIVE=<address> RUNS=2 npx vitest run tests/unit/follow-up-live.test.ts     Printed: 12 passed
+   Command: LIVE=<address> RUNS=2 npx vitest run tests/unit/declined-live.test.ts     Printed: 12 passed
+   Command: LIVE=<address> npx vitest run tests/unit/unseen-live.test.ts     Printed: 6 passed
 
-3. The PDF, made in a real browser on a local copy
+3. The test set with the real AI, on a trial address
+   Date: 28 Dec 2026
+   Command: node tests/set/run-set.mjs <address> 1
+   Printed: promises found 10 of 10; faults: 1 in 5 runs ("promise p3 came back as added, not open"); SET FAILED
+   Run again, the first four calls: 8 of 8 promises, 0 faults. The fault is explained in the report.
+
+4. Bounds and contrast, on a local copy
+   Date: 28 Dec 2026
+   Command: node tests/look/bounds.mjs <address>     Printed: BOUNDS OK
+   Command: node tests/look/contrast.mjs <address>     Printed: CONTRAST OK
+
+5. The PDF, made in a real browser on a local copy
    Date: 26 Dec 2026
    Command: node tests/look/pdf-try.mjs <base address> <folder>
    Printed: saved Proposal-Northgate-Supplies-2026-12-26.pdf
@@ -30,7 +36,7 @@ Entries 6 to 9 were made on the first release (0.1.0), and entries 1 to 5 and 10
    The first run of that day printed a refusal by the site's security header and saved nothing; the header was
    given the two entries the layout engine needs, and the run was made again.
 
-4. The PDF button and a robot visit, on the live link
+6. The PDF button and a robot visit, on the live link
    Date: 26 Dec 2026, midday
    Command: node tests/look/pdf-try.mjs <the live address> <folder>
    Printed: saved Proposal-Northgate-Supplies-2026-12-26.pdf (5 pages, with "What it is worth to you"; its link
@@ -38,275 +44,38 @@ Entries 6 to 9 were made on the first release (0.1.0), and entries 1 to 5 and 10
    Command: node robot-visit.mjs <the live address> --path / --path /help
    Printed: PASS for no failed requests and no console or page errors on both pages; ROBOT OK
 
-5. The AI services on the live link
-   Date: 26 Dec 2026, midday
-   Seen in the server log: "proposal: no result. status 401", twice. The first AI service refused the key set for
-   the live link, and no second service had a key. The sample call then showed its saved sample with the label
-   "saved sample", a pasted call got the plain notice with the call kept in the box, and the help assistant said
-   it was not available.
-   Date: 26 Dec 2026, early afternoon
-   A key for the second service was set. The first value was refused too; the server log, made to name the service,
-   the key's length and kind and the service's short reason, read: "openrouter status 401: User not found. (key of
-   73 characters, usual start yes, other characters no; key alone: status 200, is_provisioning_key
-   is_management_key, limit left not set)". It was a key that can only manage other keys. With an ordinary key
-   in its place the second service answered.
-
-5a. The test set with the real AI, on the live link, this version
-   Date: 26 Dec 2026, early afternoon
-   Command: node tests/set/run-set.mjs <the live address> 1
-   Printed: SET OK
-     5 calls, 1 run a call; faults: 0 in 5 runs; planted promises found: 10 of 10
-     median time to the first "found": 3.7 s; median time to the finished proposal: 8.5 s
-     the call of 10,995 words: 5.1 s
-   Written by the second service (deepseek/deepseek-v4.1-flash), after the first refused its key.
-
-5a-2. One AI service: the refused key removed, and the test set again
-   Date: 26 Dec 2026, 2:20 to 2:30 pm UK
-   Done: the setting OPENAI_API_KEY removed from the hosting project; the same code deployed once. The settings
-   left are OPENROUTER_API_KEY and HELP_BOT_URL.
-   Command: node tests/set/run-set.mjs <the live address> 1, then the same with 2
-   Printed: SET OK both times
-     15 runs in all; faults: 0; planted promises found: 10 of 10 in each run
-     the run of two a call: median time to the first "found": 2.3 s; to the finished proposal: 4.6 s
-     the call of 10,995 words: 5.6 s and 6.5 s
-   Before those, the first run after the deployment printed "faults: 4 in 5 runs" and SET FAILED, with 10 of 10
-   promises found. Only the summary lines were kept, so the four faults are not known.
-   The help bot: its OpenAI model step removed, one model step left (deepseek/deepseek-v4.1-flash on
-   OpenRouter), published. Asked once through the live help route: status 200 in 2.2 s, a question about
-   privacy answered from the facts and logged as a question.
-
-5b. Every check of the test results page
-   Date: 26 Dec 2026, 5:36 pm UK
-   Command: node tests/results-md.mjs <local address> <the live address> <documents folder>
-   Printed: RESULTS OK (30 of 30)
-   24 checks on a local copy with the AI off; 6 on the live link: the sample call written by the AI, a call with
-   planted trick lines, a call pasted as one paragraph, a question on the help page, a question typed into the
-   chat button, the link opening with no sign-in. The AI and the help bot both answered with deepseek/deepseek-v4.1-flash on OpenRouter.
-
-5b-2. An outside visit of the live link, and the checks after its corrections
-   Date: 26 Dec 2026, 4:24 to 5:19 pm UK
-   The visit: a reviewer who had read only the organisers' rules took the whole flow three times in fresh
-   browsers (twice at 375 px, once at 1366 px) with the real AI: no error, no failed request, no sign-in, the
-   client link opened in a second fresh browser, the PDF downloaded each time (5 pages), the help assistant
-   answered in 3 s. It named two counts that differed, an item that never closed, two spans of years side by
-   side, and one request logged as cancelled after its proposal had arrived (once in three visits).
-   After the corrections were released (4:45 pm):
-   Command: node tests/look/outside-visit.mjs <the live address>
-   Printed at 4:46 pm: 14 lines of PASS, at 375 px and at 1366 px; a proposal in 6.9 s and 7.1 s
-   Printed at 4:55 pm: 13 lines of PASS and one FAIL: at 375 px the browser recorded the proposal request as
-   aborted, although the proposal was on the screen. The check was then made to note that record and count
-   every other failed request.
-   Printed at 5:18 pm: VISIT OK, 14 lines of PASS; a proposal in 7.1 s and 5.5 s
-   Command: node tests/look/stream-end.mjs <the live address> <visits>
-   Printed, 20 visits in three runs, nothing pressed after the sample and no reload: 17 requests finished and
-   3 were recorded as net::ERR_ABORTED, each one 0.1 to 0.7 s before the proposal showed; one request a visit,
-   answer 200 over h2. With the two runs of the visit above: 4 of 24.
-   On a local copy, behind tests/look/slow-end-proxy.mjs, which ends the request 1.5 or 4 s after its last piece:
-   every visit was recorded as aborted at the moment the request ended; the proxy's log shows the browser did
-   not close the request early; no call to cancel was made by the page (TRACE=1); a request sent from the first
-   screen and read to its end (13,465 bytes) was recorded the same way through the proxy and as finished
-   without it; curl ended cleanly both ways.
-   Command: npx playwright test --config playwright.live.config.ts tests/e2e/brief.spec.ts
-   Printed: 2 passed (24.5s)
-   Command: node robot-visit.mjs <the live address> --path / --path /help
-   Printed: ROBOT OK
-   Command: node tests/look/pdf-try.mjs <the live address> <folder>
-   Printed: the file saved; 5 pages
-
-5b-3. A call pasted as one paragraph, on the live link
-   Date: 26 Dec 2026, 5:28 to 5:34 pm UK
-   The fault, seen by the owner on a phone: a call pasted with no line breaks was read as one line, so every
-   promise under "Before you send" showed the same opening words.
-   Command: node tests/look/one-paragraph.mjs <the live address> tests/set/calls/call-1-bookkeeping.txt
-   (the call of the test set with its speaker names taken off and its lines joined: 504 words, no line break)
-   Printed at 5:28 pm, before the correction: "Written from 1 line of the call"; 4 promises, 1 place, 1 look;
-   ONE PARAGRAPH FAILED (4)
-   Printed at 5:31 pm, after the release of 5:29 pm: "Written from 25 lines of the call"; 4 promises on lines
-   15, 21, 23 and 24, each with its own words; ONE PARAGRAPH OK
-   On a local copy: tests/unit/one-paragraph.test.ts failed in 9 of its 14 tests on the code as it stood and
-   passes on the corrected code; npx vitest run printed 371 passed; MODEL_OFF=1 npx playwright test printed
-   88 passed.
-   After the release, on the live link: the whole flow at 375 px, 2 passed (24.3s); the short visit, VISIT OK,
-   14 lines of PASS; the test set once a call, promises found 10 of 10, faults 0 in 5 runs, median 3.4 s to
-   "found" and 7.7 s to done; SET OK.
-
-5b-4. The first screen on a small phone, and several visitors at once
-   Date: 26 Dec 2026, 6:28 to 6:38 pm UK
-   Command: node tests/look/first-screen.mjs <the live address>
-   Printed at 6:29 pm, before the change: at 360 by 640 px "Write the proposal" ended 95 px and "Try a sample
-   call" 155 px below the first screen; at 375 by 667 px, 48 and 108 px below; on the first screen at 375 by
-   800, 390 by 844 and 412 by 915 px.
-   Printed at 6:35 pm, after the release of 6:34 pm: FIRST SCREEN OK, both buttons seen without a scroll at
-   every size (at the two smallest: the box 409 to 509 px, the buttons 527 to 575 and 587 to 635 px).
-   On a local copy: tests/e2e/first-screen.spec.ts was run against the code as it stood and 4 of its 5 tests
-   failed; on the changed code, with start.spec.ts and brief.spec.ts, 18 passed; bounds.mjs printed BOUNDS OK.
-   On the live link after the release: first-screen.spec.ts and brief.spec.ts at 375 px, 7 passed (30.0s).
-   The whole screen suite was not run again for this change.
-   Command: node tests/look/many-at-once.mjs <the live address> <the sample request> 6
-   Printed at 6:30 pm: six requests sent at the same moment; 6 of 6 got a proposal, 6 written by the AI, in
-   3.5, 4.1, 4.4, 5.7, 8.5 and 9.0 s; MANY AT ONCE OK
-   Command: node tests/results-md.mjs <local address> <the live address> <documents folder>
-   Printed at 6:38 pm: RESULTS OK (30 of 30)
-
-5b-5. Sending with the PDF and no long link; five points from a tester
-   Date: 26 Dec 2026, 6:55 to 7:55 pm UK (each time below is read from the clock)
-   Measured on a local copy before the change: the sample's client link was 4,725 characters and the WhatsApp
-   address 5,769; the preview words of a client link were the tool's own first-page words.
-   Command: MODEL_OFF=1 npx playwright test tests/e2e/five-points.spec.ts (code as it stood)
-   Printed: 6 failed. On the changed code, with outside-visit, proposal, worth, draft and brief: 54 passed (2.7m)
-   Command: MODEL_OFF=1 npx playwright test tests/e2e/send-with-pdf.spec.ts (code as it stood)
-   Printed: 10 failed. On the changed code, with send-ways, client-link, five-points and brief: 56 passed (2.1m);
-   after two wording changes on the Send card, send-with-pdf and send-ways again: 34 passed (1.6m)
-   Command: npx vitest run
-   Printed at 7:42 pm: 393 passed in 26 files
-   Command: node tests/look/bounds.mjs <local address>
-   Printed: BOUNDS OK
-   Released once at 7:35 pm. On the live link after it:
-   Command: npx playwright test --config playwright.live.config.ts tests/e2e/send-with-pdf.spec.ts tests/e2e/brief.spec.ts
-   Printed at 7:38 pm: 15 passed (2.6m)
-   Command: the same with tests/e2e/five-points.spec.ts
-   Printed: 4 passed and 1 failed, the two-tab test, which had the local sample's count of six written into it
-   while the AI's sample had ten. The test now reads the count; run again alone: 1 passed (14.3s)
-   Command: node tests/look/outside-visit.mjs <the live address>
-   Printed at 7:40 pm: 16 lines passed, VISIT OK; the press that shows the lines closed nothing (still 10), and
-   after "I have read these lines" the count went from 10 to 9
-   The email file and the PDF saved from the live Send card and read with Python's email reader: To the
-   client's sample address, X-Unsent 1, parts text/plain and application/pdf, the message 23 lines with no link,
-   the PDF inside the same bytes as the downloaded PDF (52,989); the PDF holds the whole client link (4,565
-   characters); the WhatsApp message 379 characters in 20 lines with no link.
-   Command: node tests/results-md.mjs <local address> <the live address> <documents folder>
-   Printed at 7:47 pm: 30 of 31 hold. The one that did not was the bounds check, on a step of its own: it
-   cleared the browser's storage a few milliseconds before the page's first save, which wrote the draft back
-   (seen once in six tries with every write logged; the page had not changed in this). The step now waits for
-   that save. Printed at 7:53 pm: RESULTS OK (31 of 31)
-   Not checked: the email file opened in a real mail program, the share sheet on a real phone, WhatsApp itself.
-
-5c. Robot visit of the live link, after the last release of the day
-   Date: 26 Dec 2026, early afternoon
-   Command: node robot-visit.mjs <the live address> --path / --path /help
-   Printed: PASS for no failed requests and no console or page errors, both pages, at 1280 px and 375 px; ROBOT OK
-
-6. The test set with the real AI, on the live link (first release)
-   Date: 26 Dec 2026, small hours
-   Command: node tests/set/run-set.mjs <the live address> 2
-   Printed: SET OK, on two runs of the command one after the other
-   Each run of the command: 5 calls, 2 runs a call, 10 runs
-     faults: 0 in 10 runs
-     planted promises found: 10 of 10
-     median time to the first "found": 4.9 s
-     median time to the finished proposal: 11.5 s
-     the call of 10,995 words: 27.5 s and 46.5 s
-   The run before the checks in lib/fit.ts were in place, same date, one run a call: SET FAILED, 2 of 5 calls
-   answered "model_failed" because the reply was over the limits. The checks were written for that.
-
-7. The Help and feedback page on the live link (first release)
-   Date: 26 Dec 2026, small hours
-   Checked: the page /help answers 200; a real question was answered on a phone width and on a desktop width.
-   The help bot, asked directly with four messages: 200 each time, in 1.4 to 5.7 s; four rows in its log; one
-   email, for the urgent message only, read as received with real line breaks; a message that tried to change
-   the bot's rules was refused.
-
-8. The look of the Help page, on a local copy (first release)
-   Date: 25 Dec 2026
-   Command: node tests/look/help.mjs <base address> <folder>
-   Printed: 200, six common questions, no sideways scroll, no control under 44 px, no errors, phone and desktop
-
-9. The look of the proposal screen, on the live link (first release)
-   Date: 25 Dec 2026
-   Command: node tests/look/result.mjs <the live address>
-   Printed: the 3D picture drawn, no errors, no sideways scroll
-
-10. The rent call with the real AI, on the live link
+7. The rent call with the real AI, on the live link
    Date: 26 Dec 2026
    Command: node tests/look/rent-call-live.mjs <the live address> 5 <folder>
    Printed: 5 of 5 passed. Each run: 576 hours a year, 10,368 pounds a year, pays for itself in 7 months, 3 pieces
    of work, 2 rules, "Both of your rules are in this step." in all three price steps, the three needed sections
    written, the cost of an hour taken from the call.
 
-11. The sample call with the real AI, on the live link
+8. The sample call with the real AI, on the live link
    Date: 26 Dec 2026
    Command: node tests/look/sample-sections.mjs <the live address> 10 <folder>
    Printed: 10 of 10 whole. Before the second ask covered the sample: 7 of 8 whole, one reply with the three needed
    sections empty.
 
-12. The later corrections with the real AI, on the live link
-   Date: 26 Dec 2026
-   Command: node tests/look/follow-ups-live.mjs <the live address> 2 <folder>
-   Printed: 2 of 2 passed. The promise to keep the data in the UK reads "already in the proposal"; sending and
-   writing up the proposal are not listed; the connection is still a promise; the result resting on a problem alone
-   is "suggested", the one the client asked for is "call".
-
-13. An outside visit and the whole flow, on the live link
+9. An outside visit and the whole flow, on the live link
    Date: 26 Dec 2026
    Command: node tests/look/outside-visit.mjs <the live address>
    Printed: VISIT OK
    Command: LIVE=<the live address> npx playwright test --config playwright.live.config.ts tests/e2e/brief.spec.ts
    Printed: 2 passed
 
-14. The proof gate with the real AI, on the live link
+10. The proof gate with the real AI, on the live link
    Date: 26 Dec 2026
    Command: LIVE=<the live address> RUNS=5 npx vitest run tests/unit/proof-live.test.ts
    Printed: Tests 5 passed (5). In each run 9 of 9 lines about the client carry the tick, and every word of each is
    in the call lines it cites. No ticked line speaks of waiting, which nobody on the call mentioned.
 
-15. The check call for the hours, after the proof gate, on the live link
-   Date: 26 Dec 2026
-   Command: node tests/look/rent-call-live.mjs <the live address> 2 <folder>
-   Printed: 2 of 2 passed: 576 hours a year, 10,368 pounds a year, payback 7 months, 3 pieces, 2 rules.
-
-16. Six calls from six trades with the real AI, on the live link
-   Date: 26 Dec 2026
-   Command: LIVE=<the live address> OUT=<file> npx vitest run tests/unit/unseen-live.test.ts
-   Printed: Tests 6 passed (6). The file holds 65 rows, each "pass": a marketing agency 480 hours a year; a law
-   firm 2,400 hours a year (2 hours a day each for 5 people, 240 working days), both rules; a builder's notes, no
-   figure and no rule; an online shop 384 hours a year from the corrected figure, 40 dollars an hour; a charity 288
-   hours a year, the promise taken back not listed, the "might" listed as said in passing, the promise about the
-   donor records not taken as the rule about who may see them; a clinic 360 hours a year, the promise about the
-   patient record shown as already in the proposal by the client's rule.
-   The first run of the six, before the rules were corrected: 60 rows passed and 4 did not (a rule nobody set in two
-   calls, the "might" not listed, the clinic's promise not matched to its rule). The rules were corrected, not the
-   calls.
-
-17. The sample call with the real AI, on the live link
-   Date: 26 Dec 2026
-   Command: node tests/look/sample-promises.mjs <the live address> 1, then the same with 4
-   Printed: 1 of 1 passed and 4 of 4 passed. In each run: written by model; 3 promises, 0 shown as already in the
-   proposal; done-when clean; the title "Bring month-end close down to one day" is from the call.
-
-18. The two check calls after it, on the live link
-   Date: 26 Dec 2026
-   Command: node tests/look/follow-ups-live.mjs <the live address> 1 <folder>
-   Printed: 1 of 1 passed: "already in the proposal: I will keep all the data in the UK."; the connection to the
-   booking system is still open.
-   Command: node tests/look/rent-call-live.mjs <the live address> 1 <folder>
-   Printed: 1 of 1 passed: 576 hours a year, 10,368 pounds a year, payback 7 months, 3 pieces, 2 rules.
-
-19. The screen tests of the changed code, on a local copy with the AI off
-   Date: 26 Dec 2026
-   Command: npx playwright test tests/e2e/hours-rules-sections.spec.ts tests/e2e/outside-visit.spec.ts
-   Printed: 34 passed
-   Command: npx playwright test tests/e2e/proposal.spec.ts tests/e2e/five-points.spec.ts
-   Printed: 22 passed
-
-20. Version 0.3.0: the screen tests, on a local copy with the AI off
-   Date: 27 Dec 2026
-   Command: npx playwright test
-   Printed: 194 passed, 2 failed (a page that had not loaded in time, and a test over its 30 seconds); both passed
-   when run alone, three times and twice.
-   After the check of an answer was made strict, every file was run again on the final version, in three groups:
-   Printed: 8 passed; 112 passed; 96 passed.
-
-21. The client's chat with the real AI, on the live link
+11. The client's chat with the real AI, on the live link
    Date: 27 Dec 2026
    Command: node tests/look/ask-live.mjs <the live address> <a client link>
    Printed: ALL PASS, 30 of 30: fifteen questions, each asked twice. The answers are in last-ask-live.txt.
 
-22. Contrast, and the chat's panel at three widths, on a local copy
-   Date: 27 Dec 2026
-   Command: node tests/look/contrast.mjs <address>; node tests/look/ask-shots.mjs <address> <folder>
-   Printed: CONTRAST OK; ASK OK.
-
-23. The sample call's figures, and the chat asked about a promise that was not added, on the live link
+12. The sample call's figures, and the chat asked about a promise that was not added, on the live link
    Date: 27 Dec 2026
    Command: node tests/look/sample-figures-live.mjs <the live address> 6
    Printed: runs 1, 2, 4, 5 and 6: full 4,800 pounds, 480 hours, pays in 8 months. Run 3: full 7,200 pounds,
