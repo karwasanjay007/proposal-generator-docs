@@ -7,7 +7,7 @@ This is the only page that tells the history; every other page describes the ver
 | Version | What it is | Where |
 | --- | --- | --- |
 | 0.4.2 | The version on the live link | The branch `main`, these documents |
-| 0.1.0 | The first release, kept for comparison | The branch `first-release-0.1.0` |
+| 0.1.0 | The first release | [The commit `05432ca`](https://github.com/karwasanjay007/proposal-generator-docs/tree/05432ca582ffa63168a3de7384eb45c89cb83ce6) of this repository |
 
 What differs between the two:
 
