@@ -11,6 +11,7 @@ end box
 participant "The consultant's own\nmail program or WhatsApp" as X <<external>>
 == Approve ==
 U -> W : press "Approve and make the client link"
+W -> W : lib/approval.ts keeps the reference of this exact proposal with the approval
 W -> K : pack the approved proposal
 K --> W : the packed text
 W -> M : write the messages
@@ -45,4 +46,22 @@ W -> X : open WhatsApp with the short message ready
 W --> U : the PDF in the downloads, to attach
 end
 note over X : The consultant checks the message and presses send there
+== Proof of what you approved ==
+U -> W : press "Download the proof report"
+W -> P : make the report in this browser
+P --> W : the file, named after the reference
+W --> U : "The proof report is in your downloads."
+U -> W : type the reference the client sent, press "Compare"
+W --> U : the same, another one, or not a whole reference
+== A change after the approval ==
+opt something in the proposal is changed
+U -> W : change a line, a price or a detail
+W --> U : "Changed since you approved it". The link, the PDF and the messages are taken away
+alt a price is put back to what it was
+W --> U : the approval is back, with the same reference
+else any other change
+U -> W : press "Approve and make the client link" again
+W --> U : another reference, and a new link, PDF and messages
+end
+end
 @enduml

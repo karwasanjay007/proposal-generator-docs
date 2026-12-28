@@ -12,7 +12,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
       me : TEXT <<NULL>>
       proposal : Proposal <<NULL>>
     * call : CallLine[]
-      approved : name, date <<NULL>>
+      approved : name, date, code <<NULL>>
   }
   entity "Details" as details <<record>> {
     * name : TEXT
@@ -29,6 +29,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     * lines : DocLine[]
     * promises : PromiseState[]
     * questions : QuestionState[]
+      asked : Asked[] <<NULL>>
     * prices : NUMBER[]
       monthly : NUMBER <<NULL>>
     * currency : TEXT
@@ -64,6 +65,13 @@ package "Browser storage: localStorage (each device)" <<browser>> {
       times : NUMBER <<NULL>>
       covered : TEXT <<NULL>>
   }
+  entity "Asked" as asked <<record>> {
+    * id : TEXT
+    * kind : wish, limit
+    * text : TEXT
+    * lines : NUMBER[]
+    * quotes : TEXT[]
+  }
 }
 package "Browser storage: sessionStorage (one tab)" <<browser>> {
   entity "offerproof-help-session" as session <<key>> {
@@ -95,10 +103,11 @@ draft ||--|| details : holds
 draft ||--o| proposal : holds
 proposal ||--o{ line : holds
 proposal ||--o{ promise : holds
+proposal ||--o{ asked : holds
 proposal ||..o| link : packed on approval
 
-note bottom of draft : Read only by this browser.\nStays until the person clears it.
-note bottom of link : Read by whoever holds the link.\nOpening it sends nothing to a server.\nA question the client types sends it,\nwithout the contact, to be answered.\nNo copy is kept.
+note bottom of draft : Read only by this browser.\nStays until the person clears it.\ncode is the reference of what was approved.
+note bottom of link : Read by whoever holds the link.\nOpening it sends nothing to a server.\nA question the client types sends it,\nwithout the contact, to be answered.\nNo copy is kept.\nThe reference is not in it: each page\nworks it out from this content.
 legend right
   <<PK>> the key the value is stored under
   <<NULL>> may be empty

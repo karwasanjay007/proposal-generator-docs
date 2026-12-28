@@ -1,13 +1,23 @@
+PASS / at 1280 px: robot click on link "Skip to the page" (#content)
+PASS / at 1280 px: robot click on link "Go to the box" (#call-text)
 PASS / at 1280 px: no failed requests
 PASS / at 1280 px: no console or page errors
+PASS / at 1280 px: robot click on link "Skip to the page" (#content)
+PASS / at 1280 px: robot click on link "Go to the box" (#call-text)
 PASS / at 1280 px: no failed requests
 PASS / at 1280 px: no console or page errors
+PASS /help at 1280 px: robot click on link "Skip to the page" (#content)
 PASS /help at 1280 px: no failed requests
 PASS /help at 1280 px: no console or page errors
+PASS / at 375 px: robot click on link "Skip to the page" (#content)
+PASS / at 375 px: robot click on link "Go to the box" (#call-text)
 PASS / at 375 px: no failed requests
 PASS / at 375 px: no console or page errors
+PASS / at 375 px: robot click on link "Skip to the page" (#content)
+PASS / at 375 px: robot click on link "Go to the box" (#call-text)
 PASS / at 375 px: no failed requests
 PASS / at 375 px: no console or page errors
+PASS /help at 375 px: robot click on link "Skip to the page" (#content)
 PASS /help at 375 px: no failed requests
 PASS /help at 375 px: no console or page errors
 ROBOT OK

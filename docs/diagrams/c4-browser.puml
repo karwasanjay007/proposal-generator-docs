@@ -1,0 +1,33 @@
+@startuml c4-browser
+!include <C4/C4_Component>
+LAYOUT_TOP_DOWN()
+title OfferProof: components of the browser app (C4 level 3)
+
+Container_Boundary(web, "Browser app") {
+  Component(screens, "Tool screens", "app/page.tsx, lib/client.ts, lib/draft.ts", "Posts the call, reads the stream, keeps the draft")
+  Component(frame, "Bar, first page and foot", "components/SiteHeader.tsx, FrontMore.tsx, SiteFooter.tsx, lib/where.ts", "The menu, the way around an open proposal, the first page")
+  Component(checks, "Checks before sending", "components/Ready.tsx, Checks.tsx, lib/ready.ts, lib/asked.ts, lib/client-read.ts", "One state, four counts, what the client asked for, how it reads to them")
+  Component(worth, "What it is worth", "components/Benefit.tsx, lib/benefit.ts", "Time given back, its cost, the month the price pays back")
+  Component(send, "Send", "components/Send.tsx, lib/link.ts, lib/share.ts", "Approve, the client link, the message for mail and WhatsApp")
+  Component(approval, "Reference and approval", "lib/reference.ts, lib/approval.ts, components/Proof.tsx", "A code worked out from the content; a change ends the approval")
+  Component(pdf, "PDF maker", "lib/pdf-file.ts, lib/proof-report.ts, ProposalDocument.tsx, ProofReport.tsx in components/pdf", "The proposal and the proof report as PDFs, made in the browser")
+  Component(asker, "Client's chat", "components/AskProposal.tsx, lib/ask.ts", "Quick questions answered in the browser; a typed question goes to the question route")
+  Component(chat, "Chat button", "components/ChatBubble.tsx, lib/faq.ts", "Quick questions and one message at a time to the help route")
+}
+Container(proute, "Proposal route", "app/api/proposal/route.ts", "Writes the proposal from the call")
+Container(aroute, "Question route", "app/api/ask/route.ts", "Answers a client's typed question")
+Container(help, "Help route", "app/api/help/route.ts", "Passes a message to the help bot")
+System_Ext(apps, "The sender's own apps", "Mail program, WhatsApp, share sheet")
+
+Rel(screens, frame, "Says what is open")
+Rel(screens, checks, "Shows after each change")
+Rel(screens, worth, "Shows")
+Rel(screens, send, "Then")
+Rel(send, approval, "Asks if the approval stands")
+Rel(send, pdf, "Asks for the file")
+Rel(send, apps, "Opens with the message ready", "mailto, wa.me")
+Rel_U(screens, proute, "Posts the call, reads the proposal as it is written", "JSON, NDJSON stream")
+Rel_U(asker, aroute, "Posts a typed question with the proposal", "JSON")
+Rel_U(chat, help, "Posts a message", "JSON")
+scale max 1290 width
+@enduml

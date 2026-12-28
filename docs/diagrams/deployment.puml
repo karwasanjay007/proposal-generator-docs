@@ -6,7 +6,7 @@ Deployment_Node(device, "A person's device", "Phone or computer") {
   Container(web, "Browser app", "Next.js pages", "Keeps the draft in the browser's own storage")
 }
 Deployment_Node(host, "Vercel", "offerproof-ten.vercel.app") {
-  Container(files, "Pages and files", "Next.js build", "The pages, the pictures in public/art, the marks")
+  Container(files, "Pages and files", "Next.js build", "The pages, the pictures in public/art and public/screens, the marks")
   Container(api, "Proposal route", "Node.js function, 75 s", "Reads OPENROUTER_API_KEY and the model settings")
   Container(ask, "Question route", "Node.js function, 30 s", "Reads the same key and model settings")
   Container(help, "Help route", "Node.js function, 30 s", "Reads HELP_BOT_URL")

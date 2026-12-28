@@ -1,23 +1,21 @@
-OfferProof 0.4.2: runs recorded when they were made
+OfferProof 0.5.0: runs recorded when they were made
 Each entry gives the date, the command and the line it printed. These runs were not repeated to write this file.
 Only the latest run of each kind is kept.
 
 1. Screen tests, on a local copy, AI switched off
    Date: 28 Dec 2026
-   Command: MODEL_OFF=1 npx playwright test
-   Printed: 219 passed, 3 failed. The three: one new test looked for an element by a wrong name (at two widths), and
-   one test ran out of time beside other work. The test was corrected; run again:
-   Command: npx playwright test decisions.spec     Printed: 16 passed
-   Command: npx playwright test send-with-pdf.spec -g "Email hands the mail app"     Printed: passed at both widths
-   These runs were made on 0.4.1. On 0.4.2:
-   Command: npx playwright test decisions.spec proposal.spec     Printed: 24 passed, 4 failed (out of time beside
-   other work, all at the desktop width); run alone at that width: 14 passed
+   Command: MODEL_OFF=1 npx playwright test --workers=1
+   Printed: the whole set was run once on this version. Ten earlier checks failed because two new lines were read out as
+   status messages, one page ran out of time beside other work, and one check of cancelled requests failed once and passed
+   20 times of 20 alone. After the correction, run again at both widths, all passed: send-with-pdf, send-ways, proof,
+   decisions, site; and after the last changes: proof, site, start, draft, client-link, worth.
 
 2. The follow-up calls, the turned-down calls and the other calls, with the real AI, on a trial address
    Date: 28 Dec 2026
    Command: LIVE=<address> RUNS=2 npx vitest run tests/unit/follow-up-live.test.ts     Printed: 12 passed (0.4.1); one run on 0.4.2: 6 passed
    Command: LIVE=<address> RUNS=2 npx vitest run tests/unit/declined-live.test.ts     Printed: 12 passed
-   Command: LIVE=<address> npx vitest run tests/unit/unseen-live.test.ts     Printed: 6 passed
+   Command: LIVE=<address> npx vitest run tests/unit/unseen-live.test.ts     Printed: 6 passed (0.4.2); on 0.5.0: 1 passed, 5 failed, each on
+   one row, the first verb of "This work is to ..." (see the known limits in the report)
 
 3. The test set with the real AI, on a trial address
    Date: 28 Dec 2026

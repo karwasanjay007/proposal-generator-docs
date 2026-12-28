@@ -1,6 +1,6 @@
 # OfferProof: implementation plan
 
-This page describes version 0.4.4, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.5.0, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
 [the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).
@@ -28,7 +28,7 @@ repository.
 
 ## Test it
 
-Unit tests, run with `npx vitest run` (875 tests in 39 files in `tests/unit`; four more files, `proof-live.test.ts`, `unseen-live.test.ts`, `declined-live.test.ts` and `follow-up-live.test.ts`, run only when a live address is given):
+Unit tests, run with `npx vitest run` (1,016 tests in 48 files in `tests/unit`; 23 more tests in four files, `proof-live.test.ts`, `unseen-live.test.ts`, `declined-live.test.ts` and `follow-up-live.test.ts`, need the real AI and run only when a live address is given):
 
 | Test file | What it proves |
 | --- | --- |
@@ -67,9 +67,18 @@ Unit tests, run with `npx vitest run` (875 tests in 39 files in `tests/unit`; fo
 | `savings.test.ts` | How much of the time the work saves: ways of saying it, a reply about something else, the share nobody said, a line that names another share, two figures in the chat, a promise with a day or a test, the title from the call; the sample asks nothing new |
 | `other-trades.test.ts` | Sentences from a law firm, a bakery, a school, a garage and a charity: a No that means yes, payment plans in other words, shares that are not of the time, a corrected figure, a test the other side did not accept |
 | `follow-up-live.test.ts` | With the real AI, on a running address only: the six calls of `tests/fixtures/follow-up-calls.json`, each with its answers written first |
+| `reference.test.ts` | One reference for one content: a changed word, price, term, validity or contact gives another one; another day of approval or another approver does not; the same after the link is packed and opened; a reference typed by hand is read as meant |
+| `approval.test.ts` | A change takes the approval back and the change undone gives it back; a draft approved by an earlier version stays approved; what a link would cut is said |
+| `asked.test.ts` | Each wish and limit of the client with its state: answered, kept as a rule, a no on the call, only to be checked, an open promise, half answered, not found; a changed day or number is never called answered |
+| `ready.test.ts` | The four states and the four counts of "Ready to send?"; the number of "Before you send" and no other; no price said is never shown as the price said |
+| `client-read.test.ts` | "Read it as your client": a vague word, a promise with no day, work with no test; the client's own words, a rule and what was turned down are left alone; the number of "Before you send" does not move |
+| `proof-report.test.ts` | Every line of the proposal is in the report with the words behind it; the report, the copied text and the approval carry one reference |
+| `pdf-foot.test.ts` | The foot line and "Page X of Y" are inside every page of the client's PDF and of the proof report, read from the finished layout |
+| `review-0.5.0.test.ts` | Hard cases of the three checks: words that turn a meaning, a space nobody can see, a line past the limits, an exclusion the AI only suggested |
+| `orders.test.ts` | An order planted in the call is no request of the client; ten real wishes with the same words stay |
 
-Screen tests, run with `MODEL_OFF=1 npx playwright test` (236 tests in 23 files in `tests/e2e`; the command builds
-the app and starts it on port 3100; each of the 118 tests runs at 375 px and at 1366 px):
+Screen tests, run with `MODEL_OFF=1 npx playwright test --workers=1` (278 tests in 26 files in `tests/e2e`; the command
+builds the app and starts it on port 3100; each of the 139 tests runs at 375 px and at 1366 px):
 
 | Test file | What it proves |
 | --- | --- |
@@ -95,7 +104,18 @@ the app and starts it on port 3100; each of the 118 tests runs at 375 px and at 
 | `chat.spec.ts` | One round button opens the panel; a quick question answers at once without a request; a typed question gets the assistant's answer; with the assistant off the question stays and a plain line says so; the button covers no main button and is not on the Help page or the client page |
 | `client-ask.spec.ts` | A quick question answers with no request; a typed question goes with the proposal and without the contact, and its answer shows its lines; a question the proposal does not answer is ready to send to the consultant; with no AI the page says so and offers the ways to send; on a computer every way puts the PDF in the downloads and an email file holds it; on a phone "Email" and "WhatsApp" hand over the message and the PDF together |
 | `client-ask-care.spec.ts` | Two questions, each with its own button; a second link in the same tab; the chosen step and a cleared cost of an hour; the chat after its panel is closed; a double press |
+| `site.spec.ts` | The menu leads to every section and each heading lands below the bar; the phone menu by keyboard; the first button of a page is still its own; the bar while a proposal is open; the example pictures are real files; the box and both buttons without a scroll on a laptop; no page scrolls sideways; the way past the menu for the Tab key |
+| `proof.spec.ts` | The strip from ready to approved to changed; what the client asked for, with its line one press away; the same reference on the client's page, with no menu; a reference compared however it is typed; the proof report named after the reference; an approval after a reload; a change in one tab takes the approval back in the other; a promise with a day in it stands first on a phone |
+| `live-flow.spec.ts` | One proposal from the press to the client's yes, with everything open settled first; written for the live link and the real AI, it passes on the saved sample too |
 | `hard-conditions.spec.ts` | The whole flow by keyboard alone; a browser that refuses its storage or its clipboard; a connection that drops; an edited line on the client's page; the Send card's line about the client's chat, and the links to the brand's site |
+
+How to run them:
+
+- One browser at a time, with `--workers=1`. The settings file allows two, and two browsers that draw the 3D scene
+  together slow each other until a check runs out of time.
+- `NO_3D=1` switches the 3D scene off for a quick look at one suite. A full run is made without it: `brief.spec.ts` reads
+  the browser's log, and `first-screen.spec.ts`, `start.spec.ts` and `site.spec.ts` look at the scene itself.
+- One test is skipped at each width, because it is for the other width.
 
 The client's chat alone: `npx vitest run tests/unit/ask.test.ts` for the rules and the route, and
 `npx playwright test tests/e2e/client-ask.spec.ts` for the screen. With the real AI, run
@@ -106,6 +126,8 @@ questions the proposal does not answer, and ends "ALL PASS". One run uses 31 of 
 Nothing outside its bounds, run against a running app with `node tests/look/bounds.mjs <base address>`: every
 screen at 320, 375, 768, 1366 and 1920 px wide, in light and in dark. It reports anything wider than the screen,
 any text cut off by its box and any press target under 44 px, and ends "BOUNDS OK" when there is none.
+`node tests/look/contrast.mjs <base address>` measures the text against what is behind it, in light and in dark, and
+ends "CONTRAST OK".
 
 The test set with the real AI, run against a running app with `node tests/set/run-set.mjs <base address> 2`:
 five calls written on purpose in `tests/set/calls` (a bookkeeping practice; a clinic with timestamps, fillers, one
@@ -116,7 +138,7 @@ planted where. The runner holds no key; the server does. Two runs use 10 of a vi
 Pictures for a read by eye: `node tests/look/shots.mjs <base address> <folder>` takes every screen;
 `hero.mjs`, `result.mjs`, `help.mjs` and `share.mjs` in the same folder take one screen each; `pages-shot.mjs`
 takes the start page and the Help page whole, and `motion-shot.mjs` the head of the client page with motion on and
-the chat panel. `node tests/look/pdf-try.mjs <base address> <folder>` presses "Download PDF" in a real browser and
+the chat panel. `screens.mjs` takes the three pictures of the product that the first page shows. `node tests/look/pdf-try.mjs <base address> <folder>` presses "Download PDF" in a real browser and
 saves the file, so it can be opened and read.
 
 Full tests run on a local copy. The live link gets the test set and the short checks only, and only after a
@@ -185,7 +207,7 @@ Each phase ended in something that runs. The tests of a phase were written first
 | The 3D scene of the first screen | `components/Scene.tsx` (three.js, loaded only when the scene is drawn) | `node tests/look/hero.mjs`; the scene drawn at three sizes |
 | Pictures made for the product | `public/art/` (five pictures), `public/share.jpg` for link previews | Every picture answers 200 on the live link |
 | Drawn icons beside every heading | `components/Icons.tsx` | The screens read by eye, phone and desktop |
-| The brand mark and the foot name as a link to the owner's site | `app/layout.tsx`, `public/mark.svg`, `public/mark-dark.svg` | The link read from the live page |
+| The brand mark and the foot name as a link to the owner's site | `components/SiteHeader.tsx`, `components/SiteFooter.tsx`, `public/mark.svg`, `public/mark-dark.svg` | The link read from the live page |
 | The proposal screen and the client page in the same look | `components/ResultHead.tsx`, the `*.module.css` files in `components/` | `node tests/look/result.mjs` |
 
 ### A second AI service, and the checks after the AI answers
@@ -305,6 +327,20 @@ Each phase ended in something that runs. The tests of a phase were written first
 | A promise with a day or a test is decided before the approval | `lib/open-items.ts`, `components/Send.tsx` | `savings.test.ts`, `savings.spec.ts` |
 | The title from the call, the time of today, and a summary that closes with the work | `lib/doc.ts` | `savings.test.ts` |
 
+### The website look, ready to send, and proof
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| The menu, which turns into the way around an open proposal, and the full foot; the client's page has neither | `components/SiteHeader.tsx`, `components/SiteFooter.tsx`, `lib/where.ts`, `components/site.module.css` | `site.spec.ts`, `proof.spec.ts` |
+| The first page under the three steps: real screens, trust, what happens to the call, common questions | `components/FrontMore.tsx`, `components/FrontLoop.tsx`, `public/screens/`, `tests/look/screens.mjs` | `site.spec.ts`; `node tests/look/bounds.mjs` ends "BOUNDS OK" |
+| "Ready to send?": one state and four counts | `lib/ready.ts`, `components/Ready.tsx` | `ready.test.ts`, `proof.spec.ts` |
+| What the client asked for, beside its answers | `lib/asked.ts`, `lib/doc.ts`, `components/Checks.tsx` | `asked.test.ts`, `review-0.5.0.test.ts`, `proof.spec.ts` |
+| "Read it as your client" | `lib/client-read.ts`, `components/Checks.tsx` | `client-read.test.ts` |
+| One reference for one content, on every copy | `lib/reference.ts`, `lib/link.ts`, `components/ClientProposal.tsx`, `components/pdf/ProposalDocument.tsx` | `reference.test.ts`, `proof.spec.ts` |
+| An approval of one exact proposal; what a link would cut is said first | `lib/approval.ts`, `app/page.tsx`, `components/Send.tsx` | `approval.test.ts`, `proof.spec.ts` |
+| The proof report, and a reference compared | `lib/proof-report.ts`, `components/pdf/ProofReport.tsx`, `lib/pdf-file.ts`, `components/Proof.tsx` | `proof-report.test.ts`, `proof.spec.ts` |
+| The foot line and the page number on the paper, on every page | `components/pdf/ProposalDocument.tsx`, `components/pdf/ProofReport.tsx` | `pdf-foot.test.ts` |
+
 ### What was built differently from the first plan
 
 - The contrast scan and the live check were planned as test files. Neither is in the test folder: the live link is
@@ -317,7 +353,7 @@ Each phase ended in something that runs. The tests of a phase were written first
 
 | Step | Done when |
 | --- | --- |
-| Unit tests, the type check and the screen tests on a local copy | `npx vitest run`, `npx tsc --noEmit` and `MODEL_OFF=1 npx playwright test` all pass |
+| Unit tests, the type check and the screen tests on a local copy | `npx vitest run`, `npx tsc --noEmit` and `MODEL_OFF=1 npx playwright test --workers=1` all pass |
 | Nothing outside its bounds, on a local copy | `node tests/look/bounds.mjs <address>` ends "BOUNDS OK" |
 | The keys | The owner sets them in the hosting's environment settings. A changed setting does nothing until the next release |
 | Release to the project's own address | `vercel --prod`; the live address answers 200 in a private window, with no sign-in |
@@ -347,6 +383,10 @@ Each phase ended in something that runs. The tests of a phase were written first
 - Every block of the PDF is a direct child of the page, and a block of ordinary size is kept whole, so the
   library moves it to the next page as one piece. A block kept whole inside another container is not moved
   safely, so nothing is nested. A block too long to be sure of fitting a page is left to wrap.
+- A text of the PDF that is written during layout, as the page number is, had its line height multiplied on each pass and
+  was laid out below the edge of the paper. Its line height is set to 0 for that reason; `pdf-foot.test.ts` guards it.
+- The reference is worked out from the content in one fixed order in `lib/reference.ts`. A change to that order or to what
+  is in it gives every proposal already sent another reference, so it is not changed without need.
 - The fonts bundled for the PDF hold Latin letters, the pound and the euro, and no rupee sign. The PDF writes
   "INR" for it.
 - A browser cannot attach a file to a mail link, and a mail link holds about 1,900 characters. So the

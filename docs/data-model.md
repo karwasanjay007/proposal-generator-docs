@@ -1,6 +1,6 @@
 # Proposal Generator: data model
 
-This page describes OfferProof version 0.4.4, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.5.0, live at https://offerproof-ten.vercel.app.
 
 The product has no database. Everything it keeps is on the person's own device or inside the client link.
 
@@ -8,11 +8,12 @@ The product has no database. Everything it keeps is on the person's own device o
 
 | Data | Where it is kept | Who can read it | How long it stays |
 | --- | --- | --- | --- |
-| The draft: the call, "Your details", the proposal, the approval | The browser's `localStorage`, key `offerproof.draft.v1` | This browser only | Until the person clears it |
+| The draft: the call, "Your details", the proposal with what the client asked for, the approval with its reference | The browser's `localStorage`, key `offerproof.draft.v1` | This browser only | Until the person clears it |
 | Whether the lines not from the call have been read | The browser's `localStorage`, key `offerproof.seen.v1` | This browser only | Until a new proposal is written or the person clears it |
 | The client's email address and WhatsApp number, when typed on the Send card | The browser's `localStorage`, key `offerproof.sendto.v1` | This browser only; they are in no link, message or PDF | Until "Start again", a new proposal, or the person clears it |
 | The help session id | The browser's `sessionStorage`, key `offerproof-help-session` | This tab only | Until the tab is closed |
 | The approved proposal | Inside the client link, after the `#` of the address, packed with lz-string | Whoever holds the link | As long as the link is kept |
+| The reference of a proposal | On no server and in no field of the link: each page works it out from the proposal it holds. It is kept with the approval in the draft, and printed in the PDF, the proof report, the copied text and the client's yes | Whoever holds one of those | As long as that copy is kept |
 | The client's questions and the answers | The open client page, in the browser's memory | This page only | Until the page is closed or loaded again |
 | The daily counts (40 proposals, 40 typed questions, 20 help messages) | The server's memory, by visitor address | The server | Until the server restarts, a day at most |
 | A help message, its category and its urgency | A row in the help bot's sheet | The owner | Until the owner deletes it |
@@ -39,6 +40,33 @@ The server reads it to answer, and the AI service receives the proposal as numbe
 earlier questions. OfferProof keeps no copy. The consultant does not see a question unless the client sends it to them.
 The answer comes back with the lines of the proposal it rests on, 4 at most.
 
+## The reference
+
+The reference is worked out in the browser, by `lib/reference.ts`, from the same content a client link holds. That content
+is written out in one fixed order and its SHA-256 is taken; the first 60 bits are shown as OP and twelve digits and
+capitals, without I, L, O and U. The whole value stands only in the proof report.
+
+| In the reference | Not in it |
+| --- | --- |
+| The consultant's name and contact, the client's name and firm | Who approved it and on which day |
+| Every line with its place, its mark and the words behind it | The day it was written (the date it is valid until is in it) |
+| The price steps, both halves of the payment, the monthly fee, the currency and the terms | The price step the client picks |
+| The time saved, its share and the cost of an hour that the link holds | A cost of an hour the client types on their own page |
+| Whether the call named its speakers | How and to whom it was sent; what the client asked for; the promises and questions under "Before you send" |
+
+Spaces a reader cannot see change nothing, and the usual terms give the same reference whether the link writes them out or
+leaves them out. A proposal of more than 80 lines, or with a line of more than 600 characters, has no reference and cannot
+be approved, because a link would have to cut it. The same reference means the same words, prices and terms; it does not
+show who wrote them, and it is not a signature.
+
+## Older drafts and links
+
+| What is opened | How it is read |
+| --- | --- |
+| A draft with no `proposal.asked` | It opens as it is. "What your client asked for" says that the proposal was written before this check, and that writing it again fills the list |
+| A draft approved with no `code` | It stays approved: the reference the proposal has now is put with the approval, and from then on a change takes the approval away |
+| A client link that was sent with no reference | The link's shape is the same (`v` is 1), so it opens like any other, and its reference is worked out when it is opened |
+
 ## Entities
 
 ![Where data is kept](diagrams/data-browser.svg)
@@ -51,7 +79,7 @@ The answer comes back with the lines of the proposal it rests on, 4 at most.
 | Draft | `me` | text or empty | Which speaker is the consultant |
 | Draft | `proposal` | Proposal or empty | Empty until a proposal is written |
 | Draft | `call` | list of lines | The numbered call with personal details replaced |
-| Draft | `approved` | name and date, or empty | Set by the Approve press |
+| Draft | `approved` | name, date and `code`, or empty | Set by the Approve press. `code` is [the reference](#the-reference) of what was approved; the approval stands only while the proposal still has that reference. Absent in an older draft until it is opened |
 | Details | `name`, `contact`, `proof` | text | The proof line is never written by the model |
 | Details | `price`, `monthly` | number | The usual price for one piece of work; the monthly price may be empty |
 | Details | `currency` | GBP, USD, EUR, INR, AUD or CAD | |
@@ -60,6 +88,9 @@ The answer comes back with the lines of the proposal it rests on, 4 at most.
 | Proposal line | `work` | number from 0, or absent | The piece of work the line belongs to. On a summary line: the one piece the sentence is about, so a price step without that piece does not show it. A line with no index belongs to every step |
 | Proposal line | `figure` | a yearly number and its unit (hours or days), or absent | Only on a saving, and only when the call itself holds the number; worked out in code. A time the client gave for each of several people is multiplied by the number of people the call names; a total is not |
 | Proposal | `promises`, `questions` | list | The items under "Before you send", each with its state |
+| Proposal | `asked` | list, or absent | What the client asked for and the limits they set. Set in code from the reply when the proposal is built; never in the client link. The answer to each is worked out on the page and not stored |
+| Asked | `id`, `kind`, `text` | text; wish or limit; text | One request as the model read it |
+| Asked | `lines`, `quotes` | list of numbers, list of text | The lines of the call it rests on and their words, pulled by code. A request with no such line is not kept |
 | Promise | `times` | number, or absent | How often the promise was said on the call, when more than once; the same promise is one item |
 | Promise | `covered` | text, or absent | The line of the proposal that already says the promise. Set in code when the proposal is built; such a promise is not listed as missing and stands last in the list. A date or a figure is never taken as covered. The cases are in the row of `lib/covered.ts` in [the architecture](../ARCHITECTURE.md#rules-and-helpers) |
 | Proposal | `hourCost` | number, or empty | What an hour of the client's work costs: said by the client on the call, or typed by the consultant; never estimated by the model |
@@ -72,7 +103,7 @@ The answer comes back with the lines of the proposal it rests on, 4 at most.
 | Proposal | `termsSaid` | list, or absent | Each term as it was said on the call: its kind, the words, the line number and its state. The state is open until the consultant confirms it or keeps their own. A share nobody said is kept here too, marked as assumed |
 | Proposal | `validDays`, `madeOn` | number, date | 7 days unless changed |
 | Proposal | `source` | model or saved sample | Where the result came from |
-| Link | `consultant`, `client`, `approved` | names, contact, date | Checked for shape and length when the link is opened |
+| Link | `consultant`, `client`, `approved` | names, contact, date | Checked for shape and length when the link is opened. `approved` holds the name and the date, not the reference |
 | Link | `lines`, `steps` | lists | At most 80 lines of 600 characters, 3 quotes of 140 characters a line, 3 price steps |
 | Link | `terms` | the same three values, or absent | Only when they are not the usual ones |
 | Link | `madeOn`, `validUntil` | dates | Worked out in code |
@@ -89,7 +120,8 @@ The answer comes back with the lines of the proposal it rests on, 4 at most.
 | Link | `savedShare` | number, or absent | Carried only when the consultant set it below 100 |
 
 The PDF of a proposal is made in the browser from the link's content and saved or shared by the person; the
-product keeps no copy of it. Nothing new is stored for the chat button: it uses the help session id above.
+product keeps no copy of it. The proof report is made the same way from the draft, and it also holds what was left out, so it
+is for the consultant only. Nothing new is stored for the chat button: it uses the help session id above.
 
 The types are in `lib/types.ts`; the shape of a question's answer is in `lib/ask.ts`; the link's shape and limits are in `lib/link.ts`; the shape of the model's reply
 is in `lib/schema.ts`. How the parts use them is in [the architecture](../ARCHITECTURE.md).

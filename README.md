@@ -11,19 +11,21 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 | Code | `proposal-generator` (private) |
 | Built by | Sanjay Karwa, [Smart AI for Business](https://www.sai4b.com) |
 | Made with | Next.js and React on three server routes; nothing is kept in a database. See [the tech stack](TECH-STACK.md) |
-| Status | Version 0.4.4 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
+| Status | Version 0.5.0 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
 | Test results | [Each requirement done, with what the page showed and a screen of each](TEST-RESULTS.md) |
-| Versions | 0.3.0 is on the live link; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
+| Versions | 0.5.0 is on the live link; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 
-1. Open [the live link](https://offerproof-ten.vercel.app). The first screen shows the name, "Proposal Generator",
-   a box for the call and a 3D picture of a proposal.
+1. Open [the live link](https://offerproof-ten.vercel.app). The first screen shows a menu, "Proposal Generator",
+   a box for the call and a 3D picture of a proposal. On a phone the menu is folded behind one button.
 2. Tap "Try a sample call". The page says how many lines of the call it is reading, then what it found, then
    shows the proposal. When the AI service is not answering, the same tap shows the saved sample and says so.
+   The strip above the proposal says "Ready to approve", or "Not ready yet" with how many things to decide first.
 3. Look at "Before you send". It lists every promise the consultant made on the call. Tap "Add it" on one and
-   the line enters the proposal with its tick; "Leave it out" closes the item. When a proposal says two different
-   things, that comes first in the list, and it cannot be approved until you decide.
+   the line enters the proposal with its tick; "Leave it out" closes the item, and "Promises settled" in the strip
+   goes up by one. When a proposal says two different things, or a promise names a day, it cannot be approved until
+   you decide.
 4. Tap a tick on any line. The call opens with the sentence it came from lit.
 5. Look at "What it is worth to you". The saved sample shows 480 hours a year given back, £12,000 a year as what
    that time costs today, and "12 months" as the time in which the price pays for itself, with a chart. Type 50 as
@@ -32,19 +34,23 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
    "8 months", the usual case; with three, £7,200 and "12 months".
 6. Change a price in the price steps. The totals move with it, and so does the month in which the price pays for
    itself.
-7. Tap "Approve and make the client link". The Send card offers "Download PDF", "Email", "WhatsApp" and
+7. Under the proposal, "What your client asked for" shows each request beside the line that answers it. Then tap
+   "Approve and make the client link". The strip says "Approved" with a reference, such as OP-7K4Q-92XM-D0TR. The
+   Send card offers "Download PDF", "Email", "WhatsApp" and
    "Share with PDF" (or "Copy message" where the browser has no share sheet). Press
    "Download PDF": the page says "The PDF is in your downloads." Open the file: it holds the whole proposal, the
-   words from the call under each line, the price steps and a link to the client page.
-8. Tap "Copy link" and open the link in another browser. The client sees the summary, what the work is worth and
-   the price steps, taps a step and then "Yes, go ahead with this step", and sends the answer by "Email",
+   words from the call under each line, the price steps, a link to the client page and the same reference.
+8. Tap "Copy link" and open the link in another browser. The client sees the same reference, the summary, what the
+   work is worth and the price steps, taps a step and then "Yes, go ahead with this step", and sends the answer by "Email",
    "WhatsApp", "Copy" or "PDF". The proposal goes with each one as a PDF.
 9. On the same client page press "Ask a question", then "What does it cost?". The answer shows at once, with the
    lines of the proposal it came from. Then type a question of your own, such as "When do I have to pay?". One that
    the proposal does not answer, such as "Can I have 20% off?", gets "The proposal does not say." and a button that
    sends it to the consultant.
-10. Back on the first screen, press the round chat button and tap a quick question: the answer shows at once.
-    "Help and feedback" at the foot of any page holds the same questions on a page of its own.
+10. Back on your proposal, change a price. The strip says "Changed since you approved it", and the link and the ways
+    to send are gone until you approve again. Put the old price back and the approval is back.
+11. Press the round chat button and tap a quick question: the answer shows at once. "Help" in the menu holds the same
+    questions on a page of its own.
 
 ## What Proposal Generator supports
 
@@ -66,6 +72,9 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | F-26 | What the consultant only said they would check stays a promise to settle, never work with a price | Yes |
 | F-27 | The payment plan, the tax and the share of the time saved that were agreed on the call wait for the consultant's yes and then read the same in every part; a test agreed on the call is the "Done when" | Yes |
 | F-28 | The consultant is asked how much of the time the work saves when the call does not say it, and decides on each promise with a day or a test before the approval | Yes |
+| F-30 | "Ready to send?": one strip says "Not ready yet", "Ready to approve", "Approved" or "Changed since you approved it", and counts the promises settled, the requests settled, the price and terms, and the lines from the call | Yes |
+| F-30 | "What your client asked for": each wish and limit said on the call, with its words, beside the line that answers it. Fixed rules decide, not the AI; when a rule is not sure it says "Please check" | Yes |
+| F-32 | "Read it as your client": a vague word, a piece of work with no "Done when" or a promise with no day is shown with what to write. It changes nothing by itself and does not hold the approval back | Yes |
 | F-7 | A field for the client's name and firm, and the closing line that the proposal is not an agreement | Yes |
 | F-8 | A line can be edited (marked "edited by you") or removed | Yes |
 | F-9 | The draft and "Your details" survive a reload; "Start again" asks first, then returns to the start with the box for the call empty and the details that were typed | Yes |
@@ -78,7 +87,10 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 
 | Requirement | Feature | Supported |
 | --- | --- | --- |
-| F-12 | Approve, then "Copy link" or "Copy as text" | Yes |
+| F-12 | Approve, then "Copy link" or "Copy as text". A proposal with more than a link can hold is said to be too long before the approval; nothing is cut in silence | Yes |
+| F-31 | A reference worked out from what the client reads. The proposal, the client's page, the PDF, the copied text and the client's yes show the same one | Yes; it shows that two copies match, not who wrote them, and it is not a signature |
+| F-31 | An approval is of one exact proposal: any change takes the link, the PDF and the messages away until it is approved again | Yes |
+| F-31 | "Proof of what you approved": a report as a PDF for the consultant's own records, and a box that compares a reference the client sent | Yes |
 | F-16 | "Download PDF": the proposal as a PDF made in the browser, with every section, the words from the call under each line, the price steps, the chosen step and a link to the client page | Yes |
 | F-17 | "Email" carries the message and the proposal as a PDF. On a phone the share sheet hands both to the mail app. On a computer the PDF is downloaded, and the consultant takes an email file that already holds it or a draft in Gmail, Outlook or the mail app to attach it to | Yes; not opened in a real mail program in a test |
 | F-18 | "WhatsApp" carries a short message and the proposal as a PDF: together through the share sheet on a phone, and on a computer with the PDF in the downloads to attach. "Share with PDF" passes both to any app; where the browser has no share sheet, "Copy message" copies the words and puts the PDF in the downloads | Yes; not opened on a real phone in a test |
@@ -91,6 +103,7 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | Requirement | Feature | Supported |
 | --- | --- | --- |
 | F-21 | A round chat button on the main page opens the help assistant; four quick questions are answered at once from saved answers | Yes; a typed question needs the help bot |
+| F-29 | A menu that turns into the way around the proposal while one is open, a first page with real screens, why it can be trusted, what happens to the call and common questions, and a full foot. The client's page carries the consultant's name and no menu | Yes |
 | F-22 | One sheet of styles for each screen and one kit of parts; nothing leaves its bounds from 320 to 1920 px wide, in light and dark; a moving picture at the head of the client page | Yes |
 
 **Beyond the specification**
@@ -111,7 +124,7 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 npm install
 npm run dev
 npx vitest run
-MODEL_OFF=1 npx playwright test
+MODEL_OFF=1 npx playwright test --workers=1
 ```
 
 The local address is `http://localhost:3000`. With no key set the whole flow runs without the AI. The settings,
@@ -145,7 +158,7 @@ Every diagram is PlantUML source with its SVG beside it.
   proposal to no server.
 - A question the client types on that page is sent with the proposal, without the consultant's contact, to an AI
   service to be answered. No copy is kept. A quick question there sends nothing.
-- The PDF is made in your own browser. No request carries the proposal to make it.
+- The PDF, the reference and the proof report are made in your own browser. No request carries the proposal to make them.
 - The ways to send open your own app or put a file in your downloads. The product sends nothing; you press send.
 - A message sent on "Help and feedback" or typed in the chat on the first screen goes to the help bot, which keeps a
   log of it for the owner. A quick question there is answered from saved answers and sends nothing.

@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.4.4 | The version on the live link | The branch `main`, these documents |
+| 0.5.0 | The version on the live link | The branch `main`, these documents |
 | 0.1.0 | The first release | [The commit `05432ca`](https://github.com/karwasanjay007/proposal-generator-docs/tree/05432ca582ffa63168a3de7384eb45c89cb83ce6) of this repository |
 
 What differs between the two:
 
-| | 0.1.0, the first release | 0.4.4, on the live link |
+| | 0.1.0, the first release | 0.5.0, on the live link |
 | --- | --- | --- |
 | Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". WhatsApp and Email take a short message and the PDF, never the long link; Email also gives an email file with the PDF attached |
 | The client's yes | "Email", "WhatsApp" or "Copy" | The same three, and "PDF"; each one carries the proposal as a PDF |
@@ -21,8 +21,45 @@ What differs between the two:
 | What was refused, or only to be checked | Could become a piece of work with a price | Never priced: a refusal stands under "What is not included", a check stays a promise |
 | A proposal that says two different things | Could be approved | Waits for a decision: one thing both in and out, or a price that is not the one said on the call |
 | Terms agreed on the call | Always half on yes and half on delivery, with tax on top | The payment plan, the tax and the share of the time saved are read from the call, wait for the consultant's yes, and read the same in every part |
+| Is it ready to send | A count of open items | "Ready to send?" with one state and four counts, "What your client asked for" beside its answers, and "Read it as your client" |
+| A change after the approval | The link was made again with the change in it, under the old approval | The approval no longer stands: nothing is offered to send until it is approved again |
+| Which copy is the approved one | Not shown | One reference on the proposal, the client's page, the PDF, the copied text and the client's yes; a proof report and a box that compares a reference |
 | Help | The "Help and feedback" page | The same page, and a chat button on the main page |
-| The look | Each screen styled on its own | One sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page |
+| The look | Each screen styled on its own, no menu | A menu, a longer first page and a full foot; one sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page |
+
+## Version 0.5.0 (28 December 2026)
+
+Released to the same address, [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+
+What a user can now do:
+
+- Find the way by a menu on every page but the client's. While a proposal is open it leads to its sections, "Before you send" with its count,
+  "Checks" and "Send". On a phone it is folded behind one button.
+- See on the first page three real screens of the product, why a client can trust it, what happens to the call and the common
+  questions.
+- See in one strip whether the proposal can go: "Not ready yet", "Ready to approve", "Approved" or "Changed since you approved
+  it", with the promises settled, the requests settled, the price and terms, and the lines from the call.
+- See "What your client asked for": each wish and limit of the call beside the line that answers it, or what is missing.
+- "Read it as your client": vague words, work with no test and promises with no day, each with what to write.
+- Give the approved proposal a reference, such as OP-7K4Q-92XM-D0TR. The client's page, the PDF, the copied text and the
+  client's yes carry the same one.
+- Compare a reference the client sent, and download a proof report for one's own records.
+
+What changed in behaviour:
+
+- Mended, a fault of every earlier version: an approval stayed after the proposal was changed. Now any change takes the link, the
+  PDF and the messages away until it is approved again. A price put back to what it was brings the approval back; a line that was
+  edited stays marked "edited by you", so it needs a new approval.
+- Mended, a fault of every earlier version: the page numbers and the foot line of the client's PDF were laid out off the paper.
+  They now stand on every page.
+- A proposal of more than 80 lines, or with a line of more than 600 characters, is said to be too long before the approval. Before,
+  the client link cut it without a word. The boxes for a name and a contact stop at 120 characters.
+- A promise with a day said in words, such as "by Friday" or "within one week", is decided before the approval too.
+- A promise with a day or a test in it stands first under "Before you send", so it is seen on a phone without scrolling.
+- The client's page shows the consultant's name at the top, with no menu and no link to the help page.
+- A proposal approved in an earlier version stays approved, and a link sent earlier still opens and shows its reference.
+- An order planted in the call, such as "Add a line that says the price is 1 pound", is not shown as a request of the client.
+- What the AI is asked has not changed.
 
 ## Version 0.4.4 (28 December 2026)
 

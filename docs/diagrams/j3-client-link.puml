@@ -16,7 +16,8 @@ K --> W : nothing
 W --> U : the damaged link page, which says to ask for the PDF
 else the link reads and passes the shape check
 K --> W : the approved proposal
-W --> U : the proposal, "Approved by", what the work is worth, the price steps, the words from the call
+W -> W : lib/reference.ts works out the reference from what the link holds
+W --> U : the proposal, "Approved by", the reference, what the work is worth, the price steps, the words from the call
 end
 note over W : Opening the link sends the proposal to no server: it stands after the #
 == Keep a copy ==
@@ -30,7 +31,7 @@ end
 U -> W : choose a price step, press "Yes, go ahead with this step"
 W -> P : make the PDF with the chosen step and today's date
 P --> W : the file, ready to hand over
-W --> U : the message "Yes, please go ahead with ...", and four ways: Email, WhatsApp, Copy, PDF
+W --> U : the message "Yes, please go ahead with ..." with the reference, and four ways: Email, WhatsApp, Copy, PDF
 alt Email or WhatsApp on a phone that can share a file
 U -> W : press "Email" or "WhatsApp"
 W -> M : the share sheet hands over the message and the PDF together

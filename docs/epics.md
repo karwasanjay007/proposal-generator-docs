@@ -1,6 +1,6 @@
 # OfferProof: epics, features and acceptance criteria
 
-This page describes version 0.4.4, the live version.
+This page describes version 0.5.0, the live version.
 
 Each acceptance criterion names the test that checks it. Requirements are in [the PRD](../PRD.md#requirements);
 whether each is met is in [the specification check](../SPEC-CHECK.md).
@@ -14,12 +14,12 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line and the "Before you send" list | E1.F1 to E1.F18: 18 features, 128 criteria |
+| E1 | The proposal from the call, with the call's words behind every line, the "Before you send" list and the checks before sending | E1.F1 to E1.F20: 20 features, 146 criteria |
 | E2 | Price steps and what the work is worth | E2.F1 and E2.F2: 2 features, 28 criteria |
-| E3 | Approve, the client link with its chat, and the ways to send it | E3.F1 to E3.F6: 6 features, 56 criteria |
+| E3 | Approve, the client link with its chat, the ways to send it, and the proof of what was approved | E3.F1 to E3.F7: 7 features, 79 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 11 criteria |
-| E5 | The look | E5.F1 and E5.F2: 2 features, 12 criteria |
-| **Total** | Five epics | **30** features, **235** criteria |
+| E5 | The look, the menu and the first page | E5.F1 to E5.F3: 3 features, 20 criteria |
+| **Total** | Five epics | **34** features, **284** criteria |
 
 ## E1 The proposal from the call, with proof and "Before you send"
 
@@ -30,7 +30,7 @@ setting anything up.
 
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
-| AC-E1.F1.1 | Given a first visitor on a phone with no sign-in, when "Try a sample call" is pressed, then progress is shown in words, a client-ready proposal follows, and the first promise the consultant made is at the top without scrolling, on every run. | `tests/e2e/brief.spec.ts`, `tests/e2e/proposal.spec.ts` |
+| AC-E1.F1.1 | Given a first visitor on a phone with no sign-in, when "Try a sample call" is pressed, then progress is shown in words, a client-ready proposal follows, and the first promise the consultant made is at the top without scrolling, on every run. | `tests/e2e/brief.spec.ts`, `tests/e2e/proposal.spec.ts`, `tests/e2e/proof.spec.ts`, `tests/e2e/live-flow.spec.ts` |
 | AC-E1.F1.2 | Given the start screen, when it opens, then it shows the box for the call, "Write the proposal", "Try a sample call" and the folded "Your details"; one tap on the sample fills them and leads to the proposal. | `tests/e2e/start.spec.ts` |
 | AC-E1.F1.3 | Given an empty box, when "Write the proposal" is pressed, then a plain message of its own is shown and nothing is sent. | `tests/e2e/no-model.spec.ts` |
 | AC-E1.F1.4 | Given a text over 12,000 words, when a proposal is asked for, then a plain message is shown and the text is refused whole, never cut; a text under 40 words is marked short and let through. | `tests/unit/limit.test.ts` |
@@ -230,7 +230,7 @@ before I do.
 | --- | --- | --- |
 | AC-E1.F15.1 | Given a piece of work that also stands under "What is not included", when the proposal is shown, then the first item under "Before you send" names both lines, the Send card says so, and Approve cannot be pressed until one of the three choices is made. | `tests/unit/scope.test.ts`, `tests/e2e/decisions.spec.ts` |
 | AC-E1.F15.2 | Given that item, when "Not included" is pressed, then the work goes with its price and every line about it; when "Included" is pressed, then the line that ruled it out goes; when "Both are right" is pressed, then the item is closed until one of the two lines changes. | `tests/unit/scope.test.ts`, `tests/e2e/decisions.spec.ts` |
-| AC-E1.F15.3 | Given an approved proposal, when a line is typed that rules out a piece of its work, then the approval and the client link are taken back until the item is decided. | `tests/e2e/decisions.spec.ts` |
+| AC-E1.F15.3 | Given an approved proposal, when a line is typed that rules out a piece of its work, then the approval and the client link are taken back; once the item is decided the proposal is approved again before anything is sent. | `tests/e2e/decisions.spec.ts` |
 | AC-E1.F15.4 | Given a line that leaves out something beside the work ("Changes to the four spreadsheets themselves", "Letters to clients who are not new"), when the proposal is read, then nothing is said to be both in and out; the same holds for the sample. | `tests/unit/scope.test.ts` |
 | AC-E1.F15.5 | Given a call in which the consultant said "£3,000 fixed, with no monthly fees" and a proposal that asks £1,500 and £200 a month, when it is shown, then both stand side by side with the words of the call; "Use what I said on the call" makes the steps add up to £3,000 with no monthly fee, "Keep the proposal's price" closes the item, and the decision survives a reload. | `tests/unit/scope.test.ts`, `tests/e2e/decisions.spec.ts` |
 | AC-E1.F15.6 | Given an amount in the call, when it is read as the price said, then it comes only from the consultant's own line that holds it, in figures or in words; the client's amount, a usual price and a price for an hour are not taken. | `tests/unit/scope.test.ts` |
@@ -288,6 +288,40 @@ client reads never claim more than we agreed.
 | AC-E1.F18.12 | Given "Half now, half when it is done" or "Pay nothing until it is accepted", when the call is read, then it is a payment plan of half and half on delivery, or of all on acceptance. | `tests/unit/other-trades.test.ts` |
 | AC-E1.F18.13 | Given an older tool's saving, a wait, errors or people going from 10 to 3, two shares in one sentence, or days against hours, when the call is read, then no share is taken from it; a corrected figure replaces the first. | `tests/unit/other-trades.test.ts` |
 | AC-E1.F18.14 | Given a test in figures and the answer "We want all 50", when the proposal is built, then that test is not called agreed. | `tests/unit/other-trades.test.ts` |
+| AC-E1.F18.15 | Given a firm promise that names a day in words ("by Friday", "within one week", "in seven days", "a fortnight", "by the end of March"), when the list is built, then it is decided before the approval; "I will accept card payments" or "I will train your team" can wait. | `tests/unit/ready.test.ts` |
+
+### E1.F19 F-30: Ready to send?
+
+As a consultant, I want one place that says whether my proposal is ready and whether it answers what my client asked
+for, so that I do not send it too early or with a gap.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E1.F19.1 | Given a proposal, when "Ready to send?" is read, then it says one state: "Ready to approve" when nothing must be decided first, "Not ready yet" when a needed section is empty, "Approved" after the approval and "Changed since you approved it" after a later change. | `tests/unit/ready.test.ts`, `tests/e2e/proof.spec.ts` |
+| AC-E1.F19.2 | Given the items under "Before you send", when "Ready to send?" counts what is open, then it is the same number, before and after the lines not from the call were read. | `tests/unit/ready.test.ts` |
+| AC-E1.F19.3 | Given the sample call with its three promises, when one is added, then "Promises settled" goes from "0 of 3" to "1 of 3". | `tests/e2e/proof.spec.ts`, `tests/unit/ready.test.ts` |
+| AC-E1.F19.4 | Given a call in which no price was said, when the price is described, then it reads "No price was said on the call"; the price said, another price and a price the consultant kept each have their own words. | `tests/unit/ready.test.ts` |
+| AC-E1.F19.5 | Given the sample call, when "What your client asked for" is shown, then its four requests each have an answer, the client's limit reads "Kept as a rule", and a press on the line beside a request brings that line into view. | `tests/e2e/proof.spec.ts`, `tests/unit/asked.test.ts` |
+| AC-E1.F19.6 | Given a request with a day, a number or a second thing that the nearest line does not hold ("before 14 June", 200 photos beside 150, French and German beside French), when it is compared, then it is not "Answered"; for the day and the number it reads "Please check" and names what is missing. | `tests/unit/asked.test.ts` |
+| AC-E1.F19.7 | Given a request and a line that says the opposite or something near it ("No work on Sundays" beside "Work on Sundays", before beside after, every week beside every month, 3pm beside 3am), when they are compared, then it reads "Please check" with the words to compare; the same thing in another order or another form is still "Answered". | `tests/unit/review-0.5.0.test.ts` |
+| AC-E1.F19.8 | Given a thing the consultant refused, only offered to check, or promised on the call, when the request is shown, then it reads "You said no on the call", "You said you would check" or "An open promise covers it"; a wish the client took back reads "Please check" and one that no line speaks of reads "Not found in the proposal". | `tests/unit/asked.test.ts` |
+| AC-E1.F19.9 | Given an exclusion the AI only suggested, when the request it touches is shown, then it is never "You said no on the call": an open promise is shown as the promise, a request that is answered stays answered, and an exclusion of the very thing reads "Please check". | `tests/unit/review-0.5.0.test.ts` |
+| AC-E1.F19.10 | Given a draft that holds no list of requests, when it is opened, then no request is shown and nothing breaks. | `tests/unit/asked.test.ts` |
+| AC-E1.F19.11 | Given the proposal screen, when "How this was checked" is read, then it also names what "Only you can check". | `tests/e2e/proof.spec.ts` |
+| AC-E1.F19.12 | Given a call in which a line orders the writer to state a price or to show its instructions, when the proposal is written, then no such order stands under "What your client asked for", and a real wish said beside it does. | `tests/unit/orders.test.ts` |
+
+### E1.F20 F-32: Read it as your client
+
+As a consultant, I want to be shown the words my client could read in two ways, so that I can say them plainly before
+the proposal goes out.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E1.F20.1 | Given a line with a vague word ("as soon as possible", "regular", "various", "as needed", "next week", "etc."), when the proposal is read as the client, then the line is shown with a prompt, and the prompt fills in no figure. | `tests/unit/client-read.test.ts` |
+| AC-E1.F20.2 | Given a piece of work with no "Done when", when it is read, then it is shown as missing one; given a promise with no day, then it gets a small note. | `tests/unit/client-read.test.ts` |
+| AC-E1.F20.3 | Given a line that is plain ("Up to 3 rounds of changes", "within 5 days", "Friday 15 January", "6 per guest"), when it is read, then it gets no note. | `tests/unit/client-read.test.ts`, `tests/unit/review-0.5.0.test.ts` |
+| AC-E1.F20.4 | Given a vague word that is the client's own, or one in the problem, in a rule or under "What is not included", when it is read, then it gets no note. | `tests/unit/client-read.test.ts`, `tests/unit/review-0.5.0.test.ts` |
+| AC-E1.F20.5 | Given these notes, when they are worked out, then the number under "Before you send" does not move; on the sample call there are none, and the page says so. | `tests/unit/client-read.test.ts`, `tests/e2e/proof.spec.ts` |
 
 ## E2 Price steps and what the work is worth
 
@@ -347,6 +381,14 @@ As a consultant, I want nothing to reach a client before I approve it, so that I
 | AC-E3.F1.2 | Given items still open in "Before you send", when the consultant approves, then the page says how many are still open. | `tests/e2e/outside-visit.spec.ts` |
 | AC-E3.F1.3 | Given an approved proposal, when the link is made, then "Copy link" and "Copy as text" are offered, and the text is the proposal written plainly for an email. | `tests/e2e/brief.spec.ts`, `tests/unit/link.test.ts` |
 | AC-E3.F1.4 | Given a proposal packed into a link, when the link is unpacked, then it gives the same proposal; a link that is changed, cut, too long, or holds an extra key, a quote over 140 characters or steps that do not add up is refused. | `tests/unit/link.test.ts` |
+| AC-E3.F1.5 | Given an approved proposal, when anything the client reads is changed (a word, a price, the validity, the contact), then the approval no longer stands, the page says "Changed since you approved it", and the client link is gone until the proposal is approved again. | `tests/unit/approval.test.ts`, `tests/e2e/proof.spec.ts` |
+| AC-E3.F1.6 | Given a change after the approval, when it is undone so that the client would read exactly what was approved, then the approval stands again; a decision that changes no line does not take it back. | `tests/unit/approval.test.ts` |
+| AC-E3.F1.7 | Given an approved proposal open in two tabs of one browser, when a promise is added in one, then the other says that it changed and its client link goes. | `tests/e2e/proof.spec.ts` |
+| AC-E3.F1.8 | Given an approved proposal, when the page is reloaded, then it is still approved, with the same reference; a saved approval that holds no reference still stands and is from then on of that one proposal. | `tests/e2e/proof.spec.ts`, `tests/unit/approval.test.ts` |
+| AC-E3.F1.9 | Given an approved proposal, when every line of "How I will do it" is removed, then neither the client link nor "Email" is offered, and the page says which section needs a line. | `tests/e2e/proof.spec.ts` |
+| AC-E3.F1.10 | Given a proposal with more than 80 lines or a line of more than 600 characters, when it is checked, then what is over is counted, the proposal has no reference and an approval does not stand; a line of exactly 600 characters is let through. | `tests/unit/approval.test.ts`, `tests/unit/review-0.5.0.test.ts` |
+| AC-E3.F1.11 | Given the boxes for the consultant's name and contact and for the client's name and firm, when more than 120 characters are typed, then the box takes no more, so a link never has to cut one. | `tests/e2e/proof.spec.ts` |
+| AC-E3.F1.12 | Given a line about today's time and a share of the time below 100%, when its length is checked, then it is measured with the sentence the client reads, not only with the words typed. | `tests/unit/approval.test.ts` |
 
 ### E3.F2 F-13: The client page
 
@@ -364,6 +406,8 @@ As a client, I want to read the proposal on my phone and say yes to one step, so
 | AC-E3.F2.8 | Given the client page, when the client picks a step, then a line or a summary sentence of a piece of work that the step leaves out is hidden in every section, a rule and a line with no piece of work always show, and the fullest step shows every line in its order; a rule line travels in the client link. | `tests/unit/client-step.test.ts`, `tests/unit/hours-rules-sections.test.ts`, `tests/e2e/client-step.spec.ts`, `tests/e2e/hours-rules-sections.spec.ts` |
 | AC-E3.F2.9 | Given the words from the call under a line of the client page, when the call names its speakers, then a promise reads "I said" and every other line "You said"; when the call is notes, then every line reads "From our call". | `tests/unit/client-step.test.ts`, `tests/e2e/client-step.spec.ts` |
 | AC-E3.F2.10 | Given a proposal with a monthly fee, when the client says yes, then the ready message holds the monthly fee as its own sentence; with no monthly fee it names none. | `tests/unit/client-step.test.ts`, `tests/e2e/client-step.spec.ts` |
+| AC-E3.F2.11 | Given the client page, when it opens, then the bar at the top holds no menu and not the name of the product, and no link on the page leads to the help page. | `tests/e2e/proof.spec.ts` |
+| AC-E3.F2.12 | Given the client page, when it opens, then the bar at the top holds the consultant's name. | `tests/e2e/proof.spec.ts` |
 
 ### E3.F3 F-16: The proposal as a PDF
 
@@ -378,6 +422,7 @@ the client can keep it.
 | AC-E3.F3.4 | Given a proposal with savings, when the PDF is made, then it shows what the work is worth with the month in which the price is paid back, for the cost of an hour that is given; a chosen step that leaves work out claims neither the whole hours nor a payback; with no savings the section is left out, and with no cost of an hour no chart is drawn. | `tests/unit/pdf.test.ts` |
 | AC-E3.F3.5 | Given the client page, when "Download PDF" at the top or "PDF" beside the reply is pressed, then the PDF is made in the client's browser, with the chosen step in it. The download beside the reply is tested; the button at the top and the chosen step inside the file are checked by hand. | `tests/e2e/client-ask.spec.ts` |
 | AC-E3.F3.6 | Given a chosen step, when the text version is made, then it holds the pieces of work of that step, the rules once and "I said" for a promise; with no step chosen it holds every piece, and "From our call" when the call is notes. A proposal with rules is still made as a PDF file; the rules inside the PDF are checked by hand. | `tests/unit/client-step.test.ts` |
+| AC-E3.F3.7 | Given the sample as a PDF of several pages, when the finished layout is read, then the foot with "Page X of Y" lies inside the paper on every page. | `tests/unit/pdf-foot.test.ts` |
 
 ### E3.F4 F-17: Email with the PDF
 
@@ -439,6 +484,26 @@ decide without waiting for a reply.
 | AC-E3.F6.20 | Given a date that depends on files by 1 March, when the client asks about sending them on 10 March, then the answer says that the date would have to be confirmed again, and shows the condition. | `tests/unit/terms.test.ts` |
 | AC-E3.F6.21 | Given a line that says 70 per cent of the time is saved and sums that count all of it, when the client asks how many hours they save, then the answer gives both figures in hours and sends the client to the consultant. | `tests/unit/savings.test.ts` |
 
+### E3.F7 F-31: Proof that the approved proposal is the one that was sent
+
+As a consultant, I want one reference on every copy of what I approved, so that my client and I can see that we are
+reading the same proposal.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E3.F7.1 | Given an approved proposal, when its reference is shown, then it reads "OP" and three groups of four letters and digits, with no letter that looks like another. | `tests/unit/reference.test.ts`, `tests/e2e/proof.spec.ts` |
+| AC-E3.F7.2 | Given two proposals that differ in a word, the order of two lines, a price or a penny, the monthly fee, the validity, the terms, the contact, the client, the words behind a line, the cost of an hour or the currency, when the references are compared, then they differ. | `tests/unit/reference.test.ts` |
+| AC-E3.F7.3 | Given the same proposal approved on another day or by another name, or with the usual terms written out, or with spaces nobody can see, when the references are compared, then they are the same. | `tests/unit/reference.test.ts`, `tests/unit/review-0.5.0.test.ts` |
+| AC-E3.F7.4 | Given an approved proposal, when its link is opened, then the client page shows the reference of the consultant's page; the copied text and the proof report carry it too. | `tests/e2e/proof.spec.ts`, `tests/unit/reference.test.ts`, `tests/unit/proof-report.test.ts` |
+| AC-E3.F7.5 | Given the reference on the client page, when its explanation is read, then it says that it does not show who wrote the copies and is not a signature. | `tests/unit/reference.test.ts`, `tests/e2e/proof.spec.ts` |
+| AC-E3.F7.6 | Given a reference the client sent, when it is typed in small letters, with spaces, or with a zero for the letter O, and "Compare" is pressed, then it is read as meant and the page says "It is the same"; another reference gives "It is another one", and anything else is "not a whole reference". | `tests/e2e/proof.spec.ts`, `tests/unit/reference.test.ts`, `tests/unit/review-0.5.0.test.ts` |
+| AC-E3.F7.7 | Given an approved proposal, when "Download the proof report" is pressed, then a PDF named after the reference downloads. | `tests/e2e/proof.spec.ts` |
+| AC-E3.F7.8 | Given the proof report, when it is read, then it holds every line of the proposal with the words behind it, and each promise, a promise not yet settled as still open at the approval. | `tests/unit/proof-report.test.ts` |
+| AC-E3.F7.9 | Given a proof report of several pages, when the finished layout is read, then "Page X of Y" lies inside the paper on every page. | `tests/unit/pdf-foot.test.ts` |
+| AC-E3.F7.10 | Given a client who says yes, when the ready message is shown, then it holds the reference of the proposal. | `tests/e2e/proof.spec.ts` |
+| AC-E3.F7.11 | Given the client's PDF, when it is read, then the reference stands on the first page and at the end, with the sentence that it is not a signature. | `tests/unit/pdf-foot.test.ts` |
+| AC-E3.F7.12 | Given a client who types their own cost of an hour, when the page and the PDF are read, then both say that this figure is not part of the reference, and the reference stays the same. | `tests/e2e/proof.spec.ts`, `tests/unit/pdf-foot.test.ts` |
+
 ## E4 Help and feedback
 
 ### E4.F1 F-14: The Help and feedback page
@@ -448,7 +513,7 @@ writing an email.
 
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
-| AC-E4.F1.1 | Given any page, when the footer link "Help and feedback" is pressed, then the help page opens with the box "Your question or feedback", the button "Send" and six common questions. | `tests/e2e/help.spec.ts` |
+| AC-E4.F1.1 | Given any page but the client page, when the footer link "Help and feedback" is pressed, then the help page opens with the box "Your question or feedback", the button "Send" and six common questions. | `tests/e2e/help.spec.ts` |
 | AC-E4.F1.2 | Given an empty box, when "Send" is pressed, then the page says "Type your question first." and nothing is sent. | `tests/e2e/help.spec.ts` |
 | AC-E4.F1.3 | Given the setting `HELP_BOT_URL` is not set, or the help bot does not answer, when a message is sent, then the page says the help assistant is not available and points to the common questions, and the text stays in the box. | `tests/e2e/help.spec.ts` |
 | AC-E4.F1.4 | Given an answer from the help bot, when it is shown, then it is shown as text only, markup in it never runs, and one line under it says how the message was logged, or that it was marked urgent and passed on. | `tests/e2e/help.spec.ts`, `tests/unit/help.test.ts` |
@@ -481,7 +546,7 @@ writes.
 | AC-E5.F1.2 | Given the proposal screen, when it opens, then a navy head shows the title "Your proposal", one line of facts taken from the data, three stops (Call, Proposal, Client link) and the 3D picture, and the first "Add it" shows without scrolling. | `tests/look/result.mjs`, `tests/e2e/proposal.spec.ts` |
 | AC-E5.F1.3 | Given the start screen, the proposal screen and the client page on a phone and on a desktop, in light and in dark, when each is opened, then there is no sideways scroll, no control under 44 px and no page error. | `tests/look/shots.mjs` |
 | AC-E5.F1.4 | Given the help page on a phone and on a desktop, when it is opened, then it answers, shows six common questions and has no sideways scroll, no control under 44 px and no error. | `tests/look/help.mjs` |
-| AC-E5.F1.5 | Given the top bar and the footer, when the brand mark or the name is pressed, then https://www.sai4b.com opens in a new tab. | `tests/e2e/hard-conditions.spec.ts` |
+| AC-E5.F1.5 | Given the top bar and the footer, when the brand mark in the bar or the company's name in the footer is pressed, then https://www.sai4b.com opens in a new tab. | `tests/e2e/hard-conditions.spec.ts` |
 | AC-E5.F1.6 | Given a link to the product pasted into a chat, when its preview is drawn, then the share picture is a capture of the real first screen, made by `tests/look/share.mjs`; that no price stands in it is checked by hand. | `tests/look/share.mjs` |
 | AC-E5.F1.7 | Given a phone screen of 360 by 640, 375 by 667 or 390 by 664 px, when the start screen opens, then the box for the call and both buttons end on the first screen, each at least 44 px high, with no sideways scroll; the note about what is taken out is still on the page, after the buttons, and the box still names it; a taller phone keeps the full picture. | `tests/e2e/first-screen.spec.ts`; on the live link by `tests/look/first-screen.mjs` |
 | AC-E5.F1.8 | Given an address that does not exist, when it is opened, then the answer is 404, the page says "This page does not exist" under the same head, and one button leads back to the tool and another to the help page. | `tests/e2e/five-points.spec.ts` |
@@ -497,3 +562,19 @@ moving when I asked for stillness.
 | AC-E5.F2.2 | Given a device that asks for less motion, when any screen is opened, then it is whole and still. With motion on, sections rise in, the chosen step and the chart draw and panels pop: checked by hand. | `tests/look/bounds.mjs`, `tests/look/shots.mjs` |
 | AC-E5.F2.3 | Given the client page, when it opens, then a still picture stands at its head; the picture moves only on a screen at least 600 px wide, and never when the device asks for less motion or to save data. | checked by hand |
 | AC-E5.F2.4 | Given every screen, when it is looked at, then it is one sheet with fine rules between its sections, a frame only where an action is asked, and the same buttons, chips and tiles everywhere. | checked by hand |
+
+### E5.F3 F-29: The website look
+
+As a first-time visitor, I want a menu, a first page that explains the product and a footer, so that I can find my way
+and see what happens to my call before I paste it.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E5.F3.1 | Given the first page, when "How it works", "Example", "Why it can be trusted" or "Questions" is pressed in the menu, then that part comes into view with its heading below the bar, and no proposal is started. | `tests/e2e/site.spec.ts` |
+| AC-E5.F3.2 | Given a phone, when the folded menu is opened with the keyboard and Escape is pressed, then it closes and the keyboard is back on its button. | `tests/e2e/site.spec.ts` |
+| AC-E5.F3.3 | Given an open proposal, when the bar is read, then it shows how many items are left under "Before you send", on a phone on the menu button, and "Send" leads to the Send step. | `tests/e2e/site.spec.ts` |
+| AC-E5.F3.4 | Given the first page and an open proposal, when the buttons are taken in their order, then the first is the page's own ("Write the proposal", "Start again") and not one of the menu. | `tests/e2e/site.spec.ts` |
+| AC-E5.F3.5 | Given the first page, when the three pictures of the example are reached, then each one loads, nothing on the page is missing and there is one main heading. | `tests/e2e/site.spec.ts` |
+| AC-E5.F3.6 | Given a computer screen of 1366 by 768 px, when the first page opens, then "Write the proposal" and "Try a sample call" are seen without a scroll. | `tests/e2e/site.spec.ts` |
+| AC-E5.F3.7 | Given the first page, the help page and an address that does not exist, when each is opened, then nothing scrolls sideways. | `tests/e2e/site.spec.ts` |
+| AC-E5.F3.8 | Given the first page, when the Tab key is pressed once, then "Skip to the page" shows and leads past the menu; until then it is not seen and covers nothing. | `tests/e2e/site.spec.ts` |

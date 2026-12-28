@@ -1,20 +1,22 @@
-OfferProof 0.4.4: unit tests
+OfferProof 0.5.0: unit tests
 Run on a local copy, 28 Dec 2026
 Command: npx vitest run
 Tools: vitest 4.1.12, node 25.9.0
 
 What it printed (the line naming the local folder is left out):
 
- Test Files  39 passed | 4 skipped (43)
-      Tests  875 passed | 23 skipped (898)
+ Test Files  48 passed | 4 skipped (52)
+      Tests  1016 passed | 23 skipped (1039)
 
 The skipped files are proof-live.test.ts, unseen-live.test.ts, declined-live.test.ts and follow-up-live.test.ts: they ask a live address and run only when one is
 given.
 
-The 39 files, all in tests/unit:
-ask, ask-check, benefit, client-step, dates, doc, fit, generic, help, hours-rules-sections, limit, lines, link,
-mail-file, model, one-paragraph, open-items, outside-visit, own-details, pdf, plain, prompt, proof, provider, quotes,
-rate, redact, same-promise, sample-result, send-with-pdf, share, sums, test-set, times (each named <name>.test.ts)
+The 48 files, all in tests/unit:
+approval, ask, ask-check, asked, benefit, client-read, client-step, dates, doc, fit, follow-up, generic, help,
+hours-rules-sections, limit, lines, link, mail-file, model, one-paragraph, open-items, orders, other-trades,
+outside-visit, own-details, pdf, pdf-foot, plain, prompt, proof, proof-report, provider, quotes, rate, ready,
+redact, reference, review-0.5.0, same-promise, sample-result, savings, scope, send-with-pdf, share, sums,
+terms, test-set, times (each named <name>.test.ts)
 
 Since the first release: benefit (the sums of "What it is worth to you"), pdf (the proposal as a PDF, read back page by
 page), same-promise (one promise once), share, send-with-pdf and mail-file (the messages and the email file, read as
@@ -35,3 +37,8 @@ ask-check (28 answers that say more or other than their line are not shown, 12 g
 scope (what was turned down, one thing both in and out, the price said, two promises that are one, the share of the time).
 follow-up (what is only to be checked is no work and stays a promise; one meaning for the time saved on every page).
 terms (the agreed payment plan, tax, share of the time and acceptance test, one record in every part, the PDF among them), savings (how much of the time is saved, never assumed).
+reference (one reference for one content), approval (what takes an approval away), ready (the state and the counts of "Ready to send?").
+asked (each thing the client asked for and the line that answers it), client-read (vague words, work with no test, a promise with no day).
+proof-report (what the report for the consultant's records says), pdf-foot (the foot line, the page number and the reference inside the paper).
+review-0.5.0 (opposites that share their words, a refusal, a promise with a day in words, a reference typed with odd spaces).
+orders (an order planted in the call is no request of the client).
