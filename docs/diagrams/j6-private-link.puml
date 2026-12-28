@@ -1,0 +1,68 @@
+@startuml j6-private-link
+!include c4-sequence.iuml
+title J6 The short private link and a shared call
+actor "Client" as C <<person>>
+actor "Consultant" as U <<person>>
+box "OfferProof"
+participant "Pages in the browser\nlib/short-link.ts" as W <<container>>
+participant "Link route\napp/api/link/route.ts" as A <<container>>
+database "Private file store\nlib/link-store.ts" as S <<store>>
+end box
+participant "Record of use\n(n8n and a sheet)" as N <<external>>
+== The approval makes the link ==
+U -> W : press "Approve and make the client link"
+W -> W : make a secret and lock the proposal with it
+W -> A : save the locked copy, its id,\nthe "valid until" date and the reference
+alt the store keeps the copy
+A -> S : keep it until 7 days\nafter "valid until"
+A --> W : the last day of the link
+W --> U : the short link and the day it ends
+else no store, a full store, no answer or 40 saves today
+A --> W : no copy is kept
+W --> U : the long link, which holds the proposal itself
+end
+A -> N : one row: id, dates,\nreference, sample or own call
+note over W, S : The secret is in the link, after the #. It never reaches the server, so the server cannot read the copy
+== The client opens the link ==
+C -> W : open the short link
+W -> A : ask for the locked copy by its id
+A -> S : read the copy
+alt the copy is there
+A --> W : the locked copy
+A -> N : the day it was opened
+W -> W : unlock it with the secret in the link
+W --> C : the proposal
+else the link was stopped or its last day has passed
+A --> W : ended
+W --> C : "This link has ended."
+end
+== The consultant stops the link ==
+opt the link is not to open any more
+U -> W : press "Stop this link"
+W -> A : stop it, with the code\nthat only this browser holds
+A -> S : empty the copy and keep its name
+A --> W : done
+A -> N : the link is marked "Stopped"
+W --> U : "Stopped. The link no longer\nopens, and its copy is deleted."
+end
+== The consultant shares a call ==
+opt the proposal is from the user's own call, never the sample
+U -> W : tick the box, press "Share it for 7 days"
+W -> A : the call and the proposal, locked with\na new secret, and the link that opens them
+A -> S : keep them for 7 days
+A --> W : the last day of the shared copy
+A -> N : the link and, when\ngiven, the email address
+W --> U : "You shared this call.", with "Delete it now"
+opt the consultant takes it back
+U -> W : press "Delete it now"
+W -> A : delete it, with the same code
+A -> S : empty the shared copy
+A --> W : done
+A -> N : clear the email\naddress and the link
+W --> U : "Deleted. OfferProof\nno longer has that call."
+end
+end
+note over W, N : The secret of a shared call does go to the server and the sheet: the owner is meant to read it
+== Each night ==
+N -> N : at 02:15 clear each\nshared call whose day\nhas come, and mark\nended links
+@enduml

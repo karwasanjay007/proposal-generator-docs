@@ -10,10 +10,10 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 | Documents | This repository |
 | Code | `proposal-generator` (private) |
 | Built by | Sanjay Karwa, [Smart AI for Business](https://www.sai4b.com) |
-| Made with | Next.js and React on three server routes; nothing is kept in a database. See [the tech stack](TECH-STACK.md) |
-| Status | Version 0.5.1 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
+| Made with | Next.js and React on four server routes, and a private file store that holds locked copies for the client links. See [the tech stack](TECH-STACK.md) |
+| Status | Version 0.6.0 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
 | Test results | [Each requirement done, with what the page showed and a screen of each](TEST-RESULTS.md) |
-| Versions | 0.5.1 is on the live link; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
+| Versions | 0.6.0 is on the live link; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 
@@ -40,9 +40,9 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
    "Share with PDF" (or "Copy message" where the browser has no share sheet). Press
    "Download PDF": the page says "The PDF is in your downloads." Open the file: it holds the whole proposal, the
    words from the call under each line, the price steps, a link to the client page and the same reference.
-8. Tap "Copy link" and open the link in another browser. The client sees the same reference, the summary, what the
-   work is worth and the price steps, taps a step and then "Yes, go ahead with this step", and sends the answer by "Email",
-   "WhatsApp", "Copy" or "PDF". The proposal goes with each one as a PDF.
+8. Tap "Copy link" and open the link in another browser. It is short, and the Send card says on which day it
+   ends. The client sees the same reference, the summary, what the work is worth and the price steps, taps a step and then "Yes, go ahead with this step", and sends the answer by "Email",
+   "WhatsApp", "Copy" or "PDF". On a phone the PDF goes with the message; on a computer it is in the downloads.
 9. On the same client page press "Ask a question", then "What does it cost?". The answer shows at once, with the
    lines of the proposal it came from. Then type a question of your own, such as "When do I have to pay?". One that
    the proposal does not answer, such as "Can I have 20% off?", gets "The proposal does not say." and a button that
@@ -87,14 +87,16 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 
 | Requirement | Feature | Supported |
 | --- | --- | --- |
-| F-12 | Approve, then "Copy link" or "Copy as text". A proposal with more than a link can hold is said to be too long before the approval; nothing is cut in silence | Yes |
+| F-12 | Approve, then "Copy link" or "Copy as text". The link is the short private one of F-33. A proposal with more than a link can hold is said to be too long before the approval; nothing is cut in silence | Yes |
+| F-33 | A short private link: the browser locks the proposal, and the server keeps a copy it cannot read. The link ends 7 days after "valid until", and "Stop this link" ends it at once. Earlier links that still open are listed, each with "Stop". When no copy can be kept, the long link, which holds the proposal itself, is used | Yes; whoever holds the link can open it |
+| F-34 | One letter for email, chat and copy: a greeting by first name, what the client gets, what it is worth, the price options, the short link, the next step and the reference. "Attached" is said only where the file goes with the message | Yes |
 | F-31 | A reference worked out from what the client reads. The proposal, the client's page, the PDF, the copied text and the client's yes show the same one | Yes; it shows that two copies match, not who wrote them, and it is not a signature |
 | F-31 | An approval is of one exact proposal: any change takes the link, the PDF and the messages away until it is approved again | Yes |
 | F-31 | "Proof of what you approved": a report as a PDF for the consultant's own records, and a box that compares a reference the client sent | Yes |
 | F-16 | "Download PDF": the proposal as a PDF made in the browser, with every section, the words from the call under each line, the price steps, the chosen step and a link to the client page | Yes |
-| F-17 | "Email" carries the message and the proposal as a PDF. On a phone the share sheet hands both to the mail app. On a computer the PDF is downloaded, and the consultant takes an email file that already holds it or a draft in Gmail, Outlook or the mail app to attach it to | Yes; not opened in a real mail program in a test |
-| F-18 | "WhatsApp" carries a short message and the proposal as a PDF: together through the share sheet on a phone, and on a computer with the PDF in the downloads to attach. "Share with PDF" passes both to any app; where the browser has no share sheet, "Copy message" copies the words and puts the PDF in the downloads | Yes; not opened on a real phone in a test |
-| F-13 | The client opens the link with no sign-in, chooses a step and says yes by "Email", "WhatsApp", "Copy" or "PDF", each with the proposal as a PDF; a damaged link says so and asks for the PDF; nothing in a link runs as code | Yes |
+| F-17 | "Email" carries the message with the short link. On a phone the share sheet hands the message and the PDF to the mail app. On a computer the PDF is downloaded, and the consultant takes an email file that already holds it or a draft in Gmail, Outlook or the mail app, which holds the link | Yes; not opened in a real mail program in a test |
+| F-18 | "WhatsApp" carries the message with the short link: with the PDF through the share sheet on a phone, and with the PDF in the downloads on a computer. "Share with PDF" passes both to any app; where the browser has no share sheet, "Copy message" copies the words and puts the PDF in the downloads | Yes; not opened on a real phone in a test |
+| F-13 | The client opens the link with no sign-in, chooses a step and says yes by "Email", "WhatsApp", "Copy" or "PDF"; the PDF goes with the message on a phone and to the downloads on a computer. A link that has ended, a dropped connection and a damaged link each have their own plain message; nothing in a link runs as code | Yes |
 | F-23 | The client asks about the proposal in a chat on their page. Every answer comes from the proposal and shows its lines; a question the proposal does not answer goes to the consultant, already written in the message | Yes; a typed question needs the AI, the quick questions do not |
 | F-20 | The client sees "What it is worth to you" for the step they choose and can put in their own cost of an hour; a cheaper step that leaves work out claims neither the whole hours nor a payback; the same figures stand in the PDF and in two lines of the messages | Yes |
 
@@ -113,8 +115,9 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | Beyond the specification | A choice of AI service by a setting: the server asks the one whose key is set, or two in a fixed order. One is set: OpenRouter with `deepseek/deepseek-v4.1-flash` | Yes; see [the known limits](REPORT.md#known-limits) |
 | Beyond the specification | Three checks in code after the AI answers: a reply over the limits is cut to them, a date or figure that only a promise brought in is taken out of the proposal, a line naming an amount of money is dropped | Yes |
 | Beyond the specification | A call of up to 12,000 words is read whole; a longer one is refused, never cut; a call under 40 words gets a warning with a way on | Yes |
-| Beyond the specification | At most 40 proposals a day for one visitor, with a plain message at the limit | Yes |
-| Beyond the specification | "Help and feedback": six common questions and a help bot that answers and logs the message, up to 20 messages a day for one visitor | Yes |
+| F-35 | A record of use for the owner: one row for each approved proposal, with no name, no price and no word of a call or a proposal. A call is shared with OfferProof only after the consultant ticks a box and presses "Share it for 7 days", never for the sample; "Delete it now" takes it back | Yes |
+| F-36 | Five proposals a month from the user's own calls. The sample is free, and a try that failed does not count. At five the page says on which day it starts again and keeps the call in the box. One connection has at most 40 a day | Yes; counted in the browser, so clearing it starts the count again |
+| Beyond the specification | "Help and feedback": eight common questions and a help bot that answers and logs the message, up to 20 messages a day for one visitor | Yes |
 | Beyond the specification | A designed look on every screen: a 3D scene on the first screen, pictures made for the product, drawn icons, and the brand mark as a link to [sai4b.com](https://www.sai4b.com) | Yes |
 | Beyond the specification | No long dashes in anything the AI writes, nor in the messages: the text is cleaned in code | Yes |
 
@@ -151,15 +154,25 @@ Every diagram is PlantUML source with its SVG beside it.
 
 ## Privacy
 
-- No account, no sign-in and no database. The draft and "Your details" stay in your own browser.
+- No account and no sign-in. The draft and "Your details" stay in your own browser.
 - The call you paste goes to the server once, and from there to the AI service, to write the proposal.
 - Email addresses and phone numbers in the call are replaced by a marker before anything is shown or put in a link.
-- The client link holds the proposal itself, in the part of the address after the "#". Opening the link sends the
-  proposal to no server.
-- A question the client types on that page is sent with the proposal, without the consultant's contact, to an AI
-  service to be answered. No copy is kept. A quick question there sends nothing.
+- At the approval your browser locks the proposal, and the server keeps the locked copy. The key is in the client link,
+  after the "#", and never reaches the server, so the copy cannot be read there. Whoever holds the link can open it.
+- That copy is deleted 7 days after the proposal's "valid until" date, or at once when you press "Stop this link".
+- The link inside the PDF, and the one used when no copy can be kept, holds the proposal itself after the "#". Opening
+  it sends the proposal to no server, and it cannot be stopped.
+- For each approved proposal the owner gets one row: an id, the dates, the reference, whether it was the sample call,
+  whether it was the first in that browser, and when the link ends, was last opened or was stopped. It holds no name, no
+  price and no word of the call or the proposal.
+- Your call is kept only if you tick "Share this call and proposal with OfferProof for 7 days" and press the button. The
+  owner can then read both, and your email address if you gave it. The copy is deleted after 7 days, or when you press
+  "Delete it now". The version history of the owner's sheet can hold a cleared email address for longer.
+- One small cookie holds the month and the number of proposals written in it, nothing else.
+- A question the client types on the client page is sent with the proposal, without the consultant's contact, to an AI
+  service to be answered. The question is not kept. A quick question there sends nothing.
 - The PDF, the reference and the proof report are made in your own browser. No request carries the proposal to make them.
-- The ways to send open your own app or put a file in your downloads. The product sends nothing; you press send.
+- The ways to send open your own app or put a file in your downloads. The product sends no message; you press send.
 - A message sent on "Help and feedback" or typed in the chat on the first screen goes to the help bot, which keeps a
   log of it for the owner. A quick question there is answered from saved answers and sends nothing.
 

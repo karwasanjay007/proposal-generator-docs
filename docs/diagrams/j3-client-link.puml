@@ -4,22 +4,28 @@ title J3 The client opens the link
 actor "Client" as U <<person>>
 box "OfferProof"
 participant "Client page /c\ncomponents/ClientProposal.tsx" as W <<container>>
-participant "Link reader\nlib/link.ts" as K <<component>>
+participant "Link readers\nlib/short-link.ts, lib/link.ts" as K <<component>>
 participant "PDF maker\nlib/pdf-file.ts" as P <<component>>
 end box
 participant "The client's own\nmail program or WhatsApp" as M <<external>>
 == Open ==
 U -> W : open the client link on a phone or a computer
-W -> K : unpack what follows the # of the address
-alt the link is cut or changed
-K --> W : nothing
+W -> K : open what follows the # of the address
+alt the link was stopped or its last day has passed
+K --> W : ended
+W --> U : "This link has ended."
+else the connection drops or the store does not answer
+K --> W : no answer
+W --> U : a plain message with "Try again"
+else the link is cut or changed
+K --> W : damaged
 W --> U : the damaged link page, which says to ask for the PDF
 else the link reads and passes the shape check
 K --> W : the approved proposal
 W -> W : lib/reference.ts works out the reference from what the link holds
 W --> U : the proposal, "Approved by", the reference, what the work is worth, the price steps, the words from the call
 end
-note over W : Opening the link sends the proposal to no server: it stands after the #
+note over W, K : A short link brings a locked copy, which is opened in this browser (J6).\nA long link holds the proposal itself after the # and needs no request
 == Keep a copy ==
 opt the client wants the proposal as a file
 U -> W : press "Download PDF"
@@ -38,7 +44,7 @@ W -> M : the share sheet hands over the message and the PDF together
 else Email or WhatsApp on a computer
 U -> W : press "Email" or "WhatsApp"
 W -> M : open it with the message ready, addressed to the consultant
-W --> U : the PDF in the downloads, to attach
+W --> U : the PDF in the downloads, to attach if the client wishes
 opt after Email
 U -> W : press "Get the email with the PDF already attached"
 W --> U : an email file that holds the message and the PDF

@@ -1,6 +1,6 @@
 # OfferProof: implementation plan
 
-This page describes version 0.5.1, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.6.0, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
 [the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).
@@ -16,19 +16,25 @@ repository.
 
 | Setting | What it does |
 | --- | --- |
-| `OPENROUTER_API_KEY` | The key of the AI service in use, OpenRouter. The only key set on the live link |
+| `OPENROUTER_API_KEY` | The key of the AI service in use, OpenRouter. The only AI key set on the live link |
 | `MODEL_ID` | Replaces OpenRouter's model, `deepseek/deepseek-v4.1-flash` |
 | `OPENAI_API_KEY` | Optional and not set. When set, OpenAI is asked first and OpenRouter after it |
 | `OPENAI_MODEL_ID` | Replaces OpenAI's model |
 | `MODEL_OFF` | `1` switches the AI off whatever keys are set |
 | `HELP_BOT_URL` | The address of the help bot. Without it the Help page says the assistant is off |
+| `USAGE_LOG_URL` | The address of the n8n flow that writes the record of use. Without it nothing is recorded |
+| `BLOB_READ_WRITE_TOKEN` | Opens the private store behind the short links. Set by the hosting itself when the store is joined to the project |
+| `LINK_STORE` | For a local copy only: `memory` keeps the short links in memory until the server stops |
+
+- With `LINK_STORE=memory npm run dev` the short links, stopping one and sharing a call all work on a local copy with no
+  store. With no store at all, the approval gives the long link, which holds the proposal itself.
 
 - With `MODEL_OFF=1`, or with no key, the whole flow runs on the path without the AI: the sample call shows the
   saved sample, a user's own call gets a plain message, and the client's chat answers the quick questions only. Every test but the test set runs this way.
 
 ## Test it
 
-Unit tests, run with `npx vitest run` (1,016 tests in 48 files in `tests/unit`; 23 more tests in four files, `proof-live.test.ts`, `unseen-live.test.ts`, `declined-live.test.ts` and `follow-up-live.test.ts`, need the real AI and run only when a live address is given):
+Unit tests, run with `npx vitest run` (54 files in `tests/unit`; four more files, `proof-live.test.ts`, `unseen-live.test.ts`, `declined-live.test.ts` and `follow-up-live.test.ts`, need the real AI and run only when a live address is given; the counts are in [the report](REPORT.md)):
 
 | Test file | What it proves |
 | --- | --- |
@@ -76,9 +82,14 @@ Unit tests, run with `npx vitest run` (1,016 tests in 48 files in `tests/unit`; 
 | `pdf-foot.test.ts` | The foot line and "Page X of Y" are inside every page of the client's PDF and of the proof report, read from the finished layout |
 | `review-0.5.0.test.ts` | Hard cases of the three checks: words that turn a meaning, a space nobody can see, a line past the limits, an exclusion the AI only suggested |
 | `orders.test.ts` | An order planted in the call is no request of the client; ten real wishes with the same words stay |
+| `short-link.test.ts` | A locked copy opens with its own secret only and shows nothing of the proposal or the secret to the server; a short link is read whole, and a cut one is known as cut |
+| `link-store.test.ts` | A copy is kept until 7 days after "valid until", cannot be written over, and is stopped only by the browser that made it; 40 saves a day; with no store the page is told; a shared call is kept for 7 days and can be deleted sooner |
+| `usage.test.ts`, `usage-flow.test.ts` | The record of use never throws and never writes a formula; the flow writes one row for each event, clears what is due, saves no run and names no private address |
+| `allowance.test.ts` | Five proposals a month, counted one by one; the count starts again on the first of the next month; a broken cookie reads as none |
+| `promises.test.ts` | What the pages say about privacy names the same days as the code |
 
-Screen tests, run with `MODEL_OFF=1 npx playwright test --workers=1` (290 tests in 27 files in `tests/e2e`; the command
-builds the app and starts it on port 3100; each of the 145 tests runs at 375 px and at 1366 px):
+Screen tests, run with `MODEL_OFF=1 npx playwright test --workers=1` (30 files in `tests/e2e`, one of them for the live link only; the command
+builds the app and starts it on port 3100; each test runs at 375 px and at 1366 px):
 
 | Test file | What it proves |
 | --- | --- |
@@ -98,7 +109,7 @@ builds the app and starts it on port 3100; each of the 145 tests runs at 375 px 
 | `start-again.spec.ts` | "Start again" asks first, then clears the call and gives back the details that were typed; with nothing typed, the sample then "Start again" leaves "Your details" empty; the headline says a client-ready proposal |
 | `no-model.spec.ts` | Each failure has its own plain message and a way on; the name in "Your details" answers which speaker is you; a price not above zero is said to be not valid; the user's call stays in the box; the sample is offered |
 | `client-link.spec.ts` | A client opens the link, chooses a step and says yes; a damaged link; markup in a link is shown as text and never runs |
-| `help.spec.ts` | The foot link leads to the Help page with six common questions; an empty send; the assistant off; an answer shown as text |
+| `help.spec.ts` | The foot link leads to the Help page with eight common questions; an empty send; the assistant off; an answer shown as text |
 | `send-ways.spec.ts` | The PDF is made in the browser and downloads with a clean name, and no request carries the proposal; WhatsApp opens with the message ready; Email downloads the PDF and says what to do with it; the earlier ways to send are all still there |
 | `worth.spec.ts` | The consultant sees the time, its value and the month the price pays back; with no cost of an hour nothing is guessed; removing the saving line takes its figure out of every sum; a cheaper step claims neither the whole hours nor a payback; the client can put in their own figure; a price below zero is said to be not valid and moves no total; a link made by the first release opens without the section |
 | `chat.spec.ts` | One round button opens the panel; a quick question answers at once without a request; a typed question gets the assistant's answer; with the assistant off the question stays and a plain line says so; the button covers no main button and is not on the Help page or the client page |
@@ -108,6 +119,9 @@ builds the app and starts it on port 3100; each of the 145 tests runs at 375 px 
 | `front-pictures.spec.ts` | On a wide screen the pages come together once and the finished proposal stays; on a phone, with less motion, with data saving on and with no film to be had, the still stands; the four pictures load and the way back to the box works |
 | `proof.spec.ts` | The strip from ready to approved to changed; what the client asked for, with its line one press away; the same reference on the client's page, with no menu; a reference compared however it is typed; the proof report named after the reference; an approval after a reload; a change in one tab takes the approval back in the other; a promise with a day in it stands first on a phone |
 | `live-flow.spec.ts` | One proposal from the press to the client's yes, with everything open settled first; written for the live link and the real AI, it passes on the saved sample too |
+| `live-link.spec.ts` | One own call on the live link: the short link opened and stopped, the call shared and taken back. It runs only with `LIVE` set, because it needs the real AI and the real store |
+| `short-link.spec.ts` | The approval makes a short link and a client with nothing but the link reads the proposal; every message carries it and says nothing is attached that is not; a reload finds the same link; a stopped link opens for nobody; an earlier link can be stopped after a change; a call is shared only after a tick and a press, never for the sample, and can be taken back. It needs the store in memory and is skipped without it |
+| `allowance.spec.ts` | The start screen says how many proposals are left; the sample and a failed try are not counted; after five the page says when it starts again and keeps the call |
 | `hard-conditions.spec.ts` | The whole flow by keyboard alone; a browser that refuses its storage or its clipboard; a connection that drops; an edited line on the client's page; the Send card's line about the client's chat, and the links to the brand's site |
 
 How to run them:
@@ -117,6 +131,8 @@ How to run them:
 - `NO_3D=1` switches the 3D scene off for a quick look at one suite. A full run is made without it: `brief.spec.ts` reads
   the browser's log, and `first-screen.spec.ts`, `start.spec.ts` and `site.spec.ts` look at the scene itself.
 - One test is skipped at each width, because it is for the other width.
+- `short-link.spec.ts` runs against a second local copy: start the built app on port 3101 with `LINK_STORE=memory`, then
+  `E2E_PORT=3101 npx playwright test tests/e2e/short-link.spec.ts`.
 
 The client's chat alone: `npx vitest run tests/unit/ask.test.ts` for the rules and the route, and
 `npx playwright test tests/e2e/client-ask.spec.ts` for the screen. With the real AI, run
@@ -246,8 +262,8 @@ Each phase ended in something that runs. The tests of a phase were written first
 | The file made in the browser, with a clean name; the library loaded only when a PDF is made | `lib/pdf-file.ts` | `send-ways.spec.ts`, `node tests/look/pdf-try.mjs` |
 | The two entries of the security header that the PDF library needs | `next.config.ts` | `send-ways.spec.ts`: the PDF downloads with the header on |
 | The message for an email and for WhatsApp, and the links that open them | `lib/share.ts` | `share.test.ts` |
-| The Send card: "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF", beside "Copy link" and "Copy as text" | `components/Send.tsx` | `send-ways.spec.ts` |
-| Sending with the PDF and no long link; the email file; the client's address and number | `components/Send.tsx`, `lib/share.ts`, `lib/mail-file.ts`, `lib/send-to.ts` | `send-with-pdf.spec.ts`, `send-with-pdf.test.ts`, `mail-file.test.ts` |
+| The Send card: "Download PDF", "Email", "WhatsApp", and "Share with PDF" or "Copy message", which copies the words with the short link and puts the PDF in the downloads; beside them "Copy link" and "Copy as text" | `components/Send.tsx` | `send-ways.spec.ts`, `short-link.spec.ts` |
+| Sending with the PDF and never with the long link in a message; the email file; the client's address and number | `components/Send.tsx`, `lib/share.ts`, `lib/mail-file.ts`, `lib/send-to.ts` | `send-with-pdf.spec.ts`, `send-with-pdf.test.ts`, `mail-file.test.ts` |
 | The preview of a client link; a cut link; an address that does not exist | `app/c/layout.tsx`, `components/Damaged.tsx`, `lib/link.ts`, `app/not-found.tsx` | `send-with-pdf.spec.ts`, `five-points.spec.ts` |
 | "PDF" beside "Email", "WhatsApp" and "Copy" when the client says yes, and "Download PDF" on the client page | `components/ClientProposal.tsx` | `client-link.spec.ts` for the yes; `pdf.test.ts` for the chosen step in the PDF; `client-ask.spec.ts` for the PDF with each way to send |
 
@@ -342,6 +358,20 @@ Each phase ended in something that runs. The tests of a phase were written first
 | The proof report, and a reference compared | `lib/proof-report.ts`, `components/pdf/ProofReport.tsx`, `lib/pdf-file.ts`, `components/Proof.tsx` | `proof-report.test.ts`, `proof.spec.ts` |
 | The foot line and the page number on the paper, on every page | `components/pdf/ProposalDocument.tsx`, `components/pdf/ProofReport.tsx` | `pdf-foot.test.ts` |
 
+### The short private link, the record of use and five a month
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| The lock, its secret and the id of a copy | `lib/locked.ts` | `short-link.test.ts` |
+| The store of locked copies, in the hosting or in memory, each with its last day | `lib/link-store.ts` | `link-store.test.ts` |
+| The route that saves, opens, stops, shares and takes back | `app/api/link/route.ts` | `link-store.test.ts` |
+| Making, finding again and stopping a link in the browser; the earlier links | `lib/short-link.ts`, `components/Send.tsx` | `short-link.spec.ts` |
+| Opening a short link, and what the client reads when it does not open | `app/c/page.tsx`, `components/LinkState.tsx` | `short-link.spec.ts` |
+| One letter in three forms, with "attached" only where the file goes too | `lib/share.ts`, `lib/mail-file.ts`, `lib/client.ts` | `share.test.ts`, `mail-file.test.ts`, `short-link.spec.ts` |
+| Sharing a call by a tick, and the page that shows it to the owner | `components/ShareCall.tsx`, `app/kept/page.tsx` | `link-store.test.ts`, `short-link.spec.ts` |
+| The record of use and its n8n flow | `lib/usage.ts`, `n8n/make-usage-flow.py`, `n8n/offerproof-usage-record.json` | `usage.test.ts`, `usage-flow.test.ts` |
+| Five proposals a month | `lib/allowance.ts`, `app/api/proposal/route.ts`, `components/Start.tsx` | `allowance.test.ts`, `allowance.spec.ts` |
+
 ### What was built differently from the first plan
 
 - The contrast scan and the live check were planned as test files. Neither is in the test folder: the live link is
@@ -350,13 +380,26 @@ Each phase ended in something that runs. The tests of a phase were written first
   None was cut.
 - The plan named one AI service. Two are supported.
 
+## Set up the record of use
+
+1. Make a private Google Sheet with these headings in its first row: ID, Approved on, Reference, Call, First in this
+   browser, Link, Link ends on, Last opened, Shared on, Email, Call and proposal, Delete on.
+2. In n8n, import `n8n/offerproof-usage-record.json`. The file holds no address, no sheet id and no credential.
+3. In the flow, choose the Google Sheets credential, the sheet and its tab in the three sheet steps, and give the
+   webhook a path that nobody can guess.
+4. Switch the flow on. It saves no run, so an email address does not stay in its history.
+5. The owner puts the webhook's address in `USAGE_LOG_URL` in the hosting's settings and releases again.
+6. Approve the sample call: one row appears, with "Sample" under Call.
+
+The flow is written by `n8n/make-usage-flow.py`. A change is made there, and the file is made again and imported.
+
 ## Release it
 
 | Step | Done when |
 | --- | --- |
 | Unit tests, the type check and the screen tests on a local copy | `npx vitest run`, `npx tsc --noEmit` and `MODEL_OFF=1 npx playwright test --workers=1` all pass |
 | Nothing outside its bounds, on a local copy | `node tests/look/bounds.mjs <address>` ends "BOUNDS OK" |
-| The keys | The owner sets them in the hosting's environment settings. A changed setting does nothing until the next release |
+| The settings | `OPENROUTER_API_KEY`, `HELP_BOT_URL` and `USAGE_LOG_URL` are set by the owner in the hosting's environment settings; `BLOB_READ_WRITE_TOKEN` is set by the hosting. A changed setting does nothing until the next release |
 | Release to the project's own address | `vercel --prod`; the live address answers 200 in a private window, with no sign-in |
 | The version | `/VERSION` on the live link gives the number just released |
 | The test set on the live link | `node tests/set/run-set.mjs <address> 2` ends SET OK |
@@ -390,9 +433,13 @@ Each phase ended in something that runs. The tests of a phase were written first
   is in it gives every proposal already sent another reference, so it is not changed without need.
 - The fonts bundled for the PDF hold Latin letters, the pound and the euro, and no rupee sign. The PDF writes
   "INR" for it.
-- A browser cannot attach a file to a mail link, and a mail link holds about 1,900 characters. So the
-  PDF reaches an email by the share sheet, by an email file or from the downloads. A mail link that would be too long
-  gives up the lines on worth, then the summary line.
+- A browser cannot put a file into a mail link, a webmail draft or a chat, and a mail link holds about 1,900 characters.
+  So every message carries the short link, and the PDF goes with it only through the share sheet and in the email file. A
+  mail link that would be too long gives up the lines on worth, then the list of the pieces of work; the link, the
+  options and the next step always stay.
+- The month's count is a cookie. Clear the browser's data to test from none again.
+- A copy that was stopped keeps its name until its last day. Do not delete the empty record: without it, whoever holds
+  the link could save another copy under the same name.
 - The PDF library is loaded only when a PDF is made: after the approve press, when the client opens the ways to send,
   or at "Download PDF". Importing it at the top of a screen makes every page heavier.
 - A phone opens the share sheet only straight after a press. So the PDF is made ahead, when the ways to send show,

@@ -14,12 +14,13 @@ U -> W : press "Approve and make the client link"
 W -> W : lib/approval.ts keeps the reference of this exact proposal with the approval
 W -> K : pack the approved proposal
 K --> W : the packed text
+W -> W : lib/short-link.ts locks it in this browser and saves the locked copy (J6)
 W -> M : write the messages
-M --> W : one for an email and a short one for WhatsApp, both without the long link
+M --> W : one for an email and one for WhatsApp, both with the short link
 W -> P : make the PDF in this browser
-P --> W : the file, with the client link inside it
-W --> U : the "Client link" and four ways to send: Download PDF, Email, WhatsApp, and Share with PDF or Copy message
-note over W : Nothing is made or shared before this press. The server receives no proposal
+P --> W : the file, with the long link inside it
+W --> U : the "Client link", the day it ends and four ways to send: Download PDF, Email, WhatsApp, and Share with PDF or Copy message
+note over W : Nothing is made or shared before this press. The server gets a locked copy it cannot read.\nWhen no copy can be kept, the long link is shown and the messages speak of the PDF
 == Download PDF ==
 U -> W : press "Download PDF"
 W --> U : "The PDF is in your downloads."
@@ -40,10 +41,10 @@ end
 == WhatsApp ==
 U -> W : press "WhatsApp"
 alt a phone that can share a file
-W -> X : the share sheet hands over the short message and the PDF together
+W -> X : the share sheet hands over the message with the link and the PDF together
 else a computer
-W -> X : open WhatsApp with the short message ready
-W --> U : the PDF in the downloads, to attach
+W -> X : open WhatsApp with the message and the link ready
+W --> U : the PDF in the downloads, to add if wished
 end
 note over X : The consultant checks the message and presses send there
 == Proof of what you approved ==
@@ -61,7 +62,7 @@ alt a price is put back to what it was
 W --> U : the approval is back, with the same reference
 else any other change
 U -> W : press "Approve and make the client link" again
-W --> U : another reference, and a new link, PDF and messages
+W --> U : another reference, a new link, PDF and messages, and the earlier links, each with "Stop"
 end
 end
 @enduml

@@ -6,14 +6,16 @@ This is the only page that tells the history; every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.5.1 | The version on the live link | The branch `main`, these documents |
+| 0.6.0 | The version on the live link | The branch `main`, these documents |
 | 0.1.0 | The first release | [The commit `05432ca`](https://github.com/karwasanjay007/proposal-generator-docs/tree/05432ca582ffa63168a3de7384eb45c89cb83ce6) of this repository |
 
 What differs between the two:
 
-| | 0.1.0, the first release | 0.5.1, on the live link |
+| | 0.1.0, the first release | 0.6.0, on the live link |
 | --- | --- | --- |
-| Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". WhatsApp and Email take a short message and the PDF, never the long link; Email also gives an email file with the PDF attached |
+| Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". Each message is a full letter with one short link; on a phone the PDF goes with it, and Email also gives an email file with the PDF attached |
+| The client link | Several thousand characters, for ever | Under 100 characters. The copy behind it is locked in the browser, ends 7 days after "valid until" and can be stopped at any time |
+| How much one user can write | 40 proposals a day | Five a month from their own calls; the sample call is always free |
 | The client's yes | "Email", "WhatsApp" or "Copy" | The same three, and "PDF"; each one carries the proposal as a PDF |
 | The client's question | A line to send to the consultant | A chat that answers from the proposal at once, with its lines; what the proposal does not say goes to the consultant |
 | What the work is worth | Not shown | "What it is worth to you", with a chart, in the proposal, on the client page, in the PDF and in the messages |
@@ -26,6 +28,30 @@ What differs between the two:
 | Which copy is the approved one | Not shown | One reference on the proposal, the client's page, the PDF, the copied text and the client's yes; a proof report and a box that compares a reference |
 | Help | The "Help and feedback" page | The same page, and a chat button on the main page |
 | The look | Each screen styled on its own, no menu | A menu, a longer first page and a full foot; one sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page and one on the first page |
+
+## Version 0.6.0 (28 December 2026)
+
+Released to the same address, [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+
+What a user can now do:
+
+- Send one short link in WhatsApp, Gmail, Outlook or any email. The client opens the whole proposal from it, with the PDF.
+- See the day the link ends, 7 days after "valid until", and stop it at any time. The links of earlier approvals that still open are listed, each with "Stop".
+- Send a message that reads as a professional wrote it: what the client gets, what it is worth, the price options, the link, the next step, the
+  sign-off and the reference. The email file is a designed letter with the PDF attached.
+- Share a call and its proposal with OfferProof for 7 days, to help improve it. The box is off, it is never shown for the sample, and "Delete it now" takes the call back.
+- See how many proposals are left this month.
+
+What changed in behaviour:
+
+- Mended, a fault of every earlier version: a message said "The proposal is attached as a PDF" where no web page can attach a file. The word now
+  stands only where the file goes with the message, which is a phone's share sheet and the email file.
+- The browser locks the proposal before it sends the copy behind the short link. The key stands in the link and is never sent, so OfferProof
+  cannot read the copy. Earlier versions kept no copy at all; the links they made still open.
+- When the short link cannot be made, the Send card gives the long link, which holds the proposal itself. That link also stands in the PDF, so a PDF keeps working after the short link has ended.
+- One row is recorded for each approved proposal: an id, the dates, the reference, sample or own call, and when the link was opened or stopped. It holds no name, no price and no word of the call.
+- A user can write five proposals a month from their own calls. The sample call and a try that failed do not count.
+- The privacy words on the first page, the questions and the help assistant say all of this.
 
 ## Version 0.5.1 (28 December 2026)
 

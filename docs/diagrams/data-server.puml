@@ -1,0 +1,54 @@
+@startuml data-server
+!include c4-erd.iuml
+title OfferProof: what the server side keeps
+
+package "Private file store (Vercel Blob, London)" <<store>> {
+  entity "client/<id>.json" as client <<document>> {
+    * id : TEXT <<PK>>
+    --
+    * v : 1
+    * box : TEXT (the locked proposal)
+    * owner : TEXT (a hash)
+    * ends : DATE
+  }
+  entity "kept/<id>.json" as kept <<document>> {
+    * id : TEXT <<PK>>
+    * row : TEXT <<FK>>
+    --
+    * v : 1
+    * box : TEXT (the locked call and proposal)
+    * owner : TEXT (a hash)
+    * ends : DATE
+  }
+}
+package "The owner's private Google Sheet, written by n8n" <<store>> {
+  entity "Record of use" as usage <<table>> {
+    * ID : TEXT <<PK>>
+    --
+    * Approved on : DATE
+    * Reference : TEXT
+    * Call : Sample, Own call
+    * First in this browser : Yes, No
+    * Link : Ready, No link, Stopped, Ended
+    * Link ends on : DATE, or No link
+      Last opened : DATE <<NULL>>
+      Shared on : DATE <<NULL>>
+      Email : TEXT <<NULL>>
+      Call and proposal : TEXT, a link <<NULL>>
+      Delete on : DATE <<NULL>>
+  }
+}
+client |o..|| usage : has the same ID
+client ||..o{ kept : shared from
+usage ||..o{ kept : named by row
+
+note bottom of client : Opened only with the secret in the\nshort link, which is never sent here.\nDeleted 7 days after "valid until",\nor emptied by "Stop this link".
+note bottom of kept : Only after a tick and a press.\nRead by the owner on /kept.\nDeleted after 7 days, or emptied\nby "Delete it now".
+note bottom of usage : Read by the owner. No name, no price\nand no word of a call or a proposal.\nEmail and link are cleared each night\nat 02:15 once their day has come.
+legend right
+  <<PK>> the name or value a record is found by
+  <<FK>> the ID of a row in the record of use
+  <<NULL>> may be empty
+  Dotted line: joined by value, not enforced
+endlegend
+@enduml

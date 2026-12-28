@@ -1,14 +1,17 @@
-OfferProof 0.5.0: runs recorded when they were made
+OfferProof 0.6.0: runs recorded when they were made
 Each entry gives the date, the command and the line it printed. These runs were not repeated to write this file.
 Only the latest run of each kind is kept.
 
-1. Screen tests, on a local copy, AI switched off
-   Date: 28 Dec 2026
-   Command: MODEL_OFF=1 npx playwright test --workers=1
-   Printed: the whole set was run once on this version. Ten earlier checks failed because two new lines were read out as
-   status messages, one page ran out of time beside other work, and one check of cancelled requests failed once and passed
-   20 times of 20 alone. After the correction, run again at both widths, all passed: send-with-pdf, send-ways, proof,
-   decisions, site; and after the last changes: proof, site, start, draft, client-link, worth.
+1. Screen tests, on two local copies, AI switched off
+   Date: 28 Dec 2026, on 0.6.0
+   Command: MODEL_OFF=1 npx playwright test --workers=1, in parts; one copy with the link store, one without
+   Printed: every suite was run at both widths. Failed at first: two checks that expected the long link (the requirement changed),
+   two that need the 3D scene while it was turned off for speed, the checks of the long link on the copy with the store, the checks
+   of the short link once 40 links had been made on that copy that day, and seven that ran out of time on a loaded computer. Each
+   was run again on the right copy, or alone, and passed. The check of cancelled requests failed twice and passed 16 of 16 alone.
+
+   The private link on the live link, with the real AI: LIVE=<address> npx playwright test --config playwright.live.config.ts live-link
+   Printed: 1 passed
 
 2. The follow-up calls, the turned-down calls and the other calls, with the real AI, on a trial address
    Date: 28 Dec 2026

@@ -1,6 +1,6 @@
 # OfferProof: epics, features and acceptance criteria
 
-This page describes version 0.5.1, the live version.
+This page describes version 0.6.0, the live version.
 
 Each acceptance criterion names the test that checks it. Requirements are in [the PRD](../PRD.md#requirements);
 whether each is met is in [the specification check](../SPEC-CHECK.md).
@@ -14,12 +14,12 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line, the "Before you send" list and the checks before sending | E1.F1 to E1.F20: 20 features, 146 criteria |
+| E1 | The proposal from the call, with the call's words behind every line, the "Before you send" list, the checks before sending and the five proposals a month | E1.F1 to E1.F21: 21 features, 152 criteria |
 | E2 | Price steps and what the work is worth | E2.F1 and E2.F2: 2 features, 28 criteria |
-| E3 | Approve, the client link with its chat, the ways to send it, and the proof of what was approved | E3.F1 to E3.F7: 7 features, 79 criteria |
+| E3 | Approve, the short private link and the client page with its chat, the ways to send it, the proof of what was approved, and the record of use | E3.F1 to E3.F9: 9 features, 101 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 11 criteria |
 | E5 | The look, the menu and the first page | E5.F1 to E5.F3: 3 features, 23 criteria |
-| **Total** | Five epics | **34** features, **287** criteria |
+| **Total** | Five epics | **37** features, **315** criteria |
 
 ## E1 The proposal from the call, with proof and "Before you send"
 
@@ -323,6 +323,20 @@ the proposal goes out.
 | AC-E1.F20.4 | Given a vague word that is the client's own, or one in the problem, in a rule or under "What is not included", when it is read, then it gets no note. | `tests/unit/client-read.test.ts`, `tests/unit/review-0.5.0.test.ts` |
 | AC-E1.F20.5 | Given these notes, when they are worked out, then the number under "Before you send" does not move; on the sample call there are none, and the page says so. | `tests/unit/client-read.test.ts`, `tests/e2e/proof.spec.ts` |
 
+### E1.F21 F-36: Five proposals a month
+
+As a consultant, I want to see how many proposals I have left this month and when more come, so that I am never stopped
+without knowing why.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E1.F21.1 | Given a browser in which no proposal was written this month, when the start screen opens, then it says "You can have 5 proposals written a month. The sample call does not count."; after two it says "3 of 5 proposals left this month." | `tests/e2e/allowance.spec.ts`, `tests/unit/allowance.test.ts` |
+| AC-E1.F21.2 | Given a proposal from the user's own call, when it arrives, then it is counted once. | `tests/e2e/allowance.spec.ts` |
+| AC-E1.F21.3 | Given the sample call, or a try that fails, when it ends, then nothing is counted. | `tests/e2e/allowance.spec.ts` |
+| AC-E1.F21.4 | Given five proposals this month, when a sixth is asked for, then the page says that the five are used and from which day more can be written; the call stays in the box and the sample still works. | `tests/e2e/allowance.spec.ts` |
+| AC-E1.F21.5 | Given the first day of the next month, also at the turn of the year, when the count is read, then it starts again; a count that is broken reads as none, never as an error. | `tests/unit/allowance.test.ts` |
+| AC-E1.F21.6 | Given the count, when it is kept, then it is one small cookie with the month and the number, which goes to no other site. | `tests/unit/allowance.test.ts` |
+
 ## E2 Price steps and what the work is worth
 
 ### E2.F1 F-11: Price steps
@@ -377,11 +391,11 @@ As a consultant, I want nothing to reach a client before I approve it, so that I
 
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
-| AC-E3.F1.1 | Given a proposal that is not approved, when the consultant presses Approve, then the client link is made only then, and it carries who approved and when. | `tests/e2e/brief.spec.ts` |
+| AC-E3.F1.1 | Given a proposal that is not approved, when the consultant presses Approve, then the client link is made only then, and the page it opens says who approved and when. | `tests/e2e/brief.spec.ts` |
 | AC-E3.F1.2 | Given items still open in "Before you send", when the consultant approves, then the page says how many are still open. | `tests/e2e/outside-visit.spec.ts` |
 | AC-E3.F1.3 | Given an approved proposal, when the link is made, then "Copy link" and "Copy as text" are offered, and the text is the proposal written plainly for an email. | `tests/e2e/brief.spec.ts`, `tests/unit/link.test.ts` |
-| AC-E3.F1.4 | Given a proposal packed into a link, when the link is unpacked, then it gives the same proposal; a link that is changed, cut, too long, or holds an extra key, a quote over 140 characters or steps that do not add up is refused. | `tests/unit/link.test.ts` |
-| AC-E3.F1.5 | Given an approved proposal, when anything the client reads is changed (a word, a price, the validity, the contact), then the approval no longer stands, the page says "Changed since you approved it", and the client link is gone until the proposal is approved again. | `tests/unit/approval.test.ts`, `tests/e2e/proof.spec.ts` |
+| AC-E3.F1.4 | Given a proposal packed into a long link, when the link is unpacked, then it gives the same proposal; a link that is changed, cut, too long, or holds an extra key, a quote over 140 characters or steps that do not add up is refused. | `tests/unit/link.test.ts` |
+| AC-E3.F1.5 | Given an approved proposal, when anything the client reads is changed (a word, a price, the validity, the contact), then the approval no longer stands, the page says "Changed since you approved it", and the client link leaves the Send card until the proposal is approved again; a link that was already sent keeps opening the earlier version until it ends or is stopped. | `tests/unit/approval.test.ts`, `tests/e2e/proof.spec.ts`, `tests/e2e/short-link.spec.ts` |
 | AC-E3.F1.6 | Given a change after the approval, when it is undone so that the client would read exactly what was approved, then the approval stands again; a decision that changes no line does not take it back. | `tests/unit/approval.test.ts` |
 | AC-E3.F1.7 | Given an approved proposal open in two tabs of one browser, when a promise is added in one, then the other says that it changed and its client link goes. | `tests/e2e/proof.spec.ts` |
 | AC-E3.F1.8 | Given an approved proposal, when the page is reloaded, then it is still approved, with the same reference; a saved approval that holds no reference still stands and is from then on of that one proposal. | `tests/e2e/proof.spec.ts`, `tests/unit/approval.test.ts` |
@@ -401,9 +415,9 @@ As a client, I want to read the proposal on my phone and say yes to one step, so
 | AC-E3.F2.3 | Given a client link with its middle cut out, when it is opened, then the page says "This link is damaged. Ask for the proposal as a PDF." | `tests/e2e/client-link.spec.ts` |
 | AC-E3.F2.4 | Given a client link that holds markup, when it is opened, then the markup is shown as text and never runs. | `tests/e2e/client-link.spec.ts`, `tests/unit/link.test.ts` |
 | AC-E3.F2.5 | Given the start screen, the proposal screen, the client page and the help page at phone width, when each is shown, then nothing scrolls sideways. Controls of at least 44 px are checked by `tests/look/shots.mjs`; text contrast of at least 4.5 to 1, in light and in dark, is checked by `tests/look/contrast.mjs`. | `tests/e2e/proposal.spec.ts`, `tests/e2e/start.spec.ts`, `tests/look/shots.mjs` |
-| AC-E3.F2.6 | Given a client link that arrives cut, when it is opened, then under "This link is damaged. Ask for the proposal as a PDF." a second line says that a long link is sometimes cut in a chat. Given a link whose plus signs an app wrote as codes or as spaces, it opens as the same proposal. | `tests/e2e/send-with-pdf.spec.ts`, `tests/unit/send-with-pdf.test.ts` |
+| AC-E3.F2.6 | Given a long client link that arrives cut, when it is opened, then under "This link is damaged. Ask for the proposal as a PDF." a second line says that a long link is sometimes cut in a chat. Given a link whose plus signs an app wrote as codes or as spaces, it opens as the same proposal. | `tests/e2e/send-with-pdf.spec.ts`, `tests/unit/send-with-pdf.test.ts` |
 | AC-E3.F2.7 | Given the address of the client page, when a chat app reads it for a preview, then the title is "Your proposal is ready", the words name Smart AI for Business and sai4b.com, the picture is the client's own, and no word of the tool's first page is in it; the tool's first page keeps its own. | `tests/e2e/send-with-pdf.spec.ts` |
-| AC-E3.F2.8 | Given the client page, when the client picks a step, then a line or a summary sentence of a piece of work that the step leaves out is hidden in every section, a rule and a line with no piece of work always show, and the fullest step shows every line in its order; a rule line travels in the client link. | `tests/unit/client-step.test.ts`, `tests/unit/hours-rules-sections.test.ts`, `tests/e2e/client-step.spec.ts`, `tests/e2e/hours-rules-sections.spec.ts` |
+| AC-E3.F2.8 | Given the client page, when the client picks a step, then a line or a summary sentence of a piece of work that the step leaves out is hidden in every section, a rule and a line with no piece of work always show, and the fullest step shows every line in its order; a rule line travels with the proposal. | `tests/unit/client-step.test.ts`, `tests/unit/hours-rules-sections.test.ts`, `tests/e2e/client-step.spec.ts`, `tests/e2e/hours-rules-sections.spec.ts` |
 | AC-E3.F2.9 | Given the words from the call under a line of the client page, when the call names its speakers, then a promise reads "I said" and every other line "You said"; when the call is notes, then every line reads "From our call". | `tests/unit/client-step.test.ts`, `tests/e2e/client-step.spec.ts` |
 | AC-E3.F2.10 | Given a proposal with a monthly fee, when the client says yes, then the ready message holds the monthly fee as its own sentence; with no monthly fee it names none. | `tests/unit/client-step.test.ts`, `tests/e2e/client-step.spec.ts` |
 | AC-E3.F2.11 | Given the client page, when it opens, then the bar at the top holds no menu and not the name of the product, and no link on the page leads to the help page. | `tests/e2e/proof.spec.ts` |
@@ -411,7 +425,7 @@ As a client, I want to read the proposal on my phone and say yes to one step, so
 
 ### E3.F3 F-16: The proposal as a PDF
 
-As a consultant, I want the proposal as a PDF with the call's words in it, so that I can attach it to a message and
+As a consultant, I want the proposal as a PDF with the call's words in it, so that it can go with a message and
 the client can keep it.
 
 | # | Acceptance criterion | Test |
@@ -424,36 +438,38 @@ the client can keep it.
 | AC-E3.F3.6 | Given a chosen step, when the text version is made, then it holds the pieces of work of that step, the rules once and "I said" for a promise; with no step chosen it holds every piece, and "From our call" when the call is notes. A proposal with rules is still made as a PDF file; the rules inside the PDF are checked by hand. | `tests/unit/client-step.test.ts` |
 | AC-E3.F3.7 | Given the sample as a PDF of several pages, when the finished layout is read, then the foot with "Page X of Y" lies inside the paper on every page. | `tests/unit/pdf-foot.test.ts` |
 
-### E3.F4 F-17: Email with the PDF
+### E3.F4 F-17, F-34: The email, written as a letter
 
-As a consultant, I want my mail program to open with the message already written, so that I only attach the PDF and
-press send.
+As a consultant, I want my mail program to open with the message already written, so that I only read it
+and press send.
 
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
-| AC-E3.F4.1 | Given an approved proposal on a computer, when "Email" is pressed, then the PDF downloads, the page stays, the ways to write the email open, and the page says to attach the PDF from the downloads or to use the email file that holds it. | `tests/e2e/send-ways.spec.ts` |
-| AC-E3.F4.2 | Given the message as a mail program receives it, when it is read, then the subject names the proposal and the consultant; the first line greets the client by first name ("Hi Daniel,"), or says "Hello," when there is no name; then what the proposal covers in the words of its first summary line, every price step total, the monthly fee, the last day and a sign-off; with real line breaks and no long dash. | `tests/unit/share.test.ts` |
-| AC-E3.F4.3 | Given a client link of 6,000 characters, when the mail message is made, then it stays within the limit of a mail link, leaves the link out and says "The link to read it and choose a step online is in the PDF." | `tests/unit/share.test.ts` |
-| AC-E3.F4.4 | Given a proposal with savings, when a message is made, then at most two lines say what the work is worth, after the summary and before the prices; they are given up for length before the client link, and the client link before the summary line. | `tests/unit/share.test.ts` |
-| AC-E3.F4.5 | Given a device that cannot hand a file to another app, when "Copy message" is pressed, then the message is copied, starting with the greeting, saying the PDF is attached and holding no link, and the PDF goes to the downloads, also when the browser refuses the copy. Given one that can, "Share with PDF" hands the file, the subject and the text to the share sheet, and a closed share sheet is not an error. The share sheet on a real phone is checked by hand. | `tests/e2e/send-ways.spec.ts`, `tests/e2e/hard-conditions.spec.ts`, `tests/unit/share.test.ts` |
+| AC-E3.F4.1 | Given an approved proposal on a computer, when "Email" is pressed, then the PDF downloads, the page stays and the ways to write the email open; with no short link the page also says to attach the PDF from the downloads or to use the email file that holds it. | `tests/e2e/send-ways.spec.ts`, `tests/e2e/send-with-pdf.spec.ts` |
+| AC-E3.F4.2 | Given the message as a mail program receives it, when it is read, then the subject names the proposal and the consultant; the first line greets the client by first name ("Hi Daniel,"), or says "Hello," when there is no name; then, in this order, what the client gets, what it is worth, every price option, the monthly fee, the link, the next step with the last day, the sign-off and the reference; with real line breaks and no long dash. | `tests/unit/share.test.ts` |
+| AC-E3.F4.3 | Given a client link of thousands of characters and no short link, when a message is made, then the long link is not in it and it says "I am sending you the full proposal as a PDF." | `tests/unit/share.test.ts`, `tests/unit/send-with-pdf.test.ts` |
+| AC-E3.F4.4 | Given a proposal with savings, when an email is made, then at most two lines say what the work is worth. Given a message too long for a mail link, those lines go first and the list of what the client gets goes next; the link, the options and the next step always stay. | `tests/unit/share.test.ts` |
+| AC-E3.F4.5 | Given a device that cannot hand a file to another app, when "Copy message" is pressed, then the message is copied, starting with the greeting and never saying that the PDF is attached, and the PDF goes to the downloads, also when the browser refuses the copy. Given one that can, "Share with PDF" hands the file, the subject and the text to the share sheet, and a closed share sheet is not an error. The share sheet on a real phone is checked by hand. | `tests/e2e/send-ways.spec.ts`, `tests/e2e/send-with-pdf.spec.ts`, `tests/e2e/hard-conditions.spec.ts`, `tests/unit/share.test.ts` |
 | AC-E3.F4.6 | Given the Send step after approval, when it is shown, then "Copy link" and "Copy as text" are still there beside the new ways. | `tests/e2e/send-ways.spec.ts` |
-| AC-E3.F4.7 | Given the ways to write the email, when "Download the email, ready to send" is pressed, then an email file downloads that holds the client's address when one was typed, the subject, the message with real line breaks, the mark that it is not yet sent, and the PDF byte for byte under its own name. Opening it in a mail program is checked by hand. | `tests/e2e/send-with-pdf.spec.ts`, `tests/unit/mail-file.test.ts` |
-| AC-E3.F4.8 | Given the same ways, when they are read, then Gmail, Outlook on the web and the mail app each open a draft with the client's address, the subject and the same message, with no link in it and within what a mail link can carry; what is not an email address is left out. | `tests/e2e/send-with-pdf.spec.ts`, `tests/unit/send-with-pdf.test.ts` |
+| AC-E3.F4.7 | Given the ways to write the email, when "Download the email, ready to send" is pressed, then an email file downloads that holds the client's address when one was typed, the subject, the message plain and designed, with real line breaks and the line "The full proposal is attached as a PDF.", the mark that it is not yet sent, and the PDF byte for byte under its own name. Opening it in a mail program is checked by hand. | `tests/e2e/send-with-pdf.spec.ts`, `tests/unit/mail-file.test.ts` |
+| AC-E3.F4.8 | Given the same ways, when they are read, then Gmail, Outlook on the web and the mail app each open a draft with the client's address, the subject and the same message, within what a mail link can carry; the short link stands in it on its own line and nothing is said to be attached; what is not an email address is left out. | `tests/e2e/short-link.spec.ts`, `tests/e2e/send-with-pdf.spec.ts`, `tests/unit/send-with-pdf.test.ts` |
 | AC-E3.F4.9 | Given a phone, where a finger is the pointer and the share sheet takes a file, when "Email" is pressed, then the share sheet is handed the PDF, the subject and the whole message. On a computer neither "Email" nor "WhatsApp" opens a share sheet by itself. The share sheet on a real phone is checked by hand. | `tests/e2e/send-with-pdf.spec.ts` |
 | AC-E3.F4.10 | Given the client's email address and WhatsApp number typed on the Send card, when the page is reloaded, then both are still there; neither is in the draft, the client link or a message; "Start again" empties both. | `tests/e2e/send-with-pdf.spec.ts` |
+| AC-E3.F4.11 | Given the designed message of the email file, when it is read, then it says the same as the plain one, has a button for the link, loads nothing from elsewhere, and shows a name with code in it as text. | `tests/unit/share.test.ts` |
+| AC-E3.F4.12 | Given any message, when it is made with and without the file, then "attached" stands in it only when the file goes with it. | `tests/unit/share.test.ts`, `tests/e2e/short-link.spec.ts` |
 
-### E3.F5 F-18: WhatsApp
+### E3.F5 F-18, F-34: WhatsApp
 
 As a consultant, I want the chat app to open with the message ready, so that a client who reads chat first gets the
 proposal there.
 
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
-| AC-E3.F5.1 | Given an approved proposal, when "WhatsApp" is pressed, then the chat app opens with the message ready, greeting the client by first name; the message says the proposal is attached as a PDF and holds no link. | `tests/e2e/send-ways.spec.ts` |
-| AC-E3.F5.2 | Given the short chat message, when it is read, then it has one bold title line, the greeting, the price steps as short points, where the link is, that the PDF is attached and the sign-off, in at most 20 lines; it carries no address of any kind, and the whole WhatsApp address stays under 1,500 characters. | `tests/unit/send-with-pdf.test.ts`, `tests/e2e/send-with-pdf.spec.ts` |
+| AC-E3.F5.1 | Given an approved proposal, when "WhatsApp" is pressed, then the chat app opens with the message ready, greeting the client by first name; the message carries the short link and does not say that anything is attached. | `tests/e2e/send-ways.spec.ts`, `tests/e2e/short-link.spec.ts` |
+| AC-E3.F5.2 | Given the chat message with no short link, when it is read, then it has the title in bold, the greeting, the price steps as short points, the line "I am sending you the full proposal as a PDF.", the sign-off and the reference, in at most 22 lines; it carries no web address, and the whole WhatsApp address stays under 1,500 characters. | `tests/unit/send-with-pdf.test.ts`, `tests/e2e/send-with-pdf.spec.ts` |
 | AC-E3.F5.3 | Given a contact that is a number, or the client's number typed on the Send card with its country code, when the chat link is made, then it opens the chat of that number; without a usable number the chat app opens alone and the person picks the chat. | `tests/unit/share.test.ts`, `tests/unit/send-with-pdf.test.ts` |
 | AC-E3.F5.4 | Given a client who has chosen the middle step and pressed "Yes, go ahead with this step", when the reply is shown, then it reads "You chose the Middle step" with its total, and "Email", "WhatsApp" and "Copy" are offered; the email is addressed to the consultant and names the step. | `tests/e2e/client-link.spec.ts` |
-| AC-E3.F5.5 | Given an approved proposal on a computer, when "WhatsApp" is pressed, then the PDF also downloads and the page says to attach it. Given a phone whose share sheet takes a file, the share sheet is handed the PDF and the short message together and no chat address is opened. | `tests/e2e/send-with-pdf.spec.ts` |
+| AC-E3.F5.5 | Given an approved proposal on a computer, when "WhatsApp" is pressed, then the PDF also downloads and, with no short link, the page says to attach it. Given a phone whose share sheet takes a file, the share sheet is handed the PDF and the short message together and no chat address is opened. | `tests/e2e/send-with-pdf.spec.ts` |
 
 ### E3.F6 F-23: The client asks about the proposal
 
@@ -472,7 +488,7 @@ decide without waiting for a reply.
 | AC-E3.F6.8 | Given no AI set, when a question is typed, then the page says "I cannot answer that just now. Send it to Asha, or try again in a minute.", with the consultant's own first name, and offers the ways to send. | `tests/e2e/client-ask.spec.ts`, `tests/unit/ask.test.ts` |
 | AC-E3.F6.9 | Given a first AI service that refuses at once and a second one set, when a question is asked, then the second is asked in the same request and its answer is checked the same way. | `tests/unit/ask.test.ts` |
 | AC-E3.F6.10 | Given a daily limit of questions for each visitor, when it is reached, then the next question is refused, another visitor is not affected, and the count starts again the next day. The limit is 40. | `tests/unit/ask.test.ts` |
-| AC-E3.F6.11 | Given a computer, when "Email", "WhatsApp", "Copy" or "PDF" is pressed for a question, then the proposal downloads as a PDF each time; after "Email", "Get the email with the PDF already attached" gives an email file addressed to the consultant that holds the PDF. | `tests/e2e/client-ask.spec.ts` |
+| AC-E3.F6.11 | Given a computer, when "Email", "WhatsApp", "Copy" or "PDF" is pressed for a question, then the proposal downloads as a PDF each time; after "Email", "Get the email with the PDF already attached" gives an email file addressed to the consultant that holds the PDF. The message of a yes opens with a greeting, carries the reference, and the short link when the page was opened by one, ends with the client's name, and does not say that anything is attached. | `tests/e2e/client-ask.spec.ts`, `tests/e2e/short-link.spec.ts` |
 | AC-E3.F6.12 | Given a phone whose share sheet takes a file, when "WhatsApp" or "Email" is pressed after "Yes, go ahead with this step", then the share sheet is handed the message and the PDF together. The share sheet on a real phone is checked by hand. | `tests/e2e/client-ask.spec.ts` |
 | AC-E3.F6.13 | Given the chat at 320, 390 and 1440 px, in light and in dark, when a quick question, a typed question and the ways to send are opened, then nothing scrolls sideways and every control is at least 44 px. | `tests/look/ask-shots.mjs` |
 | AC-E3.F6.14 | Given the Send card after approval, when it is read, then it says "Your client can ask questions on that page. Answers come only from this proposal; anything else is passed to you." | `tests/e2e/hard-conditions.spec.ts` |
@@ -504,6 +520,42 @@ reading the same proposal.
 | AC-E3.F7.11 | Given the client's PDF, when it is read, then the reference stands on the first page and at the end, with the sentence that it is not a signature. | `tests/unit/pdf-foot.test.ts` |
 | AC-E3.F7.12 | Given a client who types their own cost of an hour, when the page and the PDF are read, then both say that this figure is not part of the reference, and the reference stays the same. | `tests/e2e/proof.spec.ts`, `tests/unit/pdf-foot.test.ts` |
 
+### E3.F8 F-33: The short private link
+
+As a consultant, I want a short link that only my client can open and that I can stop, so that it fits in any message
+and does not stay open for ever.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E3.F8.1 | Given a proposal, when it is approved, then the Send card shows a link of under 70 characters, says that it is private and names the day it ends; a client with nothing but the link reads the proposal in a fresh browser. | `tests/e2e/short-link.spec.ts`, `tests/e2e/live-link.spec.ts` |
+| AC-E3.F8.2 | Given the approval, when what leaves the browser is read, then it holds no name, no price, no word of the proposal and not the key; when the client opens the link, no request holds the key. | `tests/e2e/short-link.spec.ts`, `tests/unit/short-link.test.ts` |
+| AC-E3.F8.3 | Given a locked copy, when it is opened with another key, or one character of it is changed or cut, then it does not open; two copies of one proposal do not look alike. | `tests/unit/short-link.test.ts` |
+| AC-E3.F8.4 | Given a proposal with a last day, when its copy is kept, then it ends 7 days after that day, never less than 7 and never more than 372 days from today, and the link opens no more after it. | `tests/unit/link-store.test.ts` |
+| AC-E3.F8.5 | Given a short link, when "Stop this link" is pressed, then it opens for nobody and the client reads "This link has ended."; the Send card shows the long link and "Make a short link" makes another one. | `tests/e2e/short-link.spec.ts` |
+| AC-E3.F8.6 | Given someone who only has the link, when they try to stop it, to write over it, or to bring a stopped one back, then it is refused. | `tests/unit/link-store.test.ts` |
+| AC-E3.F8.7 | Given a change and a new approval, when the Send card is read, then the earlier link that still opens is listed under the new one, and "Stop" ends it. | `tests/e2e/short-link.spec.ts` |
+| AC-E3.F8.8 | Given an approved proposal, when the page is reloaded, then the same short link stands there. | `tests/e2e/short-link.spec.ts` |
+| AC-E3.F8.9 | Given a short link that arrives cut, when it is opened, then the page says that it is damaged; given a dropped connection, the page says so and "Try again" opens the proposal; a full stop or a bracket that an app added after the link does no harm. | `tests/e2e/short-link.spec.ts`, `tests/unit/short-link.test.ts` |
+| AC-E3.F8.10 | Given no store, or 40 copies in a day from one connection, when a proposal is approved, then no copy is kept and the page is told, so that the long link is used. | `tests/unit/link-store.test.ts`, `tests/e2e/send-with-pdf.spec.ts` |
+| AC-E3.F8.11 | Given something that is not a locked copy, or one that is too large, when it is sent to be kept, then it is refused and nothing is recorded. | `tests/unit/link-store.test.ts` |
+| AC-E3.F8.12 | Given every page and the common questions, when what they say of the copies kept is read, then none says that nothing is kept, and the days they name are those of the code. | `tests/unit/promises.test.ts` |
+
+### E3.F9 F-35: The record of use, and a call shared by choice
+
+As the owner, I want to see how much the product is used and to read only the calls that are given to me, so that I can
+improve it without reading anybody's work.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E3.F9.1 | Given a proposal that is approved, when it is recorded, then the row holds a number, the date, the reference, sample or own call, the first in that browser, the state of the link and the day it ends, and nothing of the proposal; opening and stopping the link are recorded in the same row. | `tests/unit/link-store.test.ts`, `tests/unit/usage-flow.test.ts` |
+| AC-E3.F9.2 | Given a list that is down, refuses, or has no safe address, when a row is to be written, then no error reaches the user. | `tests/unit/usage.test.ts` |
+| AC-E3.F9.3 | Given a value that begins with "=", "+", "-" or "@", when it is written, then it stays text. | `tests/unit/usage.test.ts`, `tests/unit/usage-flow.test.ts` |
+| AC-E3.F9.4 | Given the sample call, when its proposal is approved, then sharing the call is not offered. | `tests/e2e/short-link.spec.ts` |
+| AC-E3.F9.5 | Given a proposal from the user's own call, when the Send card shows, then the box to share the call is not ticked; the tick alone sends nothing, and only "Share it for 7 days" does. An email address may be left out; one that is not whole holds the button back. | `tests/e2e/short-link.spec.ts` |
+| AC-E3.F9.6 | Given a shared call, when it is kept, then it ends after 7 days, its page shows the call and leads to the proposal, and the owner's row gets the email address and a link to this product only. | `tests/unit/link-store.test.ts`, `tests/e2e/short-link.spec.ts` |
+| AC-E3.F9.7 | Given a shared call, when "Delete it now" is pressed, also after the client link was stopped and the page was reloaded, then the copy opens no more and the row reads "Deleted"; nobody else can delete it or put a call on that row. | `tests/e2e/short-link.spec.ts`, `tests/e2e/live-link.spec.ts`, `tests/unit/link-store.test.ts`, `tests/unit/usage-flow.test.ts` |
+| AC-E3.F9.8 | Given a shared call whose day has come, when the list is tidied, then its email address and its link read "Deleted" and an ended client link reads "Ended"; every other row stays. | `tests/unit/usage-flow.test.ts` |
+
 ## E4 Help and feedback
 
 ### E4.F1 F-14: The Help and feedback page
@@ -513,7 +565,7 @@ writing an email.
 
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
-| AC-E4.F1.1 | Given any page but the client page, when the footer link "Help and feedback" is pressed, then the help page opens with the box "Your question or feedback", the button "Send" and six common questions. | `tests/e2e/help.spec.ts` |
+| AC-E4.F1.1 | Given any page but the client page, when the footer link "Help and feedback" is pressed, then the help page opens with the box "Your question or feedback", the button "Send" and eight common questions. | `tests/e2e/help.spec.ts` |
 | AC-E4.F1.2 | Given an empty box, when "Send" is pressed, then the page says "Type your question first." and nothing is sent. | `tests/e2e/help.spec.ts` |
 | AC-E4.F1.3 | Given the setting `HELP_BOT_URL` is not set, or the help bot does not answer, when a message is sent, then the page says the help assistant is not available and points to the common questions, and the text stays in the box. | `tests/e2e/help.spec.ts` |
 | AC-E4.F1.4 | Given an answer from the help bot, when it is shown, then it is shown as text only, markup in it never runs, and one line under it says how the message was logged, or that it was marked urgent and passed on. | `tests/e2e/help.spec.ts`, `tests/unit/help.test.ts` |
@@ -545,7 +597,7 @@ writes.
 | AC-E5.F1.1 | Given the start screen, when it opens, then the tool stands on the first screen as a card on a navy stage with a 3D picture of the call's pages, and the page stands without the picture on a device that has no 3D. | `tests/look/hero.mjs` |
 | AC-E5.F1.2 | Given the proposal screen, when it opens, then a navy head shows the title "Your proposal", one line of facts taken from the data, three stops (Call, Proposal, Client link) and the 3D picture, and the first "Add it" shows without scrolling. | `tests/look/result.mjs`, `tests/e2e/proposal.spec.ts` |
 | AC-E5.F1.3 | Given the start screen, the proposal screen and the client page on a phone and on a desktop, in light and in dark, when each is opened, then there is no sideways scroll, no control under 44 px and no page error. | `tests/look/shots.mjs` |
-| AC-E5.F1.4 | Given the help page on a phone and on a desktop, when it is opened, then it answers, shows six common questions and has no sideways scroll, no control under 44 px and no error. | `tests/look/help.mjs` |
+| AC-E5.F1.4 | Given the help page on a phone and on a desktop, when it is opened, then it answers, shows the common questions and has no sideways scroll, no control under 44 px and no error. | `tests/look/help.mjs` |
 | AC-E5.F1.5 | Given the top bar and the footer, when the brand mark in the bar or the company's name in the footer is pressed, then https://www.sai4b.com opens in a new tab. | `tests/e2e/hard-conditions.spec.ts` |
 | AC-E5.F1.6 | Given a link to the product pasted into a chat, when its preview is drawn, then the share picture is a capture of the real first screen, made by `tests/look/share.mjs`; that no price stands in it is checked by hand. | `tests/look/share.mjs` |
 | AC-E5.F1.7 | Given a phone screen of 360 by 640, 375 by 667 or 390 by 664 px, when the start screen opens, then the box for the call and both buttons end on the first screen, each at least 44 px high, with no sideways scroll; the note about what is taken out is still on the page, after the buttons, and the box still names it; a taller phone keeps the full picture. | `tests/e2e/first-screen.spec.ts`; on the live link by `tests/look/first-screen.mjs` |

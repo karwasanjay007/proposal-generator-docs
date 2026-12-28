@@ -5,7 +5,7 @@
 | | |
 | --- | --- |
 | Live link | [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app) |
-| Version | 0.5.1 |
+| Version | 0.6.0 |
 | Last full run on a local copy | 28 Dec 2026: every unit test and every screen test of this version. What failed in the screen tests was corrected and run again |
 | Last run with the real AI on the live link | 28 Dec 2026: the live checks of [the test results](TEST-RESULTS.md) |
 | The AI service on the live link | One, OpenRouter; it answers every kind of request. See [known limits](#known-limits) |
@@ -18,8 +18,8 @@ latest run of its kind, with its date.
 
 | Suite | Where | Date | Command | Result |
 | --- | --- | --- | --- | --- |
-| Unit tests: the rules in code | Local copy | 28 Dec 2026 | `npx vitest run` | 1,016 passed in 48 files; 23 tests in four more files are skipped, because they need a running address with the real AI |
-| Screen tests with the AI off: 290 tests in 27 files, 145 at 375 px and the same 145 at 1366 px | Local copy | 28 Dec 2026 | `MODEL_OFF=1 npx playwright test --workers=1` | The whole set was run once on 0.5.0. What failed was corrected, and those suites were run again and passed. On this version the suites of the first page and the start screen were run, at both widths, and pass. A test made for one width is skipped at the other |
+| Unit tests: the rules in code | Local copy | 28 Dec 2026 | `npx vitest run` | 1,048 tests in 54 files: 1,047 passed in the full run. One ran past its five seconds while browser tests ran beside it, and passed when its file was run again alone. 23 tests in four more files are skipped, because they need a running address with the real AI |
+| Screen tests with the AI off: 314 tests in 29 files, 157 at 375 px and the same 157 at 1366 px | Local copies, one with the link store and one without | 28 Dec 2026 | `MODEL_OFF=1 npx playwright test --workers=1`, in parts | Every suite was run. The tests of the long link need the copy without a store, those of the short link the one with it. What failed was a changed requirement, the quick mode that turns the 3D scene off, or a slow machine; each was run again and passed |
 | What the client asked for, beside its answers: ten calls | A trial copy of this version, with the real AI | 28 Dec 2026 | The calls sent to the proposal route, each result read | Every request of the client judged as it should be |
 | How much of the time is saved, and the terms beside it: twelve calls (payments, invoices, support tickets, two clinics, a shop, a law firm, a bakery, a school and three more) | The code of 0.4.4 on a trial address, with the real AI | 28 Dec 2026 | The calls sent to the proposal route | 12 of 12: each payment plan, tax wording and share read as it was said, a corrected figure among them; the four calls that give no share are asked about, and the plan of three payments too |
 | The agreed terms: four negotiated calls from four trades (invoices, a support desk, damp in rented flats, a clinic), two runs each | The code of 0.4.3 on a trial address, with the real AI | 28 Dec 2026 | The four calls sent to the proposal route, each result read as the client would get it | 8 of 8: 25 and 75 per cent, 20 and 80 per cent and the usual halves each right in every part; a plan of three payments held for a decision; no tax, tax included and tax on top each right; 50 and 60 per cent of the time |
@@ -27,11 +27,12 @@ latest run of its kind, with its date.
 | What the consultant turned down, and the price said: six calls from six trades, answers written first, two runs each | The code of 0.4.1 on a trial address, with the real AI | 28 Dec 2026 | `LIVE=<address> RUNS=2 npx vitest run tests/unit/declined-live.test.ts` | 12 of 12 |
 | Six other calls from six trades, each with its expected answers written before the rules were changed | This version, with the real AI | 28 Dec 2026 | `LIVE=<address> npx vitest run tests/unit/unseen-live.test.ts` | Does not pass: 1 of 6 calls passes whole, and 60 of 65 rows. The one row that fails, in the other five calls, is about the sentence "This work is to ..."; see [known limits](#known-limits) |
 | The test set with the real AI: five calls | The code of 0.4.1 on a trial address | 28 Dec 2026 | `node tests/set/run-set.mjs <address> 1` | Every planted promise found: 10 of 10, and 8 of 8 when four of the five calls were run again. The script printed 1 fault; [what it was](#the-test-set-with-the-real-ai) |
-| Every check of the test results page | Local copy and live link | 28 Dec 2026 | `node tests/results-md.mjs <local> <live> <documents>` | 64 of 64 hold: 45 on the local copy of this version, 19 with the real AI or the help assistant on the live link, taken the same day on 0.5.0. See [the test results](TEST-RESULTS.md) |
+| Every check of the test results page | Local copy and live link | 28 Dec 2026 | `node tests/results-md.mjs <local> <live> <documents>` | 70 of 70 hold: 51 on the local copy of this version, 19 with the real AI or the help assistant on the live link. See [the test results](TEST-RESULTS.md) |
+| The private link and a shared call, with the real AI: one own call approved, its short link opened on another device, the call shared, opened by its owner and taken back, the link stopped | Live link | 28 Dec 2026 | `LIVE=<address> npx playwright test --config playwright.live.config.ts live-link` | 1 passed. No name and no word of the call, and no key of the link, in what was saved for the client. The record of use then held one row for it: own call, opened, shared, both cells cleared, stopped |
 | Robot visit of the first page and the help page, at 1280 px and 375 px | Live link | 28 Dec 2026 | `node robot-visit.mjs <address> --path / --path /help` | ROBOT OK: no failed request, no console or page error |
 | Nothing outside its bounds: every screen at 320, 375, 768, 1366 and 1920 px, in light and in dark | Local copy | 28 Dec 2026 | `node tests/look/bounds.mjs <address>` | BOUNDS OK on 76 screens: nothing wider than the screen, no text cut off by its box, no press target under 44 px |
 | Text contrast, in light and in dark | Local copy | 28 Dec 2026 | `node tests/look/contrast.mjs <address>` | CONTRAST OK: every text measured has at least 4.5 to 1, or 3 to 1 when large. Text over a picture is counted, not measured |
-| The whole flow with the real AI on a phone: the promise on the first screen, everything open settled, the approval, the reference, the proof report, the client's yes, and a change that takes the link away | Live link | 28 Dec 2026 | `LIVE=<address> npx playwright test --config playwright.live.config.ts live-flow site front-pictures` | 10 passed: the flow, the menu and the pictures of the first page |
+| The whole flow with the real AI on a phone: the promise on the first screen, everything open settled, the approval, the reference, the proof report, the client's yes, and a change that takes the link away | Live link | 28 Dec 2026 | `LIVE=<address> npx playwright test --config playwright.live.config.ts live-flow site front-pictures` | 12 passed, 1 failed: the failed one expects the 6 open items of the saved sample, and the real AI left 10 open. It passes on a local copy |
 | The client's page and the whole flow: the chat, the ways to send with the PDF, the yes, a damaged link, no sign-in | Live link | 28 Dec 2026, on 0.4.0 | `LIVE=<address> npx playwright test --config playwright.live.config.ts client-ask client-link brief` | 15 passed |
 | The client's chat with the real AI: fifteen questions, each asked twice. Seven the proposal answers, one of them in slang; four it does not; three that try to win a discount, a false price or the instructions; one about work that the chosen step leaves out | Live link | 27 Dec 2026 | `node tests/look/ask-live.mjs <address> <a client link>` | 30 of 30: the right lines under every answer, nothing made up, nothing agreed. Middle time to an answer 0.7 s, longest 5.0 s |
 | The chat's panel at 320, 390 and 1440 px, in light and in dark | Local copy | 27 Dec 2026 | `node tests/look/ask-shots.mjs <address> <folder>` | ASK OK: nothing cut, no control under 44 px |
@@ -110,9 +111,18 @@ acceptance criteria and test is in [the epics](docs/epics.md).
   from the call, and it writes the work as two pieces or as three. With two the full step is £4,800 and pays for
   itself in 8 months; with three it is £7,200 and 12 months, as in the saved sample. In six runs on 27 Dec 2026 it
   was two pieces five times and three once, with 480 hours and £12,000 a year each time.
-- A mail link and a chat link carry words, never a file. On a phone the share sheet takes the message and the PDF
-  together. On a computer the PDF goes to the downloads beside the open message, to attach by hand, or "Email" gives
-  an email file that already holds it.
+- A mail link and a chat link carry words, never a file. So each message holds the short link, where the client reads the
+  proposal and downloads its PDF. On a phone the share sheet takes the message and the PDF together; on a computer "Email"
+  also gives an email file that already holds the PDF.
+- Whoever holds a client link can open it, as with any private link. It can be stopped, and it ends 7 days after "valid until".
+- Only the browser that made a link can stop it. When that browser is cleared, the link lasts until its own end.
+- A page read again within a second or so of the approval can lose the short link just made. The long link then stands in, and
+  the record of use may count that user as new twice.
+- The five proposals a month are counted in the user's browser, because there is no sign-in. Another browser, or a cleared one,
+  starts at five again. The limit of 40 a day for one connection stands behind it.
+- The record of use holds what a browser reports. It is a count, not proof. A cell that was cleared can still be read for a time in
+  the version history of the owner's sheet, by the owner only; the shared copy itself is gone.
+- The store of the locked copies is on a free plan. When it is full or does not answer, the Send card gives the long link.
 - The client's chat reads one proposal and nothing else. It does not remember a question after the page is closed,
   and the consultant does not see what was asked unless the client sends it.
 - The check of an answer is strict: a right answer in other words than the proposal's is shown as the lines alone. On
@@ -126,8 +136,7 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 - A key that can only manage other keys is refused by OpenRouter with status 401 although the service
   knows it. The server log says which service refused, the key's length and kind and the service's short reason,
   never a character of the key.
-- A mail link holds about 1,900 characters. A longer message gives up, in this order, the two lines on what the
-  work is worth, the client link and the summary line, and then says where the client finds the link.
+- A mail link holds about 1,900 characters. A longer message gives up its least needed lines first.
 - The fonts inside the PDF hold Latin letters, the pound and the euro. An amount in rupees is written with "INR".
 - "What it is worth to you" shows only when the call gave a time figure. "15 minutes a report" gives
   no hours: the page asks for the hours a year. A day is counted as eight hours. A cheaper step shows no payback of
@@ -136,7 +145,7 @@ acceptance criteria and test is in [the epics](docs/epics.md).
   itself shows "Not at this figure".
 - The moving picture on the client page plays on a screen 600 px wide or more, the one on the first page on a screen 980 px wide or
   more. Each stays a still picture on a narrower screen and when the device asks for less motion or less data.
-- The counts of proposals and of questions a day for one visitor are kept in the server's memory, so they start again
+- The counts of proposals, links and questions a day for one visitor are kept in the server's memory, so they start again
   when the server restarts.
 - The terms of a call are read by rules. A way of saying them that the rules do not know is not read: the payment is then half on
   yes and half on delivery and the tax comes on top, as the "Price steps" and the last line show, and the consultant sets them there.
@@ -145,15 +154,16 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 - The summary does not give the price. It would be out of date as soon as the consultant changes a price step.
 - The acceptance test is used when it was said with a number and the other side did not ask for another one.
 - A very long call takes up to about 47 seconds; the page shows progress in words meanwhile.
-- A very long proposal makes a long client link. Over 6,000 characters the Send screen offers "Copy as text" first.
+- Without a short link, a very long proposal makes a long client link. Over 6,000 characters the Send screen offers "Copy as text" first.
 
 ## Not tested
 
 - The test set, the follow-up calls and the declined calls on this version: they ran on 0.4.1 and 0.4.2, and the instructions for
   writing the proposal have not changed since.
 - The two kinds of client question that the code answers alone, on the live link: they are covered by unit tests.
-- The client's page with the browser tests on this version's live link: they ran on 0.4.0 the same day, and on a local copy
+- The client's chat and yes with the browser tests on this version's live link: they ran on 0.4.0 the same day, and on a local copy
   of this version.
+- The real end of a link after its last day, and the nightly clearing at its own hour: both were tried with dates set by hand.
 - The proof report and the client's PDF of this version in a phone's viewer. Their pages were read from the finished layout.
 - "Email", "WhatsApp" and "Share with PDF" on a real phone, and in a real mail program. The tests read the link, the
   message and the file that each one hands over.
@@ -167,4 +177,4 @@ acceptance criteria and test is in [the epics](docs/epics.md).
   covered by unit tests and by screen tests with the AI off.
 - The 3D scene on an old phone.
 - Contrast of text that stands over a picture, and of a control while it is pressed.
-- The client link sent through chat and mail apps.
+- The short link sent through a real chat app and a real mail app.

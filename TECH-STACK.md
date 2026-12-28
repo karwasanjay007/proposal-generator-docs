@@ -1,6 +1,6 @@
 # OfferProof: tech stack
 
-This page describes version 0.5.1, live at https://offerproof-ten.vercel.app.
+This page describes version 0.6.0, live at https://offerproof-ten.vercel.app.
 
 It says how [the requirements](PRD.md) are built. Vendor facts were read from the vendors' public documentation on
 25 Dec 2026; each one carries its source. A fact that could not be read that day says "not verified".
@@ -13,8 +13,10 @@ It says how [the requirements](PRD.md) are built. Vendor facts were read from th
 ## Constraints from the requirements
 
 - No sign-in and nothing in front of the main flow (G-1, D-4).
-- No copy of a call or a proposal is kept by the product (D-5). So there is no database.
-- The client link must open on any device with no account (S-8). So the proposal travels inside the link.
+- The product keeps no copy of a proposal that it can read (R-56), and a call only when the consultant shares it (R-61).
+  So there is a small store of locked copies that delete themselves, and no table of users or proposals.
+- The client link must open on any device with no account (S-8), and a chat app cuts a long one. So the link is short and
+  holds the key, and the long link, which holds the proposal itself, is there when no copy can be kept (R-58).
 - The model reads and words; code pulls quotes and does sums (G-3, G-4, D-11).
 - The model is asked once and its reply is shown as it arrives. The wait ends after about 20 seconds for the
   sample call and about 60 for the user's own call, then the path without the model (R-6, F-10, S-10).
@@ -25,13 +27,17 @@ It says how [the requirements](PRD.md) are built. Vendor facts were read from th
 | Layer | Choice | Why | Cheaper or simpler alternative considered | Cost a month |
 | --- | --- | --- | --- | --- |
 | Front end | One Next.js app (App Router, TypeScript). Plain CSS with the brand tokens file (`brand/tokens.css` in the resources repository). Fraunces and Inter through `next/font`, which serves them from the app's own address. No UI kit: the screens share one kit of parts of the app's own, `app/kit.css`. The 3D scene behind the start screen is drawn with three, loaded only in the browser. The chart of what the work is worth is SVG drawn by the page's own code | One code base for the pages and the server routes; the owner's default hosting builds it without settings; the tokens already hold the colours for light and dark | A single static page with a separate function: fewer parts, but two things to deploy and no typed link between page and route. A UI kit: faster controls, but its look fights the brand and adds weight on a phone | 0 |
-| Back end | Three server routes in the same app, on the Node.js runtime. `app/api/ask/route.ts` answers a client's question ([the client's chat](#the-clients-chat)) and `app/api/help/route.ts` passes on a help message. `app/api/proposal/route.ts` writes the proposal: it checks the input, takes out email addresses and phone numbers, numbers the lines, asks the model once, passes the reply on as it arrives, and checks the whole reply against the schema | The key must stay on a server; everything else can run in the browser | Calling the model from the browser: no server at all, but the key would be public | 0 |
-| Database and auth | None. The draft and "Your details" are in the browser's `localStorage`. The client link carries the approved proposal after the `#` of the address, packed with lz-string and checked on open with a zod schema | Opening a link sends the proposal to no server, since the part after `#` stays in the browser. A typed question sends it to be answered, and nothing is stored; no account, no table, no security rules to get wrong | A small key-value store with an expiry: shorter links, but the product would then keep a copy and the privacy line would change. It is the next step if a long link fails in the chat and mail apps (PRD, "Risk: a long link") | 0 |
+| Back end | Four server routes in the same app, on the Node.js runtime. `app/api/link/route.ts` keeps, hands out and deletes the locked copies behind the short links. `app/api/ask/route.ts` answers a client's question ([the client's chat](#the-clients-chat)) and `app/api/help/route.ts` passes on a help message. `app/api/proposal/route.ts` writes the proposal: it checks the input, takes out email addresses and phone numbers, numbers the lines, asks the model once, passes the reply on as it arrives, and checks the whole reply against the schema | The key must stay on a server; everything else can run in the browser | Calling the model from the browser: no server at all, but the key would be public | 0 |
+| Accounts and the draft | No accounts and no database of users or proposals. The draft and "Your details" are in the browser's `localStorage`, and so are the links made there with the codes that stop them | Nothing to sign in to, and only the browser that made a link can stop it | Accounts with a hosted database: a consultant's proposals would follow them across devices, but a sign-in would stand in front of the flow | 0 |
+| The store behind the short link | A private Vercel Blob store in London, reached with `@vercel/blob` from `lib/link-store.ts`. Each record holds a locked copy, a hash of the owner's code and the last day, and has a time to live, so it deletes itself | A link under 100 characters that no chat app cuts, and one that can be stopped. It is part of the hosting already in use, so there is no other account. The trade-off: a locked copy now stands on a server, and a short link needs the store to answer. When it does not, the long link is used | The long link alone, packed with lz-string after the `#`: nothing on a server, but chat apps cut it and it cannot be stopped. A key-value database: another service to run for the same few fields | 0, on the free plan |
+| The lock | AES-GCM through the browser's own Web Crypto (`lib/locked.ts`). The key is made from a secret of 128 bits that stands in the link after the `#` and never reaches the server; the record's id is made from the same secret by a separate hash | The server cannot read what it keeps, and a changed copy does not open. No library to load. The trade-off: a lost link cannot be recovered by anyone, and whoever holds the link can open it | A plain copy under a long random name: less code, but whoever can read the store could read every proposal. A cryptography library: one more package for what every browser has | 0 |
+| The record of use | An n8n flow (`n8n/offerproof-usage-record.json`) that writes one row for each approved proposal in the owner's private Google Sheet, reached at the address in `USAGE_LOG_URL` (`lib/usage.ts`). Each night it clears shared calls whose day has come and marks ended links. It keeps no run data | The owner sees how the product is used with no page to build. A row holds no name, no price and no word of a call or a proposal. The trade-off: it is what a browser reports, not proof; a sheet that is not reached costs a row, never a proposal; and the sheet's version history can hold a cleared email address for some time | An analytics service: it would watch every visitor. A table with a page of its own: more to build and to guard | 0 on top of the n8n already in use |
+| The month's count | A cookie, `offerproof_month`, with the month and the number (`lib/allowance.ts`). The page counts a proposal when it arrives; the server refuses at five | Works with no sign-in and holds nothing about the person. The trade-off: clearing the browser starts the count again, and another browser counts by itself | A count for each account: it holds, but needs a sign-in | 0 |
 | AI model | OpenRouter with `deepseek/deepseek-v4.1-flash`, the one service set on the live link; a key for OpenAI, when set, puts that service in front. Each goes through the same code: one chat request with `response_format` of type `json_schema` and `strict: true`, temperature 0, reasoning off or at its lowest, provider preference `require_parameters: true`, streamed, stopped by the server after about 20 seconds for the sample call and about 60 for the user's own call. With two keys set, the second service is asked only when the first fails within 8 seconds; the detail is in "The model" below | One account and one key for several makers, so the candidates can be compared on the test set with no second account. The schema makes the reply a shape code can check | One maker's own API: one fewer party sees the call, but comparing a second maker needs a second account and key | Under the owner's limit |
-| The PDF | `@react-pdf/renderer` 4, run in the browser (`lib/pdf-file.ts`, `components/pdf/ProposalDocument.tsx`, and `components/pdf/ProofReport.tsx` for the proof report). The library is loaded once a proposal is approved, or when the client opens the ways to send, so that a press hands the file over at once. The brand fonts are registered from TTF files in `public/fonts`: Fraunces SemiBold, and Inter Regular, Italic and SemiBold | The proposal lives only in the browser and in the link, so the file is made where the proposal is, and making it sends the proposal nowhere. Loading on the press keeps every page light | Making the PDF on the server: no library in the browser, but every download would send the proposal to it. The browser's own print: nothing to load, but the page differs from one browser and phone to the next | 0 |
+| The PDF | `@react-pdf/renderer` 4, run in the browser (`lib/pdf-file.ts`, `components/pdf/ProposalDocument.tsx`, and `components/pdf/ProofReport.tsx` for the proof report). The library is loaded once a proposal is approved, or when the client opens the ways to send, so that a press hands the file over at once. The brand fonts are registered from TTF files in `public/fonts`: Fraunces SemiBold, and Inter Regular, Italic and SemiBold | The proposal can be read only in the browser, so the file is made where the proposal is, and making it sends the proposal nowhere. Loading on the press keeps every page light | Making the PDF on the server: no library in the browser, but every download would send the proposal to it. The browser's own print: nothing to load, but the page differs from one browser and phone to the next | 0 |
 | The reference | SHA-256 in the app's own code (`lib/reference.ts`), worked out in the browser with no library and no request. What it covers is in [the data model](docs/data-model.md#the-reference) | Every page has the reference at once, while it is drawn, and the PDF and the messages use the same function | The browser's own `crypto.subtle`: no code to keep, but it answers later, not at once. A hashing library: one more package for one function | 0 |
-| Sending | No service. A `mailto:` link, a `wa.me` link, a draft address of Gmail (`mail.google.com`) or Outlook on the web (`outlook.office.com`), an email file with the PDF attached (`lib/mail-file.ts`) and the device's share sheet (`lib/share.ts`) open the person's own app with the message ready | The server holds no address and the product sends nothing; a client's address or number the consultant types stays in the browser; the person reads the message and presses send | A mail service: the product would hold the client's address and send in the consultant's name | 0 |
-| Automations | One: the help bot, an n8n workflow that the help route `app/api/help/route.ts` reaches at the address in `HELP_BOT_URL` | Help messages are answered, logged in a sheet and, when urgent, mailed to the owner, with no code in the app for the log or the mail ([the help bot](ARCHITECTURE.md#the-help-bot)) | A form that sends an email: no answer for the visitor | 0 |
+| Sending | No service. A `mailto:` link, a `wa.me` link, a draft address of Gmail (`mail.google.com`) or Outlook on the web (`outlook.office.com`), an email file with the PDF attached (`lib/mail-file.ts`) and the device's share sheet (`lib/share.ts`) open the person's own app with the message and the short link ready. No web page can put a file into a chat or a webmail draft, so the PDF goes with the message only through the share sheet and in the email file | The server holds no client's address and the product sends no message; a client's address or number the consultant types stays in the browser; the person reads the message and presses send | A mail service: the product would hold the client's address and send in the consultant's name | 0 |
+| Automations | Two n8n flows: the record of use, in its own row below, and the help bot, a workflow that the help route `app/api/help/route.ts` reaches at the address in `HELP_BOT_URL` | Help messages are answered, logged in a sheet and, when urgent, mailed to the owner, with no code in the app for the log or the mail ([the help bot](ARCHITECTURE.md#the-help-bot)) | A form that sends an email: no answer for the visitor | 0 |
 | Hosting | Vercel, Hobby plan, on the project's own `vercel.app` address. Never the owner's business domain | The owner's default; free; the hand-in asks for a `vercel.app` address | None simpler for a Next.js app | 0 |
 | Offline | Not asked for by the requirements. Not built | | | 0 |
 | Tests | Vitest for the code rules, the PDF and the messages; Playwright for the main flow at 375 px in light and dark, the client link, the ways to send, what the work is worth, the chat button, the client's chat, the path without the model and the contrast check; a test set of five calls with ten planted promises. Full runs are local. The live link gets one short check after a deploy | Rules in code are quick to prove one by one; the flow is proved the way a stranger takes it | Checking by hand only: no install, but nothing proves the quotes and sums on every run | 0 |
@@ -40,7 +46,7 @@ It says how [the requirements](PRD.md) are built. Vendor facts were read from th
 
 **Sign-in.** None. Nothing stands in front of a control that automated tests use. If proposals must follow the
 consultant across devices later, that is the parked "stored record" in the requirements, with accounts and a
-database added then.
+database of users added then.
 
 **Total a month:** 0 for hosting on the free tier, plus model spend under the limit the owner sets. No figure for
 that limit is written here; it is his to set.
@@ -154,6 +160,9 @@ sample; for a person's own call the page shows the gap to fill, and Approve is o
 | `OPENAI_MODEL_ID` | Optional | Replaces OpenAI's model, `gpt-4.1-mini`. Not set |
 | `MODEL_OFF` | Optional | "1" turns the model, the answers to typed questions and the help bot off |
 | `HELP_BOT_URL` | For the help page | The address of the help bot (an n8n workflow) |
+| `USAGE_LOG_URL` | For the record of use | The address of the n8n flow. Without it nothing is recorded |
+| `BLOB_READ_WRITE_TOKEN` | For the short links | Opens the private store. Set by the hosting itself. Without a store the long link is used |
+| `LINK_STORE` | On a local copy only | `memory` keeps the short links in the memory of the local server |
 | `VERCEL_PROJECT_PRODUCTION_URL` | Set by the hosting | The live address, used in the page details for sharing |
 
 **Run log.** Each run of the test set is logged with the version of the instructions, the model id that answered,
@@ -195,7 +204,7 @@ What code does with the answer is in [how a request flows](ARCHITECTURE.md#how-a
   Authentication is switched off for the project. Only the production address is handed in, never a
   single-deployment address.
 
-## Request limit without a database
+## Request limits
 
 What is possible, said plainly:
 
@@ -209,32 +218,36 @@ What is possible, said plainly:
   plan and what it allows.
 
 Chosen: the in-memory counter, set to a generous number of requests a day from one visitor, with a plain message
-when it is reached; a length limit checked on the server; and the key's spending limit as the cap that holds. Nothing is stored. The trade-off: a flood can use up the limit,
-and then every visitor gets the path without the model until the owner raises it. The sample call still works from
+when it is reached; a length limit checked on the server; and the key's spending limit as the cap that holds. The same kind of
+counter allows 40 saved links a day for one connection. The five proposals a month are counted in a cookie of the
+browser, as said under [Choices](#choices). A visitor's address stands in the server's memory only and is written
+nowhere. The trade-off: a flood can use up the limit, and then every visitor gets the path without the model until the owner raises it. The sample call still works from
 its saved result, so the main flow never stops for a visitor.
 
 ## Tests
 
 | Kind | Tool | What it covers |
 | --- | --- | --- |
-| Code rules | Vitest | Line numbering and speakers; quote pulling from the text with personal details already replaced; sums and the payment schedule; savings from the client's own numbers; what the work is worth and when the price pays back (`benefit.test.ts`); one promise said twice as one item (`same-promise.test.ts`); hours for several people, the cost of an hour said on the call, the client's rules and the three sections every proposal has (`hours-rules-sections.test.ts`); the client's chat: the numbered lines, the quick questions and the check of an answer (`ask.test.ts`); times in digits and in words (`times.test.ts`); the lines of a chosen price step, whose words stand behind a line and the yes message (`client-step.test.ts`); the person's own details kept aside from the sample's (`own-details.test.ts`); the message, the mail link's length rule and the `wa.me` link (`share.test.ts`); the PDF is made, is small, and its name and its money are safe (`pdf.test.ts`); the validity date; personal-detail markers; packing and checking the link; the reply schema; the limits; the reference (`reference.test.ts`), an approval that ends with a change (`approval.test.ts`), what the client asked for (`asked.test.ts`), the state and the counts (`ready.test.ts`), the reading as a client (`client-read.test.ts`), the proof report (`proof-report.test.ts`) and the foot of every PDF page (`pdf-foot.test.ts`) |
-| Main flow | Playwright | The "Done when" of the build prompt at 375 px, in light and in dark, twice in a row; the client link in a fresh browser; a damaged link; the path with the model off; a reload; the ways to send and the client's yes (`send-ways.spec.ts`); what the work is worth (`worth.spec.ts`); the chat button (`chat.spec.ts`); hours for several people, the rules in every step and the gap of an empty section (`hours-rules-sections.spec.ts`); the client page for a chosen step (`client-step.spec.ts`); the client's chat (`client-ask.spec.ts`); "Start again" (`start-again.spec.ts`); the bar, the first page and the foot (`site.spec.ts`), and its moving picture (`front-pictures.spec.ts`); the checks, the reference and the proof report (`proof.spec.ts`) |
+| Code rules | Vitest | Line numbering and speakers; quote pulling from the text with personal details already replaced; sums and the payment schedule; savings from the client's own numbers; what the work is worth and when the price pays back (`benefit.test.ts`); one promise said twice as one item (`same-promise.test.ts`); hours for several people, the cost of an hour said on the call, the client's rules and the three sections every proposal has (`hours-rules-sections.test.ts`); the client's chat: the numbered lines, the quick questions and the check of an answer (`ask.test.ts`); times in digits and in words (`times.test.ts`); the lines of a chosen price step, whose words stand behind a line and the yes message (`client-step.test.ts`); the person's own details kept aside from the sample's (`own-details.test.ts`); the message, the mail link's length rule and the `wa.me` link (`share.test.ts`); the PDF is made, is small, and its name and its money are safe (`pdf.test.ts`); the validity date; personal-detail markers; packing and checking the link; the reply schema; the limits; the reference (`reference.test.ts`), an approval that ends with a change (`approval.test.ts`), what the client asked for (`asked.test.ts`), the state and the counts (`ready.test.ts`), the reading as a client (`client-read.test.ts`), the proof report (`proof-report.test.ts`) and the foot of every PDF page (`pdf-foot.test.ts`); the lock and the short link (`short-link.test.ts`), the store and its route (`link-store.test.ts`), the record of use and its flow (`usage.test.ts`, `usage-flow.test.ts`), the month's five (`allowance.test.ts`) and what the pages promise about privacy (`promises.test.ts`) |
+| Main flow | Playwright | The "Done when" of the build prompt at 375 px, in light and in dark, twice in a row; the client link in a fresh browser; a damaged link; the path with the model off; a reload; the ways to send and the client's yes (`send-ways.spec.ts`); what the work is worth (`worth.spec.ts`); the chat button (`chat.spec.ts`); hours for several people, the rules in every step and the gap of an empty section (`hours-rules-sections.spec.ts`); the client page for a chosen step (`client-step.spec.ts`); the client's chat (`client-ask.spec.ts`); "Start again" (`start-again.spec.ts`); the bar, the first page and the foot (`site.spec.ts`), and its moving picture (`front-pictures.spec.ts`); the checks, the reference and the proof report (`proof.spec.ts`); the short link, stopping it and sharing a call (`short-link.spec.ts`); the month's five (`allowance.spec.ts`) |
 | Contrast | Playwright with a contrast scan | Every control at rest, on hover and after a press, both themes, nothing under 4.5 to 1 |
 | Bounds | A script with Playwright, `tests/look/bounds.mjs` | Every screen at 320, 375, 768, 1366 and 1920 px, in light and dark: nothing wider than the screen, no text cut off by its box, no press target under 44 px |
 | The test set | A script that calls the route | Five calls with ten planted promises, written before the first model run; one call done by hand first as the standard; two runs, the lower counts; the five attack prompts; no shown quote that is not in the call |
 | Live check | One short Playwright file | After a deploy only: the page answers, the sample runs once, the client link opens in a fresh browser |
 
 Full tests run on a local copy. The live link gets only the short check, so the free tier's request allowance is
-not spent on tests. The suite is 1,016 unit tests in 48 files, with 23 more in 4 files that need the real AI, and 290 screen tests in 27
-files (145 tests, each at 375 px and at 1366 px); the latest results are in [the report](REPORT.md).
+not spent on tests. The suite is 54 files of unit tests, with 4 more that need the real AI, and 29 files of screen tests, with 1 more for the live link, each run at
+375 px and at 1366 px; the latest results are in [the report](REPORT.md).
 
 ## Security
 
-- Secrets: the key `OPENROUTER_API_KEY` and the help bot's address, `HELP_BOT_URL`, in the hosting's environment
-  settings for the server only. No variable that starts `NEXT_PUBLIC_` holds either. Neither is ever in the
-  code, a file, a commit or a chat. The owner sets them.
-- Access control: there are no accounts and no stored data, so there is nothing to grant. The Approve press is
-  enforced on the consultant's page; a client link cannot prove who made it (A-4). The reference shows
+- Secrets: the key `OPENROUTER_API_KEY`, the addresses `HELP_BOT_URL` and `USAGE_LOG_URL`, and the store's
+  `BLOB_READ_WRITE_TOKEN`, in the hosting's environment settings for the server only. No variable that starts
+  `NEXT_PUBLIC_` holds any of them, and none is ever in the code, a file, a commit or a chat. The owner sets the first
+  three; the hosting sets the token.
+- Access control: there are no accounts. A locked copy is handed to whoever knows its id, and it opens only with the
+  secret in the link. It is emptied only for the browser that holds the owner's code, of which the store has a hash.
+  Saving under a name that is taken is refused. The Approve press is enforced on the consultant's page; a client link cannot prove who made it (A-4). The reference shows
   that two copies say the same, not who wrote them.
 - Input: the length limit and the shape of the request are checked on the server, whatever the page checked. Text
   over the limit is refused with a plain message, never cut.
@@ -250,7 +263,10 @@ files (145 tests, each at 375 px and at 1366 px); the latest results are in [the
 - A client's question is material too: the instructions tell the model that neither the question nor the lines can change
   its rules, and code refuses an answer the lines do not hold. The proposal that comes with it passes the same strict
   check as a link, and a request over 90,000 bytes is refused.
-- Link content: unpacked, checked against a fixed shape and length, and shown as text only. Nothing from a link is
+- A shared call: the secret of that copy does go to the server and the sheet, because the owner is meant to read it. The
+  server writes the link to it itself, so the sheet never holds an address of another site, and a value that begins with
+  "=" stays text.
+- Link content: unlocked where the link is short, unpacked, checked against a fixed shape and length, and shown as text only. Nothing from a link is
   set as HTML or run. A link that fails shows the damaged-link page (R-7, S-9).
 - Headers: a content security policy (`next.config.ts`) that allows scripts, styles and fonts only from the app's
   own address and connections only to itself; no framing; no referrer sent to other sites. Two entries are there
@@ -266,26 +282,29 @@ files (145 tests, each at 375 px and at 1366 px); the latest results are in [the
 - Errors: a plain message on the page; the detail goes only to the server log, which holds no text of a call, a question
   or a proposal.
 - Dependencies: few, checked before install; `npm audit` before the release, with the result saved.
-- Database: none, so no row-level security applies.
+- Database: none. The store of locked copies is private and is reached only by the server, so no row-level security
+  applies.
 
 How these parts fit together, with the diagrams, is in [the architecture](ARCHITECTURE.md).
 
 ## Not used, and why
 
-- A database and accounts: the first version keeps no copy and must open for anyone.
+- Accounts and a database of users or proposals: the tool must open for anyone, and a store of locked copies that delete
+  themselves is enough for a short link.
 - A UI kit or a CSS framework: the brand tokens, plain CSS and the app's own kit of parts are enough for five
   screens.
 - An email service: a mail link opens the consultant's own mail program with the message ready, so the product
-  holds no address and sends nothing.
+  holds no client's address and sends no message.
 - A server that makes the PDF: every download would send the proposal to it. The PDF is made in the browser.
 - A stored chat or a vector search for the client's questions: the whole proposal fits in one request, so there is
   nothing to search and nothing to keep.
 - A charting library: the one chart is SVG drawn by the page's own code.
-- An automation tool inside the proposal flow: one request, made by one route, needs none. The help bot is the
-  one automation, and it stands beside the tool.
+- An automation tool inside the proposal flow: one request, made by one route, needs none. The help bot and the
+  record of use stand beside the tool.
 - A model library or a framework around the model: one `fetch` with a schema is simpler to time, test and read.
 - A second request after a slow failure: the reader has waited long enough. With two keys set, the second AI
   service is asked only when the first fails at once.
 - A draft pulled from the user's own call without the model: parked in the requirements.
 - A service worker: offline use is not asked for.
-- Analytics: nothing about a visitor is collected in this version.
+- An analytics service: the record of use holds one row for each approved proposal and nothing about a visitor who only
+  looks.

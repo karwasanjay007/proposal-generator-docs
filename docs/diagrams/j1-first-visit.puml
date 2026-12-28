@@ -15,6 +15,9 @@ U -> W : paste the call or take the sample call
 W -> S : keep the draft on this device
 W -> A : post the call and "Your details"
 A -> A : check the length, number the lines, replace emails and phone numbers
+opt the user's own call, and five proposals were written this month
+A --> W : the notice with the day it starts again. The call stays in the box
+end
 A --> W : "reading", with the count of lines
 alt no key is set, or MODEL_OFF is 1
 A --> W : the saved sample, or the notice that the AI is not available
@@ -26,6 +29,7 @@ A -> A : lib/fit.ts cuts the reply to the limits, keeps promises and money out
 A -> A : lib/doc.ts checks the reply, pulls the quotes, reads the times said, does the sums, joins a promise said twice
 A -> A : lib/scope.ts keeps out what the consultant turned down, lib/said-price.ts reads the price said
 A --> W : "done", with the proposal
+W -> W : count one in the month's cookie, never for the sample
 end
 note over A : Nothing of the call or the proposal is logged or stored on the server
 == Settle and see what it is worth ==
@@ -56,5 +60,5 @@ U -> W : change a line, a price or a detail
 W --> U : "Changed since you approved it". The link and the ways to send are taken away
 U -> W : approve it again, or put the price back
 end
-note over W : The link holds the proposal after the # of the address
+note over W : The link holds a secret after the #. The server keeps a locked copy it cannot read (J6)
 @enduml

@@ -4,12 +4,16 @@ title OfferProof: system context (C4 level 1)
 
 Person(consultant, "Consultant", "Pastes a client call, checks the proposal, approves it and sends the client link")
 Person(client, "Client", "Opens the client link on a phone, reads the proposal and asks about it")
-System(product, "OfferProof", "Turns a pasted client call into a client-ready proposal that shows every promise made on the call")
+Person(owner, "Owner", "Reads the record of use and the calls that were shared")
+System(product, "OfferProof", "Turns a pasted client call into a client-ready proposal that shows every promise made on the call, and keeps a locked copy behind the client link")
 System_Ext(ai, "AI service", "OpenRouter, model deepseek/deepseek-v4.1-flash. Receives the numbered call, or a typed question with the proposal, with personal details replaced")
 System_Ext(bot, "Help bot", "An n8n workflow. Receives one help message, answers it and logs it")
+System_Ext(usage, "Record of use", "An n8n workflow and a private Google Sheet. One row for each client link, with no name, no price and no word of a call")
 
 Rel(consultant, product, "Uses", "browser")
 Rel(client, product, "Opens the client link, asks a question", "browser")
 Rel(product, ai, "Asks for the reply or the answer", "HTTPS")
 Rel(product, bot, "Sends a help message", "HTTPS")
+Rel(product, usage, "Reports a link made, opened, stopped or shared", "HTTPS")
+Rel_U(owner, usage, "Reads", "browser")
 @enduml

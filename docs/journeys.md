@@ -1,6 +1,6 @@
 # Proposal Generator: user journeys
 
-This page describes OfferProof version 0.5.1, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.6.0, live at https://offerproof-ten.vercel.app.
 
 Each diagram is PlantUML in `diagrams/` with its SVG beside it. The parts named in the diagrams are described in
 [the architecture](../ARCHITECTURE.md).
@@ -15,42 +15,46 @@ Each diagram is PlantUML in `diagrams/` with its SVG beside it. The parts named 
 4. The browser app keeps the draft on this device.
 5. It posts the call and "Your details" to the proposal route.
 6. The route checks the length, numbers the lines and replaces email addresses and phone numbers.
-7. It answers "reading", with the count of lines.
-8. With no key set, or the model off, it sends the saved sample for the sample call, or the notice that the AI is
+7. When the call is the user's own and this browser has had its five proposals of the month, the route answers with the
+   day it starts again. The call stays in the box, and the sample call still works.
+8. It answers "reading", with the count of lines.
+9. With no key set, or the model off, it sends the saved sample for the sample call, or the notice that the AI is
    not available.
-9. With a key set, it sends OpenRouter one streamed request with the reply shape; the model is
+10. With a key set, it sends OpenRouter one streamed request with the reply shape; the model is
    `deepseek/deepseek-v4.1-flash`. If a key for OpenAI is set as well (none is), OpenAI is asked first, and OpenRouter
    only when it fails within 8 seconds, once.
-10. The route answers "found", then "writing".
-11. `lib/fit.ts` cuts the reply to the limits and keeps promises and money out of the proposal parts.
-12. `lib/doc.ts` checks the reply, pulls the quotes, reads each time in the client's own words, does the sums and joins
+11. The route answers "found", then "writing".
+12. `lib/fit.ts` cuts the reply to the limits and keeps promises and money out of the proposal parts.
+13. `lib/doc.ts` checks the reply, pulls the quotes, reads each time in the client's own words, does the sums and joins
     a promise that was said twice into one item.
-13. `lib/scope.ts` keeps out of the work what the consultant turned down on the call, and `lib/said-price.ts` reads the
+14. `lib/scope.ts` keeps out of the work what the consultant turned down on the call, and `lib/said-price.ts` reads the
     price said.
-14. The route answers "done", with the proposal.
-15. The page shows "Your proposal" with "Before you send".
-16. The strip above it says "Not ready yet" or "Ready to approve", with four counts: promises settled, requests settled,
+15. The route answers "done", with the proposal.
+16. The browser app counts one in the month's cookie. The sample call and a try that failed do not count.
+17. The page shows "Your proposal" with "Before you send".
+18. The strip above it says "Not ready yet" or "Ready to approve", with four counts: promises settled, requests settled,
     price and terms, lines from the call. The menu now leads to "Sections", "Before you send", "Checks" and "Send".
-17. When the proposal says two different things (one thing both in and out, or a price that is not the one said on the
+19. When the proposal says two different things (one thing both in and out, or a price that is not the one said on the
     call), the first items of "Before you send" ask for a decision, and Approve is off until each has one.
-18. The consultant chooses which one is right.
-19. When payment terms, tax or a share of the time saved were said on the call, each stands there with the words said.
+20. The consultant chooses which one is right.
+21. When payment terms, tax or a share of the time saved were said on the call, each stands there with the words said.
     When time was said and no share, the page asks how much of it the work saves. Approve is off.
-20. The consultant says yes to each, or keeps the usual terms.
-21. The consultant settles each promise and question, edits lines and sets the price steps. A promise with a day or a
+22. The consultant says yes to each, or keeps the usual terms.
+23. The consultant settles each promise and question, edits lines and sets the price steps. A promise with a day or a
     test in it is settled before the approval.
-22. When the client gave a time figure on the call, the page shows "Time given back", worked out from that figure.
-23. The consultant may type what an hour of this work costs the client, and how much of that time the work saves.
-24. The page then shows "What that time costs today" and "Pays for itself in".
-25. "What your client asked for" shows each wish and limit of the call with the line that answers it, or says what to
+24. When the client gave a time figure on the call, the page shows "Time given back", worked out from that figure.
+25. The consultant may type what an hour of this work costs the client, and how much of that time the work saves.
+26. The page then shows "What that time costs today" and "Pays for itself in".
+27. "What your client asked for" shows each wish and limit of the call with the line that answers it, or says what to
     look at. "Read it as your client" shows vague words, work with no test and promises with no day.
-26. The browser app keeps every change.
-27. The consultant presses "Approve and make the client link".
-28. The strip says "Approved" with the reference of this proposal. The page shows the "Client link", which holds the
-    proposal after the `#` of the address, and the ways to send it, which are in [J4](#j4-the-consultant-sends-the-proposal).
-29. The consultant may still change a line, a price or a detail.
-30. The strip then says "Changed since you approved it", and the link and the ways to send are taken away.
-31. The consultant approves it again. A price put back to what it was brings the approval back without a press.
+28. The browser app keeps every change.
+29. The consultant presses "Approve and make the client link".
+30. The strip says "Approved" with the reference of this proposal. The page shows the short "Client link" and
+    the ways to send it, which are in [J4](#j4-the-consultant-sends-the-proposal). How the link is made and stopped is in
+    [J6](#j6-the-short-private-link-and-a-shared-call).
+31. The consultant may still change a line, a price or a detail.
+32. The strip then says "Changed since you approved it", and the link and the ways to send are taken away.
+33. The consultant approves it again. A price put back to what it was brings the approval back without a press.
 
 ## J2 Help and feedback
 
@@ -79,35 +83,41 @@ client page, which has a chat of its own ([J5](#j5-the-client-asks-about-the-pro
 ![J3 The client opens the link](diagrams/j3-client-link.svg)
 
 1. The client opens the client link on a phone or a computer.
-2. The client page unpacks what follows the `#` of the address.
-3. If the link is cut or changed, nothing comes back.
-4. The page shows the damaged link page, which says to ask the sender for the PDF.
-5. If the link reads and passes the shape check, the approved proposal comes back.
-6. `lib/reference.ts` works out the reference from what the link holds. It is not stored in the link, so a link made
+2. The client page opens what follows the `#` of the address. A short link holds a secret: the page fetches the locked copy
+   and opens it in this browser ([J6](#j6-the-short-private-link-and-a-shared-call)). A long link holds the proposal
+   itself and needs no request.
+3. If the link was stopped, or its last day has passed, "ended" comes back.
+4. The page says "This link has ended."
+5. If the connection drops or the store does not answer, no answer comes back.
+6. The page says so in plain words, with "Try again".
+7. If the link is cut or changed, "damaged" comes back.
+8. The page shows the damaged link page, which says to ask the sender for the PDF.
+9. If the link reads and passes the shape check, the approved proposal comes back.
+10. `lib/reference.ts` works out the reference from what the link holds. It is not stored in the link, so a link made
    earlier has one too.
-7. The page shows the proposal, "Approved by", the reference, what the work is worth, the price steps and the words from
+11. The page shows the proposal, "Approved by", the reference, what the work is worth, the price steps and the words from
    the call. The bar at the top holds the consultant's name and no menu.
-8. To keep a copy, the client presses "Download PDF".
-9. The page asks the PDF maker for the file, which is made in this browser.
-10. The file comes back, with the same reference in it.
-11. The page says "The PDF is in your downloads."
-12. To say yes, the client chooses a price step and presses "Yes, go ahead with this step".
-13. The page asks the PDF maker for the file with the chosen step and today's date in it.
-14. The file comes back, ready to hand over.
-15. The page shows the message "Yes, please go ahead with ..." with the step, its price and the reference, and four ways
-    to send it: "Email", "WhatsApp", "Copy" and "PDF". The proposal goes with every one of them as a PDF.
-16. On a phone that can share a file, the client presses "Email" or "WhatsApp".
-17. The share sheet hands over the message and the PDF together, and the client picks the app and the person.
-18. On a computer, the client presses "Email" or "WhatsApp".
-19. Their own mail program or WhatsApp opens with the message ready, addressed to the consultant's contact when the
-    link holds one.
-20. The PDF goes to the downloads, and the page says to attach it.
-21. After "Email", the client may press "Get the email with the PDF already attached".
-22. The page gives an email file that holds the message and the PDF. A mail program opens it as a draft.
-23. Or the client presses "Copy".
-24. The message is copied and the PDF goes to the downloads, to attach.
-25. Or the client presses "PDF".
-26. The PDF is handed to the share sheet where the device can do that, and downloaded elsewhere.
+12. To keep a copy, the client presses "Download PDF".
+13. The page asks the PDF maker for the file, which is made in this browser.
+14. The file comes back, with the same reference in it.
+15. The page says "The PDF is in your downloads."
+16. To say yes, the client chooses a price step and presses "Yes, go ahead with this step".
+17. The page asks the PDF maker for the file with the chosen step and today's date in it.
+18. The file comes back, ready to hand over.
+19. The page shows the message "Yes, please go ahead with ..." with the step, its price and the reference, and four ways
+    to send it: "Email", "WhatsApp", "Copy" and "PDF". When the client came by a short link, the message carries it.
+20. On a phone that can share a file, the client presses "Email" or "WhatsApp".
+21. The share sheet hands over the message and the PDF together, and the client picks the app and the person.
+22. On a computer, the client presses "Email" or "WhatsApp".
+23. Their own mail program or WhatsApp opens with the message ready, addressed to the consultant's contact when the
+    proposal holds one.
+24. The PDF goes to the downloads, to attach if the client wishes.
+25. After "Email", the client may press "Get the email with the PDF already attached".
+26. The page gives an email file that holds the message and the PDF. A mail program opens it as a draft.
+27. Or the client presses "Copy".
+28. The message is copied and the PDF goes to the downloads, to attach.
+29. Or the client presses "PDF".
+30. The PDF is handed to the share sheet where the device can do that, and downloaded elsewhere.
 
 Choosing a step does not change the reference. Neither does an hourly cost the client types: the page and the PDF then
 say that this figure is not part of it.
@@ -125,51 +135,57 @@ This journey starts on the live link once a proposal is on the page: take the sa
    says what is left.
 2. `lib/approval.ts` keeps the reference of this exact proposal with the approval.
 3. Send asks `lib/link.ts` to pack the approved proposal.
-4. The packed text comes back; it is what follows the `#` of the client link.
-5. Send asks `lib/share.ts` for the messages.
-6. One comes back for an email and a short one for WhatsApp. Neither holds the client link, which a chat app can cut;
-   both say that the link is in the PDF.
-7. Send asks the PDF maker for the file, so that it is ready when a button is pressed.
-8. The file comes back, named for the client and the date, with the client link and the reference inside it.
-9. The page shows the "Client link" and four ways to send: "Download PDF", "Email", "WhatsApp", and "Share with PDF"
+4. The packed text comes back.
+5. `lib/short-link.ts` locks it in this browser and saves the locked copy, which gives the short link
+   ([J6](#j6-the-short-private-link-and-a-shared-call)). When no copy can be kept, the page shows the long link, which
+   holds the proposal itself.
+6. Send asks `lib/share.ts` for the messages.
+7. One comes back for an email and one for WhatsApp, both with the short link. With no short link, both speak of the PDF
+   and carry no link, since a chat app can cut a long one.
+8. Send asks the PDF maker for the file, so that it is ready when a button is pressed.
+9. The file comes back, named for the client and the date, with the long link and the reference inside it, so it opens for
+   as long as the PDF is kept.
+10. The page shows the "Client link", the day it ends and four ways to send: "Download PDF", "Email", "WhatsApp", and "Share with PDF"
    in a browser that has a share sheet or "Copy message" in one that has none. The client's email address and
    WhatsApp number can be typed above them; both stay in this browser.
-10. The consultant presses "Download PDF".
-11. The page says "The PDF is in your downloads."
-12. The consultant presses "Email".
-13. On a phone that can share a file, the share sheet hands over the message and the PDF together.
-14. On a computer, the PDF goes to the downloads and the page opens the ways to write the email.
-15. The consultant presses "Download the email, ready to send".
-16. The page gives an email file with the client's address, the message and the PDF in it. A mail program opens it as
+11. The consultant presses "Download PDF".
+12. The page says "The PDF is in your downloads."
+13. The consultant presses "Email".
+14. On a phone that can share a file, the share sheet hands over the message and the PDF together.
+15. On a computer, the PDF goes to the downloads and the page opens the ways to write the email.
+16. The consultant presses "Download the email, ready to send".
+17. The page gives an email file with the client's address, the message and the PDF in it. A mail program opens it as
     a draft.
-17. Or the consultant presses "Gmail", "Outlook" or "Mail app".
-18. A draft opens there with the address and the message ready, and the consultant attaches the PDF from the
-    downloads.
-19. The consultant presses "WhatsApp".
-20. On a phone that can share a file, the share sheet hands over the short message and the PDF together.
-21. On a computer, WhatsApp opens with the short message ready, in the client's own chat when a number was typed.
-22. The PDF goes to the downloads, to attach.
-23. Under "Proof of what you approved" the consultant presses "Download the proof report".
-24. Send asks the PDF maker for the report.
-25. The file comes back, named after the reference. It holds every line with the words behind it and what the consultant
+18. Or the consultant presses "Gmail", "Outlook" or "Mail app".
+19. A draft opens there with the address and the message ready, with the short link in it. The PDF is in the downloads, to
+    add if wished: no page can put a file into such a draft.
+20. The consultant presses "WhatsApp".
+21. On a phone that can share a file, the share sheet hands over the message with the link and the PDF together.
+22. On a computer, WhatsApp opens with the message and the link ready, in the client's own chat when a number was typed.
+23. The PDF goes to the downloads, to add if wished.
+24. Under "Proof of what you approved" the consultant presses "Download the proof report".
+25. Send asks the PDF maker for the report.
+26. The file comes back, named after the reference. It holds every line with the words behind it and what the consultant
     decided, for their own records and not for the client.
-26. The page says "The proof report is in your downloads."
-27. When a yes or a copy comes back, the consultant types its reference under "Check a reference your client sent" and
+27. The page says "The proof report is in your downloads."
+28. When a yes or a copy comes back, the consultant types its reference under "Check a reference your client sent" and
     presses "Compare". Capitals and spaces do not matter.
-28. The page says that it is the same, that it is another one, or that it is not a whole reference.
-29. The consultant changes a line, a price or a detail after the approval.
-30. The strip says "Changed since you approved it", and the link, the PDF and the messages are taken away. "Send" says
+29. The page says that it is the same, that it is another one, or that it is not a whole reference.
+30. The consultant changes a line, a price or a detail after the approval.
+31. The strip says "Changed since you approved it", and the link, the PDF and the messages are taken away. "Send" says
     that a link or a PDF already sent still shows the earlier version.
-31. When a price is put back to what it was, the approval is back, with the same reference. A line that was edited stays
+32. When a price is put back to what it was, the approval is back, with the same reference. A line that was edited stays
     marked "edited by you", which the client would see, so it needs a new approval even with its old words.
-32. In every other case the consultant approves again.
-33. The page shows another reference, and a new link, PDF and messages.
+33. In every other case the consultant approves again.
+34. The page shows another reference, and a new link, PDF and messages. The earlier links that still open are listed under
+    the link, each with "Stop".
 
 The same reference means the same words, prices and terms. It does not show who wrote them, and it is not a signature.
 
 "Share with PDF" hands the message and the PDF to any app of the share sheet. "Copy message" copies the message
-and puts the PDF in the downloads. "Copy link" and "Copy as text" copy words only. Nothing is made or shared before the approve press, and nothing is sent from the product: the
-consultant presses send. The server receives no proposal at any step of this journey.
+and puts the PDF in the downloads. "Copy link" and "Copy as text" copy words only. Nothing is made or shared before the
+approve press, and no message is sent from the product: the consultant presses send. The one thing the server receives
+of the proposal is a locked copy that it cannot read.
 
 ## J5 The client asks about the proposal
 
@@ -205,3 +221,50 @@ This journey starts on the client page: approve a proposal, then press "Open the
     message and the proposal as a PDF.
 
 "Send a question to" the consultant, under the chat, opens the same four ways at any time.
+
+## J6 The short private link and a shared call
+
+![J6 The short private link and a shared call](diagrams/j6-private-link.svg)
+
+1. The consultant presses "Approve and make the client link".
+2. The page makes a secret and locks the proposal with it, in this browser.
+3. It sends the locked copy, its id, the "valid until" date and the reference to the link route.
+4. If the store keeps the copy, it does so until 7 days after "valid until".
+5. The last day of the link comes back.
+6. The page shows the short link and the day it ends.
+7. If there is no store, or it is full or does not answer, or this connection has saved 40 today, no copy is kept.
+8. The page shows the long link, which holds the proposal itself.
+9. The route adds one row to the record of use: an id, the dates, the reference, and whether it was the sample or the
+   user's own call. Over the 40 saves of a day, no row is written.
+10. The client opens the short link.
+11. The client page asks the route for the locked copy by its id.
+12. The route reads the copy from the store.
+13. If the copy is there, it comes back, still locked.
+14. The record of use gets the day it was opened.
+15. The page unlocks the copy with the secret in the link.
+16. The client sees the proposal, as in [J3](#j3-the-client-opens-the-link).
+17. If the link was stopped or its last day has passed, "ended" comes back.
+18. The page says "This link has ended."
+19. The consultant presses "Stop this link".
+20. The page asks the route to stop it, with a code that only this browser holds. Someone who has only the link cannot.
+21. The route empties the copy and keeps its name, so nobody can save under it again.
+22. The route answers that it is done.
+23. The row of the record of use says "Stopped".
+24. The page says "Stopped. The link no longer opens, and its copy is deleted."
+25. For a proposal from the user's own call, the consultant may tick the box "Share this call and proposal with OfferProof
+    for 7 days", give an email address or not, and press "Share it for 7 days". The box is off until then.
+26. The page locks the call and the proposal with a new secret and sends them with the link that opens them.
+27. The store keeps them for 7 days.
+28. The last day of the shared copy comes back.
+29. The row of the record of use gets the link and, when it was given, the email address.
+30. The page says "You shared this call.", with the button "Delete it now".
+31. To take it back, the consultant presses "Delete it now". This works after the link was stopped too.
+32. The page asks the route to delete the copy, with the same code.
+33. The route empties the shared copy.
+34. It answers that it is done.
+35. The email address and the link are cleared from the row.
+36. The page says "Deleted. OfferProof no longer has that call."
+37. Each night at 02:15 the record of use clears every shared call whose day has come and marks the links that have ended.
+
+Whoever holds a client link can open it. The secret of a client link never reaches the server. The secret of a shared call
+does, because the owner is meant to read it.

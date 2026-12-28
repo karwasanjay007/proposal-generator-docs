@@ -1,6 +1,6 @@
 @startuml data-browser
 !include c4-erd.iuml
-title OfferProof: where data is kept
+title OfferProof: what the browser and the links keep
 
 package "Browser storage: localStorage (each device)" <<browser>> {
   entity "offerproof.draft.v1" as draft <<document>> {
@@ -73,6 +73,30 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     * quotes : TEXT[]
   }
 }
+package "Browser storage: links and the month (each device)" <<browser>> {
+  entity "offerproof.links.v1" as links <<document>> {
+    * key : TEXT <<PK>>
+    --
+    * of : reference, date, name
+    * secret : TEXT
+    * owner : TEXT
+    * ends : DATE
+      stopped : BOOLEAN <<NULL>>
+  }
+  entity "offerproof.shared.v1" as shared <<document>> {
+    * key : TEXT <<PK>>
+    --
+    * of : reference, date, name
+    * secret : TEXT
+    * owner : TEXT
+    * ends : DATE
+  }
+  entity "Cookie offerproof_month" as month <<key>> {
+    * name : TEXT <<PK>>
+    --
+    * value : month, count
+  }
+}
 package "Browser storage: sessionStorage (one tab)" <<browser>> {
   entity "offerproof-help-session" as session <<key>> {
     * key : TEXT <<PK>>
@@ -80,7 +104,7 @@ package "Browser storage: sessionStorage (one tab)" <<browser>> {
     * value : TEXT (a random id)
   }
 }
-package "The client link (after the # of the address)" <<file>> {
+package "What a client link opens" <<file>> {
   entity "LinkPayload" as link <<document>> {
     * v : 1
     * consultant : name, contact
@@ -105,12 +129,16 @@ proposal ||--o{ line : holds
 proposal ||--o{ promise : holds
 proposal ||--o{ asked : holds
 proposal ||..o| link : packed on approval
+link ||..|| links : opened by
+links ||..o{ shared : shared from
+shared -[hidden]down- month
 
 note bottom of draft : Read only by this browser.\nStays until the person clears it.\ncode is the reference of what was approved.
-note bottom of link : Read by whoever holds the link.\nOpening it sends nothing to a server.\nA question the client types sends it,\nwithout the contact, to be answered.\nNo copy is kept.\nThe reference is not in it: each page\nworks it out from this content.
+note bottom of link : Read by whoever holds the link.\nA short link holds a secret that opens\na locked copy of this; a long link\nholds this itself, packed.\nA question the client types sends it,\nwithout the contact, to be answered.\nThe reference is not in it: each page\nworks it out from this content.
 legend right
   <<PK>> the key the value is stored under
   <<NULL>> may be empty
   Solid line: held inside. Dotted line: made from, by value
 endlegend
+scale max 1290 width
 @enduml

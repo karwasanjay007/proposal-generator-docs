@@ -3,17 +3,20 @@
 title OfferProof: hosting
 
 Deployment_Node(device, "A person's device", "Phone or computer") {
-  Container(web, "Browser app", "Next.js pages", "Keeps the draft in the browser's own storage")
+  Container(web, "Browser app", "Next.js pages", "Keeps the draft in the browser's own storage; locks and unlocks the copies")
 }
 Deployment_Node(host, "Vercel", "offerproof-ten.vercel.app") {
   Container(files, "Pages and files", "Next.js build", "The pages, the pictures in public/art and public/screens, the marks")
   Container(api, "Proposal route", "Node.js function, 75 s", "Reads OPENROUTER_API_KEY and the model settings")
   Container(ask, "Question route", "Node.js function, 30 s", "Reads the same key and model settings")
   Container(help, "Help route", "Node.js function, 30 s", "Reads HELP_BOT_URL")
+  Container(link, "Link route", "Node.js function, 20 s", "Reads BLOB_READ_WRITE_TOKEN and USAGE_LOG_URL")
+  ContainerDb(copies, "Locked copies", "Private Blob store, London", "Deletes each copy on its day")
 }
 Deployment_Node(out, "Outside services", "Reached from the server only") {
   System_Ext(ai, "AI service", "OpenRouter, model deepseek/deepseek-v4.1-flash")
   System_Ext(bot, "Help bot", "An n8n workflow")
+  System_Ext(usage, "Record of use", "An n8n workflow and a private Google Sheet")
 }
 
 Rel(web, files, "Loads", "HTTPS")
@@ -23,4 +26,13 @@ Rel(web, help, "Posts a help message", "HTTPS")
 Rel(api, ai, "Asks", "HTTPS")
 Rel(ask, ai, "Asks", "HTTPS")
 Rel(help, bot, "Asks", "HTTPS")
+Rel(web, link, "Sends and fetches locked copies", "HTTPS")
+Rel_R(link, copies, "Writes, reads, empties", "HTTPS")
+Rel(link, usage, "Reports an event", "HTTPS")
+Lay_D(files, help)
+Lay_D(api, link)
+Lay_D(ask, copies)
+Lay_D(help, bot)
+Lay_D(copies, ai)
+scale max 1290 width
 @enduml

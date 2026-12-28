@@ -1,48 +1,128 @@
 # Proposal Generator: data model
 
-This page describes OfferProof version 0.5.1, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.6.0, live at https://offerproof-ten.vercel.app.
 
-The product has no database. Everything it keeps is on the person's own device or inside the client link.
+There is no account and no database of customers. The draft stays on the person's own device. The server side keeps three
+things: a locked copy of an approved proposal, which it cannot read; a call and its proposal, only when the consultant
+chose to share them; and one row of use for each client link, with no name and no price in it.
 
 ## Where data is kept
 
+On the person's own device:
+
 | Data | Where it is kept | Who can read it | How long it stays |
 | --- | --- | --- | --- |
-| The draft: the call, "Your details", the proposal with what the client asked for, the approval with its reference | The browser's `localStorage`, key `offerproof.draft.v1` | This browser only | Until the person clears it |
-| Whether the lines not from the call have been read | The browser's `localStorage`, key `offerproof.seen.v1` | This browser only | Until a new proposal is written or the person clears it |
-| The client's email address and WhatsApp number, when typed on the Send card | The browser's `localStorage`, key `offerproof.sendto.v1` | This browser only; they are in no link, message or PDF | Until "Start again", a new proposal, or the person clears it |
-| The help session id | The browser's `sessionStorage`, key `offerproof-help-session` | This tab only | Until the tab is closed |
-| The approved proposal | Inside the client link, after the `#` of the address, packed with lz-string | Whoever holds the link | As long as the link is kept |
-| The reference of a proposal | On no server and in no field of the link: each page works it out from the proposal it holds. It is kept with the approval in the draft, and printed in the PDF, the proof report, the copied text and the client's yes | Whoever holds one of those | As long as that copy is kept |
+| The draft: the call, "Your details", the proposal with what the client asked for, the approval with its reference | `localStorage`, key `offerproof.draft.v1` | This browser only | Until the person clears it |
+| Whether the lines not from the call have been read | `localStorage`, key `offerproof.seen.v1` | This browser only | Until a new proposal is written or the person clears it |
+| The client's email address and WhatsApp number, when typed on the Send card | `localStorage`, key `offerproof.sendto.v1` | This browser only; they are in no link, message or PDF | Until "Start again", a new proposal, or the person clears it |
+| The short links made here, each with its secret and the code that stops it | `localStorage`, key `offerproof.links.v1` | This browser only | The last 200, until the person clears them |
+| The calls shared from here, each with its secret and the code that deletes it | `localStorage`, key `offerproof.shared.v1` | This browser only | Until "Delete it now", or the person clears them; one that has ended is no longer shown |
+| The month and how many proposals were written in it | The cookie `offerproof_month` | This browser, and the server when the page asks it for something | 40 days after the last proposal; a new month starts at none |
+| The help session id | `sessionStorage`, key `offerproof-help-session` | This tab only | Until the tab is closed |
 | The client's questions and the answers | The open client page, in the browser's memory | This page only | Until the page is closed or loaded again |
-| The daily counts (40 proposals, 40 typed questions, 20 help messages) | The server's memory, by visitor address | The server | Until the server restarts, a day at most |
+
+On the server side:
+
+| Data | Where it is kept | Who can read it | How long it stays |
+| --- | --- | --- | --- |
+| The approved proposal, locked | A private file store at the hosting, in London | Whoever holds the short client link. The server and the owner cannot: the key is never sent | Until 7 days after "valid until", at most 372 days, or until "Stop this link" |
+| A call and its proposal, when the consultant shared them | The same store, locked with a secret of its own | The owner, who gets the link to it, and whoever holds that link | 7 days, or until "Delete it now" |
+| The record of use | The owner's private Google Sheet, written by an n8n workflow | The owner | The row stays until the owner deletes it; the email address and the link of a shared call are cleared on their day |
+| The daily counts (40 proposals, 40 typed questions, 20 help messages, 40 copies kept, 400 short links opened) | The server's memory, by visitor address | The server | Until the server restarts, a day at most |
 | A help message, its category and its urgency | A row in the help bot's sheet | The owner | Until the owner deletes it |
 
-The call, the proposal and a client's question are never logged or stored on the server. When a proposal cannot be
-written or a question cannot be answered, the server log holds only the kind of failure, never a word of the call, the
-question, the proposal or the reply. The call goes to an AI service with
-email addresses and phone numbers already replaced.
+In what the consultant sends:
+
+| Data | Where it is kept | Who can read it | How long it stays |
+| --- | --- | --- | --- |
+| The secret of the locked copy | The short client link, after `#s=` | Whoever holds the link | The link opens until the copy is deleted |
+| The approved proposal itself | The long client link, after `#p=`, packed with lz-string. It stands in the PDF, and on the Send card when there is no short link | Whoever holds the link or the PDF | As long as that copy is kept; it cannot be stopped |
+| The reference of a proposal | In no field of a link: each page works it out from the proposal it holds. It is kept with the approval in the draft and in the record of use, and printed in the PDF, the proof report, the messages, the copied text and the client's yes | Whoever holds one of those | As long as that copy is kept |
+
+The server log never holds a word of a call, a proposal, a question or a reply: when something fails, it holds only the
+kind of failure. The call goes to an AI service with email addresses and phone numbers already replaced.
+
+![What the server side keeps](diagrams/data-server.svg)
+
+## The locked copy
+
+The browser makes a random secret of 128 bits, 22 characters long. From it, by separate hashes, come the key that locks the
+proposal (AES-GCM) and the name of the copy. The name and the locked text go to the server; the secret stays in the link.
+The code is in `lib/locked.ts` and `lib/link-store.ts`.
+
+| Field of a copy | Type | What it holds |
+| --- | --- | --- |
+| The file's name | text | `client/` or `kept/`, then 32 hexadecimal characters made from the secret, which do not give the secret back |
+| `v` | 1 | The shape of the record |
+| `box` | text | The locked text: at most 120,000 characters for a proposal, 300,000 with a call. Empty once the copy was deleted by its maker |
+| `owner` | text | A hash of the code that only the browser that made the copy holds; that code is asked for before anything is deleted |
+| `ends` | date | The last day the copy opens |
+| `row` | text, or absent | Only on a shared call: the ID of its row in the record of use |
+
+The store deletes each copy by itself on its day. "Stop this link" empties the copy at once and keeps the empty record until
+its last day, so that nobody who holds the link can save something else under its name. A stopped link cannot be brought
+back; a new one can be made. After a change and a new approval, the links sent earlier go on opening the earlier proposal
+until they end or are stopped; the Send card lists them.
+
+## A shared call
+
+The box "Share this call and proposal with OfferProof for 7 days" is off until the consultant ticks it, and is never
+shown for the sample call. The copy holds the numbered call with email addresses and phone numbers replaced, the approved
+proposal, and the consultant's email address when they typed one. Names stay in it. Its secret goes to the server and into
+the record of use, because the owner is meant to read it on the page `/kept`. "Delete it now" empties the copy and clears
+the row, also after the client link was stopped.
+
+## The record of use
+
+One row for each client link that was asked for, also when no copy could be kept and the long link was used. A link made again for the
+same proposal has a row of its own. Over the day's limit of copies there is no row.
+
+| Column | What it holds |
+| --- | --- |
+| ID | The name of the locked copy, without `client/`; it opens nothing |
+| Approved on | The day the link was asked for |
+| Reference | [The reference](#the-reference) of the proposal |
+| Call | "Sample" or "Own call" |
+| First in this browser | "Yes" when this browser had made no short link before |
+| Link | "Ready", "No link", "Stopped" or "Ended" |
+| Link ends on | The last day of the link, or "No link" |
+| Last opened | The last day the short link was opened |
+| Shared on | The day the call was shared; empty when it was not |
+| Email | The address the consultant typed when sharing, "Not given", or "Deleted" |
+| Call and proposal | The link to the shared copy, or "Deleted" |
+| Delete on | The day the shared copy ends, then "Deleted" with the day it was cleared |
+
+A value that begins like a formula is kept as text. The workflow keeps no data of its runs, and clears what is due each
+night at 02:15. A sheet that cannot be reached costs a row, never a proposal.
+
+## What this does not do
+
+- Whoever holds a client link can open it. A link that was passed on opens for that person too, until it ends or is stopped.
+- A long link, and so every PDF, cannot be stopped.
+- The record of use is what a browser reports, not proof.
+- The month's count starts again when the browser is cleared, and each browser counts by itself.
+- The version history of the owner's sheet can hold a cleared email address for some time. The shared copy itself is gone.
 
 ## What travels in a question
 
-Opening a client link sends the proposal to no server: it stands after the `#` of the address, which a browser keeps to
-itself. A quick question sends nothing either. Only a question the client types on the client page is sent, to
+Opening a short client link asks the server for the locked copy by its name; the secret after the `#` stays in the browser.
+Opening a long link asks the server for nothing. A quick question sends nothing either. Only a question the client types on the client page is sent, to
 `/api/ask`, with what is needed to answer it:
 
 | Field | What it holds | Rule |
 | --- | --- | --- |
 | `question` | The question as typed | 500 characters at most; an email address or a phone number in it is replaced on the server before the AI service sees it |
 | `earlier` | The client's earlier questions in this chat | The last 3 at most, so that "it" or "that" can be understood; treated like the question |
-| `proposal` | The content of the link | `consultant.contact` is blanked in the browser; checked on the server for the same shape and limits as a link |
+| `proposal` | The approved proposal, as the page opened it | `consultant.contact` is blanked in the browser; checked on the server for the same shape and limits as a link |
 | `proposal.hourCost` | The cost of an hour shown on the page | The client's own figure when they typed one, otherwise the one in the link; absent when there is none |
 
 The server reads it to answer, and the AI service receives the proposal as numbered lines with the question and the
-earlier questions. OfferProof keeps no copy. The consultant does not see a question unless the client sends it to them.
+earlier questions. Neither the question nor this open proposal is stored. The consultant does not see a question unless the client sends it to them.
 The answer comes back with the lines of the proposal it rests on, 4 at most.
 
 ## The reference
 
-The reference is worked out in the browser, by `lib/reference.ts`, from the same content a client link holds. That content
+The reference is worked out in the browser, by `lib/reference.ts`, from the same content the client page opens. That content
 is written out in one fixed order and its SHA-256 is taken; the first 60 bits are shown as OP and twelve digits and
 capitals, without I, L, O and U. The whole value stands only in the proof report.
 
@@ -64,12 +144,17 @@ show who wrote them, and it is not a signature.
 | What is opened | How it is read |
 | --- | --- |
 | A draft with no `proposal.asked` | It opens as it is. "What your client asked for" says that the proposal was written before this check, and that writing it again fills the list |
+| A draft that was approved without a short link | It shows the long link. No copy is kept until the consultant presses "Make a short link" |
 | A draft approved with no `code` | It stays approved: the reference the proposal has now is put with the approval, and from then on a change takes the approval away |
+| A long link, `#p=` | It opens without a request to the server, whatever version made it, and has no last day |
 | A client link that was sent with no reference | The link's shape is the same (`v` is 1), so it opens like any other, and its reference is worked out when it is opened |
 
 ## Entities
 
-![Where data is kept](diagrams/data-browser.svg)
+![What the browser and the links keep](diagrams/data-browser.svg)
+
+In the table, "Link" is the approved proposal as a client link carries it: locked behind a short link, or packed inside a
+long one.
 
 | Entity | Field | Type | Rule |
 | --- | --- | --- | --- |
@@ -80,6 +165,10 @@ show who wrote them, and it is not a signature.
 | Draft | `proposal` | Proposal or empty | Empty until a proposal is written |
 | Draft | `call` | list of lines | The numbered call with personal details replaced |
 | Draft | `approved` | name, date and `code`, or empty | Set by the Approve press. `code` is [the reference](#the-reference) of what was approved; the approval stands only while the proposal still has that reference. Absent in an older draft until it is opened |
+| Made link | `of` | text | The reference, the day and the name of the approval the link belongs to |
+| Made link | `secret`, `owner` | text, text | The secret of the short link, and the code that stops it |
+| Made link | `ends`, `stopped` | date; true, or absent | The last day of the link, and whether it was stopped here |
+| Shared call | `of`, `secret`, `owner`, `ends` | as above | The same fields for a shared copy, kept apart so that it can still be deleted after its link was stopped |
 | Details | `name`, `contact`, `proof` | text | The proof line is never written by the model |
 | Details | `price`, `monthly` | number | The usual price for one piece of work; the monthly price may be empty |
 | Details | `currency` | GBP, USD, EUR, INR, AUD or CAD | |
@@ -119,9 +208,9 @@ show who wrote them, and it is not a signature.
 | Link | `hourCost` | number, or absent | Carried only when the proposal holds a figure above zero, said on the call or typed by the consultant; the client can try another figure on their own page, and that figure is not kept, though it travels with a typed question |
 | Link | `savedShare` | number, or absent | Carried only when the consultant set it below 100 |
 
-The PDF of a proposal is made in the browser from the link's content and saved or shared by the person; the
-product keeps no copy of it. The proof report is made the same way from the draft, and it also holds what was left out, so it
+The PDF of a proposal is made in the browser from the link's content and saved or shared by the person; the file is
+never sent to the server. The proof report is made the same way from the draft, and it also holds what was left out, so it
 is for the consultant only. Nothing new is stored for the chat button: it uses the help session id above.
 
-The types are in `lib/types.ts`; the shape of a question's answer is in `lib/ask.ts`; the link's shape and limits are in `lib/link.ts`; the shape of the model's reply
+The types are in `lib/types.ts`; the shape of a question's answer is in `lib/ask.ts`; the link's shape and limits are in `lib/link.ts`; the made links and the shared calls are in `lib/short-link.ts`; the events of the record of use are in `lib/usage.ts`; the shape of the model's reply
 is in `lib/schema.ts`. How the parts use them is in [the architecture](../ARCHITECTURE.md).
