@@ -370,7 +370,7 @@ lost without my knowing.
 | AC-E1.F23.3 | Given a figure that is not on the line it rests on, or that the client said, when the readings are checked, then it is a question and not a price. | `tests/unit/deal.test.ts` |
 | AC-E1.F23.4 | Given a thing that one reading heard turned down and the other heard put off, when the two are set side by side by line and speaker, then neither is claimed and the consultant is asked, with the words of the call; a line said in confidence is never shown in that question. | `tests/unit/side-by-side.test.ts` |
 | AC-E1.F23.5 | Given a reading that breaks off, when there is time left, then it is asked once more; when the deal cannot be read, the proposal is still written, says so and holds the approval until "I have checked them" is pressed. | `tests/unit/deal-route.test.ts`, `tests/unit/deal-apply.test.ts` |
-| AC-E1.F23.6 | Given 33 calls with known answers, when each goes through the real AI and the code, then what is made of it is compared with the expected answers. | `tests/unit/deal-calls-live.test.ts` with `tests/deal/known` |
+| AC-E1.F23.6 | Given 35 calls with known answers, when each goes through the real AI and the code, then what is made of it is compared with the expected answers. | `tests/unit/deal-calls-live.test.ts` with `tests/deal/known` |
 | AC-E1.F23.7 | Given a thing that was turned down, when a reading also lists it as an optional extra, then it is neither an offer nor a wish; an idea of the consultant is never called the client's wish. | `tests/unit/side-by-side.test.ts` |
 
 ### E1.F24 F-41: What the call left open is asked

@@ -522,7 +522,7 @@ Each rule is a plain function in code, checked outside the model.
 | Time from pasted call to a sendable proposal | One to two hours by hand (as reported by people who write proposals) | Under 5 minutes | Timed on the test calls |
 | Words shown as proof that are not in the call | Unknown with a general chatbot | None, ever | A check in code over every run of the test set |
 | Planted promises found | Not checked today | At least 9 of 10 | The test set of five calls with ten planted promises; two runs of each call, checked in code, the lower counts; a person reads every failure. The latest result is in [the report](REPORT.md) |
-| The deal read right: prices, tax, payment, dates and time | Not checked today | Every figure of every call | 33 calls with known answers, read by the real AI and checked in code |
+| The deal read right: prices, tax, payment, dates and time | Not checked today | Every figure of every call | 35 calls with known answers, read by the real AI and checked in code |
 | First visit to first proposal on a phone | Not possible without an account in the tools read | One tap; what was found within about 5 seconds, the whole proposal within about 12 | The live link, in a private window, timed on ten runs |
 | The sample call | Not checked today | Both firm promises are listed on ten runs of ten | Ten runs on the live link |
 
