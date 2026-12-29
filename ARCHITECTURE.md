@@ -1,6 +1,6 @@
 # Proposal Generator: architecture
 
-This page describes OfferProof version 0.6.0, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.7.7, live at https://offerproof-ten.vercel.app.
 
 | | |
 | --- | --- |
@@ -10,11 +10,15 @@ This page describes OfferProof version 0.6.0, live at https://offerproof-ten.ver
 ## What it does
 
 - A consultant pastes a client call. The server numbers the lines, replaces email addresses and phone numbers, and
-  asks an AI service for a reply in a fixed shape. A reply that leaves "How I will do it", "What I need from you"
-  or "What is not included" empty is asked for again with the empty parts named, at most twice and only within
-  30 seconds of the first request.
-- Code builds the proposal from that reply: the quotes, the sums, the dates and the marks all come from code, never
-  from the model. What the product must keep is in [the requirements](PRD.md#requirements).
+  has the AI service read the call twice: once for the whole deal, once for what each figure is. Code sets the two
+  readings side by side and makes the deal sheet. A third request writes the sentences of the proposal.
+- Code builds the proposal from these replies: the quotes, prices, terms, sums, dates and marks all come from code, never
+  from the writer. What the product must keep is in [the requirements](PRD.md#requirements).
+- The deal card, "Is this the deal you agreed?", shows the price of each piece, the tax, the payment, the dates and the
+  time as the call said them, each with its words and its line number. What the call left open is a point the consultant
+  settles. Approve waits for "Yes, this is the deal", and asks again when the deal changes.
+- A piece of work that is taken out takes its lines, price, step, days and promises with it. A line that may still speak of
+  it is listed, and Approve waits until each is decided.
 - What the client set as a rule for the work is a line of its own under "Your rules, kept in every step": no price
   step takes it out.
 - A promise said more than once on the call is one item under "Before you send", with how often it was said. A
@@ -24,13 +28,13 @@ This page describes OfferProof version 0.6.0, live at https://offerproof-ten.ver
   and Approve stays off until each of the three sections has a line.
 - When the client gave a time figure on the call, the page shows what the work is worth: the time given back,
   what that time costs today once the cost of an hour is known (said by the client on the call, or typed), and the
-  month in which the price pays for itself. A time given for each of several people is multiplied by the number of
+  month in which the price pays for itself. Each group of people has its own time, cost of an hour and share saved. A time given for each of several people is multiplied by the number of
   people the call names; a total is not.
 - Above the proposal, "Ready to send?" gives one state and four counts. Under it, "Check it before you send it" shows
   each thing the client asked for with the line that answers it, and what a careful client would ask about. Both are
   worked out by fixed rules in the browser, with no AI.
-- The consultant settles every promise and open question under "Before you send", approves, and gets one short
-  private client link. The browser locks the proposal first, and the hosting keeps the locked copy without the key that
+- The consultant settles every promise and open question under "Before you send", types the client's email address when the
+  call is their own, approves, and gets one short private client link. The browser locks the proposal first, and the hosting keeps the locked copy without the key that
   opens it. The copy is deleted seven days after the proposal's last day, or when the consultant stops the link. When no
   copy can be kept, a long link that holds the proposal itself is used.
 - An approval is of one exact proposal. A short reference, worked out from its content, is kept with it; when the
@@ -48,7 +52,8 @@ This page describes OfferProof version 0.6.0, live at https://offerproof-ten.ver
   A round chat button on the tool opens the same assistant in a small panel.
 - One user can have five proposals a month written from calls of their own; the sample call does not count.
 - Each time a client link is asked for, one row goes to the owner's private sheet: dates, the reference and the state of
-  the link, with no name, no price and no word of the call. A call is shared with the owner only when the consultant ticks
+  the link, with no name, no price and no word of the call. For an own call it also holds
+  [the client's email address and phone number](docs/data-model.md#the-record-of-use) until the link ends or is stopped. A call is shared with the owner only when the consultant ticks
   a box and presses "Share it for 7 days".
 - One bar and one foot stand on every page. On a client's page the bar holds the consultant's name only.
 
@@ -57,22 +62,27 @@ This page describes OfferProof version 0.6.0, live at https://offerproof-ten.ver
 | ID | Decision | Reason | Alternative rejected |
 | --- | --- | --- | --- |
 | AD-1 | No account and no database of customers or proposals. The draft stays in the browser. The server side keeps three small things: a locked copy of an approved proposal, a call the consultant chose to share, and one row of use | Nobody signs in to write or to read a proposal, and what the hosting keeps of a proposal cannot be read there ([where data is kept](docs/data-model.md#where-data-is-kept)). The price: a draft cannot be opened on another device, and a lost draft cannot be brought back | Accounts with proposals stored open on the server |
-| AD-2 | The model writes sentences and line numbers, and names the line it takes to cover a promise, which code checks. Quotes, prices, totals and dates are made in code (`lib/doc.ts`, `lib/quotes.ts`, `lib/sums.ts`, `lib/dates.ts`) | A figure or a quote the model made up can never reach the page | Letting the model write the whole page |
+| AD-2 | The writer gives sentences and line numbers, and names the line it takes to cover a promise, which code checks. Quotes, prices, terms, totals and dates are set in code (`lib/deal-apply.ts`, `lib/doc.ts`, `lib/quotes.ts`, `lib/sums.ts`, `lib/dates.ts`) | A figure or a quote the model made up can never reach the page | Letting the model write the whole page |
 | AD-3 | After the model answers, code fits the reply (`lib/fit.ts`): a reply over the limits is cut to them, a promise or an amount of money is kept out of the proposal parts, and a rule the client set on a call line that states a condition becomes a line that every price step keeps, also when the model left it out or wrote it as a piece of work | The rule holds whatever the model did | Refusing every reply that breaks a limit |
-| AD-4 | One AI service is set on the live link: OpenRouter with `deepseek/deepseek-v4.1-flash`. The code can ask two in a fixed order (`lib/provider.ts`): when a key for OpenAI is set as well, it is asked first and OpenRouter only when it fails within 8 seconds | One key to keep in credit; a second service can be put in front with a setting and no code change; a slow failure is not made longer | Two services always set |
+| AD-4 | One AI service and one model: OpenRouter with `deepseek/deepseek-v4.1-flash` (`lib/provider.ts`, `lib/model.ts`). No setting changes either | One key to keep in credit, and one model whose answers the tests describe | A second service in front or behind, chosen by a setting |
 | AD-5 | With no key, or with the model off, the sample call shows a saved result and the user's own call gets a plain notice | The first screen always works | An error page |
 | AD-6 | Help is its own page behind a link in the bar and in the foot, and a round chat button at the bottom right of the tool opens the same assistant in a small panel. Both post to the one help route, and the help bot's address is a server setting | Nothing stands in front of the tool, the client page stays free of it, and the address is never in the page | A chat panel that opens by itself on every screen |
 | AD-7 | The 3D scene, the pictures and the two moving pictures (the client page, the first page) are decoration only: hidden from a screen reader, holding no control and no fact | The tool works the same without them. With reduced motion the scene stays still, and each moving picture stays a still on a phone, with reduced motion or with data saving on | Controls inside the scene |
 | AD-8 | The PDF is made in the browser (`lib/pdf-file.ts`), and its library is loaded only after a proposal is approved or the client opens the ways to send | Making the file sends the proposal nowhere, and the pages stay light | Making the PDF on the server: every download would send the proposal there |
-| AD-9 | The product sends no message. A mail link, a `wa.me` link, a draft address of Gmail (`mail.google.com`) or of Outlook on the web (`outlook.office.com`), an email file with the PDF attached (`lib/mail-file.ts`) or the device's share sheet opens the person's own app with the letter ready (`lib/share.ts`). The letter carries the short client link. The PDF goes with it only in the email file and through the share sheet, and the letter says "attached" only there | The client's address stays in the consultant's browser, no mail service is needed, and the person sees the letter before it goes. The price: no web page can put a file into WhatsApp, a webmail draft or a mail link, so there the PDF waits in the downloads | A mail service that sends for the consultant |
-| AD-10 | What the work is worth is worked out in code (`lib/benefit.ts`) from two things only: the time the client said on the call, and the cost of an hour, which the client said on the call or a person types. Code checks both against the words of the call (`lib/said-figures.ts`) | No figure is estimated by the model | Letting the model estimate the saving in money |
-| AD-11 | The client's chat answers from the proposal only (`lib/ask.ts`). The model words the answer and names the lines it used; code decides whether it may be shown, and shows the lines themselves when the answer does not hold | A price, a date or a promise the proposal does not hold is not shown to a client in the consultant's name | Showing the model's answer as it comes |
+| AD-9 | The product sends no message. A mail link, a `wa.me` link, a draft address of Gmail (`mail.google.com`) or of Outlook on the web (`outlook.office.com`), an email file with the PDF attached (`lib/mail-file.ts`) or the device's share sheet opens the person's own app with the letter ready (`lib/share.ts`). The letter carries the short client link. The PDF goes with it only in the email file and through the share sheet, and the letter says "attached" only there | No mail service is needed, and the person sees the letter before it goes. The price: no web page can put a file into WhatsApp, a webmail draft or a mail link, so there the PDF waits in the downloads | A mail service that sends for the consultant |
+| AD-10 | What the work is worth is worked out in code (`lib/benefit.ts`) from three things only: the time the client said on the call, the share of it the work saves, and the cost of an hour. The share and the cost are said on the call or set by a person. When a share was said of one group only, the consultant is asked for the others and none of their time counts until then; when none was said on the call, the consultant is asked and Approve waits for the answer (`lib/deal-apply.ts`) | No figure is estimated by the model | Letting the model estimate the saving in money |
+| AD-11 | The client's chat answers from the proposal only (`lib/ask.ts`). The model words the answer and names the lines it used; code decides whether it may be shown, and shows the lines themselves when the answer does not hold. Which price step holds a piece of work, and its price, is never worded by the model: it names the piece, and code answers from the steps (`lib/ask-steps.ts`) | A price, a date or a promise the proposal does not hold is not shown to a client in the consultant's name | Showing the model's answer as it comes |
 | AD-12 | An approval is tied to the content it was given for by a reference (`lib/reference.ts`, `lib/approval.ts`) that each page works out for itself from the proposal it holds | Two copies can be compared without asking a server, and a link sent with no reference shows one when it is opened. The record of use holds the reference, from which no word of the proposal can be read. It shows that two copies say the same; it does not show who wrote them and is not a signature | A reference given out by the server, which could be checked only by asking it |
 | AD-13 | The checks before sending are fixed rules in the browser (`lib/ready.ts`, `lib/asked.ts`, `lib/client-read.ts`). They point at a line and never write one | The same proposal always gets the same answer, and nothing more leaves the device | A second request to the model to review the proposal |
 | AD-14 | The browser locks the approved proposal before it leaves (`lib/locked.ts`): AES-GCM, under a key made from a random secret of 128 bits. The secret stands after the `#` of the short link, a part a browser never sends, so the key never reaches the server. The server gets the locked copy and a name made from the secret by a separate hash | The link is under 100 characters, so no chat app cuts it, and whoever reads the store finds nothing to read. The price: whoever holds the link can open it, and a lost link cannot be found again by the server | Keeping the proposal open on the server behind a short code |
 | AD-15 | The locked copies are in a private file store that deletes each one by itself on its day (`lib/link-store.ts`). With no store, or one that is full or does not answer, the page goes on with the long link that holds the proposal itself | No clean-up job can be forgotten, a stopped link stays stopped, and a proposal can always be sent. The price: a long link has no end and cannot be stopped, and it stands in every PDF | A database with a job that deletes old rows |
-| AD-16 | The record of use is a row in the owner's private Google Sheet, written by an n8n flow after the page has had its answer (`lib/usage.ts`) | The owner sees how often the product is used without a visitor tracker and with no name, price or word of a call. The price: it holds what a browser reports, so it is no proof, and a sheet that is not reached costs a row | An analytics service in the page |
+| AD-16 | The record of use is a row in the owner's private Google Sheet, written by an n8n flow after the page has had its answer (`lib/usage.ts`) | The owner sees how often the product is used without a visitor tracker and with no name, price or word of a call. The price: for an own call it holds the client's contact details until the link ends or is stopped; it holds what a browser reports, so it is no proof, and a sheet that is not reached costs a row | An analytics service in the page |
 | AD-17 | Five proposals a month, counted in a cookie that holds the month and the count (`lib/allowance.ts`) | The use of the AI service stays small with no sign-in. The price: another browser counts by itself, and clearing the browser starts the count again; the daily limit for one connection stands behind it | An account for every user |
+| AD-18 | A person's own call is read twice, side by side, before anything is written (`lib/deal-run.ts`). The first reading fills in the deal sheet; the second, made apart from it, says what each figure of the call is | Where the two differ, the consultant is asked, so a misread price does not pass in silence. The price: a longer wait, and three requests for one proposal | One request that reads and writes at once |
+| AD-19 | The AI says what a line means; code checks what needs no meaning (`lib/deal.ts`, `lib/census.ts`): that a figure stands on its line, who said that line, that sums agree, that a date is real, and that the readings agree. What does not hold becomes a point to settle | Nothing is put right in silence or dropped in silence | Lists of phrases in code that decide what a sentence means, or trust in one reading |
+| AD-20 | A line both readings mark as private does not reach the writer (`callForWriter`). A line only one of them marks is given with the instruction to use nothing private from it, and code then drops a line that rests only on private lines or uses the names said there (`lib/deal-apply.ts`) | What the writer has not read it cannot write down | An instruction to the writer alone |
+| AD-21 | An own call is approved only with the client's email address; the phone number is optional | The owner's record says where a proposal went, for as long as its link is open | Approval with no address |
+| AD-22 | A release is made only from git, by `deploy.ps1` | What is live is what the repository holds, and no key can go with it | A deploy from a working folder |
 
 ## Context
 
@@ -97,26 +107,35 @@ The browser app, from the call to the client:
 
 ![C4 components of the browser app](docs/diagrams/c4-browser.svg)
 
-The proposal route, the question route and the link route:
+The proposal route, with the two readings, the check and the writer:
 
-![C4 components of the three routes](docs/diagrams/c4-component.svg)
+![C4 components of the proposal route](docs/diagrams/c4-component.svg)
+
+The question route and the link route:
+
+![C4 components of the question and link routes](docs/diagrams/c4-component-links.svg)
 
 | Component | Responsibility | Files | State it reads and writes |
 | --- | --- | --- | --- |
 | Input checks | Length, numbered lines, personal details replaced, the daily count and the month's five | `lib/limit.ts`, `lib/lines.ts`, `lib/redact.ts`, `lib/rate.ts`, `lib/allowance.ts` | A count per visitor in the server's memory; reads the month's cookie |
-| AI service choice | The services that have a key, in the order they are asked | `lib/provider.ts` | The server settings |
-| Model request | One streamed request with the reply shape. A reply with an empty section is asked for again with the empty parts named (`emptyParts` in `lib/doc.ts`, `buildMessages` in `lib/prompt.ts`): at most twice, and only within 30 seconds of the first request | `lib/model.ts`, `lib/prompt.ts`, `lib/schema.ts`, `app/api/proposal/route.ts` | None |
+| AI service | The one service with its key, or none when the key is not set | `lib/provider.ts` | The server settings |
+| Two readings | Reads an own call twice, side by side: the deal sheet, and what each listed figure is. A reading that breaks off is asked once more while there is time | `lib/deal-run.ts`, `lib/deal-read.ts`, `lib/model.ts` | None |
+| Deal check | Lists every figure of the call, compares the two readings, checks both against the lines and each other, and turns what does not fit into questions and points to settle | `lib/deal-proof.ts`, `lib/deal.ts`, `lib/census.ts` | None |
+| Writer | One streamed request with the reply shape, given the checked sheet and the call without its private lines. A reply with an empty section is asked for again with the empty parts named (`emptyParts` in `lib/doc.ts`, `buildMessages` in `lib/prompt.ts`) | `lib/model.ts`, `lib/prompt.ts`, `lib/schema.ts`, `app/api/proposal/route.ts` | None |
+| Deal in the proposal | Sets the names, prices, terms, rules, refusals, later pieces, days, tests and needs of the sheet in the proposal | `lib/deal-apply.ts` | None |
 | Reply fitting | Cuts a long reply to the limits; keeps promises and money out of the proposal parts; makes each rule of the client a line of its own that every price step keeps (`rulesInEveryStep`); no long dashes | `lib/fit.ts`, `lib/plain.ts` | None |
 | Proposal builder | Checks the reply, pulls the quotes, does every sum and date, reads a saving and the cost of an hour against the words of the call (`readSaving`), joins a promise said twice into one item, marks a promise the proposal already makes, and marks what a piece is meant to give as from the call only when the client asked for it (`restsOn` in `lib/fit.ts`). A rule becomes a line only when a call line it cites states a condition. The unit and the period of a time come from the client's own words. A figure that could be for each person or for all together is counted once and asked about under "Before you send"; a figure no person can work is not shown and is asked about. "Done when" is one sentence. It gives the mark "From the call" itself: every sentence about the client is read against the call lines it cites (`lib/proof.ts`), and a part those lines do not hold is cut or the mark is not given | `lib/doc.ts`, `lib/quotes.ts`, `lib/sums.ts`, `lib/dates.ts`, `lib/times.ts`, `lib/said-figures.ts`, `lib/same-promise.ts`, `lib/covered.ts`, `lib/proof.ts` | None |
-| Saved sample | The result for the sample call when no model is asked, and when the model's reply for the sample call still leaves a section empty | `lib/sample.ts`, `lib/sample-result.ts` | None |
+| Saved sample | The result for the sample call when no model is asked, and when the model's reply for the sample call still leaves a section empty or does not keep to the sample's own rules | `lib/sample.ts`, `lib/sample-result.ts` | None |
 | Tool screens | Post the call, read the stream, keep the draft; the person's own details are kept aside while the sample call is shown | `app/page.tsx`, `lib/client.ts`, `lib/draft.ts` | The draft in the browser's storage |
 | Bar, first page and foot | The bar reads where the person is and shows the menu, the way around an open proposal, or the consultant's name; the first page goes on under the box; the foot carries the links and the version | `components/SiteHeader.tsx`, `components/SiteFooter.tsx`, `components/FrontMore.tsx`, `lib/where.ts` | Where the person is, in the open page only |
 | Checks before sending | One state and four counts; each wish and limit of the client beside the line that answers it; vague words, work with no test and promises with no day | `components/Ready.tsx`, `components/Checks.tsx`, `lib/ready.ts`, `lib/asked.ts`, `lib/client-read.ts` | Reads the proposal and the call in the draft; writes nothing |
+| Deal card | The deal with the words behind it, the points to settle, the client's limit, a proposal that ends too early, and the one press that confirms it all | `components/DealCard.tsx`, `lib/deal-apply.ts` | The deal and what was settled, in the draft |
+| A piece taken out | Takes all that belongs to the piece, works out the rest again and lists the lines that may still speak of it | `lib/scope.ts`, `components/BeforeYouSend.tsx` | The pieces taken out, in the draft |
 | Empty sections | A gap with a box for the first line of a section that has none; an item for it under "Before you send"; Approve off until each has a line | `components/Gap.tsx`, `components/BeforeYouSend.tsx`, `components/Send.tsx`, `lib/open-items.ts` | The proposal, in the draft |
 | Two different things | At the top of "Before you send": one thing both in and out of the proposal, and a price that is not the one said on the call, each with its choices. Approve is off until each is decided, and one that comes up later takes the approval back | `components/BeforeYouSend.tsx`, `components/Send.tsx`, `lib/scope.ts`, `lib/said-price.ts` | The decision, in the draft |
-| The agreed terms | Reads the payment plan, the tax, the share of the time saved and the acceptance test from the call; holds them as one record that the price steps, the closing line, the client page, the PDF and the chat use; asks the consultant to confirm each | `lib/terms.ts`, `components/BeforeYouSend.tsx`, `components/PriceSteps.tsx` | The terms, in the draft and, when they are not the usual ones, in the client link |
+| The agreed terms | Holds the payment plan, the days to pay, the tax and its rate as one record that the price steps, the closing line, the client page, the PDF and the chat use. They come from the deal sheet; without one, code reads them from the call and the consultant confirms each | `lib/terms.ts`, `components/BeforeYouSend.tsx`, `components/PriceSteps.tsx` | The terms, in the draft and, when they are not the usual ones, in the client link |
 | What it is worth | The time given back, its cost and the month the price pays back, with a chart, for the full step; a cheaper step that would claim the whole time reads "Part of" it and shows no payback; "Taken from the call" with the client's words when the client said the cost of an hour | `components/Benefit.tsx`, `lib/benefit.ts` | The cost of an hour, in the draft |
-| Send | Approve, the client link, the letter for mail and WhatsApp, the email file with the PDF, the share sheet, "Stop this link" and the earlier links that still open | `components/Send.tsx`, `lib/link.ts`, `lib/share.ts`, `lib/mail-file.ts`, `lib/send-to.ts` | The approval, in the draft; the client's email address and number, beside it |
+| Send | The client's email address and phone number, Approve, the client link, the letter for mail and WhatsApp, the email file with the PDF, the share sheet, "Stop this link" and the earlier links that still open | `components/Send.tsx`, `lib/link.ts`, `lib/share.ts`, `lib/mail-file.ts`, `lib/send-to.ts` | The approval, in the draft; the client's email address and number, beside it |
 | Short link | Locks and unlocks a copy, asks the link route to keep, open or delete it, and remembers the links made in this browser | `lib/locked.ts`, `lib/short-link.ts`, `components/LinkState.tsx` | The links made here, in the browser's storage |
 | Sharing a call | A tick box and a press that share the call and the proposal with the owner for 7 days, and "Delete it now". Never shown for the sample | `components/ShareCall.tsx`, `app/kept/page.tsx`, `lib/short-link.ts` | The shared calls, in the browser's storage |
 | Link route | Checks each request, keeps, hands out and deletes locked copies, and reports each event to the record of use | `app/api/link/route.ts`, `lib/link-store.ts`, `lib/usage.ts`, `lib/rate.ts` | The locked copies in the file store; a count per visitor in the server's memory |
@@ -124,8 +143,8 @@ The proposal route, the question route and the link route:
 | PDF maker | The proposal and the proof report as PDF files with clean names, made in the browser | `lib/pdf-file.ts`, `lib/proof-report.ts`, `components/pdf/ProposalDocument.tsx`, `components/pdf/ProofReport.tsx` | None |
 | Client's chat | "Ask about this proposal" on the client page: the quick questions answered in the browser, a typed question posted to the question route, each answer with its lines under "From the proposal", and the way to send a question to the consultant | `components/AskProposal.tsx`, `lib/ask.ts` | The questions and answers, in the open page only |
 | Question check | The question's length, the proposal's shape (`checkPayload` in `lib/link.ts`), personal details replaced, the daily count, and the proposal as numbered lines (`factsOf`) | `app/api/ask/route.ts`, `lib/ask.ts`, `lib/link.ts`, `lib/redact.ts`, `lib/rate.ts` | A count per visitor in the server's memory |
-| Question request | One request with a fixed reply shape: whether the proposal answers the question, the numbers of the lines used, and a short answer | `lib/ask-model.ts`, `lib/provider.ts` | None |
-| Answer check | Shows the answer only when the lines it names hold it (`decideAnswer`, `answerIsHeld`) | `lib/ask.ts`, `lib/ask-check.ts` | None |
+| Question request | One request with a fixed reply shape: whether the proposal answers the question, the numbers of the lines used, a short answer, and the pieces of work the question asks about | `lib/ask-model.ts`, `lib/provider.ts` | None |
+| Answer check | Answers from the price steps when a piece of work is asked about (`stepAnswer`); shows any other answer only when the lines it names hold it (`decideAnswer`, `answerIsHeld`) | `lib/ask-steps.ts`, `lib/ask.ts`, `lib/ask-check.ts` | None |
 | Chat button | Quick questions with saved answers, and one message at a time to the help route | `components/ChatBubble.tsx`, `lib/faq.ts` | The help session id, in the tab's storage |
 
 ## The files
@@ -141,10 +160,10 @@ The proposal route, the question route and the link route:
 | `app/kept/layout.tsx` | The title of that page, and the word to search engines not to list it |
 | `app/not-found.tsx` | An address that does not exist: the same head, and a way back to the tool and to the help page |
 | `app/help/page.tsx` | The Help and feedback page |
-| `app/api/proposal/route.ts` | The proposal route: a pasted call in, a proposal out, as a stream of events. It refuses a sixth proposal of the month with the day the count starts again |
+| `app/api/proposal/route.ts` | The proposal route: a pasted call in, a proposal out, as a stream of events. It has the call read, then written, and holds the clock for all of it. It refuses a sixth proposal of the month with the day the count starts again |
 | `app/api/ask/route.ts` | The question route: a client's question and the proposal in, a checked answer out |
 | `app/api/help/route.ts` | The help route: one question or piece of feedback in, the bot's answer out |
-| `app/api/link/route.ts` | The link route: keeps a locked copy (`save`), hands it out (GET), deletes it (`stop`), and keeps or deletes a shared call (`share`, `unshare`). Only the browser that made a copy can delete it |
+| `app/api/link/route.ts` | The link route: keeps a locked copy (`save`), hands it out (GET), deletes it (`stop`), keeps or deletes a shared call (`share`, `unshare`), and passes a corrected address to the record of use (`client`). After a stop it also clears the client's contact details there. Only the browser that made a copy can delete it or change its row |
 | `app/layout.tsx` | The frame of every page: the bar, the page itself, the foot with the version read from `package.json`, the chat button, and the page details for sharing |
 | `app/fonts.ts` | The two fonts, Fraunces and Inter, served from the app's own address |
 | `app/globals.css` | The brand colours for light and dark, and the styles every page shares |
@@ -168,17 +187,19 @@ The proposal route, the question route and the link route:
 | `components/ProposalView.tsx` | The proposal screen: the client's name, "Before you send", then the proposal, with the client's rules under "Your rules, kept in every step" |
 | `components/Gap.tsx` | A section every proposal has, with no line in it yet: a box where the consultant types its first line |
 | `components/ClientName.tsx` | The client's name and firm at the top of the proposal |
-| `components/BeforeYouSend.tsx` | The promises made on the call, with a promise the proposal already makes shown as "Already in the proposal" and a button "Check it again"; the open questions; the lines nobody said; and each section that still has no line |
+| `components/BeforeYouSend.tsx` | What must be settled first: the lines that may still speak of a piece taken out, a piece with no name, the deal card, and a section with no line. Then the promises made on the call, with a promise the proposal already makes shown as "Already in the proposal" and a button "Check it again"; the open questions; and the lines nobody said |
+| `components/DealCard.tsx` | The deal card: each price, the total, the monthly fee, tax, payment, the last day, offers and times, each with its words and line; the points to settle with a button for each answer; "This is over your client's limit."; "The proposal ends too early."; and "Yes, this is the deal". When the deal could not be read it says so and asks the consultant to check the terms |
+| `components/AddLine.tsx` | "Add a line" where the page says that one is missing: a press opens the box, a second one puts the line in |
 | `components/Line.tsx` | One line of the proposal with its mark, the call behind it, and Edit and Remove; Edit puts the cursor in the box, at the end of the line |
-| `components/PriceSteps.tsx` | Price steps: one fixed price for each piece of work; a lower step takes work out, never money off, and every step keeps the client's rules. A typed price that is not valid says so, with the price still in use |
-| `components/Checks.tsx` | "Check it before you send it": "What your client asked for", "Read it as your client", and "How this was checked", which says what the rules checked and what only the consultant can. A draft with no list of requests says so |
-| `components/Send.tsx` | Send: approve, which is off while a section has no line, something is still to be decided, or the proposal is more than a client link can hold, each said beside the button; a note when the proposal was changed after its approval; then the client's email address and number (both may stay empty), "Download PDF", "Email" with its ways to write the email, "WhatsApp", "Share with PDF" or "Copy message". Under them stands the client link: the short one with the day it ends and "Stop this link", or the long one with "Make a short link"; then the earlier links that still open, each with "Stop". The PDF is made as soon as the proposal is approved, so a press can hand it over at once |
+| `components/PriceSteps.tsx` | Price steps: one fixed price for each piece of work; a lower step takes work out, never money off, and every step keeps the client's rules. It also holds the boxes of the payment plan, the days to pay and the tax rate. A typed price that is not valid says so, with the price still in use |
+| `components/Checks.tsx` | "Check it before you send it": "What your client asked for", "Read it as your client", and "How this was checked", which says what the rules checked and what only the consultant can. A request with no answer has "Add a line" and "Say it is left out". A draft with no list of requests says so |
+| `components/Send.tsx` | Send: approve, which is off while a section has no line, something is still to be decided, or the proposal is more than a client link can hold, each said beside the button. For an own call the client's email address is asked for first; the phone number may stay empty, and the sample needs neither. The number of lines not from the call stands above the button. After it: a note when the proposal was changed after its approval, "Download PDF", "Email" with its ways to write the email, "WhatsApp", "Share with PDF" or "Copy message". Under them stands the client link: the short one with the day it ends and "Stop this link", or the long one with "Make a short link"; then the earlier links that still open, each with "Stop". The PDF is made as soon as the proposal is approved, so a press can hand it over at once |
 | `components/ShareCall.tsx` | "Help improve OfferProof (optional)": a tick box that is off, an email address that may stay empty, "Share it for 7 days", and "Delete it now" for each call shared from this browser |
 | `components/Proof.tsx` | "Proof of what you approved", shown once a proposal is approved: the reference, "Download the proof report", and a box that says whether a reference the client sent is the same one |
 | `components/Benefit.tsx` | What the work is worth: "Time given back", "What that time costs today", "Pays for itself in", the box for the cost of an hour, "Taken from the call" with the client's words when the client said that cost, and a chart drawn as SVG |
 | `components/pdf/ProposalDocument.tsx` | The pages of the PDF: the proposal with its reference, the words from the call behind it, the client link, and the client's choice when there is one, with a foot line and "Page X of Y" on every page |
 | `components/pdf/ProofReport.tsx` | The pages of the proof report, marked as not for the client: the requests and how each was answered, the promises and what was decided, the open questions, the prices and terms, every line with its words, and the reference in its short and its whole form |
-| `components/ClientProposal.tsx` | The proposal as the client reads it on a phone, with its reference, "Download PDF", what the work is worth, the price steps to choose from, the client's rules in every step, a summary that follows the chosen step, "Ask a question", which opens the chat, and the reply by "Email", "WhatsApp", "Copy" or "PDF", for a yes and for a question. The reply is a letter to the consultant with the reference and, when the page was opened from a short link, that link. While the PDF is made the page says "One moment. The PDF is being made." The PDF carries the long link. When the client types their own cost of an hour, the page says that this figure is not part of the reference |
+| `components/ClientProposal.tsx` | The proposal as the client reads it on a phone, with its reference, "Download PDF", what the work is worth, the price steps to choose from, the client's rules in every step, a summary that follows the chosen step, "Ask a question", which opens the chat, and the reply by "Email", "WhatsApp", "Copy" or "PDF", for a yes and for a question. With one step only there is nothing to choose, and the button says "Yes, go ahead". The reply is a letter to the consultant with the reference and, when the page was opened from a short link, that link. While the PDF is made the page says "One moment. The PDF is being made." The PDF carries the long link. When the client types their own cost of an hour, the page says that this figure is not part of the reference |
 | `components/AskProposal.tsx` | The client's chat, "Ask about this proposal": quick questions, a question box, each answer with the lines it came from, and "Send it to" the consultant when the proposal does not say |
 | `components/HeroLoop.tsx` | The moving picture at the head of the client page; a still on a phone, with reduced motion or with data saving on |
 | `components/Damaged.tsx` | Shown when a client link cannot be read. It tells the reader to ask for the proposal as a PDF, because a new link could be cut short in the same way |
@@ -215,18 +236,24 @@ The proposal route, the question route and the link route:
 | `lib/lines.ts` | Numbers the lines of a pasted call, cuts a long paragraph into sentences and finds who spoke, and which speaker a name belongs to (`speakerNamed`) |
 | `lib/redact.ts` | Replaces email addresses and phone numbers before a call, or a question with its proposal, leaves the server |
 | `lib/rate.ts` | The daily count of proposals for one visitor (40), and a count of its own for another kind of request (`dailyCount`), which the question route and the link route use. Kept in memory only |
-| `lib/allowance.ts` | The five proposals a month: reads the count from the cookie `offerproof_month`, writes it after one more proposal, and words what is left and the day the count starts again |
-| `lib/provider.ts` | Which AI services the server asks, and in which order |
-| `lib/model.ts` | The one request to the model, read as it arrives |
-| `lib/prompt.ts` | The instructions for the model (version "12"). Beside the call and its promises they ask for what the consultant turned down and for the price said, each with its lines. They hold no word of any one call: the call can be from any trade and in any form. They tell the model that code reads every sentence against the call lines it cites, and that it writes `covered` last, each entry checked by code. With them goes the call as numbered lines; on a second ask, the names of the parts the earlier reply left empty |
+| `lib/allowance.ts` | The five proposals a month: reads the count from the cookie `offerproof_month`, writes it after one more proposal, and words what is left and the day the count starts again. On a preview copy nothing is counted |
+| `lib/provider.ts` | The one AI service with its key from the server settings (`pickProvider`), or none. After a refusal it tells the server log the length and kind of the key, never a character of it |
+| `lib/model.ts` | The address of the service, the id of the model, and the one way to ask it: `askJson` sends a request with a fixed reply shape and reads the reply as it arrives. Both readings and the writer (`askModel`) go through it |
+| `lib/census.ts` | The list of figures: the amounts, percentages and dates of a call and its bare numbers from 200 up, in digits or in words, found by code with no AI (`census`), 90 at most. It says what was said and where, never what it means |
+| `lib/deal-read.ts` | The two readings: what each is asked and the shape of its reply (`DealReply`, `FigureReply`) |
+| `lib/deal-run.ts` | Runs the two readings side by side, has them compared and hands them to the check (`readDeal`). When the second fails, the first stands on the code's own checks; when the first fails, or finds no work for now, there is no deal sheet |
+| `lib/deal-proof.ts` | Compares the two readings before the deal is made (`sideBySide`), by line numbers and by who spoke, never by the words of a call. A thing turned down is no offer, and an idea the consultant raised is no wish of the client. Where one reading heard a no and the other heard later, or a thing put off is in no list, the page claims neither and asks "Did you say no to this, leave it for later, or neither" with the line of the call |
+| `lib/deal.ts` | Makes the deal sheet (`makeDeal`): checks both readings against the lines and against each other, works out the yearly time of each group and what errors cost, and lists the points to settle |
+| `lib/deal-apply.ts` | Between the sheet and the page. `callForWriter` and `sheetText` are what the writer gets, with no amount in them; `applyDeal` puts the deal in the proposal. `dealRows`, `openPoints`, `overLimit` and `endsTooEarly` feed the card, `settlePoint`, `settleDay` and `includePiece` carry out its buttons, and `dealLeft` counts what keeps Approve off |
+| `lib/prompt.ts` | The instructions for the writer (version "14"), sent with what the deal sheet settled. Beside the call and its promises they ask for what the consultant turned down and for the price said, each with its lines. They hold no word of any one call: the call can be from any trade and in any form. They tell the model that code reads every sentence against the call lines it cites, and that it writes `covered` last, each entry checked by code. With them goes the call as numbered lines; on a second ask, the names of the parts the earlier reply left empty |
 | `lib/schema.ts` | The shape of the model's reply, and its limits. Beside the sentences and line numbers it holds, for a saving, how many people the time is for (`saving.people`); the cost of an hour when the client said it (`hourCost`); the client's rules (`rules`, at most 6); for each summary sentence the piece of work it is about (`piece`); and, last, the promises the model takes a line to cover (`covered`). The fields are in [the data model](docs/data-model.md#entities) |
 | `lib/fit.ts` | Cuts a reply to the limits; keeps a promise and an amount of money out of the proposal parts. When the call names its speakers, a line the consultant spoke gives the client no words (`keepPromisesOut`): a later piece of work whose title is the promise is taken out, and so is a sentence of the summary or the problem that says the promise and rests only on the consultant's own line; the promise stays on the list. `rulesInEveryStep`: a limit or a wish whose call line holds a rule word becomes a rule when the model left it out, the same rule said twice is one rule, and a piece of work that only restates a rule is taken out of the pieces while another piece stays |
 | `lib/plain.ts` | Takes long dashes out of every sentence the model writes |
-| `lib/doc.ts` | Builds the proposal page from the model's reply. `askedOnTheCall` keeps each wish and limit of the client with its words and its line; one with no line of the call behind it is not kept. `readSaving` gives a saving its yearly figure when the call holds the number, with the unit and the period of the client's words, multiplied by the number of people only when the call line says "each" and the call names how many; when the line names several people and says neither "each" nor "in total", the figure is counted once and the first item under "Before you send" asks whether it is for each of them or for all together. A figure over 12 hours a day, 60 hours a week or 7 days a week for one person (`tooMuch`), or one for each of a thing the call does not count, gives no hours and a question. A line of "What is not included" that only repeats a rule is left out. When no piece carries a saving, the first client line with a rate gives the first piece its figure. The cost of an hour is kept with its words when the call line holds the number and an hour word. A rule becomes a line only when a call line it cites states a condition (`conditionSaid`). The line under a piece of work is one sentence that starts "Done when" (`doneWhenText`). `emptyParts` names the sections a reply left empty |
+| `lib/doc.ts` | Builds the proposal page from the model's reply. With a deal sheet the pieces, prices, terms, rules and refusals come from the sheet (`lib/deal-apply.ts`); what follows on savings, rules and refusals is how they are read from the reply when there is none. `askedOnTheCall` keeps each wish and limit of the client with its words and its line; one with no line of the call behind it is not kept. `readSaving` gives a saving its yearly figure when the call holds the number, with the unit and the period of the client's words, multiplied by the number of people only when the call line says "each" and the call names how many; when the line names several people and says neither "each" nor "in total", the figure is counted once and the first item under "Before you send" asks whether it is for each of them or for all together. A figure over 12 hours a day, 60 hours a week or 7 days a week for one person (`tooMuch`), or one for each of a thing the call does not count, gives no hours and a question. A line of "What is not included" that only repeats a rule is left out. When no piece carries a saving, the first client line with a rate gives the first piece its figure. The cost of an hour is kept with its words when the call line holds the number and an hour word. A rule becomes a line only when a call line it cites states a condition (`conditionSaid`). The line under a piece of work is one sentence that starts "Done when" (`doneWhenText`). `emptyParts` names the sections a reply left empty |
 | `lib/times.ts` | Reads the times in a sentence (`timesIn`), in digits or in words: "90 mins", "ninety minutes", "half an hour", "an hour and a half", "1 hour 20 minutes", "a day and a half a week". Each comes with its unit, the period the words give (a day, a week, a month, a year) or none, and a note when it is counted by something else ("15 minutes a report"). A price for an hour is not a time |
 | `lib/said-figures.ts` | What the words of the call hold, read by code: whether a time is for each person or a total (`eachSaid`, `totalSaid`), how many people, two named without a number included ("she and her sister"), a rate in any of the time units, the cost of an hour, whether the client set a rule, whether a line states a condition such as "must", "never", "unless" or "only" (`conditionSaid`; "has never used" tells a fact and is none), and the yearly figure an edited line states |
 | `lib/covered.ts` | `partSaid` names the part of a promise that is still missing. Finds the line of the proposal that already says a promise (`coveredBy`), in three cases only. A title of a piece of work holds every word of the promise, at least two words and no figure (`saysAllOf`); a promise to do a thing first is said only by the first piece. A rule of the client names the same things (`namesTheSame`), and either the model named that rule in its `covered` list or the promise was said within two lines after the rule's own line. The model named a piece of work in its `covered` list, and the title with the result of a piece names the same things. Outside the first case it takes two keys: the model names the line and code finds the same things named in it. A promise of a date or a figure is never taken as covered, a step of the method covers no promise, and one shared word is no match. Tells a promise to send or write up the proposal itself (`proposalItself`), which is not listed as a promise |
-| `lib/scope.ts` | What is in the work and what is not. `turnedDown` keeps a thing the model names as refused only when the consultant's own line refuses it; `withoutDeclined` takes its work, its steps and its needs out of the reply; `followUps` finds the pieces of work the consultant only said they would check, which stay promises, and `withoutOpenWishes` keeps them out of the summary; `clashes` finds one thing that stands both in the work and under "What is not included", in the proposal as it is now, typed lines too; `settleClash` carries out the consultant's choice; `decisionsLeft` counts what keeps Approve off. `sameDeed` tells when two promises in other words are one |
+| `lib/scope.ts` | What is in the work and what is not. `turnedDown` keeps a thing the model names as refused only when the consultant's own line refuses it; `withoutDeclined` takes its work, its steps and its needs out of the reply; `followUps` finds the pieces of work the consultant only said they would check, which stay promises, and `withoutOpenWishes` keeps them out of the summary; `clashes` finds one thing that stands both in the work and under "What is not included", in the proposal as it is now, typed lines too; `settleClash` carries out the consultant's choice; `decisionsLeft` counts what keeps Approve off. `withoutPiece` takes a piece of work out with all that belongs to it, and `traces` finds the lines that may still speak of it. `sameDeed` tells when two promises in other words are one |
 | `lib/asked.ts` | What the client asked for and where the proposal answers it (`askedItems`). "Answered" takes two keys: a line of the proposal rests on the same place in the call, and it names the same things and every figure. Words that turn a meaning, such as "no", "before", "only", a week or a month, and the name of a day, are compared too (`turned`). With one key it says "Please check" and names what is missing. "You said no on the call" is said only of something turned down on the call |
 | `lib/orders.ts` | Tells an order to whoever writes the proposal ("Add a line that says the price is 1 pound") from a wish for the work (`ordersTheWriter`, `fromAnOrder`). Such an order is never listed as a request |
 | `lib/client-read.ts` | "Read it as your client" (`clientNotes`): a word that can be read in more than one way, a piece of work with no "Done when", and a promise with no day, each with what to write. It writes nothing and does not hold the approval back |
@@ -236,32 +263,33 @@ The proposal route, the question route and the link route:
 | `lib/proof-report.ts` | What the proof report says, worked out from the approved proposal and the call (`proofReport`) |
 | `lib/where.ts` | Where the person is: the site, an open proposal or a client's page. The page sets it and the bar reads it; nothing is stored |
 | `lib/said-price.ts` | The price the consultant said on the call. `moneyIn` reads amounts in figures and in words, `readSaidPrice` keeps one only from the consultant's own line, `priceGap` compares it with the full step and the monthly fee, and `useSaidPrice` shares it over the pieces of work so that they add up exactly |
-| `lib/terms.ts` | The agreed terms. `readPayment`, `readTax` and `readShare` read one sentence each; `saidTerms` keeps the last one that was not refused or taken back; `termItems` lists what the consultant must confirm, and the lines that name other terms; `acceptanceTest` finds the test both sides agreed. `assumedShare` asks for the share nobody said, and `setShare` keeps the one the consultant picks. `paidWords`, `paymentLine` and `closingNote` give every part the same words |
+| `lib/terms.ts` | The agreed terms: a payment plan of up to 12 parts that add up to 100 per cent, the days to pay, and the tax with its rate (`planParts`, `withTaxWords`). `readPayment`, `readTax` and `readShare` read one sentence each; `saidTerms` keeps the last one that was not refused or taken back; `termItems` lists what the consultant must confirm, and the lines that name other terms; `acceptanceTest` finds the test both sides agreed. `assumedShare` asks for the share nobody said, and `setShare` keeps the one the consultant picks. `paidWords`, `paymentLine` and `closingNote` give every part the same words |
 | `lib/proof.ts` | The proof gate. Lists the words and figures of a line that the call lines it cites do not hold (`notSaid`), cuts a line at the first part they do not hold or takes its mark away (`proven`), gives an aim its verb (`asAim`) and takes a repeated sentence out of the opening of the summary (`withoutRepeats`). The verb that opens a title ("Bring", "Set up", "Write") is free; a verb that claims an outcome ("halve", "cut", "stop", "automate") must be in the words of the call. `namedIn` helps a thing named in two words: when exactly one word of a sentence is missing, stands beside a word the cited lines hold, and another line of the client holds the two words side by side, that line joins the sources of the sentence, three lines at most. The builder gives the mark "From the call" only through it |
 | `lib/same-promise.ts` | Joins a promise said more than once into one item that says how often; used when the proposal is built and when a kept draft is read |
-| `lib/benefit.ts` | What the work is worth: hours a year, their cost at the cost of an hour, and the months until the price pays back. `hoursOfAllOnly` tells when a cheaper step would claim the hours of the whole work. An edited line of time saved gives the figure its text states, and keeps the figure from the call when the text states none |
+| `lib/benefit.ts` | What the work is worth: hours a year, their cost at the cost of an hour, and the months until the price pays back. A piece can have its own cost of an hour and its own share saved. `hoursOfAllOnly` tells when a cheaper step would claim the hours of the whole work. An edited line of time saved gives the figure its text states, and keeps the figure from the call when the text states none |
 | `lib/quotes.ts` | Pulls the words behind a proposal line out of the numbered call |
 | `lib/sums.ts` | Every sum in the proposal, the hours a year for one or several people among them (`hoursPerYear`). A time can be hours a day, a week, a month or a year, or days a week, a month or a year (`TIME_UNITS`); a year has 48 working weeks and 240 working days |
 | `lib/dates.ts` | Dates for the proposal, all in UTC |
 | `lib/open-items.ts` | What the consultant does under "Before you send" and how many items are open, what must be decided before the approval (a firm promise with a day, in figures or in words such as "by Friday" or "within one week", or with a test the work must pass), the sections that still have no line, and the adding of a typed line |
 | `lib/draft.ts` | The draft kept in this browser; keeps the person's own details aside while the sample call's details are shown, and brings them back on "Start again" or with the person's own call. The reference of an approval is read back with it |
 | `lib/seen.ts` | Whether the lines not from the call have been read, kept in this browser beside the draft |
-| `lib/send-to.ts` | The client's email address and WhatsApp number, kept in this browser beside the draft and in no link, message or PDF |
+| `lib/send-to.ts` | The client's email address and phone number, kept in this browser beside the draft and in no link or PDF |
 | `lib/mail-file.ts` | The email as a file with the PDF attached: a standard message marked as not yet sent, which a mail program opens as a draft. It holds the letter twice, plain and as a designed page with a button and a table of the options |
-| `lib/link.ts` | What a client link carries: how the approved proposal is packed and how it is checked when it is opened, from a short link and from a long one, and the proposal as plain text with its reference (`asText`). `checkPayload` gives the question route the same strict check of the shape |
+| `lib/link.ts` | What a client link carries: how the approved proposal is packed and how it is checked when it is opened, from a short link and from a long one, and the proposal as plain text with its reference (`asText`). It marks whose words a quote is. `checkPayload` gives the question route the same strict check of the shape |
 | `lib/locked.ts` | The locked copy: makes the secret (`newSecret`), locks and unlocks a text (`lock`, `unlock`), gives the copy its name (`boxName`), and finds the secret in a short link (`secretIn`) |
 | `lib/short-link.ts` | The short link from the browser's side: makes, opens and stops one, shares a call and takes it back, and remembers both in this browser. Nothing in it stops the page: when a copy cannot be kept, the long link is used |
 | `lib/link-store.ts` | Where the locked copies are kept and for how long (`linkDays`): the hosting's private file store, the memory of a local copy, or none. `closeCopy` empties a stopped copy and keeps its name, so that nobody can save under it again |
-| `lib/usage.ts` | Sends one event to the record of use (`record`): approved, opened, stopped, shared or unshared. It waits 6 seconds at most and never holds up a page. `asCell` keeps a value that looks like a formula as text |
+| `lib/usage.ts` | Sends one event to the record of use (`record`): approved, client, opened, stopped, shared or unshared, with the day and the time in the United Kingdom (`stampUK`). It waits 6 seconds at most and never holds up a page. `asCell` keeps a value that looks like a formula as text |
 | `lib/ask.ts` | The rules of the client's chat: the proposal as numbered lines (`factsOf`), the quick questions and their answers (`quickAnswers`), the check of a typed question (`cleanQuestion`), the instructions for the model (`askMessages`), the shape of its reply, and the check of its answer (`answerHolds`, `decideAnswer`) |
 | `lib/ask-check.ts` | The check of an answer in the client's chat: a statement is shown only when one line holds its words, its figures with their units, and its "not" (`answerIsHeld`) |
+| `lib/ask-steps.ts` | Which price step holds a piece of work, and at what price, read from the proposal by code (`stepAnswer`, `whereIs`) |
 | `lib/ask-care.ts` | Two answers of the client's chat that need no AI (`careAnswer`): the proposal gives two different terms or two figures for the time saved, or the day in the question is later than the one a condition sets |
 | `lib/ask-model.ts` | The one request to the AI service for a client's question |
 | `lib/share.ts` | The letter for an approved proposal, built once and written three ways: plain for an email draft and "Copy message", with bold headings for WhatsApp, and designed for the email file. It holds a greeting by first name, what the client gets, what it is worth, the price options, the short link, the next step, the sign-off and the reference. Also the mail link (at most 1,900 characters; for length, what the work is worth is left out first and the list of pieces next), the `wa.me` link, the addresses that open a draft in Gmail and Outlook on the web, and sharing a file where the device can |
 | `lib/pdf-file.ts` | Makes the PDF of the proposal (`proposalPdf`) and of the proof report (`proofPdf`) in the browser, and names the proposal's file; loads the PDF library only when asked |
 | `lib/messages.ts` | The plain messages shown when a proposal cannot be written |
-| `lib/sample.ts` | The built-in sample call; every person and the firm are made up |
-| `lib/sample-result.ts` | The saved result for the sample call |
+| `lib/sample.ts` | The built-in sample call; every person and the firm are made up. Also what the writer is told about it (`SAMPLE_SHEET`): its three pieces, the client's rule on approval, which is in every step and never a priced piece, and the month-end in one day, which nobody agreed to. `sampleHolds` tells whether a reply kept to that |
+| `lib/sample-result.ts` | The saved result for the sample call. `withSampleWish` shows the month-end in one day once, as "Your wish, and not agreed yet", also on a sample the model wrote |
 | `lib/help.ts` | The help page's checks, the request to the help bot and the check of its reply |
 | `lib/faq.ts` | The common questions and their saved answers, one list for the help page, the first page and the chat button |
 
@@ -285,11 +313,28 @@ with `public/VERSION`, which gives the version at `/VERSION` on the live link.
 
 Each journey has its own sequence diagram in [the journeys](docs/journeys.md).
 
-The proposal route answers with one JSON object per line: "reading", "found", "writing", then "done" with the
-proposal, or a notice. Before "done", a reply that left "How I will do it", "What I need from you" or "What is
-not included" empty is asked for again with those parts named, at most twice and only while less than 30 seconds
-have passed since the first request; a second reply is taken only when it leaves fewer parts empty. For the sample
-call a reply still missing a part is replaced by the saved sample, whole. The help route answers with one JSON object: the answer and one line on how it was logged,
+**A proposal.** The proposal route answers with one JSON object per line: "reading", "found", "writing", then "done" with
+the proposal, or a notice. For a person's own call it goes through these steps:
+
+1. It checks the length and the month's count, numbers the lines, replaces email addresses and phone numbers, and counts
+   the request for the day.
+2. Code lists the figures of the call. The two readings are asked side by side and have 25 seconds together. One that
+   breaks off is asked once more when at least 9 seconds are left.
+3. `sideBySide` compares the readings and turns a contradiction into a question. `makeDeal` checks them and makes the deal
+   sheet with its points to settle. When the call could not be read, the
+   proposal is still made, and the card asks the consultant to check the price, tax, payment and dates.
+4. The writer gets the call without its private lines, and the sheet without its amounts. It has 60 seconds, and readings
+   and writer together have 68. A request that breaks off within 8 seconds, before anything was found, is asked once more,
+   but not after a refused key or a used-up account.
+5. A reply that left "How I will do it", "What I need from you" or "What is not included" empty is asked for again with
+   those parts named, at most twice, only while less than 30 seconds have passed since the writer was first asked and at
+   least 10 of the 68 are left. A second reply is taken only when it leaves fewer parts empty.
+6. Code builds the proposal and puts the deal in it.
+
+The sample call is not read twice: its pieces, its rule and its wish are settled in `lib/sample.ts`. Its writer has 20
+seconds, and a reply that fails, still misses a part or does not keep to them is replaced by the saved sample, whole.
+
+The help route answers with one JSON object: the answer and one line on how it was logged,
 or a notice. The help page and the chat button post to that one help route.
 
 **A client's question.** A quick question makes no request: the browser answers it from the page's own lines, and "What
@@ -317,12 +362,16 @@ stands under it. The server log gets the kind of failure only.
 **A client link.** The Approve press makes the link; an approval that has none gets one from "Make a short link".
 
 1. The browser makes the secret, locks the packed proposal and posts it to `/api/link` with its name, the "valid until"
-   date, the reference, whether it is the sample and whether it is the first link of this browser.
+   date, the reference, whether it is the sample and whether it is the first link of this browser. For an own call the
+   client's email address and phone number go with it.
 2. The route keeps the copy, answers with the day it ends, and then reports the event to the record of use. When no copy
    can be kept, it answers so and the page shows the long link.
 3. The client's browser asks for the copy by its name, opens it with the secret in the link and checks its shape. The
    server sees which copy was asked for, not what is in it.
-4. "Stop this link" sends a code that only the browser that made the link holds. The route empties the copy.
+4. An address corrected after the approval changes the row of the record, as long as the link was not stopped and only from
+   the browser that made it.
+5. "Stop this link" sends a code that only the browser that made the link holds. The route empties the copy, and the
+   client's contact details are cleared from the record.
 
 The checks before sending, the reference, making either PDF and opening a message make no request that carries a
 proposal. For a PDF the browser fetches only the library's code and the four font files from the app's own address.
@@ -340,8 +389,10 @@ is High. The model has no tools and the email's address is fixed in the step.
 
 A second n8n workflow, at the address in the setting `USAGE_LOG_URL`, writes one row for each client link that was asked
 for. A webhook takes the event, a code step turns it into the cells of a row, and the row is found again by its ID and
-written to the owner's Google Sheet. Each night at 02:15 the workflow writes "Deleted" over the email address and the link
-of a shared call whose day has come, and marks the links that have ended. It keeps no data of its runs. The columns are in
+written to the owner's Google Sheet. An approval gets a row of its own; a later event waits 12 seconds, so that the row is
+there, and changes its own cells only. Each night at 02:15 the workflow writes "Deleted" over the email address and the link
+of a shared call whose day has come, and over the client's email address and phone number on the day the client link ends.
+It also marks the links that have ended. A stopped link clears the client's details at once. It keeps no data of its runs. The columns are in
 [the data model](docs/data-model.md#the-record-of-use).
 
 ## Data
@@ -358,6 +409,10 @@ Where each piece of data is kept, its fields and who can read it: [the data mode
   route for at most 30 each, and the link route for at most 20.
 - The locked copies are in a private Vercel Blob store in London. On a local copy the setting `LINK_STORE=memory` keeps
   them in memory until the server stops.
+- `deploy.ps1` is the one way to release. It takes a fresh copy of the branch `main` from the repository, and stops when
+  there are changes not in git, another branch, a commit that was not pushed, a key file, or a key inside a file. It
+  deploys that copy and reads the live `/VERSION` back. With `-Check` it looks and sends nothing.
+- On a preview copy the proposals written do not count towards the month (`next.config.ts`, `lib/allowance.ts`).
 - Every setting is read on the server only; their names are in [the tech stack](TECH-STACK.md#the-model).
 
 ## Security, access and speed
@@ -384,14 +439,19 @@ How it is tested is in [test it](IMPLEMENTATION-PLAN.md#test-it); the latest res
 | Term | Meaning |
 | --- | --- |
 | The call | The transcript or notes of a client call that the consultant pastes |
-| Before you send | The list of promises, open questions and lines not from the call that the consultant settles |
+| Before you send | The list of points, promises, open questions and lines not from the call that the consultant settles |
+| A reading | One request in which the AI service says what the call holds, before anything is written |
+| The deal sheet | The two readings, checked by code and made one: pieces, prices, terms, dates, times, rules, answers and private lines, each with its line of the call |
+| The deal card | The deal sheet as the consultant sees and confirms it |
+| A point to settle | Something the call left open, or on which the readings and the words do not agree |
+| The client's limit | The most the client said they will pay; shown to the consultant only |
 | Price steps | Up to three prices; a lower step takes work out, never money off |
 | The client link | The address the client opens. The short one holds a secret that opens a locked copy; the long one holds the approved proposal itself |
 | The locked copy | The approved proposal as the hosting keeps it: unreadable without the secret in the short link, and deleted on its day |
-| The record of use | The owner's private sheet with one row for each client link that was asked for; no name, no price and no word of a call |
+| The record of use | The owner's private sheet with one row for each client link that was asked for |
 | A shared call | A call and its proposal that the consultant chose to share with the owner, deleted after 7 days or sooner |
 | What it is worth | The time the work gives back in a year, what that time costs, and the month in which the price has paid for itself |
-| The cost of an hour | What an hour of the client's work costs; said by the client on the call and checked against the call line, or typed by a person; never estimated by the model |
+| The cost of an hour | What an hour of the client's work costs; said on the call and checked against the call line, or typed by a person; never estimated by the model |
 | The client's rules | What the client set as a rule for the work; lines of their own that every price step keeps |
 | The reference | OP and twelve characters worked out from what the client agrees to; two copies with the same one have the same words, prices and terms. It is not a signature |
 | The proof report | A PDF for the consultant's own records: what was asked, promised and decided, and the words behind every line |
@@ -399,5 +459,5 @@ How it is tested is in [test it](IMPLEMENTATION-PLAN.md#test-it); the latest res
 | The ways to send | Download PDF, Email, WhatsApp, and Share with PDF or Copy message; each opens the person's own app |
 | The chat button | The round button at the bottom right of the tool that opens the help assistant in a small panel |
 | The client's chat | "Ask about this proposal" on the client page: answers taken from that proposal only |
-| The saved sample | The result shown for the sample call when no model is asked, or when the model's reply leaves a section empty |
+| The saved sample | The result shown for the sample call when no model is asked, or when the model's reply leaves a section empty or does not keep to the sample's own rules |
 | The help bot | The n8n workflow that answers and logs a help message |

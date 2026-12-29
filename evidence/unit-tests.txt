@@ -1,53 +1,25 @@
-OfferProof 0.6.0: unit tests
-Run on a local copy, 28 Dec 2026
-Command: npx vitest run
+OfferProof 0.7.6: unit tests
+Run on a local copy, 29 Dec 2026
+Command: npx vitest run --shard=1/3, --shard=2/3 and --shard=3/3, side by side
 Tools: vitest 4.1.12, node 25.9.0
 
-What it printed (the line naming the local folder is left out):
+What it printed:
 
- Test Files  1 failed | 53 passed | 4 skipped (58)
-      Tests  1 failed | 1047 passed | 23 skipped (1071)
+      Tests  1 failed | 351 passed | 19 skipped (371)
+      Tests  416 passed | 6 skipped (422)
+      Tests  1 failed | 526 passed | 12 skipped (539)
 
-The one failure: tests/unit/link.test.ts, "never throws on a link changed by one character", went past its five seconds while
-browser tests ran on the same computer. The file run again alone:
+The two failures:
+  tests/unit/follow-up.test.ts went past its five seconds while the three parts ran together. Alone: 11 passed (11)
+  tests/unit/deal-apply.test.ts, "6 has one payment plan everywhere": the change of that hour also took the plan of payment out of the
+  promises. The change was made smaller and the test was left as it was.
 
- Test Files  1 passed (1)
-      Tests  12 passed (12)
+After that, the files the change touches, one-promise, deal-apply, doc, savings, terms, deal, follow-up and side-by-side:
+  263 passed and one new test with a wrong example, corrected: one-promise 7 passed (7)
+After two last changes of wording, one-promise, terms, deal-apply, version, deal and acceptance:
+      Tests  205 passed (205)
 
-The skipped files are proof-live.test.ts, unseen-live.test.ts, declined-live.test.ts and follow-up-live.test.ts: they ask a live address and run only when one is
-given.
-
-The 54 files, all in tests/unit:
-allowance, approval, ask, ask-check, asked, benefit, client-read, client-step, dates, doc, fit, follow-up, generic, help,
-hours-rules-sections, limit, lines, link, link-store, mail-file, model, one-paragraph, open-items, orders, other-trades,
-outside-visit, own-details, pdf, pdf-foot, plain, promises, prompt, proof, proof-report, provider, quotes, rate, ready,
-redact, reference, review-0.5.0, same-promise, sample-result, savings, scope, send-with-pdf, share, short-link, sums,
-terms, test-set, times, usage, usage-flow (each named <name>.test.ts)
-
-Since the first release: benefit (the sums of "What it is worth to you"), pdf (the proposal as a PDF, read back page by
-page), same-promise (one promise once), share, send-with-pdf and mail-file (the messages and the email file, read as
-received), outside-visit (the count once the lines not from the call are read, two years beside three),
-one-paragraph (a call pasted with no line breaks), hours-rules-sections (time for several people, the cost of an
-hour said on the call, the client's rules, the needed sections, a promise already made, the proposal itself, a
-hoped-for result), client-step (the chosen step on the client page, "I said", the yes message), own-details (the
-sample never replaces the person's own details; "Start again").
-proof (the proof gate: a line keeps its tick only when every part of it is in the words of the call lines it
-cites; a part that is not is cut, or the line is marked as not from the call).
-generic (the rules that hold for a call of any trade: time by the day, week, month or year; the question when a
-figure could be for each person or for all together; "Done when" as one sentence; the free first verb of a title; a
-rule needs a line that states a condition; a promise said in answer to a rule; a promise listed again as a wish; a
-thing named in two words; a sentence stitched from words of other lines keeps no tick).
-times (a time said in minutes, in days or in words; the unit from the client's own words; a figure no person can work).
-ask (the client's chat: the numbered lines, the quick questions, the question as typed, the server route).
-ask-check (28 answers that say more or other than their line are not shown, 12 good ones are; the chosen step).
-scope (what was turned down, one thing both in and out, the price said, two promises that are one, the share of the time).
-follow-up (what is only to be checked is no work and stays a promise; one meaning for the time saved on every page).
-terms (the agreed payment plan, tax, share of the time and acceptance test, one record in every part, the PDF among them), savings (how much of the time is saved, never assumed).
-reference (one reference for one content), approval (what takes an approval away), ready (the state and the counts of "Ready to send?").
-asked (each thing the client asked for and the line that answers it), client-read (vague words, work with no test, a promise with no day).
-proof-report (what the report for the consultant's records says), pdf-foot (the foot line, the page number and the reference inside the paper).
-review-0.5.0 (opposites that share their words, a refusal, a promise with a day in words, a reference typed with odd spaces).
-orders (an order planted in the call is no request of the client).
-short-link (what is locked, what the server gets, stop and start again), link-store (the last day, who may stop a link, the daily limit).
-usage and usage-flow (what the record of use holds, a cell that begins with "=", the flow as it is imported), allowance (five a month).
-promises (every page says the same about what is kept).
+For 0.7.7, the 15 files its change touches: one-promise, deal-apply, terms, doc, savings, side-by-side, fresh, sample, sample-result,
+ready, outside-visit, deal-route, deal and link
+ Test Files  15 passed (15)
+      Tests  332 passed (332)

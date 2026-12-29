@@ -5,9 +5,9 @@
 | | |
 | --- | --- |
 | Live link | [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app) |
-| Version | 0.6.0 |
-| Last full run on a local copy | 28 Dec 2026: every unit test and every screen test of this version. What failed in the screen tests was corrected and run again |
-| Last run with the real AI on the live link | 28 Dec 2026: the live checks of [the test results](TEST-RESULTS.md) |
+| Version | 0.7.7 |
+| Last full run on a local copy | Unit tests: 29 Dec 2026, on 0.7.6; on this version the files that the change touches. Screen tests: 28 Dec 2026, on 0.6.0; since then the suites that a change touches |
+| Last run with the real AI on the live link | 29 Dec 2026: the live checks of [the test results](TEST-RESULTS.md) |
 | The AI service on the live link | One, OpenRouter; it answers every kind of request. See [known limits](#known-limits) |
 
 ## Latest results
@@ -18,8 +18,14 @@ latest run of its kind, with its date.
 
 | Suite | Where | Date | Command | Result |
 | --- | --- | --- | --- | --- |
-| Unit tests: the rules in code | Local copy | 28 Dec 2026 | `npx vitest run` | 1,048 tests in 54 files: 1,047 passed in the full run. One ran past its five seconds while browser tests ran beside it, and passed when its file was run again alone. 23 tests in four more files are skipped, because they need a running address with the real AI |
-| Screen tests with the AI off: 314 tests in 29 files, 157 at 375 px and the same 157 at 1366 px | Local copies, one with the link store and one without | 28 Dec 2026 | `MODEL_OFF=1 npx playwright test --workers=1`, in parts | Every suite was run. The tests of the long link need the copy without a store, those of the short link the one with it. What failed was a changed requirement, the quick mode that turns the 3D scene off, or a slow machine; each was run again and passed |
+| Unit tests: the rules in code | Local copy | 29 Dec 2026 | `npx vitest run --shard=1/3`, 2/3 and 3/3 side by side | 1,295 tests in all; 37 more are skipped, because they need the real AI. 1,293 passed in the full run. One ran past its five seconds under load and passed alone. One showed that a change went too far; the change was made smaller, and the eight files it touches passed: 264 tests. After two last changes of wording five files passed again: 205 tests. For 0.7.7 the 15 files its change touches passed: 332 tests |
+| Screen tests of what 0.7.4 to 0.7.6 changed: the deal card, the decisions, the price steps, the acceptance path, the first proposal and the client's chat, at 375 px and at 1366 px | Local copies, AI off | 29 Dec 2026 | `npx playwright test acceptance client-step proposal client-ask decisions deal --workers=1`, in parts | 70 passed and 4 skipped, which need a copy with the link store. One chat test did not find its button within five seconds while two runs shared the computer, and passed alone |
+| Screen tests with the AI off: 314 tests in 29 files, 157 at 375 px and the same 157 at 1366 px | Local copies, one with the link store and one without | 28 Dec 2026, on 0.6.0 | `MODEL_OFF=1 npx playwright test --workers=1`, in parts | Every suite was run. The tests of the long link need the copy without a store, those of the short link the one with it. What failed was a changed requirement, the quick mode that turns the 3D scene off, or a slow machine; each was run again and passed |
+| The client's chat and the price steps, with the real AI: thirteen questions, each asked twice | The code of 0.7.5 | 29 Dec 2026 | `npx vitest run tests/unit/ask-steps-live.test.ts` | 26 of 26: the right step and price, "No." first where the step leaves the piece out, and "The proposal does not say." for an app, a discount and a match with purchase orders |
+| The same chat on the live link: three questions | Live link, 0.7.5 | 29 Dec 2026 | The questions sent to the question route | 3 of 3 |
+| A call that agrees 25% up front, 75% on acceptance and no VAT, followed to the client's page, twice | Live link, 0.7.7 | 29 Dec 2026 | The checks "The agreed terms on the deal card" and "The client reads the same terms" | 2 of 2. On 0.7.6 one run of three said "plus applicable taxes"; that is mended |
+| A dental lab's call: two teams with their own cost of an hour, one share for both, private family details, a rule set by a third person, a fee, a payment plan and a go-live day with a condition; four runs | The code of 0.7.6, with the real AI | 29 Dec 2026 | The call read, written and asked about | 3 of 3 finished runs right: 16,992 pounds a year, no private detail, the rule under the name of the person who set it, the fee and the share not among the promises, and "It will go live on 16 February" with its condition. In one run the AI gave no full reply within 40 seconds |
+| 35 calls with their answers written first, every figure, term, rule and refusal checked | The code of 0.7.7, with the real AI | 29 Dec 2026 | `npx vitest run tests/unit/deal-calls-live.test.ts` | 15 of 35 pass every check. Before the last change it was 14 of 34. Of the other 20, one got no full reading from the AI in 40 seconds, nine differ in one row and ten in two to five, most often words that the answer key allows nowhere, or the hours of a year |
 | What the client asked for, beside its answers: ten calls | A trial copy of this version, with the real AI | 28 Dec 2026 | The calls sent to the proposal route, each result read | Every request of the client judged as it should be |
 | How much of the time is saved, and the terms beside it: twelve calls (payments, invoices, support tickets, two clinics, a shop, a law firm, a bakery, a school and three more) | The code of 0.4.4 on a trial address, with the real AI | 28 Dec 2026 | The calls sent to the proposal route | 12 of 12: each payment plan, tax wording and share read as it was said, a corrected figure among them; the four calls that give no share are asked about, and the plan of three payments too |
 | The agreed terms: four negotiated calls from four trades (invoices, a support desk, damp in rented flats, a clinic), two runs each | The code of 0.4.3 on a trial address, with the real AI | 28 Dec 2026 | The four calls sent to the proposal route, each result read as the client would get it | 8 of 8: 25 and 75 per cent, 20 and 80 per cent and the usual halves each right in every part; a plan of three payments held for a decision; no tax, tax included and tax on top each right; 50 and 60 per cent of the time |
@@ -95,11 +101,21 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 - A client link holds at most 80 lines, and 600 characters in a line. A longer proposal cannot be approved until it is shortened.
 - A link or a PDF that was already sent does not change when the proposal does. The new version has another reference and has
   to be sent again.
-- One AI service is set on the live link, OpenRouter with `deepseek/deepseek-v4.1-flash`, and the help bot uses
-  the same service and model. Nothing stands behind it: the key of the other service, which had been refused
-  since 26 Dec 2026 at midday, was removed that afternoon.
-- The agreed terms are read by rules from the words of the call. A way of saying them that the rules do not know is not read;
-  the usual terms then stand, and the consultant sets others under "Price steps". Two payments are the most a proposal can hold.
+- One AI service and one model answer every request, OpenRouter with `deepseek/deepseek-v4.1-flash`, and the help bot uses the
+  same. Nothing stands behind it.
+- At times the AI gives no full reading of the deal in time. The proposal is then written with the older rules, and the page says so.
+- The deal of the call is read twice by the AI and checked by code. When the two readings do not agree, or a figure is not on
+  its line, the consultant is asked. A fact that both readings miss, and that is no price, time or figure, can still be missed.
+- When the call cannot be read this way, the older rules read the terms from its words, and the page says that the price, tax,
+  payment and dates could not be read for certain.
+- When a share was said of one group of people, the others are asked about and count nothing until then.
+- When pieces of work go live on different days, the page does not ask which of them a payment "on go-live" waits for.
+- From notes in place of a call, the client's page quotes the notes as the consultant wrote them.
+- An answer that ends the talk about a lower price can stand as a quote on the client's page, without the price asked for.
+- The day by which a thing is to be sent can be missing from the list of what is needed.
+- A cost of an hour said on the call with several groups of people is filled in only when it is clear whose hour it is.
+- A line that only one of the two readings marked as said in confidence still reaches the writer, with the order to use nothing
+  private from it. The code then keeps every line that rests on it out of the proposal.
 - What the consultant only said they would check is read from the words of the call. When a call is unclear about whether a
   thing was agreed, it stays in the work, and the consultant can take it out.
 - The browser's log sometimes records the proposal request as aborted: 4 of 24 visits of the live link on
@@ -147,10 +163,7 @@ acceptance criteria and test is in [the epics](docs/epics.md).
   more. Each stays a still picture on a narrower screen and when the device asks for less motion or less data.
 - The counts of proposals, links and questions a day for one visitor are kept in the server's memory, so they start again
   when the server restarts.
-- The terms of a call are read by rules. A way of saying them that the rules do not know is not read: the payment is then half on
-  yes and half on delivery and the tax comes on top, as the "Price steps" and the last line show, and the consultant sets them there.
-  How much of the time is saved is always asked when it is not read.
-- A payment plan holds two parts at most. Three payments, or one each month, are asked about and written by hand.
+- A payment plan holds up to twelve parts.
 - The summary does not give the price. It would be out of date as soon as the consultant changes a price step.
 - The acceptance test is used when it was said with a number and the other side did not ask for another one.
 - A very long call takes up to about 47 seconds; the page shows progress in words meanwhile.
@@ -158,8 +171,8 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 
 ## Not tested
 
-- The test set, the follow-up calls and the declined calls on this version: they ran on 0.4.1 and 0.4.2, and the instructions for
-  writing the proposal have not changed since.
+- The test set, the follow-up calls and the declined calls on this version: they ran on 0.4.1 and 0.4.2.
+- Every screen test on this version: the full set ran on 0.6.0, and on this version the suites that the changes touch.
 - The two kinds of client question that the code answers alone, on the live link: they are covered by unit tests.
 - The client's chat and yes with the browser tests on this version's live link: they ran on 0.4.0 the same day, and on a local copy
   of this version.
@@ -169,8 +182,6 @@ acceptance criteria and test is in [the epics](docs/epics.md).
   message and the file that each one hands over.
 - The PDF in a phone's viewer. It was read back on a desktop.
 - The moving picture of the client page on an old phone.
-- OpenAI in front of OpenRouter on this version: no key is set for it. The choice and order of two services are
-  covered by unit tests only.
 - A real phone held in the hand. Phone results come from a browser set to 375 px.
 - The help bot under many visitors at once.
 - The second ask for an empty section on a user's own call with the real AI. The ask and the gap to fill are

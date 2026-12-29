@@ -1,0 +1,59 @@
+@startuml data-link
+!include c4-erd.iuml
+title OfferProof: what a client link opens
+
+package "What a client link opens" <<file>> {
+  entity "LinkPayload" as link <<document>> {
+    * v : 1
+    * consultant : name, contact
+    * client : name, firm
+    * lines : LinkLine[]
+    * steps : PriceStep[]
+      monthly : NUMBER <<NULL>>
+    * currency : TEXT
+    * madeOn : DATE
+    * validUntil : DATE
+    * approved : name, date
+    * speakerMode : speakers, notes
+      savings : LinkSaving[] <<NULL>>
+      hourCost : NUMBER <<NULL>>
+      savedShare : NUMBER <<NULL>>
+      terms : Terms <<NULL>>
+  }
+  entity "LinkLine" as lline <<record>> {
+    * section : TEXT
+      role : TEXT <<NULL>>
+      work : NUMBER <<NULL>>
+    * text : TEXT
+    * mark : call, suggested, added, edited, yours
+    * quotes : TEXT[]
+      by : me, you, both <<NULL>>
+  }
+  entity "LinkSaving" as lsaving <<record>> {
+    * work : NUMBER <<PK>>
+    * perYear : NUMBER
+    * unit : hours, days
+      rate : NUMBER <<NULL>>
+      saves : NUMBER <<NULL>>
+  }
+  entity "Terms" as terms <<record>> {
+    * first : NUMBER
+    * then : delivery, acceptance
+    * tax : plus, included, none
+      parts : percent, when [] <<NULL>>
+      days : NUMBER <<NULL>>
+      rate : NUMBER <<NULL>>
+  }
+}
+link ||--o{ lline : holds
+link ||--o{ lsaving : holds
+link ||--o| terms : holds
+
+note bottom of link : Read by whoever holds the link.\nA short link holds a secret that opens\na locked copy of this; a long link\nholds this itself, packed.\nA question the client types sends it,\nwithout the contact, to be answered.\nThe reference is not in it: each page\nworks it out from this content.
+legend right
+  <<PK>> what the entry belongs to
+  <<NULL>> may be empty or absent
+  Solid line: held inside
+endlegend
+scale max 1290 width
+@enduml

@@ -10,7 +10,10 @@ participant "Message maker\nlib/share.ts" as M <<component>>
 end box
 participant "The consultant's own\nmail program or WhatsApp" as X <<external>>
 == Approve ==
-U -> W : press "Approve and make the client link"
+U -> W : type the client's email, the phone if wished,\npress "Approve and make the client link"
+opt an own call with no whole email address
+W --> U : the box is named, and nothing is approved
+end
 W -> W : lib/approval.ts keeps the reference of this exact proposal with the approval
 W -> K : pack the approved proposal
 K --> W : the packed text

@@ -22,12 +22,15 @@ A --> W : "reading", with the count of lines
 alt no key is set, or MODEL_OFF is 1
 A --> W : the saved sample, or the notice that the AI is not available
 else a key is set
-A -> R : one streamed request with the reply shape
-note right of A : With a key for OpenAI set as well (none is), OpenAI is asked first\nand OpenRouter only when it fails within 8 seconds
+opt the user's own call
+A -> A : lib/census.ts lists the figures said, each with its line
+A -> R : two requests side by side: what was agreed, and what each figure means
+A -> A : lib/deal-proof.ts sets the two side by side,\nlib/deal.ts checks both against the lines.\nWhat is open becomes a question
+end
+A -> R : one streamed request to write the proposal,\nwithout the lines either reading marked as private
 A --> W : "found", then "writing"
 A -> A : lib/fit.ts cuts the reply to the limits, keeps promises and money out
-A -> A : lib/doc.ts checks the reply, pulls the quotes, reads the times said, does the sums, joins a promise said twice
-A -> A : lib/scope.ts keeps out what the consultant turned down, lib/said-price.ts reads the price said
+A -> A : lib/doc.ts pulls the quotes, lib/deal-apply.ts puts in\npieces, prices, dates, payment and hours
 A --> W : "done", with the proposal
 W -> W : count one in the month's cookie, never for the sample
 end
@@ -35,13 +38,12 @@ note over A : Nothing of the call or the proposal is logged or stored on the ser
 == Settle and see what it is worth ==
 W --> U : "Your proposal" with "Before you send"
 W --> U : "Ready to send?": one state and four counts. The menu now leads to the parts of the proposal
-opt the proposal says two different things
-W --> U : both sides, with the words of the call. Approve is off
-U -> W : choose which one is right
-end
-opt payment terms, tax or a share of the time were said on the call
-W --> U : each term, with the words of the call. Approve is off
-U -> W : say yes, or keep the usual terms
+W --> U : "Is this the deal you agreed?", with the words of the call\nand a question for what was left open. Approve is off
+U -> W : answer each question, press "Yes, this is the deal"
+opt a piece of work is taken out
+U -> W : take it out, and say yes once
+W -> W : lib/scope.ts takes its price, step, days and promises out\nand works out hours and payment again
+W --> U : each line that may still speak of it
 end
 U -> W : settle each promise and question, edit lines, set the price steps
 W --> U : "Time given back", from the hours the client said on the call
@@ -53,7 +55,7 @@ W --> U : "What your client asked for" with the line that answers each, and "Rea
 W -> S : keep every change
 note over W : Code works out every figure and every state. The model gives none
 == Send ==
-U -> W : press "Approve and make the client link"
+U -> W : type the client's email address (an own call needs it),\npress "Approve and make the client link"
 W --> U : "Approved" with its reference, the "Client link" and the ways to send it
 opt something in the proposal is changed after that
 U -> W : change a line, a price or a detail

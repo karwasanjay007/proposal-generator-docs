@@ -1,6 +1,6 @@
 @startuml data-browser
 !include c4-erd.iuml
-title OfferProof: what the browser and the links keep
+title OfferProof: what the browser keeps
 
 package "Browser storage: localStorage (each device)" <<browser>> {
   entity "offerproof.draft.v1" as draft <<document>> {
@@ -40,8 +40,13 @@ package "Browser storage: localStorage (each device)" <<browser>> {
       saidPrice : amount, monthly, line, state <<NULL>>
       bothRight : TEXT[] <<NULL>>
       savedShare : NUMBER <<NULL>>
-      terms : first, then, tax <<NULL>>
+      terms : first, then, tax, parts, days, rate <<NULL>>
       termsSaid : kind, quote, line, state [] <<NULL>>
+      deal : DealView <<NULL>>
+      dealMissed : BOOLEAN <<NULL>>
+      gone : title, words, near [] <<NULL>>
+      goneRight : TEXT[] <<NULL>>
+      mineLines : NUMBER[] <<NULL>>
   }
   entity "DocLine" as line <<record>> {
     * id : TEXT
@@ -52,7 +57,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     * mark : call, suggested, added, edited, yours
     * lines : NUMBER[]
     * quotes : TEXT[]
-      figure : perYear, unit <<NULL>>
+      figure : perYear, unit, rate, saves <<NULL>>
   }
   entity "PromiseState" as promise <<record>> {
     * id : TEXT
@@ -104,37 +109,16 @@ package "Browser storage: sessionStorage (one tab)" <<browser>> {
     * value : TEXT (a random id)
   }
 }
-package "What a client link opens" <<file>> {
-  entity "LinkPayload" as link <<document>> {
-    * v : 1
-    * consultant : name, contact
-    * client : name, firm
-    * lines : section, text, mark, quotes
-    * steps : PriceStep[]
-      monthly : NUMBER <<NULL>>
-    * currency : TEXT
-    * madeOn : DATE
-    * validUntil : DATE
-    * approved : name, date
-    * speakerMode : speakers, notes
-      savings : work, perYear, unit [] <<NULL>>
-      hourCost : NUMBER <<NULL>>
-      savedShare : NUMBER <<NULL>>
-      terms : first, then, tax <<NULL>>
-  }
-}
 draft ||--|| details : holds
 draft ||--o| proposal : holds
 proposal ||--o{ line : holds
 proposal ||--o{ promise : holds
 proposal ||--o{ asked : holds
-proposal ||..o| link : packed on approval
-link ||..|| links : opened by
+proposal ||..o{ links : locked behind
 links ||..o{ shared : shared from
 shared -[hidden]down- month
 
 note bottom of draft : Read only by this browser.\nStays until the person clears it.\ncode is the reference of what was approved.
-note bottom of link : Read by whoever holds the link.\nA short link holds a secret that opens\na locked copy of this; a long link\nholds this itself, packed.\nA question the client types sends it,\nwithout the contact, to be answered.\nThe reference is not in it: each page\nworks it out from this content.
 legend right
   <<PK>> the key the value is stored under
   <<NULL>> may be empty

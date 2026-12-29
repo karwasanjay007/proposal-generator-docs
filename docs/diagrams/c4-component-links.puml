@@ -1,0 +1,32 @@
+@startuml c4-component-links
+!include <C4/C4_Component>
+LAYOUT_TOP_DOWN()
+title OfferProof: components of the question and link routes (C4 level 3)
+
+Container(web, "Browser app", "TypeScript, React", "Every screen; posts the call and a client's question; locks and unlocks the copies")
+Container_Boundary(ask, "Question route (app/api/ask/route.ts)") {
+  Component(qcheck, "Question check", "lib/ask.ts, lib/link.ts, lib/redact.ts, lib/rate.ts", "Length, shape, personal details replaced, the daily count, the proposal as numbered lines")
+  Component(qmodel, "Question request", "lib/ask-model.ts, lib/provider.ts", "One request with a fixed reply shape")
+  Component(acheck, "Answer check", "lib/ask-steps.ts, lib/ask.ts, lib/ask-check.ts, lib/ask-care.ts", "Says from the price steps which step holds a piece; shows any other answer only when the lines it names hold it")
+}
+Container_Boundary(link, "Link route (app/api/link/route.ts)") {
+  Component(lcheck, "Request check", "app/api/link/route.ts, lib/rate.ts", "Shape, size, the daily count, who may delete")
+  Component(lstore, "Copy keeper", "lib/link-store.ts", "Keeps a locked copy until its day, hands it out, empties it")
+  Component(lusage, "Record of use", "lib/usage.ts", "Reports one event; the client's contact for an own call")
+}
+ContainerDb_Ext(copies, "Locked copies", "Private file store")
+System_Ext(usage, "Record of use", "An n8n workflow and the owner's sheet")
+System_Ext(ai, "AI service", "OpenRouter, model deepseek/deepseek-v4.1-flash")
+
+Rel(web, qcheck, "Posts a typed question with the proposal", "JSON")
+Rel(web, lcheck, "Sends and fetches locked copies", "JSON")
+Rel(qcheck, qmodel, "Then")
+Rel(qmodel, ai, "Asks", "HTTPS")
+Rel(qmodel, acheck, "Gives the reply")
+Rel_U(acheck, web, "Sends the answer and its lines", "JSON")
+Rel(lcheck, lstore, "Then")
+Rel(lcheck, lusage, "After the answer")
+Rel(lstore, copies, "Writes, reads, empties")
+Rel(lusage, usage, "Reports", "HTTPS")
+scale max 1290 width
+@enduml

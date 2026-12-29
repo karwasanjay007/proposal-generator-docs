@@ -21,7 +21,7 @@ else no store, a full store, no answer or 40 saves today
 A --> W : no copy is kept
 W --> U : the long link, which holds the proposal itself
 end
-A -> N : one row: id, dates,\nreference, sample or own call
+A -> N : one row: id, time, reference, sample or own call,\nand for an own call the client's email and phone
 note over W, S : The secret is in the link, after the #. It never reaches the server, so the server cannot read the copy
 == The client opens the link ==
 C -> W : open the short link

@@ -1,0 +1,74 @@
+@startuml data-deal
+!include c4-erd.iuml
+title OfferProof: the deal in a proposal
+
+package "In the draft: Proposal.deal (for the consultant alone)" <<browser>> {
+  entity "DealView" as view <<record>> {
+    * deal : Deal
+    * confirmed : BOOLEAN
+    * settled : TEXT[]
+      of : TEXT <<NULL>>
+  }
+  entity "Deal" as deal <<record>> {
+    * speakers : named, notes
+    * mine : TEXT[]
+    * pieces : DealPiece[]
+      total, monthly : amount, source <<NULL>>
+    * discounts : text, source []
+      tax, clientTax : says, rate, source <<NULL>>
+      payment : parts, days, source, lines <<NULL>>
+      decision, heldUntil : iso, source <<NULL>>
+      start, delivery : iso, source <<NULL>>
+    * times : DealTime[]
+      share : saved, source <<NULL>>
+      loss : what, perYear, sum, each, source <<NULL>>
+    * rules, wishes, tests, sends, answers : lists
+    * points : Point[]
+      limit : amount, tax, source <<NULL>>
+      haggle, hiddenAmounts : lists <<NULL>>
+      weaker, oldDays, days, clientSends : lists <<NULL>>
+      unsure : question, label, quote, line [] <<NULL>>
+    * privateLines : sure, maybe
+    * privateNames, privateWords : TEXT[]
+  }
+  entity "DealPiece" as piece <<record>> {
+    * id : TEXT <<PK>>
+    * name : TEXT
+    * when : now, later, option, included
+      price : amount, to, basis, count, unit, sum <<NULL>>
+    * lines : NUMBER[]
+  }
+  entity "DealTime" as time <<record>> {
+    * who : TEXT
+    * perYear : NUMBER
+    * unit : hours, days
+    * basis : TEXT
+      hourCost : NUMBER <<NULL>>
+    * piece : TEXT
+    * source : line, quote
+      saves : NUMBER <<NULL>>
+      fiveDays : BOOLEAN <<NULL>>
+  }
+  entity "Point" as point <<record>> {
+    * id : TEXT <<PK>>
+    * kind : currency, price, total, monthly, tax, payment, date, share, time, loss, figure, speakers
+      piece : TEXT <<NULL>>
+    * text : TEXT
+    * choices : value, source []
+      offer, day, group <<NULL>>
+  }
+}
+view ||--|| deal : holds
+deal ||--o{ piece : holds
+deal ||--o{ time : holds
+deal ||--o{ point : holds
+
+note bottom of point : Shown on the deal card until it is settled.\nThe deal is never in a client link.
+legend right
+  source is a line number of the call and its words
+  <<PK>> what the entry is found by
+  <<NULL>> may be empty or absent
+  Solid line: held inside
+endlegend
+scale max 1290 width
+@enduml

@@ -1,6 +1,6 @@
 # Proposal Generator: specification check
 
-This page describes version 0.6.0, the live version.
+This page describes version 0.7.7.
 
 The specification is the document Proposal Generator, shown as OfferProof, is built against. It is kept word for
 word in the code repository, which stays private, and this page rates the product against it, requirement by
@@ -21,7 +21,7 @@ One row per requirement. "Done when" is copied exactly, never summarised; it dec
 | # | Requirement | Done when (exact words) | Result | Evidence (test and the line it prints) |
 | --- | --- | --- | --- | --- |
 | 1 | The product is a proposal generator, made for one kind of user | "Proposal Generator. Make it yours by choosing who it is for." | Met | The words "Proposal Generator" stand on the first screen: `tests/e2e/start.spec.ts`, passed. The one user is an independent AI consultant after a client call |
-| 2 | One core feature and two small ones | "1 core feature and 2 small features." | Met | Core: the proposal from the call, with the call's words behind every line and "Before you send" (`tests/e2e/proposal.spec.ts`). Small: price steps (`tests/unit/sums.test.ts`) and the client link (`tests/e2e/client-link.spec.ts`). The PDF, the written messages, the chat on the client page, what the work is worth, the checks before sending and the reference belong to these three ([what counts as the core](PRD.md#what-counts-as-the-core-and-the-two-small-features)) |
+| 2 | One core feature and two small ones | "1 core feature and 2 small features." | Met | Core: the proposal from the call, with the call's words behind every line and "Before you send" (`tests/e2e/proposal.spec.ts`). Small: price steps (`tests/unit/sums.test.ts`) and the client link (`tests/e2e/client-link.spec.ts`). The PDF, the written messages, the chat on the client page, the deal card, the payment plan, what the work is worth, the checks before sending and the reference belong to these three ([what counts as the core](PRD.md#what-counts-as-the-core-and-the-two-small-features)) |
 | 3 | The AI does the real work | "AI does real work for the user, not just decoration." | Met | `node tests/set/run-set.mjs <address> 2` on the live link, 26 Dec 2026: "SET OK", 0 faults in 10 runs, 10 of 10 planted promises listed. The AI also answers the client's own questions from the proposal: `node tests/look/ask-live.mjs <address>` on the live link, 27 Dec 2026: "ALL PASS", 22 of 22 |
 | 4 | The main flow works on the live link | "The main flow runs start to end on your live link." | Met | The set run above writes a proposal from five calls on the live link. `tests/look/shots.mjs` on the live link takes the flow with the saved sample: no page error. `tests/e2e/brief.spec.ts`: passed on a local copy |
 | 5 | No sign-in | "It must work without your login" | Met | `tests/e2e/brief.spec.ts`, "a first visitor is asked for no password and no sign-in": passed. The live address answers 200 to a visitor who has never signed in anywhere; the robot visit ends "ROBOT OK" |
@@ -50,10 +50,10 @@ The specification names no id, data attribute or address format.
 | --- | --- | --- |
 | "I can see the words of the call behind every line" | Met | `tests/e2e/proposal.spec.ts`, "a tap on a tick shows the call with the line lit"; `tests/unit/quotes.test.ts` |
 | "A promise I made on the call is never dropped and never slips in unseen" | Met | `tests/unit/fit.test.ts`, `tests/unit/open-items.test.ts`; the set run on the live link lists 10 of 10 planted promises |
-| "The product never writes a price for me" | Met | `tests/unit/fit.test.ts` (a line naming an amount of money is dropped); `tests/unit/sums.test.ts` |
+| "The product never makes up a price for me" | Met | A price is the one said on the call, or the usual price of "Your details". `tests/unit/fit.test.ts` (a line naming an amount of money is dropped); `tests/unit/sums.test.ts` |
 | "A long answer from the AI still gives me a proposal" | Met | `tests/unit/fit.test.ts`, "makes a reply over the limits pass the check"; the test set's call of 10,995 words passes on the live link |
 | "A lower price takes work out instead of cutting the price" | Met | `tests/unit/sums.test.ts`, "takes work out and never cuts a price" |
-| "If one AI service stops, the other is asked" | Met | `tests/unit/provider.test.ts`: passed. On the live link on 26 Dec 2026 the first service refused its key and the second answered every call of the test set: "SET OK". The refused key was then removed, so one service is set |
+| "One AI service and one model read my call, and no setting changes that" | Partly met | `tests/unit/provider.test.ts`: passed on a local copy. A request that breaks off at once is tried once more: `tests/unit/deal-route.test.ts` |
 | "I can ask a question or report a fault from any page" | Met | `tests/e2e/help.spec.ts`, `tests/unit/help.test.ts`: passed. On the live link the help page answered a real question on a phone and on a desktop |
 | "My email address and phone number never reach the AI" | Met | `tests/unit/redact.test.ts`, `tests/unit/test-set.test.ts`; the set run finds neither personal detail of its second call in anything that came back |
 | "It still works when the AI is off or slow" | Met | `tests/e2e/no-model.spec.ts`, `tests/unit/model.test.ts`, `tests/unit/sample-result.test.ts` |
@@ -81,9 +81,17 @@ The specification names no id, data attribute or address format.
 | "The product cannot read the proposal it keeps for my client" | Met | `tests/unit/short-link.test.ts`, "shows nothing of the proposal or the secret in what the server gets"; `tests/e2e/short-link.spec.ts` reads every request of the approval. `tests/e2e/live-link.spec.ts`: passed on the live link, 28 Dec 2026 |
 | "My message reads like a letter, and says attached only when the file is there" | Partly met | `tests/unit/share.test.ts`, "says attached only where the file goes with it"; `tests/e2e/short-link.spec.ts`, "every message carries the short link and says nothing is attached that is not". Passed on a local copy; the messages were not sent through a real mail or chat app |
 | "My call is kept only if I share it, and I can take it back" | Met | `tests/e2e/short-link.spec.ts`, "a call is shared only after a tick and a press, opens on its own page, and can be taken back"; `tests/unit/promises.test.ts` reads the words of every page. `tests/e2e/live-link.spec.ts`: passed on the live link, 28 Dec 2026 |
-| "The owner sees how much the product is used, without a name, a price or a word of a call" | Met | `tests/unit/usage.test.ts`, `tests/unit/usage-flow.test.ts`, `tests/unit/link-store.test.ts`. `tests/e2e/live-link.spec.ts`: passed on the live link, 28 Dec 2026. The record holds what a browser reports; it is a count, not proof |
+| "The owner sees how much the product is used, without a price or a word of a call" | Met | `tests/unit/usage.test.ts`, `tests/unit/usage-flow.test.ts`, `tests/unit/link-store.test.ts`. `tests/e2e/live-link.spec.ts`: passed on the live link, 28 Dec 2026. The record holds what a browser reports; it is a count, not proof. For an own call it also holds the client's email and phone until the link ends |
 | "I can see how many proposals I have left this month" | Partly met | `tests/e2e/allowance.spec.ts`, `tests/unit/allowance.test.ts`. Passed on a local copy; the fifth proposal of a month was not used up on the live link. The count is kept in the browser, so clearing the browser starts it again |
 | "I find my way with a menu, and see what happens to my call before I paste it" | Met | `tests/e2e/site.spec.ts`: the menu tests passed on the live link on 28 Dec 2026, on a phone |
+| "I confirm the deal on one card, with the words of the call beside every figure" | Partly met | F-37. `tests/unit/deal.test.ts`, `tests/unit/deal-apply.test.ts`: passed on a local copy. The card on the screen: `tests/e2e/deal.spec.ts`, `tests/e2e/acceptance.spec.ts` |
+| "The payment plan and the tax are the ones we agreed, and read the same everywhere" | Partly met | F-38. `tests/unit/payment-plan.test.ts`, `tests/unit/deal-pdf.test.ts`: passed on a local copy. The client reads the same plan: `tests/e2e/deal.spec.ts` |
+| "A saving said of one group is never counted for another" | Met | F-39. `tests/unit/acceptance.test.ts`, `tests/unit/side-by-side.test.ts`, `tests/unit/deal-apply.test.ts`: passed on a local copy. With no share said at all, the consultant is asked and Approve waits |
+| "No price said on the call is lost without my knowing" | Partly met | F-40. `tests/unit/census.test.ts`, `tests/unit/deal.test.ts`, `tests/unit/side-by-side.test.ts`, `tests/unit/deal-route.test.ts`: passed on a local copy. 33 calls with known answers for the real AI: `tests/unit/deal-calls-live.test.ts` |
+| "What the call left open is asked, never guessed" | Partly met | F-41. `tests/unit/acceptance.test.ts`, `tests/unit/report-0.7.2.test.ts`: passed on a local copy. The questions on the screen: `tests/e2e/acceptance.spec.ts`, `tests/e2e/deal.spec.ts` |
+| "My client's email is asked for before I approve, and leaves the record when the link ends" | Partly met | F-42. `tests/unit/client-contact.test.ts`: passed on a local copy. The boxes on the screen: `tests/e2e/client-contact.spec.ts` |
+| "Free work, my client's limit and the days I promised stand as we said them" | Partly met | F-43. `tests/unit/acceptance.test.ts`: passed on a local copy. On the screen: `tests/e2e/acceptance.spec.ts` |
+| "A piece I take out leaves nothing behind" | Partly met | F-44. `tests/unit/report-0.7.2.test.ts`, `tests/unit/fresh-0.7.3.test.ts`, `tests/unit/deal-pdf.test.ts`: passed on a local copy. The client's page and message: `tests/e2e/acceptance.spec.ts` |
 
 ## Where a literal reading could trip
 
@@ -94,6 +102,7 @@ place where a design choice could change what they see, and how it was settled.
 | --- | --- | --- |
 | "The main flow runs start to end on your live link." | The AI being off, slow or out of credit when the flow is run | "Try a sample call" falls back to a saved sample, labelled; an own call gets a plain message and keeps its text (`tests/e2e/no-model.spec.ts`) |
 | "The main flow runs start to end on your live link." | Five proposals a month for each user, and 40 a day from one connection | The sample call is never counted, so the main flow can be run with it any number of times. Each limit has its own plain message; the month's names the day it starts again and leaves the call in the box (`tests/e2e/allowance.spec.ts`, `tests/unit/rate.test.ts`) |
+| "The main flow runs start to end on your live link." | The client's email and the deal card, which an own call needs before the approval | The sample call needs neither and is approved in one press (`tests/e2e/client-contact.spec.ts`). For an own call the box says what is missing, and the card names each thing left to settle |
 | "It must work without your login" | The hosting's own access protection in front of the address | Off for the public address; `tests/e2e/brief.spec.ts` checks that no password and no sign-in is asked for |
 | "It must work without your login" | A chat button or a dialog over the tool | The chat button is one round button that stays closed until it is pressed, covers no main button and is absent on the client page (`tests/e2e/chat.spec.ts`); the client page has a chat of its own, which opens only when "Ask a question" is pressed (`tests/e2e/client-ask.spec.ts`); the flow opens no dialog (`tests/e2e/brief.spec.ts`) |
 | "The main flow runs start to end on your live link." | The chat button adding a second button, form or status line that automated tests could take first | The first button, the one ready form and the one status line are still the tool's own: the tests of the main flow pass unchanged with the chat button on the page, on a local copy |
@@ -105,16 +114,18 @@ place where a design choice could change what they see, and how it was settled.
 | "on a phone too." | The 3D picture on a phone that cannot draw it, or that asks for less motion | The page stands without it, and one still frame is shown for less motion |
 | "Every link must open for anyone" | A link that was cut or changed on its way | The damaged-link page: "This link is damaged. Ask for the proposal as a PDF." (`tests/e2e/client-link.spec.ts`) |
 | "1 core feature and 2 small features." | The help page, the chat button, the menu and the designed look read as further features | They stand beside the main flow and change nothing in it; they are listed above as beyond the specification |
-| "1 core feature and 2 small features." | The PDF, the written messages, the chat on the client page, what the work is worth, the checks before sending and the reference read as a fourth feature | The PDF and the messages are ways to send the client link, the chat is that link answering questions about itself, the worth is the reason behind a price step, one promise once and the checks before sending are part of settling the proposal before it goes out, and the reference says which proposal the link opens; the count stays at one core feature and two small ones |
+| "1 core feature and 2 small features." | The PDF, the written messages, the chat on the client page, the deal card, what the work is worth, the checks before sending and the reference read as a fourth feature | The PDF and the messages are ways to send the client link, the chat is that link answering questions about itself, the worth is the reason behind a price step, the deal card, one promise once and the checks before sending are part of settling the proposal before it goes out, and the reference says which proposal the link opens; the count stays at one core feature and two small ones |
 
 ## Not yet met
 
 - The messages as letters and the five proposals a month have passed on a local copy. No message was sent through a real mail or
   chat app, and a month's five proposals were not used up on the live link, so both are rated "Partly met" above.
-- One promise once, what the work is worth, the bounds check, "Ready to send?", what the client asked for, the vague
-  words, the approval of one exact proposal, the reference with its proof report, the limits of a link, the foot of the
-  PDF and the menu have passed on a local copy. Their tests have not yet been run on the live link, so each is rated
+- One promise once, the bounds check, the limits of a link, the foot of the PDF and the one AI service have passed on a local
+  copy. Their tests have not yet been run on the live link, so each is rated "Partly met" above.
+- The deal card, the payment plan, time by group, the two readings, the questions the call left open, the client's email,
+  included work and limits, and a piece taken out whole have not yet been run on the live link in this version. Each is rated
   "Partly met" above.
+- A live run named above keeps its own date. It was not repeated on version 0.7.7 unless the row says so.
 
 Not tested: a look by hand on a real phone, the 3D picture on an old phone, the help bot under many visitors at
 once, the client link sent through chat and mail apps, "Share with PDF" on a real phone, a real mail program and the

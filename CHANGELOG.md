@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.6.0 | The version on the live link | The branch `main`, these documents |
+| 0.7.7 | The version on the live link | The branch `main`, these documents |
 | 0.1.0 | The first release | [The commit `05432ca`](https://github.com/karwasanjay007/proposal-generator-docs/tree/05432ca582ffa63168a3de7384eb45c89cb83ce6) of this repository |
 
 What differs between the two:
 
-| | 0.1.0, the first release | 0.6.0, on the live link |
+| | 0.1.0, the first release | 0.7.7, on the live link |
 | --- | --- | --- |
 | Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". Each message is a full letter with one short link; on a phone the PDF goes with it, and Email also gives an email file with the PDF attached |
 | The client link | Several thousand characters, for ever | Under 100 characters. The copy behind it is locked in the browser, ends 7 days after "valid until" and can be stopped at any time |
@@ -22,12 +22,108 @@ What differs between the two:
 | A promise said twice | Two items under "Before you send" | One item, marked "said twice", in other words too |
 | What was refused, or only to be checked | Could become a piece of work with a price | Never priced: a refusal stands under "What is not included", a check stays a promise |
 | A proposal that says two different things | Could be approved | Waits for a decision: one thing both in and out, or a price that is not the one said on the call |
-| Terms agreed on the call | Always half on yes and half on delivery, with tax on top | The payment plan, the tax and the share of the time saved are read from the call, wait for the consultant's yes, and read the same in every part |
+| Terms agreed on the call | Always half on yes and half on delivery, with tax on top | Any payment plan of up to twelve parts, the days to pay, the tax and its rate are read from the call, stand on one deal card for the consultant's yes, and read the same in every part |
+| Prices, dates and hours | Read by the AI that writes the proposal | Two readings made apart, checked by code against the lines of the call; what they do not agree on is asked |
+| A piece of work that is not wanted | Its lines removed one by one | Taken out whole, with its price, step, days, promises, hours and share of the payment |
+| Whom it is for | A name and a firm | The client's email address as well, needed for an own call; the phone is optional |
 | Is it ready to send | A count of open items | "Ready to send?" with one state and four counts, "What your client asked for" beside its answers, and "Read it as your client" |
 | A change after the approval | The link was made again with the change in it, under the old approval | The approval no longer stands: nothing is offered to send until it is approved again |
 | Which copy is the approved one | Not shown | One reference on the proposal, the client's page, the PDF, the copied text and the client's yes; a proof report and a box that compares a reference |
 | Help | The "Help and feedback" page | The same page, and a chat button on the main page |
 | The look | Each screen styled on its own, no menu | A menu, a longer first page and a full foot; one sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page and one on the first page |
+
+## Version 0.7.7 (29 December 2026)
+
+Released to the same address, [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+
+- Mended: "No VAT is to be added", agreed on the call, could be missed, and the proposal then said "plus applicable taxes". A tax or a
+  payment that the words of the call hold now stands in the proposal, with its words on the deal card, and is asked for a yes.
+
+## Version 0.7.6 (29 December 2026)
+
+Released to the same address.
+
+- The monthly fee and the share of the time saved stand on the deal card and no longer among the promises.
+- The summary says what the client asked for once, and not a second time in other words.
+- A payment that falls due at the start reads "at the start".
+
+## Version 0.7.5 (29 December 2026)
+
+Released to the same address.
+
+- Mended: the client's chat could name the wrong price step for a piece of work. Which step holds a piece, and at what price, is now
+  answered by code from the steps, with yes or no first.
+- The chat says "The proposal does not say" when a thing is not in the proposal, and does not answer with a piece that is like it.
+- After a piece is taken out, the payment plan and an open wish are not asked about, and the client's own problem never goes in the one press.
+- A title in the words of the client's own requests is marked "From the call". A wish that is kept as a rule says so. One request that
+  names two things is answered when both are in the work.
+- The sample call: the client asks for both lists, so each priced piece was asked for, and the titles are short.
+
+## Version 0.7.4 (29 December 2026)
+
+Released to the same address.
+
+- Mended: when nobody said how much of the time the work saves, the consultant is asked again. From 0.7.0 to 0.7.3 it counted in full.
+- Mended: "There is no monthly fee", said on the call, wins over the usual fee.
+- A rule of the client that only one part of the reading heard is asked about.
+- One promise with a day is one item, with the whole date.
+- What the proposal already sells is not listed as an open wish.
+
+## Version 0.7.3 (29 December 2026)
+
+Released to the same address, [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+
+What a user can now do:
+
+- Take a piece of work out with one press. Its price, step, days and promises go, and the hours and the payment are worked out
+  again. A line that may still speak of it is shown, to keep or take out.
+- Choose between both ends of a price that was said as a range.
+- Answer "Did you say no to this, leave it for later, or neither?" when the two readings of the call heard different things.
+
+What changed in behaviour:
+
+- A thing the client was told no about is no offer and no wish. An idea the consultant raised is never called the client's wish.
+- Hours of each day are counted on the days a week the call says. When it does not say, five are counted and the deal card says so.
+- The day the work is ready is never offered as the day it starts.
+- Each team's hours count at that team's own cost of an hour, also after a piece is taken out.
+- "I said" and "You said" follow who spoke. A quote that is shortened keeps its date and its figure.
+- The total with tax stands beside the price when the tax rate is known.
+- A price already lowered on a condition is not offered a second time, and a sum the client bids is shown to the consultant alone.
+- The sample call: the client's rule on approval stands in the main piece of work and in every step, and is not sold as a piece of its own. The
+  wish to close the month in one day reads "Your wish, and not agreed yet".
+- Mended: the client's email address and phone number leave the record as soon as the link is stopped, and the page says so.
+- Mended: a sentence about the share of time saved no longer stands without the words behind it.
+
+## Version 0.7.2 (29 December 2026)
+
+Released to the same address.
+
+- The deal is asked about again when a piece, a price or a term changes after it was confirmed.
+- Each price step, with tax, stands beside the client's budget, and a step over it is named with the sum over.
+- An agreed day is a promise to decide before the approval. A weekday that does not fit its date is asked about, and a day that was taken back
+  appears nowhere.
+- A request that nothing answers has "Add a line" and "Say it is left out".
+- Mended: a refused discount and the client's budget are shown to the consultant alone, in no line, message or link for the client.
+- Mended: copy, WhatsApp and email wait until the short link is there.
+
+## Version 0.7.1 (29 December 2026)
+
+Released to the same address.
+
+- The client's email address is needed before the proposal of an own call is approved. The phone number is optional. The sample needs neither.
+- The record of use holds both for an own call until the client link ends or is stopped, and shows the time of each approval.
+
+## Version 0.7.0 (29 December 2026)
+
+Released to the same address.
+
+- "Is this the deal you agreed?" shows each price, the total, the fee, tax, payment, the last day and the hours, each with the words of the
+  call. Approve waits for the consultant's yes.
+- The call is read twice, by two requests that do not see each other, and code checks both against the lines. What stays open is a question
+  with a button for each answer.
+- A payment plan holds up to twelve parts, with the days to pay and a tax rate.
+- One AI service and one model answer every request. The second service is gone from the code and the settings.
+- A release is taken from git and scanned for keys first.
 
 ## Version 0.6.0 (28 December 2026)
 

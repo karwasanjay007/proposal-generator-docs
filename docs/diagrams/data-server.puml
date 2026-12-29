@@ -25,17 +25,20 @@ package "The owner's private Google Sheet, written by n8n" <<store>> {
   entity "Record of use" as usage <<table>> {
     * ID : TEXT <<PK>>
     --
-    * Approved on : DATE
+    * Approved on : DATE, TIME (UK)
     * Reference : TEXT
     * Call : Sample, Own call
     * First in this browser : Yes, No
     * Link : Ready, No link, Stopped, Ended
     * Link ends on : DATE, or No link
-      Last opened : DATE <<NULL>>
-      Shared on : DATE <<NULL>>
+      Last opened : DATE, TIME <<NULL>>
+      Shared on : DATE, TIME <<NULL>>
       Email : TEXT <<NULL>>
       Call and proposal : TEXT, a link <<NULL>>
       Delete on : DATE <<NULL>>
+      Client email : TEXT <<NULL>>
+      Client phone : TEXT <<NULL>>
+      Client details until : DATE <<NULL>>
   }
 }
 client |o..|| usage : has the same ID
@@ -44,7 +47,7 @@ usage ||..o{ kept : named by row
 
 note bottom of client : Opened only with the secret in the\nshort link, which is never sent here.\nDeleted 7 days after "valid until",\nor emptied by "Stop this link".
 note bottom of kept : Only after a tick and a press.\nRead by the owner on /kept.\nDeleted after 7 days, or emptied\nby "Delete it now".
-note bottom of usage : Read by the owner. No name, no price\nand no word of a call or a proposal.\nEmail and link are cleared each night\nat 02:15 once their day has come.
+note bottom of usage : Read by the owner. No name, no price\nand no word of a call or a proposal.\nEach night at 02:15 what is due is cleared:\nEmail and the link of a shared call, and\nthe client's email and phone on the last day\nof the link. A stop clears those two at once.
 legend right
   <<PK>> the name or value a record is found by
   <<FK>> the ID of a row in the record of use

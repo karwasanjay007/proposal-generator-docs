@@ -1,6 +1,15 @@
-OfferProof 0.6.0: runs recorded when they were made
+OfferProof: runs recorded when they were made
 Each entry gives the date, the command and the line it printed. These runs were not repeated to write this file.
 Only the latest run of each kind is kept.
+
+0. What 0.7.4 to 0.7.7 changed, on local copies, AI switched off
+   Date: 29 Dec 2026
+   Command: npx playwright test acceptance client-step proposal.spec     Printed: 24 passed, 4 skipped
+   Command: npx playwright test client-ask     Printed: 19 passed, 1 failed; the one again, alone, at both widths: 2 passed
+   Command: npx playwright test decisions     Printed: 9 passed at 375 px, 9 passed at 1366 px
+   Command: npx playwright test deal.spec     Printed: 8 passed
+   Command, for 0.7.7: npx playwright test deal.spec acceptance     Printed: 18 passed, 4 skipped
+   With the real AI: npx vitest run tests/unit/ask-steps-live.test.ts     26 answers read, 26 right
 
 1. Screen tests, on two local copies, AI switched off
    Date: 28 Dec 2026, on 0.6.0

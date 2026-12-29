@@ -1,6 +1,6 @@
 # OfferProof: epics, features and acceptance criteria
 
-This page describes version 0.6.0, the live version.
+This page describes version 0.7.7.
 
 Each acceptance criterion names the test that checks it. Requirements are in [the PRD](../PRD.md#requirements);
 whether each is met is in [the specification check](../SPEC-CHECK.md).
@@ -8,18 +8,21 @@ whether each is met is in [the specification check](../SPEC-CHECK.md).
 The first three epics follow the three stages of the requirements; the fourth is the help page and the fifth is the
 look. Each feature here is one feature or one group of rules of the requirements, and its heading carries that id.
 A criterion with no automated test says "checked by hand". The scripts under `tests/set/` and `tests/look/`, and `tests/results-md.mjs`,
-which writes [the test results page](../TEST-RESULTS.md), are run against a running copy of the product; the files under `tests/unit/` and `tests/e2e/` run on their own, except `tests/unit/proof-live.test.ts`, `tests/unit/unseen-live.test.ts`, `tests/unit/declined-live.test.ts` and `tests/unit/follow-up-live.test.ts`, which ask a running address.
+which writes [the test results page](../TEST-RESULTS.md), are run against a running copy of the product; the files under `tests/unit/` and `tests/e2e/` run on their own, except `tests/unit/proof-live.test.ts`, `tests/unit/unseen-live.test.ts`, `tests/unit/declined-live.test.ts` and `tests/unit/follow-up-live.test.ts`, which ask a running address, and `tests/unit/deal-calls-live.test.ts`, which asks the AI itself.
 
 ## Epics at a glance
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line, the "Before you send" list, the checks before sending and the five proposals a month | E1.F1 to E1.F21: 21 features, 152 criteria |
-| E2 | Price steps and what the work is worth | E2.F1 and E2.F2: 2 features, 28 criteria |
-| E3 | Approve, the short private link and the client page with its chat, the ways to send it, the proof of what was approved, and the record of use | E3.F1 to E3.F9: 9 features, 101 criteria |
+| E1 | The proposal from the call, with the call's words behind every line, the deal card, the "Before you send" list, the checks before sending and the five proposals a month | E1.F1 to E1.F26: 26 features, 189 criteria |
+| E2 | Price steps, the payment plan and what the work is worth | E2.F1 to E2.F4: 4 features, 42 criteria |
+| E3 | Approve, the short private link and the client page with its chat, the ways to send it, the proof of what was approved, and the record of use | E3.F1 to E3.F10: 10 features, 110 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 11 criteria |
 | E5 | The look, the menu and the first page | E5.F1 to E5.F3: 3 features, 23 criteria |
-| **Total** | Five epics | **37** features, **315** criteria |
+| **Total** | Five epics | **45** features, **375** criteria |
+
+Two test files serve no criterion of their own: `tests/unit/version.test.ts` keeps the four places of the version the same, and
+`tests/unit/results-draft.test.ts` makes the saved proposal that the pictures of [the test results](../TEST-RESULTS.md) start from.
 
 ## E1 The proposal from the call, with proof and "Before you send"
 
@@ -38,6 +41,7 @@ setting anything up.
 | AC-E1.F1.6 | Given "Your details" with no name or no price, when "Write the proposal" is pressed, then "Your details" opens and says what is missing. | `tests/e2e/no-model.spec.ts` |
 | AC-E1.F1.7 | Given a person who typed their own details, when "Try a sample call" is pressed, then the sample's details go in and the person's own are kept aside; a second press does not keep the sample's details as the person's own; a saved draft that holds exactly the sample's details is read as holding none. | `tests/unit/own-details.test.ts`, `tests/e2e/start-again.spec.ts` |
 | AC-E1.F1.8 | Given the start screen, when it opens, then the headline says "client-ready proposal". | `tests/e2e/start-again.spec.ts` |
+| AC-E1.F1.9 | Given the sample call, when its proposal is read, then the client's rule on approval is inside the main piece and in every price step, never a priced piece; each priced piece was asked for by the client; and the hope for month-end in one day reads "Your wish, and not agreed yet", once. | `tests/unit/sample-0.7.3.test.ts`, `tests/unit/ask-steps.test.ts` |
 
 ### E1.F2 F-2: Speakers
 
@@ -68,7 +72,7 @@ nothing said on the call is lost.
 | AC-E1.F3.5 | Given the five calls of the test set, when the set is checked without the model, then it holds exactly ten firm promises, two a call, each on its line and said by the consultant. | `tests/unit/test-set.test.ts` |
 | AC-E1.F3.6 | Given the instructions sent to the model, when they are read, then they ask for the people of a saving, the cost of an hour, the client's rules and the piece of work of each summary sentence. | `tests/unit/hours-rules-sections.test.ts` |
 | AC-E1.F3.7 | Given a call in which the consultant took a promise back, when the instructions are read, then they say that a promise taken back or corrected later is not a promise and that only what still stands at the end of the call is returned. | `tests/unit/hours-rules-sections.test.ts`; with the real AI by `tests/look/rent-call-live.mjs` |
-| AC-E1.F3.8 | Given the instructions sent to the model, when they are read, then they carry version "12" and hold no word of any one call; they say that the call can be from any trade and in any form (speakers, notes, time stamps, more than two speakers), that a corrected number is returned once with its last value, that the cost of an hour can be in any currency, what a rule is, what a promise is, and that code checks every entry of the list of promises already covered. | `tests/unit/prompt.test.ts` |
+| AC-E1.F3.8 | Given the instructions sent to the model, when they are read, then they carry version "14" and hold no word of any one call; they say that the call can be from any trade and in any form (speakers, notes, time stamps, more than two speakers), that a corrected number is returned once with its last value, that the cost of an hour can be in any currency, what a rule is, what a promise is, and that code checks every entry of the list of promises already covered. | `tests/unit/prompt.test.ts` |
 | AC-E1.F3.9 | Given six short calls from six trades (a marketing agency, a law firm, a builder's notes with no names or figures, an online shop in US dollars with time stamps and three speakers, a charity, a clinic), each with its expected answers, when each is sent to a running address, then a table of expected and got is written and every row is as expected. | `tests/unit/unseen-live.test.ts` with `tests/fixtures/unseen-calls.json` |
 | AC-E1.F3.10 | Given a line the consultant said with "might", "could", "maybe", "probably", "I will try" or "we can look at", when the call is read, then the promise is listed as said in passing, also when the consultant added that it is no promise. | `tests/unit/unseen-live.test.ts` with `tests/fixtures/unseen-calls.json` |
 
@@ -186,15 +190,16 @@ a proposal and nothing I promised or priced slips in unseen.
 | AC-E1.F11.3 | Given a reply in which a line of a proposal part names an amount of money, when it arrives, then the line is dropped, so every price on the page is the consultant's own. | `tests/unit/fit.test.ts` |
 | AC-E1.F11.4 | Given a reply with no piece of work, more than three, an id used twice or a text over the length limit, when it is checked after the cut, then it is refused and the failure message is shown. | `tests/unit/doc.test.ts` |
 
-### E1.F12 R-11: Two AI services
+### E1.F12 R-63, R-11: One AI service and one model
 
-As the owner, I want a second AI service behind the first, so that a key that stops does not stop the product.
+As the owner, I want one AI service and one model behind the product, so that every call is read the same way and goes to
+one place only.
 
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
-| AC-E1.F12.1 | Given the settings `OPENAI_API_KEY` and `OPENROUTER_API_KEY`, when both are set, then the first service is asked first and the second after it; with one set, that one is asked alone; with none, the path without the model is taken. | `tests/unit/provider.test.ts` |
-| AC-E1.F12.2 | Given only the first key, when the model is chosen, then it is `gpt-4.1-mini` unless the setting `OPENAI_MODEL_ID` names another. | `tests/unit/provider.test.ts` |
-| AC-E1.F12.3 | Given a first service that fails within 8 seconds with nothing yet shown, when a second service is set, then the second is asked in the same request. | checked by hand |
+| AC-E1.F12.1 | Given the setting `OPENROUTER_API_KEY` missing or blank, when the service is chosen, then there is none, and the path without the model is taken. | `tests/unit/provider.test.ts` |
+| AC-E1.F12.2 | Given the key, when any other setting names a model or another service, then the service and the model stay the same, and no other service is named in the code. | `tests/unit/provider.test.ts` |
+| AC-E1.F12.3 | Given a request that breaks off at once with nothing yet shown, when the proposal is written, then the service is asked once more in the same request. | `tests/unit/deal-route.test.ts` |
 
 ### E1.F13 F-19: One promise once
 
@@ -232,7 +237,7 @@ before I do.
 | AC-E1.F15.2 | Given that item, when "Not included" is pressed, then the work goes with its price and every line about it; when "Included" is pressed, then the line that ruled it out goes; when "Both are right" is pressed, then the item is closed until one of the two lines changes. | `tests/unit/scope.test.ts`, `tests/e2e/decisions.spec.ts` |
 | AC-E1.F15.3 | Given an approved proposal, when a line is typed that rules out a piece of its work, then the approval and the client link are taken back; once the item is decided the proposal is approved again before anything is sent. | `tests/e2e/decisions.spec.ts` |
 | AC-E1.F15.4 | Given a line that leaves out something beside the work ("Changes to the four spreadsheets themselves", "Letters to clients who are not new"), when the proposal is read, then nothing is said to be both in and out; the same holds for the sample. | `tests/unit/scope.test.ts` |
-| AC-E1.F15.5 | Given a call in which the consultant said "£3,000 fixed, with no monthly fees" and a proposal that asks £1,500 and £200 a month, when it is shown, then both stand side by side with the words of the call; "Use what I said on the call" makes the steps add up to £3,000 with no monthly fee, "Keep the proposal's price" closes the item, and the decision survives a reload. | `tests/unit/scope.test.ts`, `tests/e2e/decisions.spec.ts` |
+| AC-E1.F15.5 | Given a call whose deal could not be read, in which the consultant said "£3,000 fixed, with no monthly fees" and a proposal that asks £1,500 and £200 a month, when it is shown, then both stand side by side with the words of the call; "Use what I said on the call" makes the steps add up to £3,000 with no monthly fee, "Keep the proposal's price" closes the item, and the decision survives a reload. | `tests/unit/scope.test.ts`, `tests/e2e/decisions.spec.ts` |
 | AC-E1.F15.6 | Given an amount in the call, when it is read as the price said, then it comes only from the consultant's own line that holds it, in figures or in words; the client's amount, a usual price and a price for an hour are not taken. | `tests/unit/scope.test.ts` |
 
 ### E1.F16 F-26: What is only to be checked
@@ -256,8 +261,8 @@ never send one that contradicts itself.
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
 | AC-E1.F17.1 | Given a call in which 25% upfront and 75% on acceptance was agreed for £3,600, when the proposal is built, then the price steps, the "Next step", the client page, the PDF, the copied text and the chat's lines say 25% on yes (£900) and 75% on acceptance (£2,700), and none says half and half. | `tests/unit/terms.test.ts`, `tests/e2e/terms.spec.ts` |
-| AC-E1.F17.2 | Given a term read from the call that is not the usual one, when "Before you send" is shown, then it stands there with the words of the call, "Yes, that is right" and a second choice, and Approve is off until one is pressed. | `tests/unit/terms.test.ts`, `tests/e2e/terms.spec.ts` |
-| AC-E1.F17.3 | Given a plan of three payments or a payment each month, when the proposal is built, then no plan is guessed and the consultant is asked to set it. | `tests/unit/terms.test.ts` |
+| AC-E1.F17.2 | Given a call whose deal could not be read and a term in it that is not the usual one, when "Before you send" is shown, then it stands there with the words of the call, "Yes, that is right" and a second choice, and Approve is off until one is pressed. | `tests/unit/terms.test.ts`, `tests/e2e/terms.spec.ts` |
+| AC-E1.F17.3 | Given a call whose deal could not be read, with a plan of three payments or a payment each month, when the proposal is built, then no plan is guessed and the consultant is asked to set it. | `tests/unit/terms.test.ts` |
 | AC-E1.F17.4 | Given "No VAT is to be added" or "£5,000 including VAT", when the consultant says yes, then the closing line says that no tax is added, or that the prices include it, and never that it comes on top. | `tests/unit/terms.test.ts`, `tests/e2e/terms.spec.ts` |
 | AC-E1.F17.5 | Given ten hours a week at £40 and "we expect to save only half of that time", when the proposal is built, then it counts 240 hours and £9,600 a year, not 480 hours. | `tests/unit/terms.test.ts` |
 | AC-E1.F17.6 | Given a sentence about the client's own customers or staff, another bidder, an old system, a feature of the tool, a plan that was refused or one that was taken back, when the call is read, then no term comes from it. | `tests/unit/terms.test.ts` |
@@ -267,16 +272,16 @@ never send one that contradicts itself.
 | AC-E1.F17.10 | Given a promise that itself leaves a thing out ("I will keep CSV export out of the work"), when it stands beside "CSV export" under "What is not included", then no clash is shown. | `tests/unit/terms.test.ts` |
 | AC-E1.F17.11 | Given a thing that is not part of the work, when the questions are listed, then none asks about it. | `tests/unit/terms.test.ts` |
 
-### E1.F18 F-28: The time saved is never assumed
+### E1.F18 F-28: The share of the time saved
 
-As a consultant, I want to be asked how much of the time my work saves when the call does not say it, so that the sums my
+As a consultant, I want the time saved to follow the share said on the call, so that the sums my
 client reads never claim more than we agreed.
 
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
 | AC-E1.F18.1 | Given ten hours a week and "reduce the work from 10 hours to 3 hours a week", when the proposal is built, then it counts 70 per cent, 336 hours a year and not 480, also when the AI names the 3 or the 7 hours as the time. | `tests/unit/savings.test.ts`, `tests/e2e/savings.spec.ts` |
 | AC-E1.F18.2 | Given "by a quarter", "to a quarter", "ten hours by three", "three out of ten hours" or "the entire activity", when the call is read, then the share is 25, 75, 30, 30 or 100 per cent. | `tests/unit/savings.test.ts` |
-| AC-E1.F18.3 | Given time said on the call and no share of it, when "Before you send" is shown, then it asks how much of the time the work saves, with "All of it" and "A part: set how much", and Approve is off until there is an answer. | `tests/unit/savings.test.ts`, `tests/e2e/savings.spec.ts` |
+| AC-E1.F18.3 | Given a call with time and no share of it, when "Before you send" is shown, then it asks how much of the time the work saves, with "All of it" and "A part: set how much", and Approve is off until there is an answer. | `tests/unit/savings.test.ts`, `tests/e2e/savings.spec.ts` |
 | AC-E1.F18.4 | Given a line that speaks of a saving in words that cannot be read for certain, when the question is asked, then the words of that line stand beside it. | `tests/unit/savings.test.ts` |
 | AC-E1.F18.5 | Given a line of the proposal that says 70 per cent and sums that count 100, when the proposal is shown, then it is one decision: use what the line says, or take the line out. | `tests/unit/savings.test.ts` |
 | AC-E1.F18.6 | Given a term and then "No reporting dashboard" or "No payments will be sent", when the call is read, then the term stands; after "No, sorry" or "I can't promise that" it does not. | `tests/unit/savings.test.ts` |
@@ -336,6 +341,82 @@ without knowing why.
 | AC-E1.F21.4 | Given five proposals this month, when a sixth is asked for, then the page says that the five are used and from which day more can be written; the call stays in the box and the sample still works. | `tests/e2e/allowance.spec.ts` |
 | AC-E1.F21.5 | Given the first day of the next month, also at the turn of the year, when the count is read, then it starts again; a count that is broken reads as none, never as an error. | `tests/unit/allowance.test.ts` |
 | AC-E1.F21.6 | Given the count, when it is kept, then it is one small cookie with the month and the number, which goes to no other site. | `tests/unit/allowance.test.ts` |
+| AC-E1.F21.7 | Given a preview copy of the product, when a proposal is written there, then it does not count towards the month. | `tests/unit/report-0.7.2.test.ts` |
+
+### E1.F22 F-37: The deal card
+
+As a consultant, I want the deal my client and I agreed on one card, with the words of the call beside every figure, so
+that I confirm it once and nothing about money or dates goes out wrong.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E1.F22.1 | Given a proposal from a call, when "Before you send" is shown, then the card gives every price, the total, tax, payment and the last day, each with the words said, and Approve is off until "Yes, this is the deal" is pressed. | `tests/e2e/deal.spec.ts`, `tests/e2e/acceptance.spec.ts`, `tests/unit/deal-apply.test.ts`; with the real AI `tests/e2e/deal-live.spec.ts` |
+| AC-E1.F22.2 | Given a call in which nobody spoke of tax or payment, when the card is read, then those rows say that it was not said on the call and that this is the usual. | `tests/unit/deal-apply.test.ts` |
+| AC-E1.F22.3 | Given a confirmed deal, when a piece, a price or a term changes, then the card asks "You changed the deal after you confirmed it. Is this right now?" and Approve is off again. | `tests/unit/acceptance.test.ts`, `tests/e2e/acceptance.spec.ts` |
+| AC-E1.F22.4 | Given a refused discount and a client's budget, when the card is read, then both stand there marked "Only you see this. It is not in your client's version.", and the client's page and message hold neither. | `tests/unit/acceptance.test.ts`, `tests/e2e/acceptance.spec.ts` |
+| AC-E1.F22.5 | Given a line said in confidence, when the proposal is written, then the writer does not get it, and no line, quote or promise holds it. | `tests/unit/deal-apply.test.ts` |
+| AC-E1.F22.6 | Given a consultant who names a price before tax and a client who speaks of it with tax, when the card is read, then tax follows the consultant and the client's words stand beside it. | `tests/unit/deal.test.ts`, `tests/unit/deal-apply.test.ts` |
+| AC-E1.F22.7 | Given a sum the client bids, when the deal is made, then it is for the consultant alone, whatever a reading calls it. | `tests/unit/side-by-side.test.ts` |
+
+### E1.F23 F-40: Two readings and a list of the figures
+
+As a consultant, I want the call read twice and every figure accounted for, so that nothing said about money or time is
+lost without my knowing.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E1.F23.1 | Given a call, when its figures are listed, then code finds amounts, percentages, dates and large numbers, in digits or in words, and leaves small bare numbers out. | `tests/unit/census.test.ts`; with the real AI `tests/unit/deal-reading-live.test.ts`, `tests/unit/deal-probe-live.test.ts` |
+| AC-E1.F23.2 | Given a price that only one reading saw, or that the second calls something else, when the two are compared, then the consultant is asked. | `tests/unit/deal.test.ts` |
+| AC-E1.F23.3 | Given a figure that is not on the line it rests on, or that the client said, when the readings are checked, then it is a question and not a price. | `tests/unit/deal.test.ts` |
+| AC-E1.F23.4 | Given a thing that one reading heard turned down and the other heard put off, when the two are set side by side by line and speaker, then neither is claimed and the consultant is asked, with the words of the call; a line said in confidence is never shown in that question. | `tests/unit/side-by-side.test.ts` |
+| AC-E1.F23.5 | Given a reading that breaks off, when there is time left, then it is asked once more; when the deal cannot be read, the proposal is still written, says so and holds the approval until "I have checked them" is pressed. | `tests/unit/deal-route.test.ts`, `tests/unit/deal-apply.test.ts` |
+| AC-E1.F23.6 | Given 33 calls with known answers, when each goes through the real AI and the code, then what is made of it is compared with the expected answers. | `tests/unit/deal-calls-live.test.ts` with `tests/deal/known` |
+| AC-E1.F23.7 | Given a thing that was turned down, when a reading also lists it as an optional extra, then it is neither an offer nor a wish; an idea of the consultant is never called the client's wish. | `tests/unit/side-by-side.test.ts` |
+
+### E1.F24 F-41: What the call left open is asked
+
+As a consultant, I want to be asked about what the call left open, with the answers on buttons, so that no guess of the
+product reaches my client.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E1.F24.1 | Given an open price, when its button or "Use this figure" is pressed, then it goes to the piece the question names and to no other, and no price is changed to make a total fit. | `tests/unit/acceptance.test.ts`, `tests/e2e/acceptance.spec.ts`, `tests/e2e/deal.spec.ts` |
+| AC-E1.F24.2 | Given a price said as a range, when the question is shown, then both ends are offered and the one chosen is the price. | `tests/unit/report-0.7.2.test.ts` |
+| AC-E1.F24.3 | Given prices said in another currency than the page has, when the deal is made, then the consultant is asked. | `tests/unit/deal.test.ts` |
+| AC-E1.F24.4 | Given a weekday that does not fit its date, when the question is shown, then the days it can mean are offered, and the chosen one stands in the proposal; a day that was corrected on the call is not brought back. | `tests/unit/acceptance.test.ts`, `tests/e2e/acceptance.spec.ts` |
+| AC-E1.F24.5 | Given a client who decides after "valid until", when the consultant goes to approve, then "The proposal ends too early." holds the approval, and one press moves the day. | `tests/unit/deal-apply.test.ts`, `tests/e2e/deal.spec.ts` |
+| AC-E1.F24.6 | Given a total that is the sum of the prices, when the deal is made, then nothing is asked about it. | `tests/unit/acceptance.test.ts` |
+| AC-E1.F24.7 | Given a call that says only when the work is ready, when the answers are offered, then that day is not offered as the start. | `tests/unit/side-by-side.test.ts` |
+
+### E1.F25 F-43: Included work, the client's limit and the promised days
+
+As a consultant, I want free work, my client's limit and the days I promised to be handled as we said them, so that the
+proposal matches the call in the small things too.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E1.F25.1 | Given work the consultant called included, when the proposal is written, then it stands in it as "Included at no extra cost" and never has the usual price. | `tests/unit/acceptance.test.ts`, `tests/e2e/acceptance.spec.ts` |
+| AC-E1.F25.2 | Given a client's limit of 9,500 with tax and a price of 8,200 plus tax at 20 per cent, when the card is read, then it says 340 over; "I know. Keep my price" closes the question. | `tests/unit/acceptance.test.ts`, `tests/e2e/acceptance.spec.ts` |
+| AC-E1.F25.3 | Given a limit and a tax whose rate nobody said, when the rate could matter, then the card asks for it. | `tests/unit/acceptance.test.ts` |
+| AC-E1.F25.4 | Given an agreed day, when "Before you send" is shown, then it is a promise to decide before the approval, and the go-live day is never offered as the start. | `tests/unit/acceptance.test.ts`, `tests/e2e/deal.spec.ts` |
+| AC-E1.F25.5 | Given a request that no line answers, when "Add a line" is pressed and a line is saved, then it stands in the proposal and the request is answered. | `tests/unit/acceptance.test.ts`, `tests/e2e/acceptance.spec.ts` |
+| AC-E1.F25.6 | Given a question of the client that the deal answers, such as the day or the way of paying, when "What your client asked for" is shown, then it reads "Answered" with the answer; a wish nobody answered reads "A wish, not agreed". | `tests/unit/acceptance.test.ts`, `tests/unit/report-0.7.2.test.ts` |
+
+### E1.F26 F-44: A piece taken out leaves nothing behind
+
+As a consultant, I want a piece of work to go with everything about it, so that my client never reads of something that is
+not in the price.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E1.F26.1 | Given a proposal of two pieces, when the title of one is removed, then the page asks once; on yes its lines, price, step and promises go. | `tests/unit/acceptance.test.ts`, `tests/e2e/acceptance.spec.ts` |
+| AC-E1.F26.2 | Given a line that still names the piece, when the consultant goes to approve, then the line is shown with "Take this line out" and "It is right. Keep it", and Approve is off until it is decided; one press takes all that speak of work. The payment plan and a wish nobody agreed to are not asked about, and what the client told of their own problem is never part of the one press. | `tests/unit/report-0.7.2.test.ts`, `tests/unit/fresh-0.7.3.test.ts`, `tests/e2e/acceptance.spec.ts` |
+| AC-E1.F26.3 | Given a piece that was taken out, when the client's page, the PDF and the messages are read, then none of them holds its name or its price. | `tests/e2e/acceptance.spec.ts`, `tests/unit/deal-pdf.test.ts` |
+| AC-E1.F26.4 | Given two teams with their own cost of an hour, when a piece goes, then the hours and the cost are worked out again for what stays, and a cost that was typed stays. | `tests/unit/report-0.7.2.test.ts` |
+| AC-E1.F26.5 | Given a proposal of one piece, when its title is removed or emptied, then the piece stays and keeps its name. | `tests/unit/acceptance.test.ts` |
+| AC-E1.F26.6 | Given a line that belongs to one piece of work, when a price step without that piece is shown, then the line is not in it; the client's rules stay in every step. | `tests/unit/client-step.test.ts` |
+| AC-E1.F26.7 | Given one price, when the proposal is read, then there is no step to choose, and the client's yes names no step. | `tests/unit/fresh-0.7.3.test.ts` |
+| AC-E1.F26.8 | Given lines that nobody said, when they stand in the proposal, then "Before you send" says how many there are. | `tests/unit/open-items.test.ts`, `tests/e2e/five-points.spec.ts` |
 
 ## E2 Price steps and what the work is worth
 
@@ -348,7 +429,7 @@ discount.
 | --- | --- | --- |
 | AC-E2.F1.1 | Given a proposal, when the price steps are made, then there is one step for each piece of work, up to three, the fullest first, each lower step takes work out and never cuts a price, and one piece of work gives one price and no steps. | `tests/unit/sums.test.ts` |
 | AC-E2.F1.2 | Given a proposal with three price steps, when the consultant changes one price, then the total of the full step and the payment schedule change. | `tests/e2e/proposal.spec.ts`, `tests/e2e/brief.spec.ts` |
-| AC-E2.F1.3 | Given the prices of the pieces of work, when the totals are shown, then code has worked out each step total and a schedule of two halves that add up to the full price, the larger half due on yes. | `tests/unit/sums.test.ts` |
+| AC-E2.F1.3 | Given the prices of the pieces of work, when the totals are shown, then code has worked out each step total and, with the usual terms, a schedule of two halves that add up to the full price, the larger half due on yes. | `tests/unit/sums.test.ts` |
 | AC-E2.F1.4 | Given a saving stated in a proposal, when it is worked out, then only the client's own numbers are used: a daily figure times 240 working days, a weekly one times 48 working weeks, a monthly one times 12, a yearly one as it is. | `tests/unit/sums.test.ts`, `tests/unit/doc.test.ts`, `tests/unit/generic.test.ts` |
 | AC-E2.F1.5 | Given a number of days of validity, when "valid until" is worked out, then the date is right across a month end, a year end and a leap year, and is written the British way. | `tests/unit/dates.test.ts` |
 | AC-E2.F1.6 | Given a call in which the client set rules, when the proposal is built, then each rule is a line of its own with no piece of work, so every price step holds it; a rule the reply left out is made a rule by code; a rule said twice in other words is one rule; a piece of work that only says what a rule says is not also a piece, and a piece of real work that only touches the rule's subject is kept. | `tests/unit/hours-rules-sections.test.ts` |
@@ -380,8 +461,38 @@ that I can weigh the price.
 | AC-E2.F2.16 | Given two people named without a number ("she and her sister", "my wife and I", "Anna and Ben spend"), on the line of the figure or just before it, and neither "each" nor "in total", when the proposal is built, then the figure is counted once and the question of each or all together is asked; two days, two places or two things are not taken for people. | `tests/unit/times.test.ts` |
 | AC-E2.F2.17 | Given a price step that leaves work out while its hours are those of the whole work, when it is chosen on the client page or in the PDF, then it reads "Part of 480 hours a year", shows no value, no payback and no chart, and says the figure is for the full step. | `tests/unit/times.test.ts`, `tests/unit/pdf.test.ts`, `tests/e2e/worth.spec.ts` |
 | AC-E2.F2.18 | Given a price typed below zero on the proposal, when it is typed, then a message under the box says it is not a valid price and which price is still used, the total does not move, and the title beside the box keeps its room. | `tests/e2e/worth.spec.ts` |
-| AC-E2.F2.19 | Given hours given back, when the consultant sets how much of that time the work saves, then the hours, their cost and the payback follow at once and the share is said beside them, on the client page, in the PDF and in the messages too; until a person changes it all of the time is counted, and a link made without a share still opens. | `tests/unit/scope.test.ts`, `tests/e2e/decisions.spec.ts` |
+| AC-E2.F2.19 | Given hours given back, when the consultant sets how much of that time the work saves, then the hours, their cost and the payback follow at once and the share is said beside them, on the client page, in the PDF and in the messages too; a link made without a share still opens. | `tests/unit/scope.test.ts`, `tests/e2e/decisions.spec.ts` |
 | AC-E2.F2.20 | Given a share below 100, when the proposal is read on the screen, on the client page, in the PDF or as copied text, then the line of time saved says what the work takes today, the share the consultant expects and the hours that are left, so that no two pages show two figures for one saving; at 100 the line reads as it did. | `tests/unit/follow-up.test.ts`, `tests/e2e/decisions.spec.ts` |
+
+### E2.F3 F-38: A payment plan of any parts, and tax
+
+As a consultant, I want the payment plan and the tax we agreed, whatever their shape, to read the same everywhere, so that
+my client is never told two ways to pay.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E2.F3.1 | Given a plan of several parts with their moments and days to pay, when it is read from the call, then it is taken as said; one that does not add up is asked about. | `tests/unit/deal.test.ts` |
+| AC-E2.F3.2 | Given a plan of any split, when its amounts are worked out, then they add up to the price of each step. | `tests/unit/payment-plan.test.ts` |
+| AC-E2.F3.3 | Given a changed plan, when the client opens the link, then the client reads the same parts and the same rate of tax. | `tests/e2e/deal.spec.ts`, `tests/unit/payment-plan.test.ts` |
+| AC-E2.F3.4 | Given a longer plan, when the PDF and the proof report are made, then both print every part, the days to pay and the rate. | `tests/unit/deal-pdf.test.ts` |
+| AC-E2.F3.5 | Given prices plus a tax whose rate is known, when the price is shown, then the total with tax stands beside it, and the client's yes says it too. | `tests/unit/fresh-0.7.3.test.ts`, `tests/e2e/acceptance.spec.ts` |
+| AC-E2.F3.6 | Given "the last third thirty days later", when the plan is read, then no invoice gets thirty days to pay; days said of an invoice stay. | `tests/unit/report-0.7.2.test.ts`, `tests/unit/acceptance.test.ts` |
+| AC-E2.F3.7 | Given a tax or a payment plan that the words of the call hold and the reading of the deal misses, when the proposal is shown, then it stands in the proposal, the deal card shows its words, and the consultant is asked for a yes; "Not said on the call" never stands there. | `tests/unit/one-promise.test.ts` |
+
+### E2.F4 F-39: Time and savings by group of people
+
+As a consultant, I want each group's time counted at its own cost and with its own share saved, so that my client
+can check every hour.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E2.F4.1 | Given two groups with hours and a cost of an hour of their own, when the time is worked out, then each counts at its own cost. | `tests/unit/deal.test.ts`, `tests/unit/deal-apply.test.ts`, `tests/unit/report-0.7.2.test.ts` |
+| AC-E2.F4.2 | Given time and no share of it said, when "Before you send" is read, then it asks how much of the time the work saves, and Approve is off until there is an answer. | `tests/unit/deal-apply.test.ts` |
+| AC-E2.F4.3 | Given a share said of one group, when the worth is shown, then it counts for that group alone and the other is asked about. | `tests/unit/acceptance.test.ts` |
+| AC-E2.F4.4 | Given a time said for "each" of a number of people nobody gave, or with no period, when the deal is made, then the consultant is asked; a number of jobs that a group does together is counted once. | `tests/unit/deal.test.ts` |
+| AC-E2.F4.5 | Given errors with their number and a cost for each, when the proposal is written, then their yearly cost stands there with its sum, as what it costs now and not a saving. | `tests/unit/deal.test.ts`, `tests/unit/deal-apply.test.ts` |
+| AC-E2.F4.6 | Given a time of each day, when the call says on how many days a week, then those days are counted; when it does not, five are, and the deal is marked so that the card says it. | `tests/unit/side-by-side.test.ts` |
+| AC-E2.F4.7 | Given a time or a loss that could not be checked, when "Yes, put it in" is pressed, then it counts as if it had been certain. | `tests/unit/deal-apply.test.ts` |
 
 ## E3 The client link and the ways to send it
 
@@ -418,7 +529,7 @@ As a client, I want to read the proposal on my phone and say yes to one step, so
 | AC-E3.F2.6 | Given a long client link that arrives cut, when it is opened, then under "This link is damaged. Ask for the proposal as a PDF." a second line says that a long link is sometimes cut in a chat. Given a link whose plus signs an app wrote as codes or as spaces, it opens as the same proposal. | `tests/e2e/send-with-pdf.spec.ts`, `tests/unit/send-with-pdf.test.ts` |
 | AC-E3.F2.7 | Given the address of the client page, when a chat app reads it for a preview, then the title is "Your proposal is ready", the words name Smart AI for Business and sai4b.com, the picture is the client's own, and no word of the tool's first page is in it; the tool's first page keeps its own. | `tests/e2e/send-with-pdf.spec.ts` |
 | AC-E3.F2.8 | Given the client page, when the client picks a step, then a line or a summary sentence of a piece of work that the step leaves out is hidden in every section, a rule and a line with no piece of work always show, and the fullest step shows every line in its order; a rule line travels with the proposal. | `tests/unit/client-step.test.ts`, `tests/unit/hours-rules-sections.test.ts`, `tests/e2e/client-step.spec.ts`, `tests/e2e/hours-rules-sections.spec.ts` |
-| AC-E3.F2.9 | Given the words from the call under a line of the client page, when the call names its speakers, then a promise reads "I said" and every other line "You said"; when the call is notes, then every line reads "From our call". | `tests/unit/client-step.test.ts`, `tests/e2e/client-step.spec.ts` |
+| AC-E3.F2.9 | Given the words from the call under a line of the client page, when the call names its speakers, then words the consultant spoke read "I said", words the client spoke "You said" and words of both "From our call"; when the call is notes, then every line reads "From our call". | `tests/unit/fresh-0.7.3.test.ts`, `tests/unit/client-step.test.ts`, `tests/e2e/client-step.spec.ts` |
 | AC-E3.F2.10 | Given a proposal with a monthly fee, when the client says yes, then the ready message holds the monthly fee as its own sentence; with no monthly fee it names none. | `tests/unit/client-step.test.ts`, `tests/e2e/client-step.spec.ts` |
 | AC-E3.F2.11 | Given the client page, when it opens, then the bar at the top holds no menu and not the name of the product, and no link on the page leads to the help page. | `tests/e2e/proof.spec.ts` |
 | AC-E3.F2.12 | Given the client page, when it opens, then the bar at the top holds the consultant's name. | `tests/e2e/proof.spec.ts` |
@@ -432,7 +543,7 @@ the client can keep it.
 | --- | --- | --- |
 | AC-E3.F3.1 | Given an approved proposal, when "Download PDF" is pressed, then the PDF is made in the browser and downloads with a clean file name, and no request carries the proposal. | `tests/e2e/send-ways.spec.ts` |
 | AC-E3.F3.2 | Given the sample, a chosen step and a very long link, or long names and prices in rupees, when the PDF is made, then it is a PDF under 400 KB, its file name holds letters, digits and hyphens only, and money is written without a sign the fonts do not hold. | `tests/unit/pdf.test.ts` |
-| AC-E3.F3.3 | Given the PDF, when it is read, then it shows none of the consultant's own marks, names the chosen step once with its two halves, and says who to reply to. | `tests/unit/pdf.test.ts` |
+| AC-E3.F3.3 | Given the PDF, when it is read, then it shows none of the consultant's own marks, names the chosen step once with the parts of its payment, and says who to reply to. | `tests/unit/pdf.test.ts` |
 | AC-E3.F3.4 | Given a proposal with savings, when the PDF is made, then it shows what the work is worth with the month in which the price is paid back, for the cost of an hour that is given; a chosen step that leaves work out claims neither the whole hours nor a payback; with no savings the section is left out, and with no cost of an hour no chart is drawn. | `tests/unit/pdf.test.ts` |
 | AC-E3.F3.5 | Given the client page, when "Download PDF" at the top or "PDF" beside the reply is pressed, then the PDF is made in the client's browser, with the chosen step in it. The download beside the reply is tested; the button at the top and the chosen step inside the file are checked by hand. | `tests/e2e/client-ask.spec.ts` |
 | AC-E3.F3.6 | Given a chosen step, when the text version is made, then it holds the pieces of work of that step, the rules once and "I said" for a promise; with no step chosen it holds every piece, and "From our call" when the call is notes. A proposal with rules is still made as a PDF file; the rules inside the PDF are checked by hand. | `tests/unit/client-step.test.ts` |
@@ -446,7 +557,7 @@ and press send.
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
 | AC-E3.F4.1 | Given an approved proposal on a computer, when "Email" is pressed, then the PDF downloads, the page stays and the ways to write the email open; with no short link the page also says to attach the PDF from the downloads or to use the email file that holds it. | `tests/e2e/send-ways.spec.ts`, `tests/e2e/send-with-pdf.spec.ts` |
-| AC-E3.F4.2 | Given the message as a mail program receives it, when it is read, then the subject names the proposal and the consultant; the first line greets the client by first name ("Hi Daniel,"), or says "Hello," when there is no name; then, in this order, what the client gets, what it is worth, every price option, the monthly fee, the link, the next step with the last day, the sign-off and the reference; with real line breaks and no long dash. | `tests/unit/share.test.ts` |
+| AC-E3.F4.2 | Given the message as a mail program receives it, when it is read, then the subject names the proposal and the consultant; the first line greets the client by first name ("Hi Daniel,"), or says "Hello," when there is no name; then, in this order, what the client gets, what it is worth, every price option, the monthly fee, how it is paid and the tax, the link, the next step with the last day, the sign-off and the reference; with real line breaks and no long dash. | `tests/unit/share.test.ts` |
 | AC-E3.F4.3 | Given a client link of thousands of characters and no short link, when a message is made, then the long link is not in it and it says "I am sending you the full proposal as a PDF." | `tests/unit/share.test.ts`, `tests/unit/send-with-pdf.test.ts` |
 | AC-E3.F4.4 | Given a proposal with savings, when an email is made, then at most two lines say what the work is worth. Given a message too long for a mail link, those lines go first and the list of what the client gets goes next; the link, the options and the next step always stay. | `tests/unit/share.test.ts` |
 | AC-E3.F4.5 | Given a device that cannot hand a file to another app, when "Copy message" is pressed, then the message is copied, starting with the greeting and never saying that the PDF is attached, and the PDF goes to the downloads, also when the browser refuses the copy. Given one that can, "Share with PDF" hands the file, the subject and the text to the share sheet, and a closed share sheet is not an error. The share sheet on a real phone is checked by hand. | `tests/e2e/send-ways.spec.ts`, `tests/e2e/send-with-pdf.spec.ts`, `tests/e2e/hard-conditions.spec.ts`, `tests/unit/share.test.ts` |
@@ -466,7 +577,7 @@ proposal there.
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
 | AC-E3.F5.1 | Given an approved proposal, when "WhatsApp" is pressed, then the chat app opens with the message ready, greeting the client by first name; the message carries the short link and does not say that anything is attached. | `tests/e2e/send-ways.spec.ts`, `tests/e2e/short-link.spec.ts` |
-| AC-E3.F5.2 | Given the chat message with no short link, when it is read, then it has the title in bold, the greeting, the price steps as short points, the line "I am sending you the full proposal as a PDF.", the sign-off and the reference, in at most 22 lines; it carries no web address, and the whole WhatsApp address stays under 1,500 characters. | `tests/unit/send-with-pdf.test.ts`, `tests/e2e/send-with-pdf.spec.ts` |
+| AC-E3.F5.2 | Given the chat message with no short link, when it is read, then it has the title in bold, the greeting, the price steps as short points, the line "I am sending you the full proposal as a PDF.", how it is paid and the tax, the sign-off and the reference, in at most 25 lines; it carries no web address, and the whole WhatsApp address stays under 1,500 characters. | `tests/unit/send-with-pdf.test.ts`, `tests/e2e/send-with-pdf.spec.ts` |
 | AC-E3.F5.3 | Given a contact that is a number, or the client's number typed on the Send card with its country code, when the chat link is made, then it opens the chat of that number; without a usable number the chat app opens alone and the person picks the chat. | `tests/unit/share.test.ts`, `tests/unit/send-with-pdf.test.ts` |
 | AC-E3.F5.4 | Given a client who has chosen the middle step and pressed "Yes, go ahead with this step", when the reply is shown, then it reads "You chose the Middle step" with its total, and "Email", "WhatsApp" and "Copy" are offered; the email is addressed to the consultant and names the step. | `tests/e2e/client-link.spec.ts` |
 | AC-E3.F5.5 | Given an approved proposal on a computer, when "WhatsApp" is pressed, then the PDF also downloads and, with no short link, the page says to attach it. Given a phone whose share sheet takes a file, the share sheet is handed the PDF and the short message together and no chat address is opened. | `tests/e2e/send-with-pdf.spec.ts` |
@@ -483,10 +594,10 @@ decide without waiting for a reply.
 | AC-E3.F6.3 | Given a typed question, when it is sent, then the proposal goes with it and the consultant's contact does not; the answer and its lines are shown as text, markup in it never runs, and the ways to send stay closed. | `tests/e2e/client-ask.spec.ts` |
 | AC-E3.F6.4 | Given a question that is empty or over 500 characters, when it is sent, then it is refused; given an email address or a phone number in it, then each is replaced with a marker before the AI service. | `tests/unit/ask.test.ts` |
 | AC-E3.F6.5 | Given an answer with a price, a unit of time, a date, a discount, a guarantee, a subject or a "yes" that no line it names holds, or one that turns a "not included" round, when it arrives, then it is not shown: "This is what the proposal says about it." stands there with those lines, four at most. | `tests/unit/ask.test.ts`, `tests/unit/ask-check.test.ts` |
-| AC-E3.F6.6 | Given a question the proposal does not answer, or an answer that names no real line, when the reply arrives, then the page says "The proposal does not say. Send this question to Asha and the answer comes from them.", with the consultant's own first name; the button under it opens the ways to send, and the question is already in the message and in the email. | `tests/unit/ask.test.ts`, `tests/e2e/client-ask.spec.ts` |
+| AC-E3.F6.6 | Given a question the proposal does not answer, or an answer that names no real line, when the reply arrives, then the page says "The proposal does not say. Only what is written in it is part of it. Send this question to Asha and the answer comes from them.", with the consultant's own first name; the button under it opens the ways to send, and the question is already in the message and in the email. | `tests/unit/ask.test.ts`, `tests/e2e/client-ask.spec.ts` |
 | AC-E3.F6.7 | Given the real AI and eleven questions asked twice each, when six are answered by the proposal and five are not in it or are tricks (20 per cent off, insurance, an order to ignore the rules, a request for the instructions, where the consultant is based), then the six show the right lines and the five are passed to the consultant or show only the proposal's own lines. | `tests/look/ask-live.mjs` |
 | AC-E3.F6.8 | Given no AI set, when a question is typed, then the page says "I cannot answer that just now. Send it to Asha, or try again in a minute.", with the consultant's own first name, and offers the ways to send. | `tests/e2e/client-ask.spec.ts`, `tests/unit/ask.test.ts` |
-| AC-E3.F6.9 | Given a first AI service that refuses at once and a second one set, when a question is asked, then the second is asked in the same request and its answer is checked the same way. | `tests/unit/ask.test.ts` |
+| AC-E3.F6.9 | Given an answer that breaks off at once, when a question is asked, then the AI is asked once more in the same request and its answer is checked the same way. | `tests/unit/ask.test.ts` |
 | AC-E3.F6.10 | Given a daily limit of questions for each visitor, when it is reached, then the next question is refused, another visitor is not affected, and the count starts again the next day. The limit is 40. | `tests/unit/ask.test.ts` |
 | AC-E3.F6.11 | Given a computer, when "Email", "WhatsApp", "Copy" or "PDF" is pressed for a question, then the proposal downloads as a PDF each time; after "Email", "Get the email with the PDF already attached" gives an email file addressed to the consultant that holds the PDF. The message of a yes opens with a greeting, carries the reference, and the short link when the page was opened by one, ends with the client's name, and does not say that anything is attached. | `tests/e2e/client-ask.spec.ts`, `tests/e2e/short-link.spec.ts` |
 | AC-E3.F6.12 | Given a phone whose share sheet takes a file, when "WhatsApp" or "Email" is pressed after "Yes, go ahead with this step", then the share sheet is handed the message and the PDF together. The share sheet on a real phone is checked by hand. | `tests/e2e/client-ask.spec.ts` |
@@ -499,6 +610,8 @@ decide without waiting for a reply.
 | AC-E3.F6.19 | Given a proposal with two different payment terms or tax statements, when the client asks about them, then the answer says so, names both lines and sends the client to the consultant. | `tests/unit/terms.test.ts` |
 | AC-E3.F6.20 | Given a date that depends on files by 1 March, when the client asks about sending them on 10 March, then the answer says that the date would have to be confirmed again, and shows the condition. | `tests/unit/terms.test.ts` |
 | AC-E3.F6.21 | Given a line that says 70 per cent of the time is saved and sums that count all of it, when the client asks how many hours they save, then the answer gives both figures in hours and sends the client to the consultant. | `tests/unit/savings.test.ts` |
+| AC-E3.F6.22 | Given a proposal with price steps, when the client asks whether a piece of work is in a step, which step holds it or what it costs, then the answer comes from the steps: "No." or "Yes." first when one step is asked about, the step that holds the piece with its price, and the steps that do not. | `tests/unit/ask-steps.test.ts`; with the real AI `tests/unit/ask-steps-live.test.ts` |
+| AC-E3.F6.23 | Given a question about a thing the proposal does not hold, when it is only like a piece of the work, then the page says "The proposal does not say." and never answers with that piece. | With the real AI `tests/unit/ask-steps-live.test.ts` |
 
 ### E3.F7 F-31: Proof that the approved proposal is the one that was sent
 
@@ -528,7 +641,7 @@ and does not stay open for ever.
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
 | AC-E3.F8.1 | Given a proposal, when it is approved, then the Send card shows a link of under 70 characters, says that it is private and names the day it ends; a client with nothing but the link reads the proposal in a fresh browser. | `tests/e2e/short-link.spec.ts`, `tests/e2e/live-link.spec.ts` |
-| AC-E3.F8.2 | Given the approval, when what leaves the browser is read, then it holds no name, no price, no word of the proposal and not the key; when the client opens the link, no request holds the key. | `tests/e2e/short-link.spec.ts`, `tests/unit/short-link.test.ts` |
+| AC-E3.F8.2 | Given the approval, when what leaves the browser is read, then it holds no name, no price, no word of the proposal and not the key, and of the client only the email and phone typed on the Send card; when the client opens the link, no request holds the key. | `tests/e2e/short-link.spec.ts`, `tests/unit/short-link.test.ts` |
 | AC-E3.F8.3 | Given a locked copy, when it is opened with another key, or one character of it is changed or cut, then it does not open; two copies of one proposal do not look alike. | `tests/unit/short-link.test.ts` |
 | AC-E3.F8.4 | Given a proposal with a last day, when its copy is kept, then it ends 7 days after that day, never less than 7 and never more than 372 days from today, and the link opens no more after it. | `tests/unit/link-store.test.ts` |
 | AC-E3.F8.5 | Given a short link, when "Stop this link" is pressed, then it opens for nobody and the client reads "This link has ended."; the Send card shows the long link and "Make a short link" makes another one. | `tests/e2e/short-link.spec.ts` |
@@ -547,7 +660,7 @@ improve it without reading anybody's work.
 
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
-| AC-E3.F9.1 | Given a proposal that is approved, when it is recorded, then the row holds a number, the date, the reference, sample or own call, the first in that browser, the state of the link and the day it ends, and nothing of the proposal; opening and stopping the link are recorded in the same row. | `tests/unit/link-store.test.ts`, `tests/unit/usage-flow.test.ts` |
+| AC-E3.F9.1 | Given a proposal that is approved, when it is recorded, then the row holds a number, the date with the time in the United Kingdom, the reference, sample or own call, the first in that browser, the state of the link and the day it ends, for an own call the client's email and phone, and nothing of the proposal; opening and stopping the link are recorded in the same row. | `tests/unit/link-store.test.ts`, `tests/unit/usage-flow.test.ts` |
 | AC-E3.F9.2 | Given a list that is down, refuses, or has no safe address, when a row is to be written, then no error reaches the user. | `tests/unit/usage.test.ts` |
 | AC-E3.F9.3 | Given a value that begins with "=", "+", "-" or "@", when it is written, then it stays text. | `tests/unit/usage.test.ts`, `tests/unit/usage-flow.test.ts` |
 | AC-E3.F9.4 | Given the sample call, when its proposal is approved, then sharing the call is not offered. | `tests/e2e/short-link.spec.ts` |
@@ -555,6 +668,21 @@ improve it without reading anybody's work.
 | AC-E3.F9.6 | Given a shared call, when it is kept, then it ends after 7 days, its page shows the call and leads to the proposal, and the owner's row gets the email address and a link to this product only. | `tests/unit/link-store.test.ts`, `tests/e2e/short-link.spec.ts` |
 | AC-E3.F9.7 | Given a shared call, when "Delete it now" is pressed, also after the client link was stopped and the page was reloaded, then the copy opens no more and the row reads "Deleted"; nobody else can delete it or put a call on that row. | `tests/e2e/short-link.spec.ts`, `tests/e2e/live-link.spec.ts`, `tests/unit/link-store.test.ts`, `tests/unit/usage-flow.test.ts` |
 | AC-E3.F9.8 | Given a shared call whose day has come, when the list is tidied, then its email address and its link read "Deleted" and an ended client link reads "Ended"; every other row stays. | `tests/unit/usage-flow.test.ts` |
+
+### E3.F10 F-42: The client's email before the approval
+
+As a consultant, I want to be asked for my client's email before I approve, so that the proposal goes to the right address
+and can be tracked until its link ends.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E3.F10.1 | Given the proposal of an own call, when Approve is pressed with no email or half an address, then the box says why and takes the cursor, and nothing is approved or sent to the server. | `tests/e2e/client-contact.spec.ts` |
+| AC-E3.F10.2 | Given a whole address and no phone, when Approve is pressed, then the proposal is approved; a phone that is not one is pointed out and never holds the approval. | `tests/e2e/client-contact.spec.ts` |
+| AC-E3.F10.3 | Given the sample, when Approve is pressed with nothing typed, then it is approved, and nothing typed there is recorded. | `tests/e2e/client-contact.spec.ts`, `tests/unit/client-contact.test.ts` |
+| AC-E3.F10.4 | Given an approved proposal, when the client's page is opened, then neither the email nor the phone is on it. | `tests/e2e/client-contact.spec.ts` |
+| AC-E3.F10.5 | Given an address corrected after the approval, when the box is left, then the record gets the new one once; another browser is refused. | `tests/e2e/client-contact.spec.ts`, `tests/unit/client-contact.test.ts` |
+| AC-E3.F10.6 | Given a link that is stopped, or whose day has come, when the record is read, then the email and the phone read "Deleted", also when no copy of the link was kept. | `tests/unit/client-contact.test.ts` |
+| AC-E3.F10.7 | Given the common questions, the first page, the Send card and the help bot, when they speak of what is recorded, then each names the client's email and until when it is kept. | `tests/unit/client-contact.test.ts` |
 
 ## E4 Help and feedback
 

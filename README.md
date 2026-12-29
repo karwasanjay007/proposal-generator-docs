@@ -11,9 +11,9 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 | Code | `proposal-generator` (private) |
 | Built by | Sanjay Karwa, [Smart AI for Business](https://www.sai4b.com) |
 | Made with | Next.js and React on four server routes, and a private file store that holds locked copies for the client links. See [the tech stack](TECH-STACK.md) |
-| Status | Version 0.6.0 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
+| Status | Version 0.7.7 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
 | Test results | [Each requirement done, with what the page showed and a screen of each](TEST-RESULTS.md) |
-| Versions | 0.6.0 is on the live link; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
+| Versions | 0.7.7 is on the live link; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 
@@ -70,6 +70,13 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | F-24 | What the consultant turned down on the call is no piece of work and has no price: it stands under "What is not included" with the words said | Yes |
 | F-25 | One thing both in and out of the proposal, or a price that is not the one said on the call, stops the approval until the consultant decides it | Yes |
 | F-26 | What the consultant only said they would check stays a promise to settle, never work with a price | Yes |
+| F-37 | "Is this the deal you agreed?": one card with each price, the total, the monthly fee, tax, payment, the last day, the time today and the time saved, each with the words of the call and the number of its line. Approve waits for "Yes, this is the deal", and a later change asks again | Yes, for your own call |
+| F-38 | A payment plan of up to twelve parts, the days to pay, and a tax rate, the same on every page and in every message | Yes |
+| F-39 | Hours and cost of an hour for each group of people, on the days a week the call says, and what errors cost today, kept apart from the time saved | Yes |
+| F-40 | Two readings of the call, made apart, checked by code against the lines and against each other; what they do not agree on is asked, also whether a thing was turned down or put off | Yes; it needs the AI |
+| F-41 | What the call left open is asked, never guessed: two prices, a range, a total that does not add up, a weekday that does not fit its date. A guess of the AI reads "Not from the call" and is counted under "Before you send" | Yes |
+| F-43 | Work called included has no price; the client's budget stands beside each price step and a step over it is named | Yes |
+| F-44 | A piece of work is taken out whole: its price, step, days, promises, hours and share of the payment go with it, and a line that may still speak of it is shown | Yes |
 | F-27 | The payment plan, the tax and the share of the time saved that were agreed on the call wait for the consultant's yes and then read the same in every part; a test agreed on the call is the "Done when" | Yes |
 | F-28 | The consultant is asked how much of the time the work saves when the call does not say it, and decides on each promise with a day or a test before the approval | Yes |
 | F-30 | "Ready to send?": one strip says "Not ready yet", "Ready to approve", "Approved" or "Changed since you approved it", and counts the promises settled, the requests settled, the price and terms, and the lines from the call | Yes |
@@ -88,6 +95,7 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | Requirement | Feature | Supported |
 | --- | --- | --- |
 | F-12 | Approve, then "Copy link" or "Copy as text". The link is the short private one of F-33. A proposal with more than a link can hold is said to be too long before the approval; nothing is cut in silence | Yes |
+| F-42 | The client's email address is needed before the proposal of your own call is approved; the phone is optional; the sample needs neither | Yes |
 | F-33 | A short private link: the browser locks the proposal, and the server keeps a copy it cannot read. The link ends 7 days after "valid until", and "Stop this link" ends it at once. Earlier links that still open are listed, each with "Stop". When no copy can be kept, the long link, which holds the proposal itself, is used | Yes; whoever holds the link can open it |
 | F-34 | One letter for email, chat and copy: a greeting by first name, what the client gets, what it is worth, the price options, the short link, the next step and the reference. "Attached" is said only where the file goes with the message | Yes |
 | F-31 | A reference worked out from what the client reads. The proposal, the client's page, the PDF, the copied text and the client's yes show the same one | Yes; it shows that two copies match, not who wrote them, and it is not a signature |
@@ -112,10 +120,10 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 
 | Requirement | Feature | Supported |
 | --- | --- | --- |
-| Beyond the specification | A choice of AI service by a setting: the server asks the one whose key is set, or two in a fixed order. One is set: OpenRouter with `deepseek/deepseek-v4.1-flash` | Yes; see [the known limits](REPORT.md#known-limits) |
+| Beyond the specification | One AI service and one model for every request: OpenRouter with `deepseek/deepseek-v4.1-flash` | Yes; see [the known limits](REPORT.md#known-limits) |
 | Beyond the specification | Three checks in code after the AI answers: a reply over the limits is cut to them, a date or figure that only a promise brought in is taken out of the proposal, a line naming an amount of money is dropped | Yes |
 | Beyond the specification | A call of up to 12,000 words is read whole; a longer one is refused, never cut; a call under 40 words gets a warning with a way on | Yes |
-| F-35 | A record of use for the owner: one row for each approved proposal, with no name, no price and no word of a call or a proposal. A call is shared with OfferProof only after the consultant ticks a box and presses "Share it for 7 days", never for the sample; "Delete it now" takes it back | Yes |
+| F-35 | A record of use for the owner: one row for each approved proposal, with the client's email address and, when given, phone number of an own call until the client link ends, and with no name, no price and no word of a call or a proposal. A call is shared with OfferProof only after the consultant ticks a box and presses "Share it for 7 days", never for the sample; "Delete it now" takes it back | Yes |
 | F-36 | Five proposals a month from the user's own calls. The sample is free, and a try that failed does not count. At five the page says on which day it starts again and keeps the call in the box. One connection has at most 40 a day | Yes; counted in the browser, so clearing it starts the count again |
 | Beyond the specification | "Help and feedback": eight common questions and a help bot that answers and logs the message, up to 20 messages a day for one visitor | Yes |
 | Beyond the specification | A designed look on every screen: a 3D scene on the first screen, pictures made for the product, drawn icons, and the brand mark as a link to [sai4b.com](https://www.sai4b.com) | Yes |
@@ -165,6 +173,9 @@ Every diagram is PlantUML source with its SVG beside it.
 - For each approved proposal the owner gets one row: an id, the dates, the reference, whether it was the sample call,
   whether it was the first in that browser, and when the link ends, was last opened or was stopped. It holds no name, no
   price and no word of the call or the proposal.
+- For your own call the row also holds your client's email address, which is needed before you approve, and their phone
+  number if you give it, so that each proposal can be tracked. Both are cleared 7 days after the proposal's "valid until"
+  date. Neither is in the proposal, the PDF or the client link, and nothing typed on the sample call is recorded.
 - Your call is kept only if you tick "Share this call and proposal with OfferProof for 7 days" and press the button. The
   owner can then read both, and your email address if you gave it. The copy is deleted after 7 days, or when you press
   "Delete it now". The version history of the owner's sheet can hold a cleared email address for longer.
