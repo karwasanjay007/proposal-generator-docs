@@ -120,7 +120,8 @@ latest run of its kind, with its date and the version it ran on. None of these w
 The printed results are in [evidence/](evidence/): the
 [unit tests](evidence/unit-tests.txt), the [first run of the unseen calls](evidence/unseen-first-run.txt), the
 [checks of the test results page](evidence/last-results-live.txt), the [type check](evidence/type-check.txt) and the
-[recorded runs](evidence/recorded-runs.txt) up to 0.7.7. Each requirement with what the page showed and a screen of each is in
+[recorded runs](evidence/recorded-runs.txt) up to 0.7.7. The ten calls of the second unseen set, each with the proposal
+the live site wrote from it, can be read in [evidence/unseen-calls](evidence/unseen-calls/README.md). Each requirement with what the page showed and a screen of each is in
 [the test results](TEST-RESULTS.md).
 
 ## The test set with the real AI
