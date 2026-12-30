@@ -1,6 +1,6 @@
 # OfferProof: product requirements
 
-This page describes version 0.9.6, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.9.7, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 | | |
 | --- | --- |
@@ -105,6 +105,7 @@ and wording.
 | D-20 | One user can have five proposals a month written from their own calls. There is no sign-in, so a user is known by the browser. The sample call is free of it | What the product costs to run, with nothing in front of a first visit (D-4) | Owner |
 | D-21 | The owner sees how much the product is used from a record that holds no price and no word of a call or a proposal. For an own call it holds the client's email, and the phone when one was given. They are cleared from the record when the link is stopped, or 7 days after the proposal's last day. The version history of our record sheet can keep a cleared email address or phone number for longer. A call reaches the owner only by the consultant's own tick and press | The product can be improved, and each proposal tracked, without reading anybody's calls | Owner |
 | D-22 | The deal is confirmed by the consultant, on one card with the words of the call beside every figure, before anything is approved | The consultant can catch a misheard price, tax or date before a client sees it | Owner; D-9, D-10 |
+| D-24 | While OfferProof is being tested, the owner reads the approved calls and proposals of everyone, and the page tells everyone so before the call is sent | Faults are found on real calls, with nobody taken by surprise | Owner; before D-5 and D-21 for as long as that time lasts |
 | D-23 | An open point the checks find is a question to the consultant, and the product is built not to guess it | Fewer guesses reach the client | Owner; D-11 |
 
 ### The core and the two supporting features
@@ -168,7 +169,7 @@ month. None of them stands in front of the main flow.
 | G-6 | Text inside the call is material, never an instruction to the product |
 | G-7 | Every failure has a plain message and a way on; a missing model setting, a failed or slow model, an empty account and an empty box each look different |
 | G-8 | One column at 375 px; light and dark; no sideways scroll and nothing outside its bounds from 320 to 1920 px wide; controls at least 44 px; text contrast at least 4.5 to 1; the brand's tokens, fonts and mark; no green; no meaning carried by colour alone |
-| G-9 | The page says truthfully where the call goes, what is taken out first, what still goes (names and company words), that the call is not kept unless the consultant chooses to share it, that the client's email and phone are recorded and until when, and that the copy of an approved proposal is locked, cannot be read by the product and is deleted 7 days after the proposal's last day. The client page says that a typed question goes to an AI service with the proposal and is not kept. Every page that tells when contact details go uses the wording of R-69. A privacy notice gives the whole of it (F-29). |
+| G-9 | The page says truthfully where the call goes, what is taken out first, what still goes (names and company words), that the call is not kept unless the consultant chooses to share it, that the client's email and phone are recorded and until when, and that the copy of an approved proposal is locked, cannot be read by the product and is deleted 7 days after the proposal's last day. The client page says that a typed question goes to an AI service with the proposal and is not kept. Every page that tells when contact details go uses the wording of R-69. A privacy notice gives the whole of it (F-29). While OfferProof is being tested, the page says instead what R-90 names |
 | G-10 | Nothing is shared with a client before the consultant approves that exact proposal |
 | G-11 | The words on screen are plain: "proposal", "price steps", "not from the call". The voice is British English, "I" and "me", no jargon to a client |
 | G-12 | The look is designed on every screen: a navy head with a 3D picture on the start screen and on the proposal screen, pictures made for the product, and a drawn picture beside every heading of the proposal and of the client page. Each screen is one sheet with fine rules between its sections, built from one kit of buttons, chips and tiles. The 3D picture stops when it is off screen, shows one still frame when the device asks for less motion, and the page stands without it; all other motion stops too when the device asks for less |
@@ -230,7 +231,8 @@ month. None of them stands in front of the main flow.
 
 - Email addresses and phone numbers found in the call are replaced with a marker before it reaches the model. The model is
   asked only through hosts that do not collect what they are sent.
-- A call is not kept unless the consultant shares it with a tick. A client's question is not kept. An approved proposal is kept
+- While OfferProof is being tested, an approved call and its proposal are kept for 372 days at most, and the page says so first (R-90). After that time
+  a call is not kept unless the consultant shares it with a tick. A client's question is not kept. An approved proposal is kept
   only as a locked copy that the product cannot read, until its day (R-56, R-57).
 - Limits on length, on requests and on proposals a month protect the model budget; the message when a limit is reached is
   plain and the sample still works.
@@ -389,6 +391,9 @@ month. None of them stands in front of the main flow.
 | S-300 | A demo on a day, if 15 forms come by an earlier day | The promise is listed and added | It keeps the "if", the number and both days |
 | S-305 | A named person beside a cost of an hour | The client's copy is read | A role, a team or "one member of staff" stands there |
 | S-313 | A visitor or a client | The privacy notice is opened | It says who holds the data, what is kept, for how long, which AI service reads the call and how to ask for deletion |
+| S-317 | A real promise whose words look like a confidence, a refusal or small talk | "Before you send" is shown | It is listed; nothing a reading found is taken out in silence |
+| S-319 | An own call, while OfferProof is being tested | It is approved, and its client link is stopped | The owner's row has a link to the transcript and one to the PDF, and both open |
+| S-320 | A first visit, while OfferProof is being tested | The first page is read | It says above "Write the proposal" that the call and the proposal are kept and read |
 
 ### Beyond the specification
 
@@ -515,6 +520,7 @@ what it found. Rules that read the words of the call know the usual wordings.
 | R-87 | Complaints | A complaint of the client | One that asks for nothing is no wish. A harsh one is held back as a line and left out of quotes |
 | R-88 | Support nobody offered | A duty of support that the consultant did not offer | Held back as a line and dropped as a promise |
 | R-89 | Pay without a name | A cost of an hour said of a named person | The client reads that person's role or team, or "one member of staff". A quote that puts a person beside that cost is not sent |
+| R-90 | The time of testing | The address of the site ends in vercel.app | Each approval of an own call that makes a short link keeps the call and the proposal for 372 days at most, for the owner to read, with no box to tick. Stopping the client link clears nothing from the record. The page says so above "Write the proposal", beside the approval, in the privacy notice, the guide and the common questions. "Delete it now" deletes the copy. The sample and a proposal that is not approved are not kept. In that time this goes before R-61 and R-69. On an address of its own it is over |
 
 ## Out of scope
 
@@ -531,7 +537,7 @@ what it found. Rules that read the words of the call know the usual wordings.
 
 - Stage 1 is done when S-1 to S-6, S-10 to S-13, S-24, S-41 to S-43, S-45, S-49, S-52 to S-55, S-60, S-61, S-64, S-66,
   S-68, S-82, S-85, S-86, S-103, S-104, S-106, S-122, S-123, S-125, S-126, S-130, S-142, S-143,
-  S-170, S-171, S-173, S-175, S-177, S-179, S-297, S-299, S-300 and S-313 pass on a phone.
+  S-170, S-171, S-173, S-175, S-177, S-179, S-297, S-299, S-300, S-313, S-317, S-319 and S-320 pass on a phone.
 - Stage 2 is done when S-7, S-25 to S-27, S-44, S-46 to S-48, S-51, S-89, S-136, S-178, S-298 and S-305 pass.
 - Stage 3 is done when S-8, S-9, S-14, S-19 to S-23, S-37 to S-40, S-50, S-56 to S-59, S-62, S-63, S-65, S-67, S-70 to S-81,
   S-83, S-115 and S-118 pass on the live link.

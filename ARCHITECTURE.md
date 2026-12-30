@@ -1,6 +1,6 @@
 # Proposal Generator: architecture
 
-This page describes OfferProof version 0.9.6, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.9.7, live at https://offerproof-ten.vercel.app.
 
 | | |
 | --- | --- |
@@ -56,7 +56,7 @@ This page describes OfferProof version 0.9.6, live at https://offerproof-ten.ver
 - Each time a client link is asked for, one row goes to the owner's private sheet: dates, the reference and the state of
   the link, with no name, no price and no word of the call. For an own call it also holds
   [the client's email address and phone number](docs/data-model.md#the-record-of-use). They are cleared from the record when the link is stopped, or 7 days after the proposal's last day. The version history of our record sheet can keep a cleared email address or phone number for longer. A call is shared with the owner only when the consultant ticks
-  a box and presses "Share it for 7 days".
+  a box and presses "Share it for 7 days". While OfferProof is being tested, the call and the proposal are kept with each approval of an own call: see [what is kept in that time](docs/data-model.md#while-offerproof-is-being-tested).
 - One bar and one foot stand on every page, and the foot leads to the three pages for reading. On a client's page the bar holds the consultant's name only, and the foot links to the privacy notice.
 
 ## Decisions
@@ -160,7 +160,7 @@ The question route and the link route:
 | `app/page.tsx` | The one page of the tool: the start screen, then the proposal between "Ready to send?" and Send, with the checks before Send. It works out the reference, the state and the checks after every change, tells the bar what is on the screen, and keeps two tabs of one browser on the same draft |
 | `app/c/page.tsx` | The client page. A short link (`#s=`) makes it fetch the locked copy and open it in the browser; a long link (`#p=`) holds the proposal itself and needs no request |
 | `app/c/layout.tsx` | The client page's own title, words and picture for a chat app's preview of a client link |
-| `app/kept/page.tsx` | "A shared call": the call and the proposal a consultant chose to share, for the owner to read, with the day the copy is deleted |
+| `app/kept/page.tsx` | "A shared call": the call and the proposal a consultant chose to share, for the owner to read, with the day the copy is deleted. It saves the PDF and the transcript as files; `&open=pdf` and `&open=call` at the end of its address go straight to each |
 | `app/kept/layout.tsx` | The title of that page, and the word to search engines not to list it |
 | `app/not-found.tsx` | An address that does not exist: the same head, and a way back to the tool and to the help page |
 | `app/error.tsx` | A page that stopped with an error: "Try again", and on the tool a way to save the draft as a file or clear it |
@@ -330,6 +330,7 @@ The question route and the link route:
 | `lib/sample-result.ts` | The saved result for the sample call. `withSampleWish` shows the month-end in one day once, as "Your wish, and not agreed yet", also on a sample the model wrote |
 | `lib/help.ts` | The help page's checks, the request to the help bot and the check of its reply |
 | `lib/faq.ts` | The common questions and their saved answers, one list for the help page, the first page and the chat button |
+| `lib/test-phase.ts` | Whether OfferProof is in its time of testing, for how long copies are kept in it, and the words that tell of it |
 | `lib/site-pages.ts` | The words of the guide, the privacy notice and the terms of use, and the one sentence on the version history of the record (`VERSION_HISTORY`) |
 
 The pictures made for the look are in `public/art` (`stage.webp`, `sculpture.webp`, `call.webp`, `promise.webp`,
@@ -454,7 +455,11 @@ written to the owner's Google Sheet. An approval gets a row of its own; a later 
 there, and changes its own cells only. Each night at 02:15 the workflow clears the email address and the link of a shared call whose day has come from the record.
 The client's email address and phone number are cleared from the record when the link is stopped, or 7 days after the proposal's last day.
 The version history of our record sheet can keep a cleared email address or phone number for longer. The nightly run also marks the links that have ended. The workflow keeps no data of its runs. The columns are in
-[the data model](docs/data-model.md#the-record-of-use).
+[the data model](docs/data-model.md#the-record-of-use). The same run fills the empty cells of older rows and never changes a filled one.
+
+While OfferProof is being tested, the call and the proposal are kept with each approval of an own call: see [what is kept in that time](docs/data-model.md#while-offerproof-is-being-tested).
+One setting, `NEXT_PUBLIC_TEST_PHASE`, turns on the keeping and every sentence that tells of it. The build works it out from the address of the site: on
+an address of its own it is off.
 
 ## Data
 

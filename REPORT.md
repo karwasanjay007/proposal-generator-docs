@@ -5,21 +5,25 @@
 | | |
 | --- | --- |
 | Live link | [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app) |
-| Version | 0.9.6 |
-| Last full run on a local copy | Unit tests: on 0.9.6, below. Screen tests: the full set on 30 Dec 2026, on 0.9.0. After each, only the tests that a change touches |
-| Last run with the real AI on the live link | 30 Dec 2026, on 0.9.2: 28 calls, below, and the live checks of [the test results](TEST-RESULTS.md) |
+| Version | 0.9.7 |
+| Last full run on a local copy | Unit tests: on 0.9.7, below. Screen tests: the full set on 30 Dec 2026, on 0.9.0. After each, only the tests that a change touches |
+| Last run with the real AI on the live link | 30 Dec 2026, on 0.9.7: ten calls it had not seen, below |
 | The AI service on the live link | One, OpenRouter; it answers every kind of request. See [known limits](#known-limits) |
 
 ## Latest results
 
-Each row names the version it was run on. The real AI has not been run on 0.9.6 yet. Ten new unseen calls are prepared for it and have not been run.
+Each row names the version it was run on. On 0.9.7 the real AI has been run on ten calls, once each.
 
 | Suite | Where | Command | Result |
 | --- | --- | --- | --- |
-| Unit tests: the rules in code | Local copy | `npx vitest run` | On 0.9.6: 2,489 passed, 38 skipped |
+| Unit tests: the rules in code | Local copy | `npx vitest run` | On 0.9.7: 2,550 passed, 2 known misses marked, 38 skipped |
+| Promises, questions and conditions that look like something to leave out: fifteen checks in ten groups | Local copy, fixed readings | `npx vitest run tests/unit/never-lost.test.ts` | On 0.9.7: 15 of 15. The code of 0.9.6 holds 3 and the code of 0.9.5 holds 12 |
+| The same on forty calls written by somebody who had not seen the code | Local copy, fixed readings | the same | On 0.9.7: 38 of 40. The code of 0.9.6 holds 31 and the code of 0.9.5 holds 25. 0.9.7 held 37 on its first run, and one more was mended after it |
+| The time of testing: the notice, the transcript and the PDF behind their links | Local copy built for it, phone and desktop | `npx playwright test test-phase` | On 0.9.7: 6 passed |
+| The screens that the change touches | Local copy, phone and desktop | `npx playwright test short-link client-contact site-pages held blocker-fixes acceptance send-ways send-with-pdf` | On 0.9.7: 102 passed |
 | What stays out and what stays in: replies to a confidence, what the monthly fee covers, regular promises, conditions, complaints, roles beside a cost | Local copy, fixed readings | `npx vitest run tests/unit/blocker-fixes.test.ts` | On 0.9.6: 141 passed |
 | The same on the screen, and the guide, privacy notice and terms | Local copy, phone and desktop | `npx playwright test blocker-fixes site-pages` | On 0.9.6: 22 passed |
-| Ten new unseen calls | Live link, real AI, once | `SETS=trial LIVE=https://<address> npm run live-check` | Prepared for 0.9.6. Not run |
+| Ten new unseen calls | Live link, real AI, once | `SETS=trial LIVE=https://<address> npm run live-check` | 7 of 10, on 0.9.7, 30 Dec 2026. The three others: a rule of the client's is shown in their own words, "You are forbidden from opening the customer archive", which can read as if the client were forbidden; a question to the consultant about their own private lowest price, which the notes had already said to keep private; and another private lowest price that was kept from the client but not shown on the consultant's own card either |
 | Ten grouped cases over the whole product | Local copy, fixed readings | `npx vitest run --config tests/ten/vitest.config.ts` | On 0.9.5: 10 of 10. The code of 0.9.1 holds 8 and the code of 0.8.4 holds 1 |
 | Forty-four whole calls on readings written by a stand-in for the AI | Local copy | `STANDIN=tests/deal/standin CALLS=<folder> npx vitest run tests/unit/deal-calls-live.test.ts` | On 0.9.4: 39 of 44, the same as 0.9.1; on 0.9.5 no line of them reads otherwise. On 0.9.2 the last check held back none of their 1,094 lines |
 | Screen tests of what the last check touches, 375 and 1366 px | Local copy, AI off | `npx playwright test held deal decisions acceptance proposal client-link draft start-again proof hard-conditions terms` | On 0.9.2: 108 passed, 4 skipped |
@@ -142,7 +146,7 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 - The AI misreads calls it has not seen. In the one measured first run, on 30 December 2026, 1 of 10 unseen calls
   passed every check. One wrong figure of hours raised no question, and a signing limit was taken for a budget. The
   consultant has to read the deal card and the proposal before approving. 0.9.2 was run on 28 calls, none of them a full
-  measure: twelve were known, six had been read before, and ten test one thing only. The ten new unseen calls prepared for 0.9.6 have not been run with the real AI.
+  measure: twelve were known, six had been read before, and ten test one thing only. The ten new unseen calls have not been run with the real AI.
 - The check of six older calls did not pass on one row on 0.5.0. The code closes a summary with a sentence of its own, "This work is
   to build ...", and marks it "From the call". The check counts the first verb of that sentence as a word nobody said. The
   rest of the sentence is in the words of the call.
@@ -242,7 +246,8 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 
 ## Not tested
 
-- Any call with the real AI on 0.9.4, 0.9.5 or 0.9.6, the ten unseen calls prepared for 0.9.6 among them.
+- Any call with the real AI on 0.9.4 to 0.9.7, the ten new unseen calls among them.
+- The time of testing on a real phone, and the end of it on an address of its own: a unit test covers the setting.
 - The screens of 0.9.5 at desktop width, apart from the four checks of that version in [the test results](TEST-RESULTS.md). The screen files are those of 0.9.4, and its screen tests ran at both widths.
 - 38 of the 50 known calls on 0.9.2, and a set of calls nobody had seen before.
 - Any ask for quiet with the real AI more than once, and in another language than English.

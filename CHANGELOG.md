@@ -1,17 +1,17 @@
 # Proposal Generator: what changed in each version
 
-This is the only page that tells the history; every other page describes the live version, 0.9.6.
+This is the only page that tells the history; every other page describes the live version, 0.9.7.
 
 ## Two versions
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.9.6 | The live version | These documents and the live link |
+| 0.9.7 | The live version | These documents and the live link |
 | 0.1.0 | The first release | [The commit `05432ca`](https://github.com/karwasanjay007/proposal-generator-docs/tree/05432ca582ffa63168a3de7384eb45c89cb83ce6) of this repository |
 
-What differs between the first release and 0.9.6:
+What differs between the first release and 0.9.7:
 
-| | 0.1.0, the first release | 0.9.6, live |
+| | 0.1.0, the first release | 0.9.7, live |
 | --- | --- | --- |
 | The call | Pasted text | Pasted text or a transcript file; the common layouts of call recorders are read |
 | Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". Each message is a full letter with one short link; on a phone the PDF goes with it, and Email also gives an email file with the PDF attached |
@@ -34,9 +34,19 @@ What differs between the first release and 0.9.6:
 | Help | The "Help and feedback" page | The same page, a chat button on the main page, a one-page guide, a privacy notice and terms of use |
 | The look | Each screen styled on its own, no menu | A menu, a longer first page and a full foot; one sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page and one on the first page |
 
+## Version 0.9.7 (30 December 2026)
+
+Released. It holds 0.9.6 as well, which did not go live by itself.
+
+- Real promises, questions and conditions that 0.9.6 took out because of their wording stay in: a promise of work said right after a confidence, a "no" that says what it is about, a condition in a sentence of its own, and a question the call did not joke about.
+- An "if" is joined only to the promise it belongs to. A regular report the client turned down is not offered.
+- While OfferProof is being tested, which is for as long as its address ends in vercel.app, each approved call and its proposal are kept for 372 days at most and read to check the result. The page says so before the call is sent, and again beside the approval.
+- In that time "Stop this link" closes the client link only. "Delete it now" deletes the copy of the call and the proposal.
+- The record of use has a link to the transcript and one to the PDF for each kept call, and no empty cells.
+
 ## Version 0.9.6 (30 December 2026)
 
-Released.
+Finished, and released with 0.9.7.
 
 - A promise to keep quiet, such as "I will keep that to myself", is never offered as a promise. The reply to a private line is kept from the AI that writes, together with that line. What the same turn goes on to say about the work stays. A short "I will not" is not written out by guessing what it refers to.
 - While there is a monthly fee, running or looking after the system is what the fee pays for: "The monthly fee covers looking after the system." It is no piece of work and no price step.

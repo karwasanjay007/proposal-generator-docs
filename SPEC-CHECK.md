@@ -1,6 +1,6 @@
 # Proposal Generator: specification check
 
-This page describes version 0.9.6, which is live. Each piece of live evidence below keeps the version and the date it was
+This page describes version 0.9.7, which is live. Each piece of live evidence below keeps the version and the date it was
 taken on; the latest are in [the test results](TEST-RESULTS.md) and [the report](REPORT.md).
 
 The specification is the document Proposal Generator, shown as OfferProof, is built against. It is kept word for
@@ -34,7 +34,7 @@ Result is one of: Not started, Partly met, Met, Not met. "Met" needs a passing t
 local run or a reading of the code. A pass on the live link of an earlier version counts where the part has not changed since.
 An extra whose tests have passed only on a local copy is rated "Partly met" and says so. So is an extra that the
 first run of [the unseen calls](evidence/unseen-first-run.txt) contradicts.
-2,489 unit tests pass on a local copy of 0.9.6.
+2,550 unit tests pass on a local copy of 0.9.7.
 
 Across this page 37 of 58 rated rows are "Met" and 21 are "Partly met".
 
@@ -136,7 +136,7 @@ place where a design choice could change what they see, and how it was settled.
 - Passed on a local copy only: the one AI service, the bounds check, the limits of a link, the foot of the PDF, the client's
   email, a piece taken out whole, a call not read in full, the preview copy, the checks on what stays out and what stays in, and the guide, the privacy
   notice and the terms of use.
-- The real AI has not been run on 0.9.6. Ten new unseen calls are prepared and not run (`SETS=trial LIVE=https://<address> npm run live-check`).
+- The real AI has not been run on 0.9.7. Ten new unseen calls are prepared and not run (`SETS=trial LIVE=https://<address> npm run live-check`).
 - The messages as letters and the five proposals a month have passed on a local copy. No message was sent through a real mail or
   chat app, and a month's five proposals were not used up on the live link.
 - A live run named above keeps its own date and version.

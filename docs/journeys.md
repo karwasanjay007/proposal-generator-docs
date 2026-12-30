@@ -1,6 +1,6 @@
 # Proposal Generator: user journeys
 
-This page describes OfferProof version 0.9.6, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.9.7, live at https://offerproof-ten.vercel.app.
 
 Each diagram is PlantUML in `diagrams/` with its SVG beside it. The parts named in the diagrams are described in
 [the architecture](../ARCHITECTURE.md).
@@ -286,6 +286,10 @@ This journey starts on the client page: approve a proposal, then press "Open the
 35. The route answers that it is done.
 36. The page says "Deleted. OfferProof no longer has that call."
 37. Each night at 02:15 the record of use clears every shared call whose day has come, marks the links that have ended and clears their client contact details from the record, 7 days after the proposal's last day. The version history of our record sheet can keep a cleared email address or phone number for longer.
+
+While OfferProof is being tested, steps 22, 25 to 28 and 30 go another way. There is no box to tick: the call and the proposal are kept right after the
+approval, for 372 days at most, and the page says "We keep this call and its proposal." When the link is stopped, the client's email and phone number stay in the record.
+See [what is kept while OfferProof is being tested](data-model.md#while-offerproof-is-being-tested).
 
 Whoever holds a client link can open it. The secret of a client link never reaches the server. The secret of a shared call
 does, because the owner is meant to read it.

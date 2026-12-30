@@ -1,6 +1,6 @@
 # OfferProof: epics, features and acceptance criteria
 
-This page describes version 0.9.6, which is live. For criteria checked with the real AI, [the report](../REPORT.md) gives the results.
+This page describes version 0.9.7, which is live. For criteria checked with the real AI, [the report](../REPORT.md) gives the results.
 
 Each acceptance criterion names the test that checks it. Requirements are in [the PRD](../PRD.md#requirements);
 whether each is met is in [the specification check](../SPEC-CHECK.md).
@@ -14,12 +14,12 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line, the deal card, the "Before you send" list, the checks before sending and the five proposals a month | E1.F1 to E1.F29: 29 features, 257 criteria |
+| E1 | The proposal from the call, with the call's words behind every line, the deal card, the "Before you send" list, the checks before sending and the five proposals a month | E1.F1 to E1.F29: 29 features, 259 criteria |
 | E2 | Price steps, the payment plan and what the work is worth | E2.F1 to E2.F4: 4 features, 60 criteria |
-| E3 | Approve, the short private link and the client page with its chat, the ways to send it, the proof of what was approved, and the record of use | E3.F1 to E3.F10: 10 features, 127 criteria |
+| E3 | Approve, the short private link and the client page with its chat, the ways to send it, the proof of what was approved, and the record of use | E3.F1 to E3.F10: 10 features, 133 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 12 criteria |
 | E5 | The look, the menu, the first page and the pages for readers | E5.F1 to E5.F3: 3 features, 31 criteria |
-| **Total** | Five epics | **48** features, **487** criteria |
+| **Total** | Five epics | **48** features, **495** criteria |
 
 Some test files serve no criterion of their own. `tests/unit/version.test.ts` keeps the four places of the version the same, and
 `tests/unit/results-draft.test.ts` makes the saved proposal that the pictures of [the test results](../TEST-RESULTS.md) start from.
@@ -380,6 +380,7 @@ that I confirm it once and nothing about money or dates goes out wrong.
 | AC-E1.F22.8 | Given later work with a price said on the call, when the deal card is read, then that price stands on it. | `tests/unit/review-fixes.test.ts`, `tests/e2e/review-acceptance.spec.ts` |
 | AC-E1.F22.9 | Given a line said in confidence and a reply such as "I will keep that to myself", when the proposal is written, then the reply is hidden from the writer with that line and is never a promise; what the same turn goes on to say about the work stays. | `tests/unit/blocker-fixes.test.ts`, `tests/e2e/blocker-fixes.spec.ts` |
 | AC-E1.F22.10 | Given a short "I will not", when the promises are listed, then it is not written out by guessing what it refers to; a no said in full stays a promise. | `tests/unit/blocker-fixes.test.ts` |
+| AC-E1.F22.11 | Given a promise of work said right after a confidence, or a "no" that says what it is about, when the promises are listed, then it stays among them. | `tests/unit/never-lost.test.ts` |
 
 ### E1.F23 F-40: Two readings and a list of the figures
 
@@ -403,6 +404,7 @@ lost without my knowing.
 | AC-E1.F23.13 | Given one sentence that agrees to a rule and refuses something else, when the readings are made one, then both the rule and the refusal are kept. | `tests/unit/client-gate.test.ts` |
 | AC-E1.F23.14 | Given a promise the consultant will repeat ("every Tuesday", "each week", "weekly") that the AI left out, when the promises are listed, then it is among them once; the same words from the client are not. | `tests/unit/blocker-fixes.test.ts`, `tests/e2e/blocker-fixes.spec.ts` |
 | AC-E1.F23.15 | Given a dated promise on a condition, when it is listed, added, or its day is chosen later, then it keeps the "if", the number and the date; one that nobody read is listed too. | `tests/unit/blocker-fixes.test.ts`, `tests/e2e/blocker-fixes.spec.ts` |
+| AC-E1.F23.16 | Given an "if" in the sentence beside a promise, when the promise is listed, then the condition is joined only to the promise it belongs to; a report the client turned down is not offered. | `tests/unit/never-lost.test.ts` |
 
 ### E1.F24 F-41: What the call left open is asked
 
@@ -795,6 +797,12 @@ improve it without reading anybody's work.
 | AC-E3.F9.7 | Given a shared call, when "Delete it now" is pressed, also after the client link was stopped and the page was reloaded, then the copy opens no more, and its link and email address are cleared from the record; nobody else can delete it or put a call on that row. The version history of our record sheet can keep a cleared email address or phone number for longer. | `tests/e2e/short-link.spec.ts`, `tests/e2e/live-link.spec.ts`, `tests/unit/link-store.test.ts`, `tests/unit/usage-flow.test.ts` |
 | AC-E3.F9.8 | Given a shared call whose day has come, when the list is tidied, then its email address and its link are cleared from the record and an ended client link reads "Ended"; every other row stays. The version history of our record sheet can keep a cleared email address or phone number for longer. | `tests/unit/usage-flow.test.ts` |
 | AC-E3.F9.9 | Given a failed write to the record of use, when it can be tried again, then it is; a clearing that failed is asked for again later. | `tests/unit/sharing-generic.test.ts` |
+| AC-E3.F9.10 | Given a site whose address ends in vercel.app, when the first page is opened, then it says above "Write the proposal" that the call and the proposal are kept and read, and no page or common question says the opposite. | `tests/unit/test-phase.test.ts`, `tests/e2e/test-phase.spec.ts` |
+| AC-E3.F9.11 | Given that time, when the proposal of an own call is approved, then the call and the proposal are kept for 372 days with no box to tick; the sample call is not. | `tests/unit/test-phase.test.ts`, `tests/e2e/test-phase.spec.ts` |
+| AC-E3.F9.12 | Given a kept call, when its transcript link or its PDF link is opened, then the call stands on the page, or the PDF is made and saved, also after the client link was stopped. | `tests/e2e/test-phase.spec.ts`, `tests/unit/usage-flow.test.ts` |
+| AC-E3.F9.13 | Given that time, when "Stop this link" is pressed, then the record keeps the links, the email and the phone; when "Delete it now" is pressed, the copy is deleted and its links are cleared. | `tests/unit/test-phase.test.ts` |
+| AC-E3.F9.14 | Given a site on an address of its own, when it is built, then the time of testing is over, with every sentence that tells of it. | `tests/unit/test-phase.test.ts` |
+| AC-E3.F9.15 | Given a row of the record of use, when it is written or tidied, then no cell is empty, and a filled cell is not changed by the filling. | `tests/unit/usage-flow.test.ts` |
 
 ### E3.F10 F-42: The client's email before the approval
 

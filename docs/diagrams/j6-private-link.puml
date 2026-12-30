@@ -62,6 +62,7 @@ A --> W : done
 W --> U : "Deleted. OfferProof\nno longer has that call."
 end
 end
+note over U, N : While OfferProof is being tested there is no box to tick: the call and\nthe proposal are kept right after the approval, for 372 days at most, and\na stopped link clears nothing from the sheet. The page says so first.
 note over W, N : The secret of a shared call does go to the server and the sheet: the owner is meant to read it
 == Each night ==
 N -> N : at 02:15 clear each\nshared call whose day\nhas come, mark ended\nlinks and clear their\nclient details

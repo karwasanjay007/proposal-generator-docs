@@ -1,6 +1,6 @@
 # OfferProof: implementation plan
 
-This page describes version 0.9.6, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.9.7, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
 [the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).
@@ -23,6 +23,7 @@ repository.
 | `BLOB_READ_WRITE_TOKEN` | Opens the private store behind the short links. Set by the hosting itself when the store is joined to the project |
 | `LINK_STORE` | For a local copy only: `memory` keeps the short links in memory until the server stops |
 | `NEXT_PUBLIC_PREVIEW` | Set by the build itself on a preview copy of the hosting: proposals written there do not count towards the month |
+| `NEXT_PUBLIC_TEST_PHASE` | Worked out by the build: `1` on the live site while its address ends in vercel.app. It turns on the time of testing, with every sentence that tells of it. Set it to `1` by hand to see that copy on this machine |
 
 - With `LINK_STORE=memory npm run dev` the short links, stopping one and sharing a call all work on a local copy with no
   store. With no store at all, the approval gives the long link, which holds the proposal itself.
@@ -114,6 +115,8 @@ Unit tests, run with `npx vitest run` (`tests/unit`; the files whose names end i
 | `promise-limits.test.ts` | A promise is taken as answered only by words that say the same thing: the limits of that rule |
 | `standin.test.ts` | Forty-four whole calls on readings written by a stand-in for the AI (`tests/deal/standin`) |
 | `blocker-fixes.test.ts` | 141 tests: replies to a confidence, what the monthly fee pays for, repeated and conditional promises, budgets, complaints, whose rule and whose work, pay without a name, support nobody offered, the lowest price, whole hours, quotes with their days |
+| `never-lost.test.ts` | Fifteen checks and forty calls written apart: promises, questions and conditions whose words look like a confidence, a refusal or small talk stay in; two wordings are marked as known misses |
+| `test-phase.test.ts` | The time of testing: what is kept and for how long, that a stop clears nothing, that no page says the opposite, and that it is off on an address of its own |
 | `site-pages.test.ts` | The privacy notice, the terms of use and the guide; one wording for contact details cleared from the record |
 | `tests/live-check.mjs` | `npm run live-check` runs `tests/deal/fresh/calls` and `tests/deal/known` with the real AI and writes one summary. `SETS=trial LIVE=https://<address> npm run live-check` runs the ten unseen calls in `tests/trial/calls`, on 0.9.6 or later |
 
@@ -159,6 +162,7 @@ builds the app and starts it on port 3100 with the AI off; each test runs at 375
 | `client-contact.spec.ts` | A missing or broken address is named under its box and nothing is approved; the sample asks for none |
 | `read-again.spec.ts` | A call the AI did not read in time cannot be approved, is not counted, and is read again with one button |
 | `blocker-fixes.spec.ts` | From the list of decisions to the client's page: a reply to a confidence stays out, the fee covers looking after the system, repeated and conditional promises stay; one thing both free and charged for holds the approval |
+| `test-phase.spec.ts` | On a copy built with `NEXT_PUBLIC_TEST_PHASE=1`: the notice before the call is sent, and the transcript and the PDF behind their links, also after a stop |
 | `site-pages.spec.ts` | The footer leads to the guide, the privacy notice and the terms of use; the client's page leads to the notice; the three pages on a phone; the screens name the version history of the record |
 | `deal-live.spec.ts` | One own call on the live link with the real AI, up to the approval |
 
@@ -453,7 +457,7 @@ Each phase ended in something that runs. The tests of a phase were written first
 
 ### What stays out, what stays in, and the pages for readers
 
-Version 0.9.6. 2,489 unit tests pass on a local copy. The real AI has not been run on it.
+Version 0.9.7. 2,550 unit tests pass on a local copy. The real AI has not been run on it.
 
 | Slice | Files | The check that proves it |
 | --- | --- | --- |
@@ -465,6 +469,14 @@ Version 0.9.6. 2,489 unit tests pass on a local copy. The real AI has not been r
 | The guide, the privacy notice and the terms of use, linked from the footer | `lib/site-pages.ts`, `components/SitePage.tsx`, `app/guide`, `app/privacy`, `app/terms`, `components/SiteFooter.tsx` | `site-pages.test.ts`, `site-pages.spec.ts` |
 | Contact details are cleared from the record when the link is stopped, or 7 days after the proposal's last day. The version history of our record sheet can keep a cleared email address or phone number for longer. Every screen says so | `lib/faq.ts`, `components/Send.tsx`, `components/LiveLinks.tsx`, `components/ShareCall.tsx`, `components/FrontMore.tsx` | `site-pages.test.ts`, `site-pages.spec.ts` |
 | Ten unseen calls for one run with the real AI | `tests/trial/calls`, `tests/fixtures/trial-checks.ts`, `tests/live-check.mjs` | `SETS=trial LIVE=https://<address> npm run live-check`: not run |
+
+### Nothing lost in silence, and the time of testing
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| A check of the wording holds back or asks, and drops nothing a reading found | `lib/hushed.ts`, `lib/said-promises.ts`, `lib/client-copy.ts`, `lib/last-look.ts` | `never-lost.test.ts` |
+| Approved calls are kept and told of while OfferProof is being tested | `lib/test-phase.ts`, `next.config.ts`, `components/Send.tsx`, `app/api/link/route.ts` | `test-phase.test.ts`, `test-phase.spec.ts` |
+| A link to the transcript and one to the PDF, and no empty cells | `n8n/offerproof-usage-record.json`, `app/kept/page.tsx` | `usage-flow.test.ts`, `test-phase.spec.ts` |
 
 ### What was built differently from the first plan
 

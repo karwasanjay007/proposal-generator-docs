@@ -12,10 +12,10 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 | Code | `proposal-generator` (private) |
 | Built by | Sanjay Karwa, [Smart AI for Business](https://www.sai4b.com) |
 | Made with | Next.js and React on four server routes, and a private file store that holds locked copies for the client links. See [the tech stack](TECH-STACK.md) |
-| Status | 0.9.6 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
-| Accuracy | On ten practice calls it had not seen, run once on 30 December 2026, **1 of 10 passed every check**. On 0.9.2, 11 of 12 known calls passed, a sample of the 50. Ten new unseen calls are prepared for 0.9.6 and have not been run yet. See [the practice calls](TEST-RESULTS.md#the-practice-calls) |
+| Status | 0.9.7 is live, and OfferProof is still being tested: [what is kept in that time](docs/data-model.md#while-offerproof-is-being-tested). See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
+| Accuracy | On ten practice calls it had not seen, run once on the live 0.9.7 on 30 December 2026, **7 of 10 passed every check**. An earlier ten unseen calls, run once the same day on an earlier version, gave 1 of 10. In the new ten every price, total and payment plan was right in the client's copy and no private figure was in it. See [the practice calls](TEST-RESULTS.md#the-practice-calls) |
 | Test results | [Each requirement checked, with what the page showed and a screen of each](TEST-RESULTS.md) |
-| Versions | 0.9.6 is live and described here; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
+| Versions | 0.9.7 is live and described here; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 
@@ -174,6 +174,12 @@ Every diagram is PlantUML source with its SVG beside it.
 
 The [privacy notice](https://offerproof-ten.vercel.app/privacy) and the [terms of use](https://offerproof-ten.vercel.app/terms) are on the site.
 
+- **OfferProof is being tested, for as long as its address ends in vercel.app.** When you approve a proposal from your own
+  call, OfferProof keeps the whole call and the proposal, and Sanjay Karwa reads them to check the result. Names and private
+  remarks stay in. The page says so before you send the call and again beside the approval. The copy, and your client's email
+  and phone number in the record, are kept for 372 days at most, also when you stop the client link. "Delete it now" under the
+  client link deletes the copy of the call and the proposal. The points below on a call that is not kept, and on contact details cleared
+  sooner, hold when that time is over. The details are in [what is kept while OfferProof is being tested](docs/data-model.md#while-offerproof-is-being-tested).
 - Sanjay Karwa, Smart AI for Business, runs OfferProof and holds the data it keeps. There is no account and no sign-in.
   OfferProof is hosted on Vercel.
 - The call you paste goes to the server, and from there to the AI service, to write the proposal. That service is

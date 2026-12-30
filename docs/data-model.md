@@ -1,6 +1,6 @@
 # Proposal Generator: data model
 
-This page describes OfferProof version 0.9.6, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.9.7, live at https://offerproof-ten.vercel.app.
 
 There is no account and no database of customers. The draft stays on the person's own device. The server side keeps four
 things: a locked copy of an approved proposal, which it cannot read; a call and its proposal, only when the consultant
@@ -74,6 +74,19 @@ proposal, and the consultant's email address when they typed one. Names stay in 
 the record of use, because the owner is meant to read it on the page `/kept`. "Delete it now" empties the copy and clears
 the email address and the link from the record, also after the client link was stopped. The version history of our record sheet can keep a cleared email address or phone number for longer.
 
+## While OfferProof is being tested
+
+The time of testing lasts for as long as the address of the site ends in `vercel.app`. On an address of its own it is over with the
+first deploy there, and nothing below holds any more.
+
+| What | In that time |
+| --- | --- |
+| The call and the proposal | Kept with every approval of an own call that makes a short link, with no box to tick, as a shared call is: the same store, the same page `/kept` |
+| For how long | 372 days at most, or until "Delete it now" under the client link |
+| "Stop this link" | Closes the client link. The copy, the client's email address and the phone number stay in the record |
+| Not kept | The sample call, and a proposal that is not approved |
+| Where it is said | Above "Write the proposal", beside "Approve", in the privacy notice, the guide and the common questions, and by the help assistant |
+
 ## The record of use
 
 One row for each client link that was asked for, as `n8n/offerproof-usage-record.json` writes it, also when no copy could be kept and the long link was used. A link made again for the
@@ -88,14 +101,16 @@ same proposal has a row of its own. Over the day's limit of copies there is no r
 | First in this browser | "Yes" when this browser had made no short link before |
 | Link | "Ready", "No link", "Stopped" or "Ended" |
 | Link ends on | The last day of the link, or "No link" |
-| Last opened | The last day and time the short link was opened |
-| Shared on | The day and the time the call was shared; empty when it was not |
-| Email | The address the consultant typed when sharing, or "Not given". Once cleared from the record, the cell reads "Deleted" |
+| Last opened | The last day and time the short link was opened, or "Not opened" |
+| Shared on | The day and the time the call was shared, or "Not shared" |
+| Email | The address the consultant typed when sharing, "Not given", or "Not shared". Once cleared from the record, the cell reads "Deleted" |
 | Call and proposal | "Not shared", the link to the shared copy, or "Deleted" |
-| Delete on | The day the shared copy ends, then "Deleted" with the day it was cleared |
-| Client email | The client's address, for an own call only; empty for the sample. Once cleared from the record, the cell reads "Deleted" |
+| Delete on | "Nothing to delete", or the day the shared copy ends, then "Deleted" with the day it was cleared |
+| Client email | The client's address, for an own call only; "Sample call" for the sample. Once cleared from the record, the cell reads "Deleted" |
 | Client phone | The client's phone number, or "Not given". Once cleared from the record, the cell reads "Deleted" |
 | Client details until | The day the two are cleared, which is the last day of the link; then "Deleted", with the day when the nightly run cleared them |
+| Transcript link | The shared copy, opened at the call; "Not shared" or "Deleted" |
+| PDF link | The shared copy, which makes the PDF of the proposal and saves it; "Not shared" or "Deleted" |
 
 A value that begins like a formula is kept as text. Days with a time are in United Kingdom time, as "2027-01-08 14:32". A corrected
 address or number replaces the one in the row. The workflow keeps no data of its runs, and clears what is due each night at

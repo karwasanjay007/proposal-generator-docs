@@ -1,6 +1,6 @@
 # OfferProof: tech stack
 
-This page describes version 0.9.6, live at https://offerproof-ten.vercel.app.
+This page describes version 0.9.7, live at https://offerproof-ten.vercel.app.
 
 It says how [the requirements](PRD.md) are built. Vendor facts were read from the vendors' public documentation on
 25 Dec 2026; each one carries its source. A fact that could not be read that day says "not verified".
@@ -92,7 +92,7 @@ setting, the same request is sent once more without it.
 
 **What the runs showed.** On 0.4.1 the model found 10 of 10 planted promises in the test set, with one flag. On
 30 December 2026, 1 of 10 unseen calls passed every check on their first run. On 0.9.2 it passed 11 of 12 known calls, a sample. The figures are in
-[the report](REPORT.md). The real AI has not been run on 0.9.6: ten new unseen calls are prepared and not run.
+[the report](REPORT.md). The real AI has not been run on 0.9.7: ten new unseen calls are prepared and not run.
 
 **Three requests for one own call.** All go through `askJson` in `lib/model.ts`. The two readings run side by side, then the
 writer:
