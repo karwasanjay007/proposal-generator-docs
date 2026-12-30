@@ -14,6 +14,7 @@ package "In the draft: Proposal.deal (for the consultant alone)" <<browser>> {
     * mine : TEXT[]
     * pieces : DealPiece[]
       total, monthly : amount, source <<NULL>>
+      feeCovers : name, lines [] <<NULL>>
     * discounts : text, source []
       tax, clientTax : says, rate, source <<NULL>>
       payment : parts, days, source, lines <<NULL>>
@@ -29,6 +30,7 @@ package "In the draft: Proposal.deal (for the consultant alone)" <<browser>> {
       reminders, floors, withdrawn : lists <<NULL>>
       noBudget : BOOLEAN <<NULL>>
       weaker, oldDays, days, clientSends : lists <<NULL>>
+      conditions : line, main, cond, shared [] <<NULL>>
       unsure : question, label, quote, line [] <<NULL>>
       oneReading : BOOLEAN <<NULL>>
     * privateLines : sure, maybe
@@ -43,6 +45,7 @@ package "In the draft: Proposal.deal (for the consultant alone)" <<browser>> {
   }
   entity "DealTime" as time <<record>> {
     * who : TEXT
+      role : TEXT <<NULL>>
     * perYear : NUMBER
     * unit : hours, days
     * basis : TEXT

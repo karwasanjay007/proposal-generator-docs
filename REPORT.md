@@ -5,18 +5,21 @@
 | | |
 | --- | --- |
 | Live link | [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app) |
-| Version | 0.9.5 |
-| Last full run on a local copy | Unit tests: on 0.9.5, below. Screen tests: the full set on 30 Dec 2026, on 0.9.0. After each, only the tests that a change touches |
+| Version | 0.9.6 |
+| Last full run on a local copy | Unit tests: on 0.9.6, below. Screen tests: the full set on 30 Dec 2026, on 0.9.0. After each, only the tests that a change touches |
 | Last run with the real AI on the live link | 30 Dec 2026, on 0.9.2: 28 calls, below, and the live checks of [the test results](TEST-RESULTS.md) |
 | The AI service on the live link | One, OpenRouter; it answers every kind of request. See [known limits](#known-limits) |
 
 ## Latest results
 
-Each row names the version it was run on. The real AI has not been run on 0.9.5 yet.
+Each row names the version it was run on. The real AI has not been run on 0.9.6 yet. Ten new unseen calls are prepared for it and have not been run.
 
 | Suite | Where | Command | Result |
 | --- | --- | --- | --- |
-| Unit tests: the rules in code | A fresh copy from the repository, at the release | `npx vitest run` | On 0.9.5: 2,331 passed, 38 skipped (these need the real AI or a named set) |
+| Unit tests: the rules in code | Local copy | `npx vitest run` | On 0.9.6: 2,489 passed, 38 skipped |
+| What stays out and what stays in: replies to a confidence, what the monthly fee covers, regular promises, conditions, complaints, roles beside a cost | Local copy, fixed readings | `npx vitest run tests/unit/blocker-fixes.test.ts` | On 0.9.6: 141 passed |
+| The same on the screen, and the guide, privacy notice and terms | Local copy, phone and desktop | `npx playwright test blocker-fixes site-pages` | On 0.9.6: 22 passed |
+| Ten new unseen calls | Live link, real AI, once | `SETS=trial LIVE=https://<address> npm run live-check` | Prepared for 0.9.6. Not run |
 | Ten grouped cases over the whole product | Local copy, fixed readings | `npx vitest run --config tests/ten/vitest.config.ts` | On 0.9.5: 10 of 10. The code of 0.9.1 holds 8 and the code of 0.8.4 holds 1 |
 | Forty-four whole calls on readings written by a stand-in for the AI | Local copy | `STANDIN=tests/deal/standin CALLS=<folder> npx vitest run tests/unit/deal-calls-live.test.ts` | On 0.9.4: 39 of 44, the same as 0.9.1; on 0.9.5 no line of them reads otherwise. On 0.9.2 the last check held back none of their 1,094 lines |
 | Screen tests of what the last check touches, 375 and 1366 px | Local copy, AI off | `npx playwright test held deal decisions acceptance proposal client-link draft start-again proof hard-conditions terms` | On 0.9.2: 108 passed, 4 skipped |
@@ -32,9 +35,12 @@ Each row names the version it was run on. The real AI has not been run on 0.9.5 
 | Phrasings written without sight of the code, two sets, harder formats in the second | Local copy of 0.9.0, fixed readings | `HOLDOUT=tests/deal/phrasings.json npx vitest run tests/unit/holdout.test.ts`, then `phrasings-2.json` | First runs 150 of 166 and 109 of 125; the code of 0.8.4 scored 121 and 84. Both sets were used for fixes afterwards |
 | Screen tests, the full set | Local copies of 0.9.0, AI off | `npx playwright test` in batches | 334 passed, 2 skipped. One check at 360 by 640 px failed; it fails the same way on 0.8.4 on that machine |
 
-The rules for reading any transcript and for the client's copy are covered by `tests/unit/client-gate.test.ts`, `tests/unit/any-transcript.test.ts`, `tests/unit/chat-generic.test.ts`,
+The rules for reading any transcript and for the client's copy are covered by `tests/unit/client-gate.test.ts`, `tests/unit/blocker-fixes.test.ts`, `tests/unit/any-transcript.test.ts`, `tests/unit/chat-generic.test.ts`,
 `tests/unit/editor-generic.test.ts` and `tests/unit/sharing-generic.test.ts`. These tests feed the code fixed replies.
 They show that the code does what was intended with those replies. They do not show how well the AI reads a call.
+
+The privacy notice, the terms of use and the guide are covered by `tests/unit/site-pages.test.ts` and
+`tests/e2e/site-pages.spec.ts`. `tests/e2e/blocker-fixes.spec.ts` follows the new decisions on the screen.
 
 ### How the practice calls are run
 
@@ -101,7 +107,7 @@ latest run of its kind, with its date and the version it ran on. None of these w
 
 The printed results are in [evidence/](evidence/): the
 [unit tests](evidence/unit-tests.txt), the [first run of the unseen calls](evidence/unseen-first-run.txt), the
-[checks of the test results page](evidence/last-results-live.txt), the [type check](evidence/type-check.txt) of 0.7.7 and the
+[checks of the test results page](evidence/last-results-live.txt), the [type check](evidence/type-check.txt) and the
 [recorded runs](evidence/recorded-runs.txt) up to 0.7.7. Each requirement with what the page showed and a screen of each is in
 [the test results](TEST-RESULTS.md).
 
@@ -136,7 +142,7 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 - The AI misreads calls it has not seen. In the one measured first run, on 30 December 2026, 1 of 10 unseen calls
   passed every check. One wrong figure of hours raised no question, and a signing limit was taken for a budget. The
   consultant has to read the deal card and the proposal before approving. 0.9.2 was run on 28 calls, none of them a full
-  measure: twelve were known, six had been read before, and ten test one thing only.
+  measure: twelve were known, six had been read before, and ten test one thing only. The ten new unseen calls prepared for 0.9.6 have not been run with the real AI.
 - The check of six older calls did not pass on one row on 0.5.0. The code closes a summary with a sentence of its own, "This work is
   to build ...", and marks it "From the call". The check counts the first verb of that sentence as a word nobody said. The
   rest of the sentence is in the words of the call.
@@ -164,11 +170,12 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 - When a share was said of one group of people, the others are asked about and count nothing until then.
 - An answer that ends the talk about a lower price can stand as a quote on the client's page, without the price asked for.
 - A cost of an hour said on the call with several groups of people is filled in only when it is clear whose hour it is.
-- The start of a monthly fee, a request taken back and a reminder to self are known by their usual wordings. In rarer words they can be missed.
+- The start of a monthly fee, what that fee covers, a request taken back, a reminder to self and a lowest price in notes are known by their usual wordings. In rarer words they can be missed.
+- The same holds for the checks that find regular promises, conditions, complaints, support nobody offered and the role of a named person. Code looks for regular promises and conditions only where it can tell which lines are the consultant's.
 - The hours can be counted twice when a reading gives two people and the call says "10 minutes each quote". The hours stand on the deal card.
 - A rule the client sets for their own staff can read as if the consultant keeps it. "Both need to say yes" names nobody who decides. An estimate
   the client made can be told as the consultant's, and the season of later work is not kept.
-- A line that either reading marked as said in confidence is withheld from the writer, also when no deal was read. A private
+- A line that either reading marked as said in confidence is withheld from the writer, also when no deal was read. The reply to it is withheld too, and a promise to keep quiet is not listed. A private
   remark that neither reading marks, and that does not ask for quiet in words the code knows, can still reach the proposal. In
   a review with readings made careless on purpose, ten such remarks passed; with the real AI the same ten were all kept out, once.
 - The last check compares figures, not sense. A number said of one thing can still be used of another of the same kind
@@ -195,8 +202,9 @@ acceptance criteria and test is in [the epics](docs/epics.md).
   the record of use may count that user as new twice.
 - The five proposals a month are counted in the user's browser, because there is no sign-in. Another browser, or a cleared one,
   starts at five again. The limit of 40 a day for one connection stands behind it.
-- The record of use holds what a browser reports. It is a count, not proof. A cell that was cleared can still be read for a time in
-  the version history of the owner's sheet, by the owner only; the shared copy itself is gone.
+- The record of use holds what a browser reports. It is a count, not proof. The client's contact details are cleared from the
+  record when the link is stopped, or 7 days after the proposal's last day, and an email address given with a shared call when
+  that copy is deleted. The version history of our record sheet can keep a cleared email address or phone number for longer. Only the owner can read that history.
 - The store of the locked copies is on a free plan. When it is full or does not answer, the Send card gives the long link.
 - The client's chat reads one proposal and nothing else. It does not remember a question after the page is closed,
   and the consultant does not see what was asked unless the client sends it.
@@ -217,7 +225,7 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 - The fonts inside the PDF hold Latin, Cyrillic and Greek letters, the pound and the euro. Other scripts print as "[?]" and
   the consultant is warned. An amount in rupees is written with "INR".
 - "What it is worth to you" shows only when the call gave a time figure. "15 minutes a report" gives
-  no hours: the page asks for the hours a year. A day is counted as eight hours. A cheaper step shows no payback of
+  no hours: the page asks for the hours a year. A day is counted as eight hours. Hours in a sum are shown whole, with "about" where rounding moves the result; the value stays exact. A cheaper step shows no payback of
   its own when the call gave one figure for the whole work. With no
   cost of an hour there is no value and no chart, and a price that would take more than ten years to pay for
   itself shows "Not at this figure".
@@ -234,8 +242,8 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 
 ## Not tested
 
-- Any call with the real AI on 0.9.4 or 0.9.5.
-- The screens of 0.9.5 at desktop width, apart from the four new checks of [the test results](TEST-RESULTS.md). The screen files are those of 0.9.4, and its screen tests ran at both widths.
+- Any call with the real AI on 0.9.4, 0.9.5 or 0.9.6, the ten unseen calls prepared for 0.9.6 among them.
+- The screens of 0.9.5 at desktop width, apart from the four checks of that version in [the test results](TEST-RESULTS.md). The screen files are those of 0.9.4, and its screen tests ran at both widths.
 - 38 of the 50 known calls on 0.9.2, and a set of calls nobody had seen before.
 - Any ask for quiet with the real AI more than once, and in another language than English.
 - The test set, the follow-up calls and the declined calls: last run on 0.4.1 and 0.4.2.

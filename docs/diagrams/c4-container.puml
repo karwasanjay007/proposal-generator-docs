@@ -5,7 +5,7 @@ title OfferProof: containers (C4 level 2)
 Person(consultant, "Consultant", "Writes and sends the proposal")
 Person(client, "Client", "Reads the proposal and asks about it")
 System_Boundary(sys, "OfferProof") {
-  Container(web, "Browser app", "Next.js, React, three", "The start screen, the proposal, Send, the client page /c, Help /help and a shared call /kept. Locks and unlocks the copies")
+  Container(web, "Browser app", "Next.js, React, three", "The start screen, the proposal, Send, the client page /c, Help /help, a shared call /kept, and /guide, /privacy and /terms. Locks and unlocks the copies")
   ContainerDb(store, "Browser storage", "localStorage, sessionStorage, one cookie", "The draft, the links made here, the count of the month and the help session id, on this device")
   Container(api, "Proposal route", "app/api/proposal/route.ts", "Checks, numbers and redacts the call, has it read twice, checks the deal, has it written, builds the proposal in code")
   Container(ask, "Question route", "app/api/ask/route.ts", "Checks a client's question, asks the AI service, checks the answer against the proposal")

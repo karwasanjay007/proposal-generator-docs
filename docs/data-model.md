@@ -1,10 +1,10 @@
 # Proposal Generator: data model
 
-This page describes OfferProof version 0.9.5, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.9.6, live at https://offerproof-ten.vercel.app.
 
 There is no account and no database of customers. The draft stays on the person's own device. The server side keeps four
 things: a locked copy of an approved proposal, which it cannot read; a call and its proposal, only when the consultant
-chose to share them; and one row of use for each client link, with no name and no price in it, and with the client's contact details until the link ends; and a log of help messages.
+chose to share them; and one row of use for each client link, with no name and no price in it, and with the client's contact details until they are cleared from the record, when the link is stopped, or 7 days after the proposal's last day; and a log of help messages. The version history of our record sheet can keep a cleared email address or phone number for longer.
 
 ## Where data is kept
 
@@ -15,7 +15,7 @@ On the person's own device:
 | The draft: the call, "Your details", the proposal with its deal and what the client asked for, the approval with its reference | `localStorage`, key `offerproof.draft.v1` | This browser only | Until the person clears it |
 | A draft that could not be read | `localStorage`, key `offerproof.draft.unreadable` | This browser only | Until the person drops it or clears the browser |
 | Whether the lines not from the call have been read | `localStorage`, key `offerproof.seen.v1` | This browser only | Until a new proposal is written or the person clears it |
-| The client's email address and phone number, typed on the Send card | `localStorage`, key `offerproof.sendto.v1`; for an own call also the record of use | This browser, and the owner in the record of use; they are in no link, proposal or PDF | Here until "Start again", a new proposal, or the person clears it; in the record until the link ends or is stopped |
+| The client's email address and phone number, typed on the Send card | `localStorage`, key `offerproof.sendto.v1`; for an own call also the record of use | This browser, and the owner in the record of use; they are in no link, proposal or PDF | Here until "Start again", a new proposal, or the person clears it; cleared from the record when the link is stopped, or 7 days after the proposal's last day. The version history of our record sheet can keep a cleared email address or phone number for longer. |
 | The short links made here, each with its secret and the code that stops it | `localStorage`, key `offerproof.links.v1` | This browser only | The last 200, until the person clears them |
 | The calls shared from here, each with its secret and the code that deletes it | `localStorage`, key `offerproof.shared.v1` | This browser only | Until "Delete it now", or the person clears them; one that has ended is no longer shown |
 | The month and how many proposals were written in it | The cookie `offerproof_month` | This browser, and the server when the page asks it for something | 40 days after the last proposal; a new month starts at none |
@@ -28,7 +28,7 @@ On the server side:
 | --- | --- | --- | --- |
 | The approved proposal, locked | A private file store at the hosting, in London | Whoever holds the short client link. The server and the owner cannot: the key is never sent | Until 7 days after "valid until", at most 372 days, or until "Stop this link" |
 | A call and its proposal, when the consultant shared them | The same store, locked with a secret of its own | The owner, who gets the link to it, and whoever holds that link | 7 days, or until "Delete it now" |
-| The record of use | The owner's private Google Sheet, written by an n8n workflow | The owner | The row stays until the owner deletes it; the email address and the link of a shared call, and the client's contact details, are cleared on their day, the contact details also when the link is stopped |
+| The record of use | The owner's private Google Sheet, written by an n8n workflow | The owner | The row stays until the owner deletes it. The client's contact details are cleared from the record when the link is stopped, or 7 days after the proposal's last day. The email address and the link of a shared call are cleared from the record with that call. The version history of our record sheet can keep a cleared email address or phone number for longer. |
 | The daily counts (40 proposals, 10 AI runs of the sample, 40 typed questions, 20 help messages, 40 copies kept, 100 stops, 400 short links opened) | The server's memory, by visitor address | The server | Until the server restarts, a day at most |
 | A help message, its answer, its category, its urgency and the session id | A row in the help bot's sheet, as plain text | The owner | Until the owner deletes it |
 
@@ -72,7 +72,7 @@ The box "Share this call and proposal with OfferProof for 7 days" is off until t
 shown for the sample call. The copy holds the numbered call with email addresses and phone numbers replaced, the approved
 proposal, and the consultant's email address when they typed one. Names stay in it. Its secret goes to the server and into
 the record of use, because the owner is meant to read it on the page `/kept`. "Delete it now" empties the copy and clears
-the row, also after the client link was stopped.
+the email address and the link from the record, also after the client link was stopped. The version history of our record sheet can keep a cleared email address or phone number for longer.
 
 ## The record of use
 
@@ -90,16 +90,16 @@ same proposal has a row of its own. Over the day's limit of copies there is no r
 | Link ends on | The last day of the link, or "No link" |
 | Last opened | The last day and time the short link was opened |
 | Shared on | The day and the time the call was shared; empty when it was not |
-| Email | The address the consultant typed when sharing, "Not given", or "Deleted" |
+| Email | The address the consultant typed when sharing, or "Not given". Once cleared from the record, the cell reads "Deleted" |
 | Call and proposal | "Not shared", the link to the shared copy, or "Deleted" |
 | Delete on | The day the shared copy ends, then "Deleted" with the day it was cleared |
-| Client email | The client's address, for an own call only; empty for the sample; then "Deleted" |
-| Client phone | The client's phone number, or "Not given"; then "Deleted" |
+| Client email | The client's address, for an own call only; empty for the sample. Once cleared from the record, the cell reads "Deleted" |
+| Client phone | The client's phone number, or "Not given". Once cleared from the record, the cell reads "Deleted" |
 | Client details until | The day the two are cleared, which is the last day of the link; then "Deleted", with the day when the nightly run cleared them |
 
 A value that begins like a formula is kept as text. Days with a time are in United Kingdom time, as "2027-01-08 14:32". A corrected
 address or number replaces the one in the row. The workflow keeps no data of its runs, and clears what is due each night at
-02:15. "Stop this link" clears the client's details at once. A failed write is tried up to three times. A sheet that cannot be reached costs a row, not a proposal. When a clearing
+02:15. The client's contact details are cleared from the record at once on "Stop this link", or 7 days after the proposal's last day. The version history of our record sheet can keep a cleared email address or phone number for longer. A failed write is tried up to three times. A sheet that cannot be reached costs a row, not a proposal. When a clearing
 fails, the link route answers `owed: true` and the browser asks again on a later visit.
 
 ## What this does not do
@@ -108,7 +108,7 @@ fails, the link route answers `owed: true` and the browser asks again on a later
 - A long link cannot be stopped. A PDF made with a short link carries that link, which can be stopped; the PDF itself stays.
 - The record of use is what a browser reports, not proof.
 - The month's count starts again when the browser is cleared, and each browser counts by itself.
-- The version history of the owner's sheet can hold a cleared address or number for some time. The shared copy itself is gone.
+- The version history of our record sheet can keep a cleared email address or phone number for longer. The shared copy itself is gone.
 
 ## What travels in a question
 
@@ -152,6 +152,7 @@ show who wrote them, and it is not a signature.
 | What is opened | How it is read |
 | --- | --- |
 | A draft with no `proposal.asked` | It opens as it is. "What your client asked for" says that the proposal was written before this check, and that writing it again fills the list |
+| A draft whose deal still holds as a piece of work what the monthly fee pays for | It opens as it is. Where that piece has no price, the button reads "The monthly fee pays for it" |
 | A draft with no `proposal.deal`, `dealMissed` or `dealUnread` | It opens as it is, with no deal card, and the approval does not wait for one |
 | A link with no `by`, `parts`, `days`, `rate`, `intro` or `teams` | It opens as it is, and its reference is the one it had: a field that is absent adds nothing to the reference |
 | A link or an approved draft with `savings[].own`, made by a version older than 0.9.0 | It opens, with a new reference. The draft has to be approved again |
@@ -199,7 +200,7 @@ long one.
 | Proposal line | `role` | title, result, saving, doneWhen, promise, answer, rule or declined, or absent | Its place inside a piece of work, or where it came from. A line with the role "rule" is something the client set as a rule for the work: its section is "work", its id is `rule-N`, it has no `work` index and it is part of every price step. A line with the role "declined" is something the consultant turned down on the call: its section is "notIncluded", its id is `declined-N`, and it carries the consultant's words |
 | Proposal line | `work` | number from 0, or absent | The piece of work the line belongs to. On a summary line: the one piece the sentence is about, so a price step without that piece does not show it. On a step of the work or a need: the piece it is for. A line with no index belongs to every step |
 | Proposal line | `figure` | a yearly number and its unit (hours or days), with `rate` and `saves`, or absent | Only on a saving, and only when the call itself holds the number; worked out in code. A time the client gave for each of several people is multiplied by the number of people the call names; a total is not. `rate` is what an hour of this piece's work costs, and `saves` the share saved, in per cent, each only when it was given for this piece alone |
-| Proposal | `promises`, `questions` | list | The items under "Before you send", each with its state |
+| Proposal | `promises`, `questions` | list | The items under "Before you send", each with its state. A promise that code found in the call has the id `often-N` (one that repeats) or `if-N` (a dated one on a condition) |
 | Proposal | `asked` | list, or absent | What the client asked for and the limits they set. Set in code from the reply when the proposal is built; never in the client link. The answer to each is worked out on the page and not stored |
 | Asked | `id`, `kind`, `text` | text; wish or limit; text | One request as the model read it |
 | Asked | `lines`, `quotes` | list of numbers, list of text | The lines of the call it rests on and their words, pulled by code. A request with no such line is not kept |
@@ -209,12 +210,12 @@ long one.
 | Proposal | `hourCostSaid` | the amount, the words and the line number, or empty | Set only when the client said the cost of an hour on the call; the words are pulled from that line by code |
 | Proposal | `prices`, `monthly`, `currency` | numbers, text | One fixed price for each piece of work |
 | Proposal | `saidPrice` | amount, monthly, line, words and state, or absent | The price the consultant said on the call, set by code only when the consultant's own line holds it. `monthly` is 0 when "no monthly fee" was said and empty when nothing was. The state is open until the consultant uses it or keeps the other price |
-| Proposal | `bothRight` | list of pairs of lines, or absent | Each pair the consultant said is right as it stands. A pair counts only while both lines keep their words |
+| Proposal | `bothRight` | list of text, or absent | Each pair the consultant said is right as it stands. A pair counts only while both lines keep their words. "Both are right" on one thing both free and charged for is kept here too, with `free` in front, then the line, its words and what is charged for |
 | Proposal | `savedShare` | number from 10 to 100, or absent | How much of the time said on the call the work saves; absent means all of it |
 | Proposal | `terms` | the part paid on yes in per cent, "delivery" or "acceptance", and the tax wording; with `parts`, `days`, `rate` and `intro` when they were said or typed; or absent | How the price is paid and what is said about tax; absent means half on yes, half on delivery, plus taxes. `parts` is a plan of up to 12 parts, each a per cent and a moment, that add up to 100; `days` is the days to pay an invoice, 1 to 365; `rate` is the tax rate, up to 100; `intro` is the cheaper start of the monthly fee: its months, the part of the fee paid in per cent, and a lower fee or a last day when one was said |
 | Proposal | `termsSaid` | list, or absent | Each term as it was said on the call: its kind, the words, the line number and its state. The state is open until the consultant confirms it or keeps their own. A share nobody said is kept here too, marked as assumed |
 | Proposal | `deal` | `deal`, `confirmed`, `settled`, `of`; or absent | The deal of an own call, for the consultant alone; never in the client link. `settled` lists the points that were decided, and `of` holds what was confirmed: the titles, prices, monthly fee, currency and terms. When one of them changes, the deal is asked about again |
-| Proposal | `heldBack` | list, or absent | The lines the last check keeps out of the client's copy: the line itself, why (`private`, `figure` or `money`), the words nobody said, and its state (`open`, `in` or `out`). It stays in the draft and is never in a client link |
+| Proposal | `heldBack` | list, or absent | The lines the last check keeps out of the client's copy: the line itself, why (`private`, `figure`, `money`, `support` or `complaint`), the words nobody said, and its state (`open`, `in` or `out`). `support` is a duty of support the consultant did not offer on the call; `complaint` is a complaint in harsh words. It stays in the draft and is never in a client link |
 | Proposal | `dealMissed` | true or false, or absent | True when the call was read and no current piece of work was found; false once the consultant has said that the terms are right |
 | Proposal | `dealUnread` | true, or absent | The first reading of the call failed. The proposal cannot be approved until the call is read again |
 | Proposal | `gone` | list of `{ title, words, near }`, or absent | The pieces of work that were taken out, with the words a line may still name them by |
@@ -225,9 +226,12 @@ long one.
 | Deal | `pieces` | list | Each with an id, a name, when (now, later, option or included), its price and its lines |
 | Deal | `pieces[].price` | amount, upper end, basis (fixed, from, range, each or month), count, unit, sum, words; or empty | `sum` is what goes into the proposal; empty until the consultant gives a figure |
 | Deal | `total`, `monthly`, `discounts`, `tax`, `clientTax`, `payment` | figures with their words, or empty | As said on the call. A discount is shown and never taken off a price |
+| Deal | `feeCovers` | list of `{ name, lines }`, or absent | What the monthly fee pays for, such as running or looking after the system, when it was read as a piece of work. Only while there is a monthly fee. It is no piece of work and no price step, and stands beside the terms as "The monthly fee covers ..." |
 | Deal | `decision`, `heldUntil`, `start`, `delivery`, `days` | dates with their words, or empty | When the client decides, how long the price is held, and the days the consultant is held to |
 | Deal | `times`, `share`, `loss` | each group's yearly time, cost of an hour, piece and own share; the share said; the yearly cost of errors | A year is 48 working weeks, or the weeks the client said they work. `fiveDays` is true on a time of each day when the call does not say on how many days a week: five are counted, and the deal card says so. When a share was said of one group only, the others count nothing until the consultant gives theirs. The cost of errors is never added to the time saved |
+| Deal | `times[].role` | text, or absent | What the client reads in place of a person's name when the deal holds an hourly cost: the role or team the call gives, or "one member of staff". Absent when `who` names no person. `who` keeps the name for the consultant |
 | Deal | `rules`, `wishes`, `tests`, `sends`, `clientSends`, `weaker`, `answers` | lists with their lines | What the client set and asked for with the answer given, the agreed tests, what each side sends, what a commitment was tied to, and what the call itself answers |
+| Deal | `conditions` | list of `{ line, main, cond, shared }`, or absent | What a commitment of the consultant hangs on, read by code from the words of the call. `main` is the commitment and `cond` its condition, with its number and its date. `shared` is true when the condition was said in a sentence of its own after the commitment, and absent otherwise |
 | Deal | `limit`, `haggle`, `hiddenAmounts` | an amount with its tax; talk about the price; amounts | For the consultant alone |
 | Deal | `reminders`, `floors` | lists with their words and lines, or absent | From notes: tasks the consultant wrote down for themselves, and the lowest price they would take. For the consultant alone |
 | Deal | `withdrawn`, `noBudget` | a list; true; or absent | What the client asked for and took back; whether the call says that no budget was given |
@@ -252,7 +256,7 @@ long one.
 | Reply | `declined` | list of `{ text, lines }`, or absent | What the consultant turned down on the call; at most 6. Code keeps an entry only when the consultant's own line refuses it |
 | Reply | `quoted` | an amount, a monthly amount or empty, and lines, or absent | The price the consultant said on the call. Code keeps it only when the consultant's own line holds that amount |
 | Reply | `covered` | list of `{ promise, kind: "work" or "rule", n }`, or absent | The last field of the reply: for a promise, the one piece of work or the one rule, by its number, that the model takes to say it. Code checks every entry against that line; an entry alone never marks a promise |
-| Link | `savings` | list, or absent | For each piece of work, the time the client said, as a number a year in hours or days; at most 3 entries; only savings that still stand in the proposal. `rate` and `saves` are the piece's own cost of an hour and share saved. `teams` lists up to 8 teams of the piece, each with its name, time, rate and share. `own` is true when the call shows that the time belongs to this piece, false when it does not, and absent in a link of an earlier version or with one piece. Absent when nothing is said to be saved |
+| Link | `savings` | list, or absent | For each piece of work, the time the client said, as a number a year in hours or days; at most 3 entries; only savings that still stand in the proposal. `rate` and `saves` are the piece's own cost of an hour and share saved. `teams` lists up to 8 teams of the piece, each with its name, time, rate and share. Beside an hourly cost the name is the `role` of that time in the deal, when it has one. `own` is true when the call shows that the time belongs to this piece, false when it does not, and absent in a link of an earlier version or with one piece. Absent when nothing is said to be saved |
 | Link | `hourCost` | number, or absent | Carried only when the proposal holds a figure above zero, said on the call or typed by the consultant; the client can try another figure on their own page, and that figure is not kept, though it travels with a typed question |
 | Link | `savedShare` | number, or absent | Carried only when the consultant set it below 100 |
 
@@ -260,7 +264,7 @@ The PDF of a proposal is made in the browser from the link's content and saved o
 never sent to the server. The proof report is made the same way from the draft, and it also holds what was left out, so it
 is for the consultant only. Nothing new is stored for the chat button: it uses the help session id above.
 
-The types are in `lib/types.ts`, and those of the deal in `lib/deal.ts` and `lib/deal-apply.ts`; the shape of a question's answer is in `lib/ask.ts`; the link's shape and limits are in `lib/link.ts`; the made links and the shared calls are in `lib/short-link.ts`; the events of the record of use are in `lib/usage.ts`; the shape of the writer's reply
+The types are in `lib/types.ts`, and those of the deal in `lib/deal.ts`, `lib/deal-apply.ts` and `lib/said-promises.ts`; a held-back line is in `lib/client-gate.ts`; the shape of a question's answer is in `lib/ask.ts`; the link's shape and limits are in `lib/link.ts`; the made links and the shared calls are in `lib/short-link.ts`; the events of the record of use are in `lib/usage.ts`; the shape of the writer's reply
 is in `lib/schema.ts`, and of the two readings in `lib/deal-read.ts`. How the parts use them is in [the architecture](../ARCHITECTURE.md).
 
 ## Schemas
