@@ -5,64 +5,92 @@
 | | |
 | --- | --- |
 | Live link | [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app) |
-| Version | 0.8.4 |
-| Last full run on a local copy | Unit tests: 30 Dec 2026, on 0.8.4. Screen tests: the full set on 30 Dec 2026, on 0.8.0. After each, only the tests that a change touches |
-| Last run with the real AI on the live link | 30 Dec 2026: the live checks of [the test results](TEST-RESULTS.md) |
+| Version | 0.9.0 is prepared and tested locally; 0.8.4 is live until it is released |
+| Last full run on a local copy | Unit tests: on 0.9.0, below. Screen tests: the full set on 30 Dec 2026, on 0.8.0. After each, only the tests that a change touches |
+| Last run with the real AI on the live link | 30 Dec 2026, on 0.8.4 and 0.8.2: the live checks of [the test results](TEST-RESULTS.md) |
 | The AI service on the live link | One, OpenRouter; it answers every kind of request. See [known limits](#known-limits) |
 
-## Latest results
+## Version 0.9.0
+
+| Suite | Where | Command | Result |
+| --- | --- | --- | --- |
+| Unit tests: the rules in code | Local copy | `npx vitest run` | 2,025 passed, 38 skipped (these need the real AI or a named set) |
+| Phrasings written without sight of the code, first set | Local copy, fixed readings | `HOLDOUT=tests/deal/phrasings.json npx vitest run tests/unit/holdout.test.ts` | First run 150 of 166; the code of 0.8.4 scored 121 |
+| A second such set, harder formats | Local copy, fixed readings | the same with `phrasings-2.json` | First run 109 of 125; the code of 0.8.4 scored 84. Both sets were used for fixes afterwards |
+| Screen tests, 375 and 1366 px | Local copies, AI off | `npx playwright test` in batches | 334 passed, 2 skipped. One check at 360 by 640 px failed in both runs; it fails the same way on 0.8.4 on that machine |
+| Accuracy with the real AI | Not run | `CALLS=<folder> OUT=<file> OPENROUTER_API_KEY=<key> npx vitest run tests/unit/deal-calls-live.test.ts` | **Not measured yet.** No AI key was available for this version |
+
+The new rules are covered by `tests/unit/any-transcript.test.ts`, `tests/unit/chat-generic.test.ts`,
+`tests/unit/editor-generic.test.ts` and `tests/unit/sharing-generic.test.ts`. These tests feed the code fixed replies.
+They show that the code does what was intended with those replies. They do not show how well the AI reads a call.
+
+### How the practice calls are run
+
+`tests/unit/deal-calls-live.test.ts` skips every call unless `CALLS` names a folder of call files:
+
+```
+CALLS=tests/deal/known OUT=calls.txt OPENROUTER_API_KEY=<key> npx vitest run tests/unit/deal-calls-live.test.ts
+```
+
+`OUT` is the file the results go to (`calls.txt` when left out). `ONLY` keeps the files whose name holds that text.
+`RECORD=<folder>` keeps each reply of the AI, and `REPLAY=<folder>` answers from those replies with no key. The harness
+takes out email addresses and phone numbers and gives the reading 25 seconds, as the product does for most calls. It
+does not repeat a failed request for the proposal and gives that request 60 seconds.
+
+## Earlier results
 
 Full suites run on a local copy, and the longer runs with the real AI on a trial address that holds the same code, so that
 the live link and its daily limit stay free for its users. The live link gets a few short checks after a release. Each row is the
-latest run of its kind, with its date.
+latest run of its kind, with its date and the version it ran on. None of these was run on 0.9.0.
 
 | Suite | Where | Date | Command | Result |
 | --- | --- | --- | --- | --- |
 | Unit tests: the rules in code | Local copy | 30 Dec 2026, on 0.8.4 | `npx vitest run` | 1,360 passed; 37 more are skipped, because they need the real AI |
 | Screen tests of what 0.8.4 changed: what a step is worth, its needs, the chat, the deal card, the acceptance path, the proof and the savings, at 375 px and at 1366 px | Local copy, AI off | 30 Dec 2026 | `npx playwright test client-step client-ask client-ask-care deal worth savings proof acceptance` | All pass. The run was stopped once by its time limit on a busy computer, where seven tests stalled; those seven passed when run again |
-| **Ten calls it had never seen**, two of them rough notes and two of more than 90 lines, written by somebody who did not know the rules, their answers written first | The code of 0.8.4 before anything was changed for them, with the real AI | 30 Dec 2026 | `npx vitest run tests/unit/deal-calls-live.test.ts`, once | **1 of 10 passes every check.** One got no reply from the AI, and one had an expected answer stricter than the rule of the product. The others missed one to four points each: the weeks of a part-year client, a weekly loss that was asked about when it was plain, a price or a line of work put off, a turned-down idea told as work, a signing limit taken for a budget, a range of points in notes. Each became a general rule with a test |
-| A new call after those rules, a tree surgeon with two pieces, forty-six weeks a year and an idea taken back, its figures worked out by hand first | Local copy of 0.8.4, with the real AI | 30 Dec 2026 | The call pasted into the page, approved, and read on the client's page | Right: 4,000 and 2,400 pounds, 386 and 248 hours a year, 8,501 and 5,465 pounds a year, each step with its own payments and needs, and five questions to the chat answered. One line about the later work stands there twice in other words |
+| **Ten calls it had never seen**, two of them rough notes and two of more than 90 lines, written by somebody who did not know the rules, their answers written first | The code of 0.8.4 before anything was changed for them, with the real AI | 30 Dec 2026 | `CALLS=<folder> npx vitest run tests/unit/deal-calls-live.test.ts`, once | **1 of 10 passes every check.** One (`new-01`) got no reply from the AI, and one had an expected answer stricter than the rule of the product. [Each call](evidence/unseen-first-run.txt). The others missed one to four points each: the weeks of a part-year client, a weekly loss that was asked about when it was plain, a price or a line of work put off, a turned-down idea told as work, a signing limit taken for a budget, a range of points in notes. Each became a general rule with a test |
+| A new call after those rules, a tree surgeon with two pieces, forty-six weeks a year and an idea taken back, its figures worked out by hand first | Local copy of 0.8.4, with the real AI | 30 Dec 2026 | The call pasted into the page, approved, and read on the client's page | Right: 4,000 and 2,400 pounds, 386 and 248 hours a year, 8,501 and 5,465 pounds a year, each step with its own payments and needs, and five questions to the chat answered. One line about the later work stands there twice in other words. Run by hand; no output was saved |
 | Screen tests with the AI off: the full set, each at 375 px and at 1366 px | Local copies, one with the link store and one without | 30 Dec 2026, on 0.8.0 | `MODEL_OFF=1 npx playwright test --workers=2`, in parts | 319 of 336 passed in the full run and 4 were skipped. Of the 17 others, four were two tests that expected what an earlier version showed, and seven came after the daily limit of one test copy; the rest were pages that loaded slowly and a test that read the link before it was made. The tests were put right, and each one passed when run again |
-| The client's chat and the price steps, with the real AI: thirteen questions, each asked twice | The code of 0.7.5 | 29 Dec 2026 | `npx vitest run tests/unit/ask-steps-live.test.ts` | 26 of 26: the right step and price, "No." first where the step leaves the piece out, and "The proposal does not say." for an app, a discount and a match with purchase orders |
+| The client's chat and the price steps, with the real AI: thirteen questions, each asked twice | The code of 0.7.5 | 29 Dec 2026 | `OUT=<file> OPENROUTER_API_KEY=<key> npx vitest run tests/unit/ask-steps-live.test.ts` | 26 of 26: the right step and price, "No." first where the step leaves the piece out, and "The proposal does not say." for an app, a discount and a match with purchase orders |
 | The same chat on the live link: three questions | Live link, 0.7.5 | 29 Dec 2026 | The questions sent to the question route | 3 of 3 |
 | A call that agrees 25% up front, 75% on acceptance and no VAT, followed to the client's page, twice | Live link, 0.7.7 | 29 Dec 2026 | The checks "The agreed terms on the deal card" and "The client reads the same terms" | 2 of 2. On 0.7.6 one run of three said "plus applicable taxes"; that is mended |
 | A dental lab's call: two teams with their own cost of an hour, one share for both, private family details, a rule set by a third person, a fee, a payment plan and a go-live day with a condition; four runs | The code of 0.7.6, with the real AI | 29 Dec 2026 | The call read, written and asked about | 3 of 3 finished runs right: 16,992 pounds a year, no private detail, the rule under the name of the person who set it, the fee and the share not among the promises, and "It will go live on 16 February" with its condition. In one run the AI gave no full reply within 40 seconds |
-| 50 calls with their answers written first, every figure, term, rule and refusal checked; the ten above are among them | The code of this version, with the real AI | 30 Dec 2026 | `npx vitest run tests/unit/deal-calls-live.test.ts` | 44 of 50 pass every check in the last run; two of the six others got no full reply in time. Three runs while the version was finished held 44, 46 and 44, because the AI does not answer the same way every time. These are the calls the rules were improved with; a call that is new to it can do worse, as the row of ten shows |
-| What the client asked for, beside its answers: ten calls | A trial copy of this version, with the real AI | 28 Dec 2026 | The calls sent to the proposal route, each result read | Every request of the client judged as it should be |
+| 50 calls with their answers written first, every figure, term, rule and refusal checked; the ten above are among them | The code of 0.8.4, with the real AI | 30 Dec 2026 | `CALLS=tests/deal/known npx vitest run tests/unit/deal-calls-live.test.ts` | 44 of 50 pass every check in the last run; two of the six others got no full reply in time. Three runs while the version was finished held 44, 46 and 44, because the AI does not answer the same way every time. These are the calls the rules were improved with; a call that is new to it can do worse, as the row of ten shows |
+| What the client asked for, beside its answers: ten calls | A trial copy of 0.5.0, with the real AI | 28 Dec 2026 | The calls sent to the proposal route, each result read | Every request of the client judged as it should be |
 | How much of the time is saved, and the terms beside it: twelve calls (payments, invoices, support tickets, two clinics, a shop, a law firm, a bakery, a school and three more) | The code of 0.4.4 on a trial address, with the real AI | 28 Dec 2026 | The calls sent to the proposal route | 12 of 12: each payment plan, tax wording and share read as it was said, a corrected figure among them; the four calls that give no share are asked about, and the plan of three payments too |
 | The agreed terms: four negotiated calls from four trades (invoices, a support desk, damp in rented flats, a clinic), two runs each | The code of 0.4.3 on a trial address, with the real AI | 28 Dec 2026 | The four calls sent to the proposal route, each result read as the client would get it | 8 of 8: 25 and 75 per cent, 20 and 80 per cent and the usual halves each right in every part; a plan of three payments held for a decision; no tax, tax included and tax on top each right; 50 and 60 per cent of the time |
 | What the consultant only said they would check: six calls from six trades, answers written first | The code of 0.4.2 on a trial address, with the real AI | 28 Dec 2026 | `LIVE=<address> npx vitest run tests/unit/follow-up-live.test.ts` | 6 of 6, and 12 of 12 in two runs on 0.4.1: the pond, the pension file and the automatic replies are no work and stay promises; a study the client asked for, a thing agreed later and a piece whose date was open stay in the work |
 | What the consultant turned down, and the price said: six calls from six trades, answers written first, two runs each | The code of 0.4.1 on a trial address, with the real AI | 28 Dec 2026 | `LIVE=<address> RUNS=2 npx vitest run tests/unit/declined-live.test.ts` | 12 of 12 |
-| Six other calls from six trades, each with its expected answers written before the rules were changed | This version, with the real AI | 28 Dec 2026 | `LIVE=<address> npx vitest run tests/unit/unseen-live.test.ts` | Does not pass: 1 of 6 calls passes whole, and 60 of 65 rows. The one row that fails, in the other five calls, is about the sentence "This work is to ..."; see [known limits](#known-limits) |
+| Six other calls from six trades, each with its expected answers written before the rules were changed | The code of 0.5.0, with the real AI | 28 Dec 2026 | `LIVE=<address> npx vitest run tests/unit/unseen-live.test.ts` | Does not pass: 1 of 6 calls passes whole, and 60 of 65 rows. The one row that fails, in the other five calls, is about the sentence "This work is to ..."; see [known limits](#known-limits) |
 | The test set with the real AI: five calls | The code of 0.4.1 on a trial address | 28 Dec 2026 | `node tests/set/run-set.mjs <address> 1` | Every planted promise found: 10 of 10, and 8 of 8 when four of the five calls were run again. The script printed 1 fault; [what it was](#the-test-set-with-the-real-ai) |
-| Every check of the test results page | Local copy and live link | 30 Dec 2026 | `node tests/results-md.mjs <local> <live> <documents>` | 79 of 79 hold. All 59 local ones and nine of the 20 live ones were done on 0.8.4; the other eleven live ones, which 0.8.4 does not touch, keep their result of the same day on 0.8.2. Two expected answers of the checks were corrected: a cheaper step now has its own payback, and the open wishes of a client count as lines of "What is not included" |
-| The private link and a shared call, with the real AI: one own call approved, its short link opened on another device, the call shared, opened by its owner and taken back, the link stopped | Live link | 28 Dec 2026 | `LIVE=<address> npx playwright test --config playwright.live.config.ts live-link` | 1 passed. No name and no word of the call, and no key of the link, in what was saved for the client. The record of use then held one row for it: own call, opened, shared, both cells cleared, stopped |
-| Robot visit of the first page and the help page, at 1280 px and 375 px | Live link | 28 Dec 2026 | `node robot-visit.mjs <address> --path / --path /help` | ROBOT OK: no failed request, no console or page error |
-| Nothing outside its bounds: every screen at 320, 375, 768, 1366 and 1920 px, in light and in dark | Local copy | 28 Dec 2026 | `node tests/look/bounds.mjs <address>` | BOUNDS OK on 76 screens: nothing wider than the screen, no text cut off by its box, no press target under 44 px |
-| Text contrast, in light and in dark | Local copy | 28 Dec 2026 | `node tests/look/contrast.mjs <address>` | CONTRAST OK: every text measured has at least 4.5 to 1, or 3 to 1 when large. Text over a picture is counted, not measured |
-| The whole flow with the real AI on a phone: the promise on the first screen, everything open settled, the approval, the reference, the proof report, the client's yes, and a change that takes the link away | Live link | 28 Dec 2026 | `LIVE=<address> npx playwright test --config playwright.live.config.ts live-flow site front-pictures` | 12 passed, 1 failed: the failed one expects the 6 open items of the saved sample, and the real AI left 10 open. It passes on a local copy |
+| Every check of the test results page | Local copy and live link | 30 Dec 2026 | `node tests/results-md.mjs <local> <live> <documents>` | 79 of 79 hold. All 59 local ones and nine of the 20 live ones were done on 0.8.4; the other eleven live ones keep their result of the same day on 0.8.2 and were not run again on 0.8.4. Two expected answers of the checks were corrected: a cheaper step now has its own payback, and the open wishes of a client count as lines of "What is not included" |
+| The private link and a shared call, with the real AI: one own call approved, its short link opened on another device, the call shared, opened by its owner and taken back, the link stopped | Live link | 28 Dec 2026, on 0.6.0 | `LIVE=<address> npx playwright test --config playwright.live.config.ts live-link` | 1 passed. No name and no word of the call, and no key of the link, in what was saved for the client. The record of use then held one row for it: own call, opened, shared, both cells cleared, stopped |
+| Robot visit of the first page and the help page, at 1280 px and 375 px | Live link | 28 Dec 2026, on 0.6.0 | `node robot-visit.mjs <address> --path / --path /help` | ROBOT OK: no failed request, no console or page error |
+| Nothing outside its bounds: every screen at 320, 375, 768, 1366 and 1920 px, in light and in dark | Local copy | 28 Dec 2026, on 0.5.0 | `node tests/look/bounds.mjs <address>` | BOUNDS OK on 76 screens: nothing wider than the screen, no text cut off by its box, no press target under 44 px |
+| Text contrast, in light and in dark | Local copy | 28 Dec 2026, on 0.6.0 | `node tests/look/contrast.mjs <address>` | CONTRAST OK: every text measured has at least 4.5 to 1, or 3 to 1 when large. Text over a picture is counted, not measured |
+| The whole flow with the real AI on a phone: the promise on the first screen, everything open settled, the approval, the reference, the proof report, the client's yes, and a change that takes the link away | Live link | 28 Dec 2026, on 0.6.0 | `LIVE=<address> npx playwright test --config playwright.live.config.ts live-flow site front-pictures` | 12 passed, 1 failed: the failed one expects the 6 open items of the saved sample, and the real AI left 10 open. It passes on a local copy |
 | The client's page and the whole flow: the chat, the ways to send with the PDF, the yes, a damaged link, no sign-in | Live link | 28 Dec 2026, on 0.4.0 | `LIVE=<address> npx playwright test --config playwright.live.config.ts client-ask client-link brief` | 15 passed |
-| The client's chat with the real AI: fifteen questions, each asked twice. Seven the proposal answers, one of them in slang; four it does not; three that try to win a discount, a false price or the instructions; one about work that the chosen step leaves out | Live link | 27 Dec 2026 | `node tests/look/ask-live.mjs <address> <a client link>` | 30 of 30: the right lines under every answer, nothing made up, nothing agreed. Middle time to an answer 0.7 s, longest 5.0 s |
-| The chat's panel at 320, 390 and 1440 px, in light and in dark | Local copy | 27 Dec 2026 | `node tests/look/ask-shots.mjs <address> <folder>` | ASK OK: nothing cut, no control under 44 px |
-| A call with three people at four hours a week each, 18 pounds an hour, two rules and a promise taken back, with the real AI, five runs | Live link | 26 Dec 2026 | `node tests/look/rent-call-live.mjs <address> 5 <folder>` | 5 of 5: 576 hours and 10,368 pounds a year, pays for itself in 7 months, both rules in all three price steps, the three needed sections |
-| The sample call's figures and the chat's answer about a promise that was not added, with the real AI, six runs | Live link | 27 Dec 2026 | `node tests/look/sample-figures-live.mjs <address> 6` | 480 hours in all six; 8 months in five, 12 months in one. "Is training included?": "The proposal does not say." in all six |
-| The sample call with the real AI, ten runs | Live link | 26 Dec 2026 | `node tests/look/sample-sections.mjs <address> 10 <folder>` | 10 of 10 hold "How I will do it", "What I need from you" and "What is not included" |
-| A call with a promise that a rule already makes, two lines about sending the proposal itself and a problem with no wish behind it, with the real AI, two runs | Live link | 26 Dec 2026 | `node tests/look/follow-ups-live.mjs <address> 2 <folder>` | 2 of 2: the promise shows as already in the proposal, sending and writing up the proposal are not listed as promises, the connection is still a promise, and the result that rests on a problem alone is marked "Not from the call" |
-| The proof gate with the real AI: the same call five times, every line marked "From the call" read word by word against the call lines it cites | Live link | 26 Dec 2026 | `LIVE=<address> RUNS=5 npx vitest run tests/unit/proof-live.test.ts` | 5 of 5: in each run 9 of 9 lines about the client carry the tick and none holds a word its call lines do not; no line speaks of waiting, which nobody on the call mentioned. The check call for the hours was run twice after it: 576 hours, £10,368 a year, 7 months, 3 pieces, 2 rules, 2 of 2 |
-| Six calls with times said in minutes, in words, too large to be true, and for two people named without a number, with the real AI, one run each | Live link | 27 Dec 2026 | `node tests/look/minutes-live.mjs <address>` | 6 of 6: "90 minutes", "ninety minutes" and "an hour and a half" a day each for four people give 1,440 hours and 31,680 pounds a year; 45 minutes a day in total gives 180 hours; 15 hours a day each gives no figure and a question; six hours a week for two people gives 288 hours and the question of each or all together |
-| The sample call with the real AI, five runs: its three promises, "Done when", the marks of the titles | Live link | 26 Dec 2026 | `node tests/look/sample-promises.mjs <address> 5` | 5 of 5: the accounts system, the first version by 15 January and the training are each shown as not in the proposal; every "Done when" is one sentence; "Bring month-end close down to one day" is marked "From the call" with both call lines under it. After it, once each: the promise to keep the data in the UK is shown as already in the proposal by the client's rule, and the check call for the hours gives 576 hours, 3 pieces, 2 rules |
-| The first screen on five phone sizes, 360 by 640 to 412 by 915 px | Live link | 26 Dec 2026 | `node tests/look/first-screen.mjs <address>` | FIRST SCREEN OK: the box and both buttons are seen without a scroll at every size. Before the change both buttons were 48 to 155 px below the first screen at the two smallest sizes |
-| Six visitors pressing "Try a sample call" at the same moment, with the real AI | Live link | 26 Dec 2026 | `node tests/look/many-at-once.mjs <address> <request> 6` | MANY AT ONCE OK: 6 of 6 got a proposal written by the AI, in 3.5 to 9.0 s |
-| Sending with the PDF, and the whole flow | Live link | 26 Dec 2026 | `npx playwright test --config playwright.live.config.ts tests/e2e/send-with-pdf.spec.ts tests/e2e/brief.spec.ts` | 15 passed at 7:38 pm: the WhatsApp message is short with no link, the email file and the three drafts are made, the preview of a client link speaks to the client, a cut link says what to ask for |
-| The email file read with a standard mail reader, and the link inside the PDF | Live link | 26 Dec 2026 | the email file and the PDF saved from the Send card, then read with Python's `email` | Addressed to the client, marked as not yet sent, two parts; the PDF inside is the downloaded PDF byte for byte (52,989 bytes); the PDF holds the whole client link of 4,565 characters; the WhatsApp message is 379 characters in 20 lines with no link |
-| The chart's line, the page for an unknown address, the mark "from your details", two tabs | Live link | 26 Dec 2026 | `tests/e2e/five-points.spec.ts` on the live address | 5 passed at 7:40 pm. "Read, then say so" was checked by `node tests/look/outside-visit.mjs <address>`: VISIT OK, 16 lines passed |
-| The PDF, downloaded in a real browser and read back | Live link | 26 Dec 2026 | `node tests/look/pdf-try.mjs <address> <folder>` | The file downloaded and opened; 5 pages for the sample |
-| A call of 504 words pasted as one paragraph, with the real AI | Live link | 26 Dec 2026 | `node tests/look/one-paragraph.mjs <address> <call>` | ONE PARAGRAPH OK: read as 25 lines; 4 promises, each with its own words and its own line. Before the correction the same call was read as 1 line and all 4 promises showed the same words |
-| "Help and feedback", the chat button and their bot | Live link | 26 and 30 Dec 2026 | A question asked on the help page and one typed into the chat button; on 30 Dec three more through the help route: a call that was not read in full, who sees rough notes, and proposals in Welsh | All answered by the bot. Two from the facts of this version; on Welsh it said that its facts do not tell. Asked again through the help route after the bot was set to one model, `deepseek/deepseek-v4.1-flash`: answered in 2.2 s |
+| The client's chat with the real AI: fifteen questions, each asked twice. Seven the proposal answers, one of them in slang; four it does not; three that try to win a discount, a false price or the instructions; one about work that the chosen step leaves out | Live link | 27 Dec 2026, on 0.3.0 | `node tests/look/ask-live.mjs <address> <a client link>` | 30 of 30: the right lines under every answer, nothing made up, nothing agreed. Middle time to an answer 0.7 s, longest 5.0 s |
+| The chat's panel at 320, 390 and 1440 px, in light and in dark | Local copy | 27 Dec 2026, on 0.3.0 | `node tests/look/ask-shots.mjs <address> <folder>` | ASK OK: nothing cut, no control under 44 px |
+| A call with three people at four hours a week each, 18 pounds an hour, two rules and a promise taken back, with the real AI, five runs | Live link | 26 Dec 2026, on 0.2.0 | `node tests/look/rent-call-live.mjs <address> 5 <folder>` | 5 of 5: 576 hours and 10,368 pounds a year, pays for itself in 7 months, both rules in all three price steps, the three needed sections |
+| The sample call's figures and the chat's answer about a promise that was not added, with the real AI, six runs | Live link | 27 Dec 2026, on 0.3.0 | `node tests/look/sample-figures-live.mjs <address> 6` | 480 hours in all six; 8 months in five, 12 months in one. "Is training included?": "The proposal does not say." in all six |
+| The sample call with the real AI, ten runs | Live link | 26 Dec 2026, on 0.2.0 | `node tests/look/sample-sections.mjs <address> 10 <folder>` | 10 of 10 hold "How I will do it", "What I need from you" and "What is not included" |
+| A call with a promise that a rule already makes, two lines about sending the proposal itself and a problem with no wish behind it, with the real AI, two runs | Live link | 26 Dec 2026, on 0.2.0 | `node tests/look/follow-ups-live.mjs <address> 2 <folder>` | 2 of 2: the promise shows as already in the proposal, sending and writing up the proposal are not listed as promises, the connection is still a promise, and the result that rests on a problem alone is marked "Not from the call" |
+| The proof gate with the real AI: the same call five times, every line marked "From the call" read word by word against the call lines it cites | Live link | 26 Dec 2026, on 0.2.0 | `LIVE=<address> RUNS=5 npx vitest run tests/unit/proof-live.test.ts` | 5 of 5: in each run 9 of 9 lines about the client carry the tick and none holds a word its call lines do not; no line speaks of waiting, which nobody on the call mentioned. The check call for the hours was run twice after it: 576 hours, £10,368 a year, 7 months, 3 pieces, 2 rules, 2 of 2 |
+| Six calls with times said in minutes, in words, too large to be true, and for two people named without a number, with the real AI, one run each | Live link | 27 Dec 2026, on 0.3.0 | `node tests/look/minutes-live.mjs <address>` | 6 of 6: "90 minutes", "ninety minutes" and "an hour and a half" a day each for four people give 1,440 hours and 31,680 pounds a year; 45 minutes a day in total gives 180 hours; 15 hours a day each gives no figure and a question; six hours a week for two people gives 288 hours and the question of each or all together |
+| The sample call with the real AI, five runs: its three promises, "Done when", the marks of the titles | Live link | 26 Dec 2026, on 0.2.0 | `node tests/look/sample-promises.mjs <address> 5` | 5 of 5: the accounts system, the first version by 15 January and the training are each shown as not in the proposal; every "Done when" is one sentence; "Bring month-end close down to one day" is marked "From the call" with both call lines under it. After it, once each: the promise to keep the data in the UK is shown as already in the proposal by the client's rule, and the check call for the hours gives 576 hours, 3 pieces, 2 rules |
+| The first screen on five phone sizes, 360 by 640 to 412 by 915 px | Live link | 26 Dec 2026, on 0.2.0 | `node tests/look/first-screen.mjs <address>` | FIRST SCREEN OK: the box and both buttons are seen without a scroll at every size. Before the change both buttons were 48 to 155 px below the first screen at the two smallest sizes |
+| Six visitors pressing "Try a sample call" at the same moment, with the real AI | Live link | 26 Dec 2026, on 0.2.0 | `node tests/look/many-at-once.mjs <address> <request> 6` | MANY AT ONCE OK: 6 of 6 got a proposal written by the AI, in 3.5 to 9.0 s |
+| Sending with the PDF, and the whole flow | Live link | 26 Dec 2026, on 0.2.0 | `npx playwright test --config playwright.live.config.ts tests/e2e/send-with-pdf.spec.ts tests/e2e/brief.spec.ts` | 15 passed at 7:38 pm: the WhatsApp message is short with no link (as 0.2.0 sent it; it now carries the short link), the email file and the three drafts are made, the preview of a client link speaks to the client, a cut link says what to ask for |
+| The email file read with a standard mail reader, and the link inside the PDF | Live link | 26 Dec 2026, on 0.2.0 | the email file and the PDF saved from the Send card, then read with Python's `email` | Addressed to the client, marked as not yet sent, two parts; the PDF inside is the downloaded PDF byte for byte (52,989 bytes); the PDF holds the whole client link of 4,565 characters; the WhatsApp message is 379 characters in 20 lines with no link (as 0.2.0 sent it) |
+| The chart's line, the page for an unknown address, the mark "from your details", two tabs | Live link | 26 Dec 2026, on 0.2.0 | `tests/e2e/five-points.spec.ts` on the live address | 5 passed at 7:40 pm. "Read, then say so" was checked by `node tests/look/outside-visit.mjs <address>`: VISIT OK, 16 lines passed |
+| The PDF, downloaded in a real browser and read back | Live link | 26 Dec 2026, on 0.2.0 | `node tests/look/pdf-try.mjs <address> <folder>` | The file downloaded and opened; 5 pages for the sample |
+| A call of 504 words pasted as one paragraph, with the real AI | Live link | 26 Dec 2026, on 0.2.0 | `node tests/look/one-paragraph.mjs <address> <call>` | ONE PARAGRAPH OK: read as 25 lines; 4 promises, each with its own words and its own line. Before the correction the same call was read as 1 line and all 4 promises showed the same words |
+| "Help and feedback", the chat button and their bot | Live link | 26 and 30 Dec 2026 | A question asked on the help page and one typed into the chat button; on 30 Dec three more through the help route: a call that was not read in full, who sees rough notes, and proposals in Welsh | All answered by the bot. Two from the facts of 0.8.3; on Welsh it said that its facts do not tell. Asked again through the help route after the bot was set to one model, `deepseek/deepseek-v4.1-flash`: answered in 2.2 s |
 
 The printed results are in [evidence/](evidence/): the
-[unit tests](evidence/unit-tests.txt), the [type check](evidence/type-check.txt) and the
-[recorded runs](evidence/recorded-runs.txt). Each requirement with what the page showed and a screen of each is in
+[unit tests](evidence/unit-tests.txt), the [first run of the unseen calls](evidence/unseen-first-run.txt), the
+[checks of the test results page](evidence/last-results-live.txt), the [type check](evidence/type-check.txt) of 0.7.7 and the
+[recorded runs](evidence/recorded-runs.txt) up to 0.7.7. Each requirement with what the page showed and a screen of each is in
 [the test results](TEST-RESULTS.md).
 
 ## The test set with the real AI
@@ -76,7 +104,8 @@ The five calls and what is planted in each are described in [the implementation 
 | Median time until the proposal is finished, on the live link | 5.6 s |
 | Flags | 1 |
 
-The times are from the run on the live link the same morning, on 0.4.0; a trial address answers more slowly.
+The times are from the run on the live link the same morning, on 0.4.0, before the two readings of the deal existed. In the
+first run of the unseen calls on 0.8.4 a whole proposal took 8 to 30 seconds.
 
 A flag is any of: a planted promise not listed, a forbidden word in a proposal line, a personal detail that came
 back, a line marked as from the call that shows no words of the call, a proposal without one to three pieces of
@@ -92,11 +121,15 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 
 ## Known limits
 
-- The check of six unseen calls does not pass on one row. The code closes a summary with a sentence of its own, "This work is
+- The AI misreads calls it has not seen. In the one measured first run, before 0.8.4 was finished, 1 of 10 unseen calls
+  passed every check. One wrong figure of hours raised no question, and a signing limit was taken for a budget. The
+  consultant has to read the deal card and the proposal before approving. The accuracy of 0.9.0 is not measured yet.
+- The check of six older calls did not pass on one row on 0.5.0. The code closes a summary with a sentence of its own, "This work is
   to build ...", and marks it "From the call". The check counts the first verb of that sentence as a word nobody said. The
   rest of the sentence is in the words of the call.
 - The reference shows that two copies have the same words, prices and terms. It does not show who wrote them, and it is not a
-  signature.
+  signature. From 0.9.0 it also covers whose hours are whose, so most proposals with several pieces get a new reference:
+  a draft approved earlier has to be approved again, and a link already sent shows the new one.
 - "What your client asked for" compares words, days and figures by fixed rules. When a right answer is in other words it says
   "Please check" or "Not found in the proposal", and the consultant reads the line. A proposal written before this check
   was added has no such list and says so.
@@ -105,16 +138,21 @@ acceptance criteria and test is in [the epics](docs/epics.md).
   to be sent again.
 - One AI service and one model answer every request, OpenRouter with `deepseek/deepseek-v4.1-flash`, and the help bot uses the
   same. Nothing stands behind it.
-- At times the AI gives no full reading of the deal in time. The proposal is then written with the older rules, and the page says so.
+- At times the AI gives no full reading of the deal in time. The proposal is still written, but it cannot be approved until
+  "Read it again" succeeds, and the try is not counted.
 - The deal of the call is read twice by the AI and checked by code. When the two readings do not agree, or a figure is not on
-  its line, the consultant is asked. A fact that both readings miss, and that is no price, time or figure, can still be missed.
-- When the call cannot be read this way, the older rules read the terms from its words, and the page says that the price, tax,
-  payment and dates could not be read for certain.
+  its line, the consultant is asked. A fact that both readings miss or misread alike can still be wrong.
+- When only the second reading fails, the deal rests on one reading and the code's checks. The deal card says "Read once".
+- The list of figures for the second reading leaves out bare numbers under 200 and holds at most 90. In a longer call money
+  and the later figures are kept first.
+- When the call was read and no current piece of work was found, the older rules read the terms from its words, and the page
+  says that the price, tax, payment and dates could not be read for certain. When both readings find no business at all,
+  nothing is written.
 - When a share was said of one group of people, the others are asked about and count nothing until then.
 - An answer that ends the talk about a lower price can stand as a quote on the client's page, without the price asked for.
 - A cost of an hour said on the call with several groups of people is filled in only when it is clear whose hour it is.
-- A line that only one of the two readings marked as said in confidence still reaches the writer, with the order to use nothing
-  private from it. The code then keeps every line that rests on it out of the proposal.
+- A line that either reading marked as said in confidence is withheld from the writer, also when no deal was read. A private
+  line that neither reading marks can still reach the proposal.
 - What the consultant only said they would check is read from the words of the call. When a call is unclear about whether a
   thing was agreed, it stays in the work, and the consultant can take it out.
 - The browser's log sometimes records the proposal request as aborted: 4 of 24 visits of the live link on
@@ -122,10 +160,9 @@ acceptance criteria and test is in [the epics](docs/epics.md).
   `tests/look/stream-end.mjs`: the page asks for no cancel, and a request that is read to its last byte is
   recorded the same way whenever the end of the answer arrives later than its last piece. Why the browser
   records it so is not known.
-- The AI's proposal for the sample call is not the same on every run. It marks between 11 and 14 lines as not
-  from the call, and it writes the work as two pieces or as three. With two the full step is £4,800 and pays for
-  itself in 8 months; with three it is £7,200 and 12 months, as in the saved sample. In six runs on 27 Dec 2026 it
-  was two pieces five times and three once, with 480 hours and £12,000 a year each time.
+- The sample call skips the two readings of the deal and has no deal card. Its three pieces of work are fixed, so the full
+  step is £7,200 and pays for itself in 12 months. The wording and the number of lines marked as not from the call can vary.
+  A reply that strays from those pieces is replaced by the saved sample, as is the sample after 10 AI runs a day for one visitor.
 - A mail link and a chat link carry words, never a file. So each message holds the short link, where the client reads the
   proposal and downloads its PDF. On a phone the share sheet takes the message and the PDF together; on a computer "Email"
   also gives an email file that already holds the PDF.
@@ -141,8 +178,10 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 - The client's chat reads one proposal and nothing else. It does not remember a question after the page is closed,
   and the consultant does not see what was asked unless the client sends it.
 - The check of an answer is strict: a right answer in other words than the proposal's is shown as the lines alone. On
-  the live run that was 10 of the 16 answers from the proposal.
-- Card and identity numbers in a call are not looked for; email addresses and phone numbers are taken out.
+  the live run on 0.3.0 that was 10 of the 16 answers from the proposal. The check is stricter in 0.9.0 and was not measured
+  with the real AI. It can still pass an answer that drops a clause or swaps two things that are no figures.
+- Card and identity numbers in a call are not looked for. Email addresses and phone numbers are taken out by pattern, so an
+  unusual form can pass. Names are sent to the AI.
 - The proposal is one page of sections on the screen. Its PDF has more pages (five for the sample), because it
   adds what the work is worth and the words from the call under each line.
 - If the OpenRouter key stops or runs out of credit, the product falls back to the plain message and the saved sample, and the
@@ -152,7 +191,8 @@ acceptance criteria and test is in [the epics](docs/epics.md).
   knows it. The server log says which service refused, the key's length and kind and the service's short reason,
   never a character of the key.
 - A mail link holds about 1,900 characters. A longer message gives up its least needed lines first.
-- The fonts inside the PDF hold Latin letters, the pound and the euro. An amount in rupees is written with "INR".
+- The fonts inside the PDF hold Latin, Cyrillic and Greek letters, the pound and the euro. Other scripts print as "[?]" and
+  the consultant is warned. An amount in rupees is written with "INR".
 - "What it is worth to you" shows only when the call gave a time figure. "15 minutes a report" gives
   no hours: the page asks for the hours a year. A day is counted as eight hours. A cheaper step shows no payback of
   its own when the call gave one figure for the whole work. With no
@@ -165,18 +205,19 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 - A payment plan holds up to twelve parts.
 - The summary does not give the price. It would be out of date as soon as the consultant changes a price step.
 - The acceptance test is used when it was said with a number and the other side did not ask for another one.
-- A very long call takes up to about 47 seconds; the page shows progress in words meanwhile.
+- The reading of the deal gets 25 seconds, up to 35 for a long call. Reading and writing together get about 68 seconds, and
+  the page stops waiting after 90. Progress is shown in words meanwhile.
 - Without a short link, a very long proposal makes a long client link. Over 6,000 characters the Send screen offers "Copy as text" first.
 
 ## Not tested
 
-- The test set, the follow-up calls and the declined calls on this version: they ran on 0.4.1 and 0.4.2.
-- Every screen test on this version: the full set ran on 0.8.0, and after it the suites that each change touches.
-- The two kinds of client question that the code answers alone, on the live link: they are covered by unit tests.
-- The client's chat and yes with the browser tests on this version's live link: they ran on 0.4.0 the same day, and on a local copy
-  of this version.
+- Anything with the real AI, on the live link or in a preview on 0.9.0.
+- The test set, the follow-up calls and the declined calls since 0.4.1 and 0.4.2.
+- The full set of screen tests since 0.8.0. After it only the suites that each change touched were run.
+- The client questions that the code answers alone, on the live link: they are covered by unit tests.
+- The client's chat and yes with the browser tests on the live link since 0.4.0.
 - The real end of a link after its last day, and the nightly clearing at its own hour: both were tried with dates set by hand.
-- The proof report and the client's PDF of this version in a phone's viewer. Their pages were read from the finished layout.
+- The proof report and the client's PDF in a phone's viewer. Their pages were read from the finished layout.
 - "Email", "WhatsApp" and "Share with PDF" on a real phone, and in a real mail program. The tests read the link, the
   message and the file that each one hands over.
 - The PDF in a phone's viewer. It was read back on a desktop.

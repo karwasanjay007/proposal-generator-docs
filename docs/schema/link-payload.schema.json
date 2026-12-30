@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LinkPayload",
+  "description": "What a client link holds. Checks made in code, such as sums adding up and real dates, are not in this file.",
+  "type": "object",
+  "properties": {
+    "v": {
+      "type": "number",
+      "const": 1
+    },
+    "consultant": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "contact": {
+          "type": "string",
+          "maxLength": 120
+        }
+      },
+      "required": [
+        "name",
+        "contact"
+      ],
+      "additionalProperties": false
+    },
+    "client": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "firm": {
+          "type": "string",
+          "maxLength": 120
+        }
+      },
+      "required": [
+        "name",
+        "firm"
+      ],
+      "additionalProperties": false
+    },
+    "lines": {
+      "maxItems": 80,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "problem",
+              "work",
+              "how",
+              "need",
+              "notIncluded",
+              "why",
+              "next"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "title",
+              "result",
+              "saving",
+              "doneWhen",
+              "promise",
+              "answer",
+              "rule",
+              "declined"
+            ]
+          },
+          "work": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "mark": {
+            "type": "string",
+            "enum": [
+              "call",
+              "suggested",
+              "added",
+              "edited",
+              "yours"
+            ]
+          },
+          "quotes": {
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 140
+            }
+          },
+          "by": {
+            "type": "string",
+            "enum": [
+              "me",
+              "you",
+              "both"
+            ]
+          }
+        },
+        "required": [
+          "section",
+          "text",
+          "mark",
+          "quotes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "steps": {
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "pieces": {
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            }
+          },
+          "takenOut": {
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 600
+            }
+          },
+          "total": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000000
+          },
+          "onYes": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000000
+          },
+          "onDelivery": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000000
+          }
+        },
+        "required": [
+          "name",
+          "pieces",
+          "takenOut",
+          "total",
+          "onYes",
+          "onDelivery"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "terms": {
+      "type": "object",
+      "properties": {
+        "first": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "then": {
+          "type": "string",
+          "enum": [
+            "delivery",
+            "acceptance"
+          ]
+        },
+        "tax": {
+          "type": "string",
+          "enum": [
+            "plus",
+            "included",
+            "none"
+          ]
+        },
+        "parts": {
+          "minItems": 1,
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "percent": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 100
+              },
+              "when": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            },
+            "required": [
+              "percent",
+              "when"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "days": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 365
+        },
+        "rate": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "first",
+        "then",
+        "tax"
+      ],
+      "additionalProperties": false
+    },
+    "monthly": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "GBP",
+        "USD",
+        "EUR",
+        "INR",
+        "AUD",
+        "CAD"
+      ]
+    },
+    "madeOn": {
+      "type": "string",
+      "maxLength": 10
+    },
+    "validUntil": {
+      "type": "string",
+      "maxLength": 10
+    },
+    "approved": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10
+        }
+      },
+      "required": [
+        "name",
+        "date"
+      ],
+      "additionalProperties": false
+    },
+    "speakerMode": {
+      "type": "string",
+      "enum": [
+        "speakers",
+        "notes"
+      ]
+    },
+    "hourCost": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "savedShare": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "savings": {
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "work": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "perYear": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "hours",
+              "days"
+            ]
+          },
+          "rate": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000
+          },
+          "saves": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "own": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "work",
+          "perYear",
+          "unit"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "v",
+    "consultant",
+    "client",
+    "lines",
+    "steps",
+    "monthly",
+    "currency",
+    "madeOn",
+    "validUntil",
+    "approved",
+    "speakerMode"
+  ],
+  "additionalProperties": false
+}

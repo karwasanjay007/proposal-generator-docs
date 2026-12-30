@@ -1,18 +1,20 @@
 # Proposal Generator: what changed in each version
 
-This is the only page that tells the history; every other page describes the version on the live link.
+This is the only page that tells the history; every other page describes version 0.9.0, which is prepared and not yet released.
 
 ## Two versions
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.8.4 | The version on the live link | The branch `main`, these documents |
+| 0.9.0 | The version these documents describe, prepared and tested locally | These documents |
+| 0.8.4 | The version on the live link until 0.9.0 is released | The live link |
 | 0.1.0 | The first release | [The commit `05432ca`](https://github.com/karwasanjay007/proposal-generator-docs/tree/05432ca582ffa63168a3de7384eb45c89cb83ce6) of this repository |
 
-What differs between the two:
+What differs between the first release and 0.9.0:
 
-| | 0.1.0, the first release | 0.8.4, on the live link |
+| | 0.1.0, the first release | 0.9.0, prepared |
 | --- | --- | --- |
+| The call | Pasted text | Pasted text or a transcript file; the common layouts of call recorders are read |
 | Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". Each message is a full letter with one short link; on a phone the PDF goes with it, and Email also gives an email file with the PDF attached |
 | The client link | Several thousand characters, for ever | Under 100 characters. The copy behind it is locked in the browser, ends 7 days after "valid until" and can be stopped at any time |
 | How much one user can write | 40 proposals a day | Five a month from their own calls; the sample call is always free |
@@ -20,10 +22,10 @@ What differs between the two:
 | The client's question | A line to send to the consultant | A chat that answers from the proposal at once, with its lines; what the proposal does not say goes to the consultant |
 | What the work is worth | Not shown | "What it is worth to you", with a chart, in the proposal, on the client page, in the PDF and in the messages |
 | A promise said twice | Two items under "Before you send" | One item, marked "said twice", in other words too |
-| What was refused, or only to be checked | Could become a piece of work with a price | Never priced: a refusal stands under "What is not included", a check stays a promise |
+| What was refused, or only to be checked | Could become a piece of work with a price | Kept out of the priced work when recognised: a refusal stands under "What is not included", a check stays a promise |
 | A proposal that says two different things | Could be approved | Waits for a decision: one thing both in and out, or a price that is not the one said on the call |
 | Terms agreed on the call | Always half on yes and half on delivery, with tax on top | Any payment plan of up to twelve parts, the days to pay, the tax and its rate are read from the call, stand on one deal card for the consultant's yes, and read the same in every part |
-| Prices, dates and hours | Read by the AI that writes the proposal | Two readings made apart, checked by code against the lines of the call; what they do not agree on is asked |
+| Prices, dates and hours | Read by the AI that writes the proposal | Two readings made apart, checked by code against the lines of the call; what they do not agree on is asked, though a fault both share can pass |
 | A piece of work that is not wanted | Its lines removed one by one | Taken out whole, with its price, step, days, promises, hours and share of the payment |
 | Whom it is for | A name and a firm | The client's email address as well, needed for an own call; the phone is optional |
 | Is it ready to send | A count of open items | "Ready to send?" with one state and four counts, "What your client asked for" beside its answers, and "Read it as your client" |
@@ -31,6 +33,46 @@ What differs between the two:
 | Which copy is the approved one | Not shown | One reference on the proposal, the client's page, the PDF, the copied text and the client's yes; a proof report and a box that compares a reference |
 | Help | The "Help and feedback" page | The same page, and a chat button on the main page |
 | The look | Each screen styled on its own, no menu | A menu, a longer first page and a full foot; one sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page and one on the first page |
+
+## Version 0.9.0 (30 December 2026)
+
+Prepared and tested locally. It is not released: 0.8.4 stays on the live link until then. Its accuracy with the real AI
+has not been measured yet.
+
+Reading a call
+
+- Transcripts in the common layouts of call recorders keep their speakers: timed cues (WebVTT, SubRip), a name and a time on a line of their own, times and roles beside a name, names in bold, chat exports, names in any script and turns that run over several lines. Field headings are read as notes.
+- More ways of writing figures are read: Indian grouping, lakhs and crores, currency codes, dates in figures, and periods such as a quarter or a fortnight. In a call with more than 90 figures, money and the later figures are kept first.
+- "Each week" and similar phrases no longer multiply a group's time. Counts, tax rates, units and the periods of losses are checked against the words, and a date that contradicts its words is asked about.
+- A lower price for all the work together is raised on the deal card. "Use ... for all of it" spreads it over the prices in proportion, only when pressed. A cost of an hour is not taken for a budget.
+- A promise counts as already covered only when its own words and figures match. A promise and its day are one item, a condition stays with its own commitment, and questions the deal already answers are dropped.
+- Lines marked private feed no rule, wish, answer or thing to send, and are withheld also when no deal was read. More phone formats and more planted instructions are caught.
+- When the second reading fails, the deal card says "Read once". Text with no business in it is refused and not counted. Long calls get up to 35 seconds for the reading.
+- Rupees are shown in Indian grouping, a price with pence is split to the penny, and payback is worked out before rounding.
+
+Writing and editing
+
+- "Open a transcript file" reads a .txt, .md, .vtt, .srt or .docx file in the browser. Writing can be cancelled, and the text stays.
+- Amounts can be typed as "£2,400", "2.4k", "2.400,50" or "1,20,000". One that cannot be read says why.
+- A removed line can be put back, a line can be added to a filled section, and the quotes a line sends to the client can be taken out one by one. A budget typed as an answer stays with the consultant when there is a deal card.
+- A call typed before trying the sample comes back afterwards. A draft that cannot be read is kept aside, and the page says when the browser is not saving. A page that stops with an error offers a way out.
+- While a proposal is open, the sections of the first page open on a page of their own.
+
+Sending and the client's page
+
+- The PDF carries the short link when there is one. It prints more scripts and warns about characters it cannot print.
+- After its last day a proposal offers no yes; the client can ask for an updated one. Links and shared calls still open can be ended from the first page.
+- A proposal that a link could not open is refused before the approval. The reference covers whose hours are whose.
+- Phone numbers, email addresses and greetings in messages handle more forms. A failed entry in the record of use is tried again.
+- The client's chat understands more ways of naming a price step, gives Yes or No only to a plain question about what is included, works out the cost over a year or some months, and gives the summary. Its check refuses swapped figures, dropped conditions and swapped roles.
+- Help messages lose link keys before they are passed on, and are logged as plain text.
+
+Running it
+
+- Requests to the AI service ask for hosts that do not collect what they are sent.
+- The sample call goes to the AI at most 10 times a day for one visitor; after that the saved sample is shown.
+- Every push runs the type check, the unit tests, the build and screen tests. A release stops when the type check or a unit test fails, and the live commit is read back.
+- The practice call harness uses the product's time limit for the reading and can record and replay the AI's replies.
 
 ## Version 0.8.4 (30 December 2026)
 
@@ -477,7 +519,7 @@ stays 0.2.0):
   call", and that line is shown under it.
 - The instructions (version "9") hold no word of any one call.
 - With the real AI on the live link: six calls from six trades, written with their expected answers before the
-  rules were changed, 6 of 6; the sample five times, 5 of 5.
+  rules were changed: 2 of 6 on the first run, and 6 of 6 after the rules were changed for them; the sample five times, 5 of 5.
 
 Corrected on 27 December 2026 (the version number stays 0.2.0):
 

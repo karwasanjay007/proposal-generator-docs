@@ -1,0 +1,762 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DealReply",
+  "description": "The first reading of a call: the deal sheet the AI returns.",
+  "type": "object",
+  "properties": {
+    "speakers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "consultant",
+              "client",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "side"
+        ]
+      }
+    },
+    "pieces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "when": {
+            "type": "string",
+            "enum": [
+              "now",
+              "later",
+              "option"
+            ]
+          },
+          "included": {
+            "type": "boolean"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "when",
+          "lines"
+        ]
+      }
+    },
+    "prices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "piece": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "to": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "fixed",
+              "from",
+              "range",
+              "each",
+              "month"
+            ]
+          },
+          "count": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "standing": {
+            "type": "string",
+            "enum": [
+              "agreed",
+              "offered",
+              "asked",
+              "conditional",
+              "unclear",
+              "refused"
+            ]
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "piece",
+          "amount",
+          "to",
+          "basis",
+          "count",
+          "unit",
+          "standing",
+          "lines"
+        ]
+      }
+    },
+    "discounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "text",
+          "lines"
+        ]
+      }
+    },
+    "tax": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "side": {
+            "type": "string",
+            "enum": [
+              "consultant",
+              "client",
+              "other"
+            ]
+          },
+          "says": {
+            "type": "string",
+            "enum": [
+              "plus",
+              "included",
+              "none"
+            ]
+          },
+          "rate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "side",
+          "says",
+          "rate",
+          "lines"
+        ]
+      }
+    },
+    "payment": {
+      "type": "object",
+      "properties": {
+        "standing": {
+          "type": "string",
+          "enum": [
+            "agreed",
+            "offered",
+            "asked",
+            "unclear",
+            "none"
+          ]
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "percent": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "amount": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "when": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "percent",
+              "amount",
+              "when"
+            ]
+          }
+        },
+        "days": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "required": [
+        "standing",
+        "parts",
+        "days",
+        "lines"
+      ]
+    },
+    "dates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "decision",
+              "price_held_until",
+              "start",
+              "delivery",
+              "other"
+            ]
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "what": {
+            "type": "string"
+          },
+          "agreed": {
+            "type": "boolean"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "role",
+          "date",
+          "what",
+          "lines"
+        ]
+      }
+    },
+    "times": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "who": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "minutes",
+              "hours",
+              "days"
+            ]
+          },
+          "per": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ]
+          },
+          "jobs": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "daysAWeek": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "weeksAYear": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "people": {
+            "type": "number"
+          },
+          "told": {
+            "type": "string",
+            "enum": [
+              "each",
+              "together",
+              "unsaid"
+            ]
+          },
+          "hourCost": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "piece": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "costLines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "who",
+          "amount",
+          "unit",
+          "per",
+          "jobs",
+          "people",
+          "hourCost",
+          "piece",
+          "lines",
+          "costLines"
+        ]
+      }
+    },
+    "timeSaved": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "number"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "consultant",
+              "client",
+              "other"
+            ]
+          },
+          "standing": {
+            "type": "string",
+            "enum": [
+              "agreed",
+              "offered",
+              "asked",
+              "conditional",
+              "unclear",
+              "refused"
+            ]
+          },
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "saved",
+          "side",
+          "standing",
+          "lines"
+        ]
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "what": {
+            "type": "string"
+          },
+          "count": {
+            "type": "number"
+          },
+          "per": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ]
+          },
+          "percent": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "cost": {
+            "type": "number"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "what",
+          "count",
+          "per",
+          "percent",
+          "cost",
+          "lines"
+        ]
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "agreed",
+              "refused",
+              "none"
+            ]
+          },
+          "answerLines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "money": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "text",
+          "lines",
+          "answer",
+          "answerLines"
+        ]
+      }
+    },
+    "wishes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "agreed",
+              "refused",
+              "later",
+              "will_check",
+              "none"
+            ]
+          },
+          "answerLines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "money": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "text",
+          "lines",
+          "answer",
+          "answerLines"
+        ]
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "piece": {
+            "type": "string"
+          },
+          "standing": {
+            "type": "string",
+            "enum": [
+              "agreed",
+              "asked"
+            ]
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "text",
+          "piece",
+          "standing",
+          "lines"
+        ]
+      }
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "text",
+          "lines"
+        ]
+      }
+    },
+    "sends": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "by": {
+            "type": "string",
+            "enum": [
+              "consultant",
+              "client",
+              "other"
+            ]
+          },
+          "what": {
+            "type": "string"
+          },
+          "when": {
+            "type": "string"
+          },
+          "after": {
+            "type": "string"
+          },
+          "personal": {
+            "type": "boolean"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "by",
+          "what",
+          "lines"
+        ]
+      }
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "budget",
+              "who_decides",
+              "start",
+              "users",
+              "other"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "topic",
+          "label",
+          "answer",
+          "lines"
+        ]
+      }
+    },
+    "private": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+      }
+    }
+  },
+  "required": [
+    "speakers",
+    "pieces",
+    "prices",
+    "discounts",
+    "tax",
+    "payment",
+    "dates",
+    "times",
+    "timeSaved",
+    "errors",
+    "rules",
+    "wishes",
+    "tests",
+    "sends",
+    "answers",
+    "private"
+  ]
+}

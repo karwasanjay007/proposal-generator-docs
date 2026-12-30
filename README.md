@@ -1,7 +1,7 @@
 # Proposal Generator
 
 OfferProof is a Proposal Generator for an independent AI consultant: paste the notes or the transcript of a client
-call and get a client-ready proposal that shows every promise made on the call before it is sent, says what the work is
+call and get a client-ready proposal that lists the promises found in the call before it is sent, says what the work is
 worth to the client, and goes out as a PDF, an email, a WhatsApp message or a link.
 
 | | |
@@ -11,18 +11,21 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 | Code | `proposal-generator` (private) |
 | Built by | Sanjay Karwa, [Smart AI for Business](https://www.sai4b.com) |
 | Made with | Next.js and React on four server routes, and a private file store that holds locked copies for the client links. See [the tech stack](TECH-STACK.md) |
-| Status | Version 0.8.4 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
-| Test results | [Each requirement done, with what the page showed and a screen of each](TEST-RESULTS.md) |
-| Versions | 0.8.4 is on the live link; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
+| Status | 0.9.0 is prepared and tested locally; 0.8.4 is live until it is released. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
+| Accuracy | On ten practice calls it had not seen, run once on the code before 0.8.4 was finished, **1 of 10 passed every check**. The accuracy of 0.9.0 with the real AI is not measured yet. See [the practice calls](TEST-RESULTS.md#the-practice-calls) |
+| Test results | [Each requirement checked on 0.8.x, with what the page showed and a screen of each](TEST-RESULTS.md) |
+| Versions | 0.9.0 is described here, 0.8.4 is on the live link, and 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 
 1. Open [the live link](https://offerproof-ten.vercel.app). The first screen shows a menu, "Proposal Generator",
    a box for the call and a 3D picture of a proposal. On a phone the menu is folded behind one button.
 2. Tap "Try a sample call". The page says how many lines of the call it is reading, then what it found, then
-   shows the proposal. When the AI service is not answering, the same tap shows the saved sample and says so.
+   shows the proposal. The sample is a prepared path: it skips the two readings of the deal that your own call gets,
+   so there is no deal card, and its three pieces of work are fixed. When the AI service is not answering, strays
+   from those pieces or has written the sample often enough that day, the same tap shows the saved sample.
    The strip above the proposal says "Ready to approve", or "Not ready yet" with how many things to decide first.
-3. Look at "Before you send". It lists every promise the consultant made on the call. Tap "Add it" on one and
+3. Look at "Before you send". It lists the promises found in the call. Tap "Add it" on one and
    the line enters the proposal with its tick; "Leave it out" closes the item, and "Promises settled" in the strip
    goes up by one. When a proposal says two different things, or a promise names a day, it cannot be approved until
    you decide.
@@ -30,8 +33,7 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 5. Look at "What it is worth to you". The saved sample shows 480 hours a year given back, £12,000 a year as what
    that time costs today, and "12 months" as the time in which the price pays for itself, with a chart. Type 50 as
    the cost of an hour: the figures change to £24,000 and "5 months". A proposal the AI writes for the same call
-   shows the same hours and the same £12,000. Its price follows the pieces of work it writes: with two, £4,800 and
-   "8 months", the usual case; with three, £7,200 and "12 months".
+   has the same three pieces of work, £7,200 and "12 months".
 6. Change a price in the price steps. The totals move with it, and so does the month in which the price pays for
    itself.
 7. Under the proposal, "What your client asked for" shows each request beside the line that answers it. Then tap
@@ -61,37 +63,37 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 
 | Requirement | Feature | Supported |
 | --- | --- | --- |
-| F-1 | One tap on "Try a sample call" fills the box and runs the whole flow | Yes |
-| F-2 | A call of any trade and in any form, with speaker labels, timestamps, fillers or more than two speakers, is read line by line; the page asks once which speaker is you, unless the name in "Your details" says it; text without labels is taken as notes | Yes |
+| F-1 | One tap on "Try a sample call" fills the box and runs the flow. "Open a transcript file" fills the box from a .txt, .md, .vtt, .srt or .docx file, read in the browser. Writing can be cancelled | Yes |
+| F-2 | A call of any trade, with speaker labels, timestamps, fillers or more than two speakers, is read line by line. The common layouts of call recorders keep their speakers; the page asks once which speaker is you, unless the name in "Your details" says it; text without labels is taken as notes | Yes |
 | F-3 | Real AI reads the call and writes the proposal, with progress in words while it works | Yes |
 | F-4, F-5 | Every line of the proposal carries a tick (from the call) or "Not from the call"; a tap on a tick shows the words of the call | Yes |
-| F-6 | "Before you send" lists every promise made on the call, the unanswered questions and a count of the lines not from the call; a promise enters the proposal only after "Add it". A promise is shown as "Already in the proposal" only when a piece of work or a rule of the client says the same thing; a promise of a date or a figure never is | Yes |
-| F-19 | A promise said more than once on the call is one item under "Before you send", marked "said twice", so one press settles it | Yes |
-| F-24 | What the consultant turned down on the call is no piece of work and has no price: it stands under "What is not included" with the words said | Yes |
-| F-25 | One thing both in and out of the proposal, or a price that is not the one said on the call, stops the approval until the consultant decides it | Yes |
-| F-26 | What the consultant only said they would check stays a promise to settle, never work with a price | Yes |
+| F-6 | "Before you send" lists the promises found in the call, the unanswered questions and a count of the lines not from the call; a promise enters the proposal only after "Add it". A promise is shown as "Already in the proposal" only when its own words and figures match a piece of work, a rule or a term of the deal | Yes; the AI can miss a promise |
+| F-19 | A promise recognised as said more than once on the call is one item under "Before you send", marked "said twice", so one press settles it | Yes |
+| F-24 | What the consultant turned down on the call, once recognised, is no piece of work and has no price: it stands under "What is not included" with the words said | Yes |
+| F-25 | One thing found both in and out of the proposal, or a price that is not the one said on the call, stops the approval until the consultant decides it | Yes |
+| F-26 | What the consultant only said they would check is meant to stay a promise to settle, with no price | Yes |
 | F-37 | "Is this the deal you agreed?": one card with each price, the total, the monthly fee, tax, payment, the last day, the time today and the time saved, each with the words of the call and the number of its line. Approve waits for "Yes, this is the deal", and a later change asks again | Yes, for your own call |
 | F-38 | A payment plan of up to twelve parts, the days to pay, and a tax rate, the same on every page and in every message | Yes |
 | F-39 | Hours and cost of an hour for each group of people, on the days a week the call says, and what errors cost today, kept apart from the time saved | Yes |
-| F-40 | Two readings of the call, made apart, checked by code against the lines and against each other; what they do not agree on is asked, also whether a thing was turned down or put off | Yes; it needs the AI |
-| F-41 | What the call left open is asked, never guessed: two prices, a range, a total that does not add up, a weekday that does not fit its date. A guess of the AI reads "Not from the call" and is counted under "Before you send" | Yes |
+| F-40 | Two readings of the call, made apart, checked by code against the lines and against each other; what they do not agree on is asked, also whether a thing was turned down or put off. When the second reading fails, the deal card says so | Yes; it needs the AI |
+| F-41 | Open points the checks find are asked about: two prices, a range, a total that does not add up, a date that contradicts its words. A different total can be spread over the prices with one press. A line the code cannot trace to the call reads "Not from the call" and is counted under "Before you send" | Partly; some faults pass without a question. See [the practice calls](TEST-RESULTS.md#the-practice-calls) |
 | F-43 | Work called included has no price; the client's budget stands beside each price step and a step over it is named | Yes |
 | F-44 | A piece of work is taken out whole: its price, step, days, promises, hours and share of the payment go with it, and a line that may still speak of it is shown | Yes |
 | F-45 | Notes pasted in place of a call stay with the consultant: the client's page, the PDF, the messages and the chat quote none of them | Yes |
 | F-46 | A call the AI did not read in full cannot be approved; "Read it again" reads it from the same page, and a failed try is not counted | Yes |
-| F-47 | A preview copy of a version for a reviewer, marked on every page and with its own daily limit | Yes, at a preview address |
-| F-27 | The payment plan, the tax and the share of the time saved that were agreed on the call wait for the consultant's yes and then read the same in every part; a test agreed on the call is the "Done when" | Yes |
+| F-47 | A preview copy of a version for a reviewer, marked on every page and with its own daily limit | Built; the preview copy has no AI key at present |
+| F-27 | The payment plan, the tax and the share of the time saved read from the call wait for the consultant's yes and then read the same in every part; a test agreed on the call is the "Done when" | Yes |
 | F-28 | The consultant is asked how much of the time the work saves when the call does not say it, and decides on each promise with a day or a test before the approval | Yes |
 | F-30 | "Ready to send?": one strip says "Not ready yet", "Ready to approve", "Approved" or "Changed since you approved it", and counts the promises settled, the requests settled, the price and terms, and the lines from the call | Yes |
-| F-30 | "What your client asked for": each wish and limit said on the call, with its words, beside the line that answers it. Fixed rules decide, not the AI; when a rule is not sure it says "Please check" | Yes |
+| F-30 | "What your client asked for": each wish and limit found in the call, with its words, beside the line that answers it. Fixed rules decide, not the AI; when a rule is not sure it says "Please check" | Yes |
 | F-32 | "Read it as your client": a vague word, a piece of work with no "Done when" or a promise with no day is shown with what to write. It changes nothing by itself and does not hold the approval back | Yes |
 | F-7 | A field for the client's name and firm, and the closing line that the proposal is not an agreement | Yes |
-| F-8 | A line can be edited (marked "edited by you") or removed | Yes |
-| F-9 | The draft and "Your details" survive a reload; "Start again" asks first, then returns to the start with the box for the call empty and the details that were typed | Yes |
+| F-8 | A line can be edited (marked "edited by you"), added or removed. A removal can be undone, and the quotes a line sends to the client can be taken out | Yes |
+| F-9 | The draft and "Your details" survive a reload; "Start again" asks first, then returns to the start with the box for the call empty and the details that were typed. A call typed before the sample comes back. A draft that cannot be read is kept aside | Yes |
 | F-10 | With the AI off or failing, a plain message says which of the cases it is and offers the saved sample | Yes |
-| F-11 | Up to three price steps, one for each piece of work; a changed price moves every total, and a price that is not valid says so | Yes |
+| F-11 | Up to three price steps, one for each piece of work; a changed price moves every total. Amounts such as "2.4k" or "1,20,000" are read, and a price that is not valid says why | Yes |
 | F-20 | "What it is worth to you": the hours given back each year from the figures said on the call, in minutes, hours or days, by the day, the week, the month or the year, what that time costs at a cost of an hour the consultant types, the month in which the price pays for itself, and a chart; every sum is worked out in code | Yes |
-| F-20 | When a figure could be for each person or for all of them together, it is counted once and the first item under "Before you send" asks which it is; a figure no person can work is asked about and never shown | Yes |
+| F-20 | When a figure could be for each person or for all of them together, it is counted once and the first item under "Before you send" asks which it is; a figure no person can work is asked about instead of shown | Yes |
 
 **Sending it and the client's answer**
 
@@ -99,16 +101,16 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | --- | --- | --- |
 | F-12 | Approve, then "Copy link" or "Copy as text". The link is the short private one of F-33. A proposal with more than a link can hold is said to be too long before the approval; nothing is cut in silence | Yes |
 | F-42 | The client's email address is needed before the proposal of your own call is approved; the phone is optional; the sample needs neither | Yes |
-| F-33 | A short private link: the browser locks the proposal, and the server keeps a copy it cannot read. The link ends 7 days after "valid until", and "Stop this link" ends it at once. Earlier links that still open are listed, each with "Stop". When no copy can be kept, the long link, which holds the proposal itself, is used | Yes; whoever holds the link can open it |
+| F-33 | A short private link: the browser locks the proposal, and the server keeps a copy it cannot read. The link ends 7 days after "valid until", and "Stop this link" ends it at once. Earlier links that still open are listed, each with "Stop", also on the first page. When no copy can be kept, the long link, which holds the proposal itself, is used | Yes; whoever holds the link can open it |
 | F-34 | One letter for email, chat and copy: a greeting by first name, what the client gets, what it is worth, the price options, the short link, the next step and the reference. "Attached" is said only where the file goes with the message | Yes |
 | F-31 | A reference worked out from what the client reads. The proposal, the client's page, the PDF, the copied text and the client's yes show the same one | Yes; it shows that two copies match, not who wrote them, and it is not a signature |
 | F-31 | An approval is of one exact proposal: any change takes the link, the PDF and the messages away until it is approved again | Yes |
 | F-31 | "Proof of what you approved": a report as a PDF for the consultant's own records, and a box that compares a reference the client sent | Yes |
-| F-16 | "Download PDF": the proposal as a PDF made in the browser, with every section, the words from the call under each line, the price steps, the chosen step and a link to the client page | Yes |
+| F-16 | "Download PDF": the proposal as a PDF made in the browser, with every section, the words from the call under each line, the price steps, the chosen step and the short link to the client page | Yes |
 | F-17 | "Email" carries the message with the short link. On a phone the share sheet hands the message and the PDF to the mail app. On a computer the PDF is downloaded, and the consultant takes an email file that already holds it or a draft in Gmail, Outlook or the mail app, which holds the link | Yes; not opened in a real mail program in a test |
 | F-18 | "WhatsApp" carries the message with the short link: with the PDF through the share sheet on a phone, and with the PDF in the downloads on a computer. "Share with PDF" passes both to any app; where the browser has no share sheet, "Copy message" copies the words and puts the PDF in the downloads | Yes; not opened on a real phone in a test |
-| F-13 | The client opens the link with no sign-in, chooses a step and says yes by "Email", "WhatsApp", "Copy" or "PDF"; the PDF goes with the message on a phone and to the downloads on a computer. A link that has ended, a dropped connection and a damaged link each have their own plain message; nothing in a link runs as code | Yes |
-| F-23 | The client asks about the proposal in a chat on their page. Every answer comes from the proposal and shows its lines; a question the proposal does not answer goes to the consultant, already written in the message | Yes; a typed question needs the AI, the quick questions do not |
+| F-13 | The client opens the link with no sign-in, chooses a step and says yes by "Email", "WhatsApp", "Copy" or "PDF"; the PDF goes with the message on a phone and to the downloads on a computer. A link that has ended, a dropped connection and a damaged link each have their own plain message. An expired proposal offers no yes, only a request for an updated one. Nothing in a link runs as code | Yes |
+| F-23 | The client asks about the proposal in a chat on their page. Code checks each answer against the proposal and shows its lines. The cost over a year or some months, a summary, and which step holds a piece of work are answered by code; a question the proposal does not answer goes to the consultant, already written in the message | Yes; a typed question needs the AI, the quick questions do not |
 | F-20 | The client sees "What it is worth to you" for the step they choose and can put in their own cost of an hour; a cheaper step shows the hours, the value and the payback of the pieces it holds, and says "Part of" where the call does not show whose hours they are; the same figures stand in the PDF and in two lines of the messages | Yes |
 
 **Help and the look**
@@ -124,10 +126,10 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | Requirement | Feature | Supported |
 | --- | --- | --- |
 | Beyond the specification | One AI service and one model for every request: OpenRouter with `deepseek/deepseek-v4.1-flash` | Yes; see [the known limits](REPORT.md#known-limits) |
-| Beyond the specification | Three checks in code after the AI answers: a reply over the limits is cut to them, a date or figure that only a promise brought in is taken out of the proposal, a line naming an amount of money is dropped | Yes |
+| Beyond the specification | Three checks in code after the AI answers: a reply over the limits is cut to them, a date or figure that only a promise brought in is taken out of the proposal, a line naming an amount of money is dropped. Text with no business in it is refused | Yes |
 | Beyond the specification | A call of up to 12,000 words is read whole; a longer one is refused, never cut; a call under 40 words gets a warning with a way on | Yes |
 | F-35 | A record of use for the owner: one row for each approved proposal, with the client's email address and, when given, phone number of an own call until the client link ends, and with no name, no price and no word of a call or a proposal. A call is shared with OfferProof only after the consultant ticks a box and presses "Share it for 7 days", never for the sample; "Delete it now" takes it back | Yes |
-| F-36 | Five proposals a month from the user's own calls. The sample is free, and a try that failed does not count. At five the page says on which day it starts again and keeps the call in the box. One connection has at most 40 a day | Yes; counted in the browser, so clearing it starts the count again |
+| F-36 | Five proposals a month from the user's own calls. The sample is free, and a try that failed does not count. Past 10 a day for one visitor the sample is the saved one. At five the page says on which day it starts again and keeps the call in the box. One connection has at most 40 a day | Yes; counted in the browser, so clearing it starts the count again |
 | Beyond the specification | "Help and feedback": eight common questions and a help bot that answers and logs the message, up to 20 messages a day for one visitor | Yes |
 | Beyond the specification | A designed look on every screen: a 3D scene on the first screen, pictures made for the product, drawn icons, and the brand mark as a link to [sai4b.com](https://www.sai4b.com) | Yes |
 | Beyond the specification | No long dashes in anything the AI writes, nor in the messages: the text is cleaned in code | Yes |
@@ -137,9 +139,13 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 ```
 npm install
 npm run dev
-npx vitest run
+npm run check
 MODEL_OFF=1 npx playwright test --workers=1
+npm run e2e:store
 ```
+
+`npm run check` runs the type check and the unit tests. `npm run e2e:store` runs the screen tests that need a store
+for client links, with one held in memory.
 
 The local address is `http://localhost:3000`. With no key set the whole flow runs without the AI. The settings,
 each test file and the release steps are in [the implementation plan](IMPLEMENTATION-PLAN.md).
@@ -166,13 +172,14 @@ Every diagram is PlantUML source with its SVG beside it.
 ## Privacy
 
 - No account and no sign-in. The draft and "Your details" stay in your own browser.
-- The call you paste goes to the server once, and from there to the AI service, to write the proposal.
-- Email addresses and phone numbers in the call are replaced by a marker before anything is shown or put in a link.
+- The call you paste goes to the server once, and from there to the AI service, to write the proposal. Each request asks
+  for hosts that do not collect what they are sent. Names in the call are sent as they are.
+- Email addresses and phone numbers found in the call are replaced by a marker before anything is shown or put in a link.
 - At the approval your browser locks the proposal, and the server keeps the locked copy. The key is in the client link,
   after the "#", and never reaches the server, so the copy cannot be read there. Whoever holds the link can open it.
 - That copy is deleted 7 days after the proposal's "valid until" date, or at once when you press "Stop this link".
-- The link inside the PDF, and the one used when no copy can be kept, holds the proposal itself after the "#". Opening
-  it sends the proposal to no server, and it cannot be stopped.
+- The PDF carries the same short link. The long link, used when there is no short one, holds the proposal itself after
+  the "#". Opening it sends the proposal to no server, and it cannot be stopped.
 - For each approved proposal the owner gets one row: an id, the dates, the reference, whether it was the sample call,
   whether it was the first in that browser, and when the link ends, was last opened or was stopped. It holds no name, no
   price and no word of the call or the proposal.
@@ -188,6 +195,6 @@ Every diagram is PlantUML source with its SVG beside it.
 - The PDF, the reference and the proof report are made in your own browser. No request carries the proposal to make them.
 - The ways to send open your own app or put a file in your downloads. The product sends no message; you press send.
 - A message sent on "Help and feedback" or typed in the chat on the first screen goes to the help bot, which keeps a
-  log of it for the owner. A quick question there is answered from saved answers and sends nothing.
+  log of it for the owner. Link keys, email addresses and phone numbers found in it are taken out first. A quick question there is answered from saved answers and sends nothing.
 
 The details are in [where data is kept](docs/data-model.md).

@@ -35,6 +35,7 @@ package "What a client link opens" <<file>> {
     * unit : hours, days
       rate : NUMBER <<NULL>>
       saves : NUMBER <<NULL>>
+      own : BOOLEAN <<NULL>>
   }
   entity "Terms" as terms <<record>> {
     * first : NUMBER
