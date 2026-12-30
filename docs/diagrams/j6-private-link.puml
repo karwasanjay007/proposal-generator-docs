@@ -22,7 +22,7 @@ A --> W : no copy is kept
 W --> U : the long link, which holds the proposal itself
 end
 A -> N : one row: id, time, reference, sample or own call,\nand for an own call the client's email and phone
-note over W, S : The secret is in the link, after the #. It never reaches the server, so the server cannot read the copy.\nThe client's contact details are cleared from the record when the link is stopped,\nor 7 days after the proposal's last day
+note over W, S : The secret is in the link, after the #. It never reaches the server, so the server cannot read the copy.\nOutside the time of testing the client's contact details are cleared\nfrom the record when the link is stopped
 == The client opens the link ==
 C -> W : open the short link
 W -> A : ask for the locked copy by its id
@@ -57,7 +57,7 @@ opt the consultant takes it back
 U -> W : press "Delete it now"
 W -> A : delete it, with the same code
 A -> S : empty the shared copy
-A -> N : clear the email\naddress and the link
+A -> N : note that the user\ndeleted the copy, and when
 A --> W : done
 W --> U : "Deleted. OfferProof\nno longer has that call."
 end
@@ -65,6 +65,6 @@ end
 note over U, N : While OfferProof is being tested there is no box to tick: the call and\nthe proposal are kept right after the approval, for 372 days at most, and\na stopped link clears nothing from the sheet. The page says so first.
 note over W, N : The secret of a shared call does go to the server and the sheet: the owner is meant to read it
 == Each night ==
-N -> N : at 02:15 clear each\nshared call whose day\nhas come, mark ended\nlinks and clear their\nclient details
+N -> N : at 02:15 mark the\nlinks that have ended.\nNo cell is cleared
 note over W, N : The version history of our record sheet can keep\na cleared email address or phone number for longer.
 @enduml

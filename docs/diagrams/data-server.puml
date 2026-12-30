@@ -47,7 +47,7 @@ usage ||..o{ kept : named by row
 
 note bottom of client : Opened only with the secret in the\nshort link, which is never sent here.\nDeleted 7 days after "valid until",\nor emptied by "Stop this link".
 note bottom of kept : Only after a tick and a press.\nRead by the owner on /kept.\nDeleted after 7 days, or emptied\nby "Delete it now".
-note bottom of usage : Read by the owner. No name, no price\nand no word of a call or a proposal.\nEach night at 02:15 the email and the link\nof a shared call that is due are cleared\nfrom the record. The client's email and phone\nare cleared from the record when the link is\nstopped, or 7 days after the proposal's last day.\nThe version history of our record sheet can keep\na cleared email address or phone number for longer.
+note bottom of usage : Read by the owner. No name, no price\nand no word of a call or a proposal.\nEach night at 02:15 the links that have ended\nare marked. No cell of a row is cleared then.\nOutside the time of testing the client's email\nand phone are cleared from the record when\nthe link is stopped.\nThe version history of our record sheet can keep\na cleared email address or phone number for longer.
 legend right
   <<PK>> the name or value a record is found by
   <<FK>> the ID of a row in the record of use

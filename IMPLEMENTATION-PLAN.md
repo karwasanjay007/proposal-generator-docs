@@ -467,7 +467,7 @@ Version 0.9.10. 2,709 unit tests pass on a copy taken from the repository. Ten c
 | Complaints, colleagues, pay without a name, support nobody offered | `lib/client-copy.ts`, `lib/client-gate.ts`, `lib/call-sense.ts` | `blocker-fixes.test.ts` |
 | Budgets, the lowest price, whole hours, requests said once, quotes with their days | `lib/deal.ts`, `lib/benefit.ts`, `lib/asked.ts`, `lib/quotes.ts` | `blocker-fixes.test.ts` |
 | The guide, the privacy notice and the terms of use, linked from the footer | `lib/site-pages.ts`, `components/SitePage.tsx`, `app/guide`, `app/privacy`, `app/terms`, `components/SiteFooter.tsx` | `site-pages.test.ts`, `site-pages.spec.ts` |
-| Contact details are cleared from the record when the link is stopped, or 7 days after the proposal's last day. The version history of our record sheet can keep a cleared email address or phone number for longer. Every screen says so | `lib/faq.ts`, `components/Send.tsx`, `components/LiveLinks.tsx`, `components/ShareCall.tsx`, `components/FrontMore.tsx` | `site-pages.test.ts`, `site-pages.spec.ts` |
+| Contact details are cleared from the record when the link is stopped, and on no set day. The version history of our record sheet can keep a cleared email address or phone number for longer. Every screen says so | `lib/faq.ts`, `components/Send.tsx`, `components/LiveLinks.tsx`, `components/ShareCall.tsx`, `components/FrontMore.tsx` | `site-pages.test.ts`, `site-pages.spec.ts` |
 | Ten unseen calls for one run with the real AI | `tests/trial/calls`, `tests/fixtures/trial-checks.ts`, `tests/live-check.mjs` | `SETS=trial LIVE=https://<address> npm run live-check`: 7 of 10 on 0.9.7 |
 
 ### Nothing lost in silence, and the time of testing

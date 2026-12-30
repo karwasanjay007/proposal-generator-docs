@@ -226,8 +226,8 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 - The five proposals a month are counted in the user's browser, because there is no sign-in. Another browser, or a cleared one,
   starts at five again. The limit of 40 a day for one connection stands behind it.
 - The record of use holds what a browser reports. It is a count, not proof. The client's contact details are cleared from the
-  record when the link is stopped, or 7 days after the proposal's last day, and an email address given with a shared call when
-  that copy is deleted. The version history of our record sheet can keep a cleared email address or phone number for longer. Only the owner can read that history.
+  record when the link is stopped, outside the time of testing, and on no set day. When a shared call is deleted, the row says so and
+  keeps its cells. The version history of our record sheet can keep a cleared email address or phone number for longer. Only the owner can read that history.
 - The store of the locked copies is on a free plan. When it is full or does not answer, the Send card gives the long link.
 - The client's chat reads one proposal and nothing else. It does not remember a question after the page is closed,
   and the consultant does not see what was asked unless the client sends it.
@@ -275,7 +275,7 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 - The full set of screen tests: last run on 0.9.0. For later changes only the suites they touch were run.
 - The client questions that the code answers alone, on the live link: they are covered by unit tests.
 - The client's chat and yes with the browser tests on the live link: last run on 0.4.0.
-- The real end of a link after its last day, and the nightly clearing at its own hour: both were tried with dates set by hand.
+- The real end of a link after its last day, and the nightly marking of ended links at its own hour: both were tried with dates set by hand.
 - The proof report and the client's PDF in a phone's viewer. Their pages were read from the finished layout.
 - "Email", "WhatsApp" and "Share with PDF" on a real phone, and in a real mail program. The tests read the link, the
   message and the file that each one hands over.
