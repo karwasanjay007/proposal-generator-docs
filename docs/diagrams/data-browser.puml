@@ -40,7 +40,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     * speakerMode : speakers, notes
       saidPrice : amount, monthly, line, state <<NULL>>
       bothRight : TEXT[] <<NULL>>
-      heldBack : JSON[] <<NULL>>
+      heldBack : Held[] <<NULL>>
       savedShare : NUMBER <<NULL>>
       terms : first, then, tax, parts, days, rate <<NULL>>
       termsSaid : kind, quote, line, state [] <<NULL>>
@@ -72,6 +72,13 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     * state : open, added, left
       times : NUMBER <<NULL>>
       covered : TEXT <<NULL>>
+  }
+  entity "Held" as held <<record>> {
+    * id : TEXT
+    * why : private, figure, money, support, complaint
+    * state : open, in, out
+    * line : DocLine
+      figure : TEXT <<NULL>>
   }
   entity "Asked" as asked <<record>> {
     * id : TEXT
@@ -119,6 +126,7 @@ draft ||--o| proposal : holds
 proposal ||--o{ line : holds
 proposal ||--o{ promise : holds
 proposal ||--o{ asked : holds
+proposal ||--o{ held : holds
 proposal ||..o{ links : locked behind
 links ||..o{ shared : shared from
 shared -[hidden]down- month

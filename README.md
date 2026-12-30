@@ -7,14 +7,15 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 | | |
 | --- | --- |
 | Live | [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app), no sign-in, on a phone or a desktop |
+| Guide | [The one-page guide](https://offerproof-ten.vercel.app/guide): from a client call to a proposal you can send |
 | Documents | This repository |
 | Code | `proposal-generator` (private) |
 | Built by | Sanjay Karwa, [Smart AI for Business](https://www.sai4b.com) |
 | Made with | Next.js and React on four server routes, and a private file store that holds locked copies for the client links. See [the tech stack](TECH-STACK.md) |
-| Status | 0.9.5 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
-| Accuracy | On ten practice calls it had not seen, run once on 30 December 2026, **1 of 10 passed every check**. On 0.9.2, 11 of 12 known calls passed, a sample of the 50. See [the practice calls](TEST-RESULTS.md#the-practice-calls) |
+| Status | 0.9.6 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
+| Accuracy | On ten practice calls it had not seen, run once on 30 December 2026, **1 of 10 passed every check**. On 0.9.2, 11 of 12 known calls passed, a sample of the 50. Ten new unseen calls are prepared for 0.9.6 and have not been run yet. See [the practice calls](TEST-RESULTS.md#the-practice-calls) |
 | Test results | [Each requirement checked, with what the page showed and a screen of each](TEST-RESULTS.md) |
-| Versions | 0.9.5 is live and described here; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
+| Versions | 0.9.6 is live and described here; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 
@@ -67,17 +68,17 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | F-2 | A call of any trade, with speaker labels, timestamps, fillers or more than two speakers, is read line by line. The common layouts of call recorders keep their speakers; the page asks once which speaker is you, unless the name in "Your details" says it; text without labels is taken as notes | Yes |
 | F-3 | Real AI reads the call and writes the proposal, with progress in words while it works | Yes |
 | F-4, F-5 | Every line of the proposal carries a tick (from the call) or "Not from the call"; a tap on a tick shows the words of the call | Yes |
-| F-6 | "Before you send" lists the promises found in the call, the unanswered questions and a count of the lines not from the call; a promise enters the proposal only after "Add it". A promise is shown as "Already in the proposal" only when its own words and figures match a piece of work, a rule or a term of the deal | Yes; the AI can miss a promise |
+| F-6 | "Before you send" lists the promises found in the call, the unanswered questions and a count of the lines not from the call; a promise enters the proposal only after "Add it". Code also looks for promises that come round again, such as "I will ring you every Tuesday", and lists those the AI left out. A promise on a condition keeps its "if", with the number and the date in it. A promise is shown as "Already in the proposal" only when its own words and figures match a piece of work, a rule or a term of the deal | Yes; the AI can miss a promise |
 | F-19 | A promise recognised as said more than once on the call is one item under "Before you send", marked "said twice", so one press settles it | Yes |
 | F-24 | What the consultant turned down on the call, once recognised, is no piece of work and has no price: it stands under "What is not included" with the words said | Yes |
-| F-25 | One thing found both in and out of the proposal, or a price that is not the one said on the call, stops the approval until the consultant decides it | Yes |
+| F-25 | One thing found both in and out of the proposal, one thing both free and charged for, or a price that is not the one said on the call, stops the approval until the consultant decides it | Yes |
 | F-26 | What the consultant only said they would check is meant to stay a promise to settle, with no price | Yes |
 | F-37 | "Is this the deal you agreed?": one card with each price, the total, the monthly fee, tax, payment, the last day, the time today and the time saved, each with the words of the call and the number of its line. Approve waits for "Yes, this is the deal", and a later change asks again | Yes, for your own call |
-| F-38 | A payment plan of up to twelve parts, the days to pay, and a tax rate, the same on every page and in every message | Yes |
-| F-39 | Hours and cost of an hour for each group of people, on the days a week the call says, and what errors cost today, kept apart from the time saved | Yes |
-| F-40 | Two readings of the call, made apart, checked by code against the lines and against each other; what they do not agree on is asked, also whether a thing was turned down or put off. When the second reading fails, the deal card says so. A last check keeps what may be private, and what nobody said, out of the client's copy until the consultant decides | Partly; a private remark that neither the readings nor the check recognise can pass |
+| F-38 | A payment plan of up to twelve parts, the days to pay, and a tax rate, the same on every page and in every message. While there is a monthly fee, running or looking after the system is what the fee covers, with no price step of its own | Yes |
+| F-39 | Hours and cost of an hour for each group of people, on the days a week the call says, and what errors cost today, kept apart from the time saved. Beside a cost of an hour the client reads a role or a team, and hours in a sum are whole | Yes |
+| F-40 | Two readings of the call, made apart, checked by code against the lines and against each other; what they do not agree on is asked, also whether a thing was turned down or put off. When the second reading fails, the deal card says so. A last check keeps what may be private, what nobody said, support nobody offered and harsh complaints out of the client's copy until the consultant decides. A promise to keep quiet is never listed | Partly; a private remark that neither the readings nor the check recognise can pass |
 | F-41 | Open points the checks find are asked about: two prices, a range, a total that does not add up, a date that contradicts its words. A different total can be spread over the prices with one press. A line the code cannot trace to the call reads "Not from the call" and is counted under "Before you send" | Partly; some faults pass without a question. See [the practice calls](TEST-RESULTS.md#the-practice-calls) |
-| F-43 | Work called included has no price; the client's budget stands beside each price step and a step over it is named | Yes |
+| F-43 | Work called included has no price; the client's budget stands beside each price step and a step over it is named. The consultant's own price is taken for a budget only where the words beside it speak of what the client has. What a colleague said of their own work names that colleague | Yes |
 | F-44 | A piece of work is taken out whole: its price, step, days, promises, hours and share of the payment go with it, and a line that may still speak of it is shown | Yes |
 | F-45 | Notes pasted in place of a call stay with the consultant: the client's page, the PDF, the messages and the chat quote none of them | Yes |
 | F-46 | A call the AI did not read in full cannot be approved; "Read it again" reads it from the same page, and a failed try is not counted | Yes |
@@ -85,7 +86,7 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | F-27 | The payment plan, the tax and the share of the time saved read from the call wait for the consultant's yes and then read the same in every part; a test agreed on the call is the "Done when" | Yes |
 | F-28 | The consultant is asked how much of the time the work saves when the call does not say it, and decides on each promise with a day or a test before the approval | Yes |
 | F-30 | "Ready to send?": one strip says "Not ready yet", "Ready to approve", "Approved" or "Changed since you approved it", and counts the promises settled, the requests settled, the price and terms, and the lines from the call | Yes |
-| F-30 | "What your client asked for": each wish and limit found in the call, with its words, beside the line that answers it. Fixed rules decide, not the AI; when a rule is not sure it says "Please check" | Yes |
+| F-30 | "What your client asked for": each wish and limit found in the call, with its words, beside the line that answers it. A request told twice stands once. Fixed rules decide, not the AI; when a rule is not sure it says "Please check" | Yes |
 | F-32 | "Read it as your client": a vague word, a piece of work with no "Done when" or a promise with no day is shown with what to write. It changes nothing by itself and does not hold the approval back | Yes |
 | F-7 | A field for the client's name and firm, and the closing line that the proposal is not an agreement | Yes |
 | F-8 | A line can be edited (marked "edited by you"), added or removed. A removal can be undone, and the quotes a line sends to the client can be taken out | Yes |
@@ -118,7 +119,7 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | Requirement | Feature | Supported |
 | --- | --- | --- |
 | F-21 | A round chat button on the main page opens the help assistant; four quick questions are answered at once from saved answers | Yes; a typed question needs the help bot |
-| F-29 | A menu that turns into the way around the proposal while one is open, a first page with real screens, a moving picture of pages becoming one proposal, why it can be trusted, what happens to the call and common questions, and a full foot. The client's page carries the consultant's name and no menu | Yes |
+| F-29 | A menu that turns into the way around the proposal while one is open, a first page with real screens, a moving picture of pages becoming one proposal, why it can be trusted, what happens to the call and common questions, and a full foot. The foot leads to a one-page guide, a privacy notice and terms of use. The client's page carries the consultant's name and no menu, and links to the privacy notice | Yes |
 | F-22 | One sheet of styles for each screen and one kit of parts; nothing leaves its bounds from 320 to 1920 px wide, in light and dark; a moving picture at the head of the client page | Yes |
 
 **Beyond the specification**
@@ -128,7 +129,7 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | Beyond the specification | One AI service and one model for every request: OpenRouter with `deepseek/deepseek-v4.1-flash` | Yes; see [the known limits](REPORT.md#known-limits) |
 | Beyond the specification | Three checks in code after the AI answers: a reply over the limits is cut to them, a date or figure that only a promise brought in is taken out of the proposal, a line naming an amount of money is dropped. Text with no business in it is refused | Yes |
 | Beyond the specification | A call of up to 12,000 words is read whole; a longer one is refused, never cut; a call under 40 words gets a warning with a way on | Yes |
-| F-35 | A record of use for the owner: one row for each approved proposal, with the client's email address and, when given, phone number of an own call until the client link ends, and with no name, no price and no word of a call or a proposal. A call is shared with OfferProof only after the consultant ticks a box and presses "Share it for 7 days", never for the sample; "Delete it now" takes it back | Yes |
+| F-35 | A record of use for the owner: one row for each approved proposal, with the client's email address and, when given, phone number of an own call, and with no name, no price and no word of a call or a proposal. Those contact details are cleared from the record when the link is stopped, or 7 days after the proposal's last day. The version history of our record sheet can keep a cleared email address or phone number for longer. A call is shared with OfferProof only after the consultant ticks a box and presses "Share it for 7 days", never for the sample; "Delete it now" takes it back | Yes |
 | F-36 | Five proposals a month from the user's own calls. The sample is free, and a try that failed does not count. Past 10 a day for one visitor the sample is the saved one. At five the page says on which day it starts again and keeps the call in the box. One connection has at most 40 a day | Yes; counted in the browser, so clearing it starts the count again |
 | Beyond the specification | "Help and feedback": eight common questions and a help bot that answers and logs the message, up to 20 messages a day for one visitor | Yes |
 | Beyond the specification | A designed look on every screen: a 3D scene on the first screen, pictures made for the product, drawn icons, and the brand mark as a link to [sai4b.com](https://www.sai4b.com) | Yes |
@@ -171,30 +172,51 @@ Every diagram is PlantUML source with its SVG beside it.
 
 ## Privacy
 
-- No account and no sign-in. The draft and "Your details" stay in your own browser.
-- The call you paste goes to the server once, and from there to the AI service, to write the proposal. Each request asks
-  for hosts that do not collect what they are sent. Names in the call are sent as they are.
-- Email addresses and phone numbers found in the call are replaced by a marker before anything is shown or put in a link.
-- At the approval your browser locks the proposal, and the server keeps the locked copy. The key is in the client link,
-  after the "#", and never reaches the server, so the copy cannot be read there. Whoever holds the link can open it.
-- That copy is deleted 7 days after the proposal's "valid until" date, or at once when you press "Stop this link".
+The [privacy notice](https://offerproof-ten.vercel.app/privacy) and the [terms of use](https://offerproof-ten.vercel.app/terms) are on the site.
+
+- Sanjay Karwa, Smart AI for Business, runs OfferProof and holds the data it keeps. There is no account and no sign-in.
+  OfferProof is hosted on Vercel.
+- The call you paste goes to the server, and from there to the AI service, to write the proposal. That service is
+  OpenRouter, using the DeepSeek V4.1 Flash model. Each request asks for hosts that do not collect data. The call is not
+  kept unless you choose to share it.
+- Email addresses and phone numbers found in the call are taken out first. Names and other details stay in.
+- Your draft stays in your own browser. It holds the call, "Your details" and the proposal. The client's email and phone
+  number, and the links you made, are kept there too. "Your details" go to the server with the call so that it can build
+  the proposal, and are not kept there. "Start again" clears the call, the proposal and the client's contact details from
+  the browser. The rest stays until you clear the site's data in your browser.
+- At the approval your browser locks a copy of the proposal. It is kept in a private store on Vercel in London. The key is
+  in the client link, after the "#", and does not reach the server, so the copy cannot be read there. Whoever holds the
+  link can open it.
+- That copy is deleted 7 days after the proposal's last day, and after 372 days at most. "Stop this link" deletes it at once.
 - The PDF carries the same short link. The long link, used when there is no short one, holds the proposal itself after
   the "#". Opening it sends the proposal to no server, and it cannot be stopped.
-- For each approved proposal the owner gets one row: an id, the dates, the reference, whether it was the sample call,
-  whether it was the first in that browser, and when the link ends, was last opened or was stopped. It holds no name, no
-  price and no word of the call or the proposal.
+- For each approved proposal one row is kept in a private Google Sheet, written through n8n. It holds an ID, the date and
+  time, the reference, whether it was the sample call, whether it was the first in that browser, the state of the link,
+  the day it ends and when it was last opened. It holds no name, no price and no words from the call or the proposal.
 - For your own call the row also holds your client's email address, which is needed before you approve, and their phone
-  number if you give it, so that each proposal can be tracked. Both are cleared 7 days after the proposal's "valid until"
-  date. Neither is in the proposal, the PDF or the client link, and nothing typed on the sample call is recorded.
-- Your call is kept only if you tick "Share this call and proposal with OfferProof for 7 days" and press the button. The
-  owner can then read both, and your email address if you gave it. The copy is deleted after 7 days, or when you press
-  "Delete it now". The version history of the owner's sheet can hold a cleared email address for longer.
-- One small cookie holds the month and the number of proposals written in it, nothing else.
-- A question the client types on the client page is sent with the proposal, without the consultant's contact, to an AI
-  service to be answered. The question is not kept. A quick question there sends nothing.
+  number if you give it, so that each proposal can be tracked. Neither is in the proposal, the PDF or the client link, and
+  nothing typed on the sample call is recorded. Both are cleared from the record when you stop the link, or 7 days after
+  the proposal's last day. The version history of our record sheet can keep a cleared email address or phone number for longer. The rest of the row stays until it is removed.
+- Your call is kept only if you tick "Share this call and proposal with OfferProof for 7 days" and press "Share it for
+  7 days". The owner can then read both, and names stay in. The copy is kept in the same private store. The day you shared
+  it, the link to that copy and your email address, if you give it, go into the record. The copy is deleted after 7 days,
+  or when you press "Delete it now". The link and your email address are then cleared from the record. The version history of our record sheet can keep a cleared email address or phone number for longer.
+- One cookie holds the month and the number of proposals written in it. It lasts 40 days after your last proposal. For
+  the daily limits the server counts requests by internet address. These counts stay only in its memory and are used for
+  a day at most.
+- A question the client types on the client page goes to the server with the proposal and their last few questions,
+  without the consultant's contact details. Email addresses and phone numbers found are taken out before the same AI
+  service reads it. The question is not kept: it stays on the open page until that page is closed or loaded again. The
+  consultant sees it only if the client sends it to them. A quick question there is answered in the browser.
 - The PDF, the reference and the proof report are made in your own browser. No request carries the proposal to make them.
 - The ways to send open your own app or put a file in your downloads. The product sends no message; you press send.
-- A message sent on "Help and feedback" or typed in the chat on the first screen goes to the help bot, which keeps a
-  log of it for the owner. Link keys, email addresses and phone numbers found in it are taken out first. A quick question there is answered from saved answers and sends nothing.
+- A message sent on "Help and feedback" or typed in the help chat goes to the help assistant. It runs on n8n and uses
+  OpenRouter with the same model. Link keys, email addresses and phone numbers found in it are taken out first. The
+  message, the answer, the time, a summary, its kind and urgency, and an ID for that browser tab are logged in a Google
+  Sheet. An urgent message is also emailed to the owner. The log is kept until it is removed, and you can ask for your
+  message to be removed. A quick question there is answered from saved answers and sends nothing.
+- To ask for your data to be deleted, or for any other request about your data, write to the address in
+  [the privacy notice](https://offerproof-ten.vercel.app/privacy). In the UK you can complain to the Information Commissioner's Office
+  ([ico.org.uk](https://ico.org.uk)).
 
 The details are in [where data is kept](docs/data-model.md).

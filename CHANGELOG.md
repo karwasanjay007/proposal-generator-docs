@@ -1,17 +1,17 @@
 # Proposal Generator: what changed in each version
 
-This is the only page that tells the history; every other page describes the live version, 0.9.5.
+This is the only page that tells the history; every other page describes the live version, 0.9.6.
 
 ## Two versions
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.9.5 | The live version | These documents and the live link |
+| 0.9.6 | The live version | These documents and the live link |
 | 0.1.0 | The first release | [The commit `05432ca`](https://github.com/karwasanjay007/proposal-generator-docs/tree/05432ca582ffa63168a3de7384eb45c89cb83ce6) of this repository |
 
-What differs between the first release and 0.9.5:
+What differs between the first release and 0.9.6:
 
-| | 0.1.0, the first release | 0.9.5, live |
+| | 0.1.0, the first release | 0.9.6, live |
 | --- | --- | --- |
 | The call | Pasted text | Pasted text or a transcript file; the common layouts of call recorders are read |
 | Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". Each message is a full letter with one short link; on a phone the PDF goes with it, and Email also gives an email file with the PDF attached |
@@ -22,7 +22,7 @@ What differs between the first release and 0.9.5:
 | What the work is worth | Not shown | "What it is worth to you", with a chart, in the proposal, on the client page, in the PDF and in the messages |
 | A promise said twice | Two items under "Before you send" | One item, marked "said twice", in other words too |
 | What was refused, or only to be checked | Could become a piece of work with a price | Kept out of the priced work when recognised: a refusal stands under "What is not included", a check stays a promise |
-| A proposal that says two different things | Could be approved | Waits for a decision: one thing both in and out, or a price that is not the one said on the call |
+| A proposal that says two different things | Could be approved | Waits for a decision: one thing both in and out, one thing both free and charged for, or a price that is not the one said on the call |
 | Terms agreed on the call | Always half on yes and half on delivery, with tax on top | Any payment plan of up to twelve parts, the days to pay, the tax and its rate are read from the call, stand on one deal card for the consultant's yes, and read the same in every part |
 | Prices, dates and hours | Read by the AI that writes the proposal | Two readings made apart, checked by code against the lines of the call; what they do not agree on is asked, though a fault both share can pass |
 | A monthly fee that starts free or cheaper | Not read | Stands beside the fee in the same words everywhere, and counts in the payback |
@@ -31,8 +31,29 @@ What differs between the first release and 0.9.5:
 | Is it ready to send | A count of open items | "Ready to send?" with one state and four counts, "What your client asked for" beside its answers, and "Read it as your client" |
 | A change after the approval | The link was made again with the change in it, under the old approval | The approval no longer stands: nothing is offered to send until it is approved again |
 | Which copy is the approved one | Not shown | One reference on the proposal, the client's page, the PDF, the copied text and the client's yes; a proof report and a box that compares a reference |
-| Help | The "Help and feedback" page | The same page, and a chat button on the main page |
+| Help | The "Help and feedback" page | The same page, a chat button on the main page, a one-page guide, a privacy notice and terms of use |
 | The look | Each screen styled on its own, no menu | A menu, a longer first page and a full foot; one sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page and one on the first page |
+
+## Version 0.9.6 (30 December 2026)
+
+Released.
+
+- A promise to keep quiet, such as "I will keep that to myself", is never offered as a promise. The reply to a private line is kept from the AI that writes, together with that line. What the same turn goes on to say about the work stays. A short "I will not" is not written out by guessing what it refers to.
+- While there is a monthly fee, running or looking after the system is what the fee pays for: "The monthly fee covers looking after the system." It is no piece of work and no price step.
+- One thing both free and charged for stops the approval until the consultant decides.
+- Code looks for promises the consultant makes for every week or another regular time, and lists those the AI left out.
+- A promise on a condition keeps its "if", with the number and the date in it, also when a day is chosen later. A dated promise on a condition that the AI missed is listed.
+- The consultant's own price, with or without a currency sign, is a budget only where the words beside that sum speak of what the client has.
+- A complaint that asks for nothing is no wish. A harsh complaint is held back and left out of quotes. Small talk outside the work brings no question.
+- Support the consultant did not offer is held back as a line and dropped as a promise.
+- Beside a cost of an hour the client reads a role or a team, or "one member of staff". A quote that puts a person beside that cost is not sent.
+- What a colleague said of their own work names that colleague in the summary and the problem, where the reader is someone else. More wordings of a rule for the consultant are written as the consultant's duty.
+- A lowest price in notes is known in more wordings, and on a line of its own.
+- Hours in a sum are whole, with "about" where rounding moves the result. The value stays exact.
+- A request told twice is listed once, that names are taken out of samples is said once, and a quote is not cut before the days of the same matter.
+- A privacy notice, terms of use and a one-page guide have pages of their own. The foot of the page links to them in place of these documents, and the client's page links to the privacy notice.
+- Contact details are cleared from the record when the link is stopped, or 7 days after the proposal's last day. The app and these documents now say so in the same words and add: "The version history of our record sheet can keep a cleared email address or phone number for longer."
+- Ten new unseen calls are prepared for one run with the real AI. They have not been run yet.
 
 ## Version 0.9.5 (30 December 2026)
 

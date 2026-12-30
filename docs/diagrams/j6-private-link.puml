@@ -22,7 +22,7 @@ A --> W : no copy is kept
 W --> U : the long link, which holds the proposal itself
 end
 A -> N : one row: id, time, reference, sample or own call,\nand for an own call the client's email and phone
-note over W, S : The secret is in the link, after the #. It never reaches the server, so the server cannot read the copy
+note over W, S : The secret is in the link, after the #. It never reaches the server, so the server cannot read the copy.\nThe client's contact details are cleared from the record when the link is stopped,\nor 7 days after the proposal's last day
 == The client opens the link ==
 C -> W : open the short link
 W -> A : ask for the locked copy by its id
@@ -43,7 +43,7 @@ W -> A : stop it, with the code\nthat only this browser holds
 A -> S : empty the copy and keep its name
 A -> N : mark it "Stopped",\nclear the client's\nemail and phone
 A --> W : done, or owed when\nclearing failed
-W --> U : "Stopped. The link no longer opens.\nIts copy is deleted, and so are your\nclient's email and phone number in our record."
+W --> U : "Stopped. The link no longer opens.\nIts copy is deleted. Your client's email\nand phone number are cleared from our record\n(its version history can keep them for longer)."
 end
 == The consultant shares a call ==
 opt the proposal is from the user's own call, never the sample
@@ -65,4 +65,5 @@ end
 note over W, N : The secret of a shared call does go to the server and the sheet: the owner is meant to read it
 == Each night ==
 N -> N : at 02:15 clear each\nshared call whose day\nhas come, mark ended\nlinks and clear their\nclient details
+note over W, N : The version history of our record sheet can keep\na cleared email address or phone number for longer.
 @enduml

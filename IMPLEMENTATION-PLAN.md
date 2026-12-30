@@ -1,6 +1,6 @@
 # OfferProof: implementation plan
 
-This page describes version 0.9.5, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.9.6, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
 [the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).
@@ -113,9 +113,11 @@ Unit tests, run with `npx vitest run` (`tests/unit`; the files whose names end i
 | `holdout.test.ts` | Scores the code on phrasings written without sight of it (`tests/deal/phrasings.json`, `phrasings-2.json`), on fixed readings. Skipped unless `HOLDOUT=<file>` is set. |
 | `promise-limits.test.ts` | A promise is taken as answered only by words that say the same thing: the limits of that rule |
 | `standin.test.ts` | Forty-four whole calls on readings written by a stand-in for the AI (`tests/deal/standin`) |
-| `tests/live-check.mjs` | `npm run live-check` runs `tests/deal/fresh/calls` and `tests/deal/known` with the real AI and writes one summary |
+| `blocker-fixes.test.ts` | 141 tests: replies to a confidence, what the monthly fee pays for, repeated and conditional promises, budgets, complaints, whose rule and whose work, pay without a name, support nobody offered, the lowest price, whole hours, quotes with their days |
+| `site-pages.test.ts` | The privacy notice, the terms of use and the guide; one wording for contact details cleared from the record |
+| `tests/live-check.mjs` | `npm run live-check` runs `tests/deal/fresh/calls` and `tests/deal/known` with the real AI and writes one summary. `SETS=trial LIVE=https://<address> npm run live-check` runs the ten unseen calls in `tests/trial/calls`, on 0.9.6 or later |
 
-Screen tests, run with `MODEL_OFF=1 npx playwright test --workers=1` (35 files in `tests/e2e`, three of them for the live link; the command
+Screen tests, run with `MODEL_OFF=1 npx playwright test --workers=1` (41 files in `tests/e2e`, three of them for the live link; the command
 builds the app and starts it on port 3100 with the AI off; each test runs at 375 px and at 1366 px):
 
 | Test file | What it proves |
@@ -156,6 +158,8 @@ builds the app and starts it on port 3100 with the AI off; each test runs at 375
 | `acceptance.spec.ts` | One own call from the deal card to the client's page: a piece taken out whole, each price step with its own rules, payment and hours, and the lines not from the call counted beside Approve |
 | `client-contact.spec.ts` | A missing or broken address is named under its box and nothing is approved; the sample asks for none |
 | `read-again.spec.ts` | A call the AI did not read in time cannot be approved, is not counted, and is read again with one button |
+| `blocker-fixes.spec.ts` | From the list of decisions to the client's page: a reply to a confidence stays out, the fee covers looking after the system, repeated and conditional promises stay; one thing both free and charged for holds the approval |
+| `site-pages.spec.ts` | The footer leads to the guide, the privacy notice and the terms of use; the client's page leads to the notice; the three pages on a phone; the screens name the version history of the record |
 | `deal-live.spec.ts` | One own call on the live link with the real AI, up to the approval |
 
 How to run them:
@@ -447,6 +451,21 @@ Each phase ended in something that runs. The tests of a phase were written first
 | Contacts, expiry, the PDF's link and letters, limits | `lib/share.ts`, `lib/short-link.ts`, `lib/pdf-file.ts`, `lib/rate.ts`, `components/LiveLinks.tsx` | `sharing-generic.test.ts` |
 | Checks on every push and before a release | `.github/workflows/check.yml`, `deploy.ps1` | `npm run check` |
 
+### What stays out, what stays in, and the pages for readers
+
+Version 0.9.6. 2,489 unit tests pass on a local copy. The real AI has not been run on it.
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| A reply to a confidence stays out | `lib/hushed.ts`, `lib/deal-apply.ts` | `blocker-fixes.test.ts`, `blocker-fixes.spec.ts` |
+| What the monthly fee pays for; one thing both free and charged for | `lib/fee-cover.ts`, `lib/scope.ts`, `components/BeforeYouSend.tsx`, `components/DealCard.tsx` | `blocker-fixes.test.ts`, `blocker-fixes.spec.ts` |
+| Repeated promises and conditions, read by code | `lib/said-promises.ts`, `lib/last-look.ts`, `lib/open-items.ts` | `blocker-fixes.test.ts`, `blocker-fixes.spec.ts` |
+| Complaints, colleagues, pay without a name, support nobody offered | `lib/client-copy.ts`, `lib/client-gate.ts`, `lib/call-sense.ts` | `blocker-fixes.test.ts` |
+| Budgets, the lowest price, whole hours, requests said once, quotes with their days | `lib/deal.ts`, `lib/benefit.ts`, `lib/asked.ts`, `lib/quotes.ts` | `blocker-fixes.test.ts` |
+| The guide, the privacy notice and the terms of use, linked from the footer | `lib/site-pages.ts`, `components/SitePage.tsx`, `app/guide`, `app/privacy`, `app/terms`, `components/SiteFooter.tsx` | `site-pages.test.ts`, `site-pages.spec.ts` |
+| Contact details are cleared from the record when the link is stopped, or 7 days after the proposal's last day. The version history of our record sheet can keep a cleared email address or phone number for longer. Every screen says so | `lib/faq.ts`, `components/Send.tsx`, `components/LiveLinks.tsx`, `components/ShareCall.tsx`, `components/FrontMore.tsx` | `site-pages.test.ts`, `site-pages.spec.ts` |
+| Ten unseen calls for one run with the real AI | `tests/trial/calls`, `tests/fixtures/trial-checks.ts`, `tests/live-check.mjs` | `SETS=trial LIVE=https://<address> npm run live-check`: not run |
+
 ### What was built differently from the first plan
 
 - The contrast scan was planned as a test file. It is the script `tests/look/contrast.mjs`. The live check is three files:
@@ -523,5 +542,7 @@ The flow is written by `n8n/make-usage-flow.py`. A change is made there, and the
 - A phone opens the share sheet only straight after a press. So the PDF is made ahead, when the ways to send show,
   and the press hands over a file that is ready.
 - The daily counts are kept in the memory of the server, so a restart or a release starts them again.
+- The words of the guide, the privacy notice and the terms of use are in `lib/site-pages.ts`. `site-pages.test.ts` holds
+  their days to the code and the names quoted in the guide to the screens.
 - The common questions are one list in `lib/faq.ts`. Change an answer there and both the Help page and the chat
   show it.

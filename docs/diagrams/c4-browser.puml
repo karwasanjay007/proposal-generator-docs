@@ -6,7 +6,8 @@ title OfferProof: components of the browser app (C4 level 3)
 Container_Boundary(web, "Browser app") {
   Component(screens, "Tool screens", "app/page.tsx, components/Start.tsx, lib/client.ts, lib/draft.ts, lib/allowance.ts", "Posts the call, reads the stream, keeps the draft, counts five a month")
   Component(frame, "Bar, first page and foot", "components/SiteHeader.tsx, FrontMore.tsx, SiteFooter.tsx, lib/where.ts", "The menu, the way around an open proposal, the first page")
-  Component(checks, "Checks before sending", "components/Ready.tsx, Checks.tsx, lib/ready.ts, lib/asked.ts, lib/client-read.ts", "One state, four counts, what the client asked for, how it reads to them")
+  Component(pages, "Pages for reading", "components/SitePage.tsx, lib/site-pages.ts", "/guide, /privacy and /terms. A client's page links to /privacy")
+  Component(checks, "Checks before sending", "components/Ready.tsx, Checks.tsx, lib/ready.ts, lib/asked.ts, lib/client-read.ts, lib/fee-cover.ts", "One state, four counts, what the client asked for, how it reads to them, one thing free and charged")
   Component(deal, "Deal card", "components/DealCard.tsx, lib/deal-apply.ts, lib/scope.ts", "The deal with its words, the points to settle, one press to confirm; a piece taken out leaves nothing behind")
   Component(worth, "What it is worth", "components/Benefit.tsx, lib/benefit.ts", "Time given back, its cost, the month the price pays back")
   Component(send, "Send", "components/Send.tsx, lib/link.ts, lib/share.ts, lib/mail-file.ts", "The client's email and phone, Approve, the client link, the letter for mail and WhatsApp")
@@ -40,6 +41,7 @@ Rel_U(asker, aroute, "Posts a typed question with the proposal", "JSON")
 Rel_U(chat, help, "Posts a message", "JSON")
 Lay_D(approval, short)
 Lay_D(short, lroute)
-Lay_D(frame, clientpage)
+Rel(frame, pages, "Links to")
+Lay_D(pages, clientpage)
 scale max 1290 width
 @enduml

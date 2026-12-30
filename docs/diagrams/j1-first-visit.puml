@@ -10,7 +10,7 @@ end box
 participant "OpenRouter\ndeepseek-v4.1-flash" as R <<external>>
 == Paste the call ==
 U -> W : open the live link
-W --> U : the first page, with the menu and the box for the call
+W --> U : the first page, with the menu and the box for the call.\nThe footer leads to /guide, /privacy and /terms
 U -> W : paste the call, open a transcript file or take the sample call
 W -> S : keep the draft on this device
 W -> A : post the call and "Your details"
@@ -25,7 +25,7 @@ else a key is set
 opt the user's own call
 A -> A : lib/census.ts lists the figures said, each with its line
 A -> R : two requests side by side: what was agreed, and what each figure means.\nOne slower than 11 seconds is asked again beside itself
-A -> A : lib/deal-proof.ts sets the two side by side,\nlib/deal.ts checks both against the lines.\nWhat is open becomes a question
+A -> A : lib/deal-proof.ts sets the two side by side,\nlib/deal.ts checks both against the lines.\nlib/fee-cover.ts and lib/said-promises.ts find\nwhat the fee pays for and each condition.\nWhat is open becomes a question
 opt both readings found no business at all
 A --> W : a notice. Nothing is written or counted
 end
@@ -33,10 +33,10 @@ opt the first reading failed
 A -> A : mark the proposal unread
 end
 end
-A -> R : one streamed request to write the proposal,\nwithout the lines either reading marked as private
+A -> R : one streamed request to write the proposal,\nwithout the lines either reading marked as private\nand the replies to them (lib/hushed.ts)
 A --> W : "found", then "writing"
 A -> A : lib/fit.ts cuts the reply to the limits, keeps promises and money out
-A -> A : lib/doc.ts pulls the quotes, lib/deal-apply.ts puts in\npieces, prices, dates, payment and hours
+A -> A : lib/doc.ts pulls the quotes, lib/deal-apply.ts puts in\npieces, prices, dates, payment and hours.\nlib/last-look.ts and lib/client-gate.ts go over the result
 A --> W : "done", with the proposal
 W -> W : count one in the month's cookie, never for the sample or an unread call
 end
@@ -46,7 +46,7 @@ U -> W : read the same call again
 end
 note over A : Nothing of the call or the proposal is logged or stored on the server
 == Settle and see what it is worth ==
-W --> U : "Your proposal" with "Before you send"
+W --> U : "Your proposal" with "Before you send" and the lines held back
 W --> U : "Ready to send?": one state and four counts. The menu now leads to the parts of the proposal
 W --> U : "Is this the deal you agreed?", with the words of the call\nand a question for what was left open. Approve is off
 U -> W : answer each question, press "Yes, this is the deal"
@@ -55,11 +55,11 @@ U -> W : take it out, and say yes once
 W -> W : lib/scope.ts takes its price, step, days and promises out\nand works out hours and payment again
 W --> U : each line that may still speak of it
 end
-U -> W : settle each promise and question, edit or remove lines, set the price steps
+U -> W : settle each promise and question, and one thing both free and charged for;\nedit or remove lines, set the price steps
 W --> U : "Time given back", from the hours the client said on the call
 opt the consultant types what an hour of this work costs the client
 U -> W : the cost of an hour, and how much of the time the work saves
-W --> U : "What that time costs today" and "Pays for itself in"
+W --> U : "What that time costs today", with whole hours in its sum, and "Pays for itself in"
 end
 W --> U : "What your client asked for" with the line that answers each, and "Read it as your client"
 W -> S : keep every change
