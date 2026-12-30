@@ -1,6 +1,6 @@
 # Proposal Generator: data model
 
-This page describes OfferProof version 0.9.7, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.9.8, live at https://offerproof-ten.vercel.app.
 
 There is no account and no database of customers. The draft stays on the person's own device. The server side keeps four
 things: a locked copy of an approved proposal, which it cannot read; a call and its proposal, only when the consultant

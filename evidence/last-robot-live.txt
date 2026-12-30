@@ -2,19 +2,15 @@ PASS / at 1280 px: robot click on link "Skip to the page" (#content)
 PASS / at 1280 px: robot click on link "Go to the box" (#call-text)
 PASS / at 1280 px: no failed requests
 PASS / at 1280 px: no console or page errors
-PASS / at 1280 px: robot click on link "Skip to the page" (#content)
-PASS / at 1280 px: robot click on link "Go to the box" (#call-text)
-PASS / at 1280 px: no failed requests
-PASS / at 1280 px: no console or page errors
+PASS /about at 1280 px: robot click on link "Skip to the page" (#content)
+PASS /about at 1280 px: no failed requests
+PASS /about at 1280 px: no console or page errors
 PASS /help at 1280 px: robot click on link "Skip to the page" (#content)
 PASS /help at 1280 px: no failed requests
 PASS /help at 1280 px: no console or page errors
 PASS /privacy at 1280 px: robot click on link "Skip to the page" (#content)
 PASS /privacy at 1280 px: no failed requests
 PASS /privacy at 1280 px: no console or page errors
-PASS /terms at 1280 px: robot click on link "Skip to the page" (#content)
-PASS /terms at 1280 px: no failed requests
-PASS /terms at 1280 px: no console or page errors
 PASS /guide at 1280 px: robot click on link "Skip to the page" (#content)
 PASS /guide at 1280 px: no failed requests
 PASS /guide at 1280 px: no console or page errors
@@ -22,19 +18,15 @@ PASS / at 375 px: robot click on link "Skip to the page" (#content)
 PASS / at 375 px: robot click on link "Go to the box" (#call-text)
 PASS / at 375 px: no failed requests
 PASS / at 375 px: no console or page errors
-PASS / at 375 px: robot click on link "Skip to the page" (#content)
-PASS / at 375 px: robot click on link "Go to the box" (#call-text)
-PASS / at 375 px: no failed requests
-PASS / at 375 px: no console or page errors
+PASS /about at 375 px: robot click on link "Skip to the page" (#content)
+PASS /about at 375 px: no failed requests
+PASS /about at 375 px: no console or page errors
 PASS /help at 375 px: robot click on link "Skip to the page" (#content)
 PASS /help at 375 px: no failed requests
 PASS /help at 375 px: no console or page errors
 PASS /privacy at 375 px: robot click on link "Skip to the page" (#content)
 PASS /privacy at 375 px: no failed requests
 PASS /privacy at 375 px: no console or page errors
-PASS /terms at 375 px: robot click on link "Skip to the page" (#content)
-PASS /terms at 375 px: no failed requests
-PASS /terms at 375 px: no console or page errors
 PASS /guide at 375 px: robot click on link "Skip to the page" (#content)
 PASS /guide at 375 px: no failed requests
 PASS /guide at 375 px: no console or page errors

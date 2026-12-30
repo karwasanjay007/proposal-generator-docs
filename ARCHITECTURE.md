@@ -1,6 +1,6 @@
 # Proposal Generator: architecture
 
-This page describes OfferProof version 0.9.7, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.9.8, live at https://offerproof-ten.vercel.app.
 
 | | |
 | --- | --- |
@@ -267,7 +267,7 @@ The question route and the link route:
 | `lib/deal-proof.ts` | Compares the two readings before the deal is made (`sideBySide`), by line numbers and by who spoke, never by the words of a call. A thing turned down is no offer, also when a price was named for it, a question the client took back is out, work that both readings heard put off becomes a later piece, and an idea the consultant raised is no wish of the client. Where one reading heard a no and the other heard later, or a thing put off is in no list, the page claims neither and asks "Did you say no to this, leave it for later, or neither" with the line of the call |
 | `lib/deal.ts` | Makes the deal sheet (`makeDeal`): checks both readings against the lines and against each other, works out the yearly time of each group and what errors cost, and lists the points to settle. The consultant's own price is a budget only where the words beside that sum speak of what the client has (`priceBack`) |
 | `lib/deal-checks.ts` | Checks on the words beside a figure: whether "each" counts people, whether a sum is for all the work, whether a date contradicts its words, ranges and payment moments |
-| `lib/call-sense.ts` | What the words of a line settle, by code: a reminder to self and the lowest price in notes (`isReminder`, `floorsIn`), who signs above a sum (`signerIn`), a duty of the consultant put with "you" (`asMyDuty`), a request taken back (`withdrawnIn`), a refusal (`refusedThing`). Such words never take away what the readings hold as work, a wish or a rule |
+| `lib/call-sense.ts` | What the words of a line settle, by code: a reminder to self and the lowest price in notes (`isReminder`, `floorsIn`), who signs above a sum (`signerIn`), a duty of the consultant put with "you" (`asMyDuty`; who is bound is read from who stands before the same verb in the client's own sentence), a request taken back (`withdrawnIn`), a refusal (`refusedThing`). Such words never take away what the readings hold as work, a wish or a rule |
 | `lib/fee-read.ts` | Reads a free or cheaper start of the monthly fee from the words of the call (`introIn`), and whether a line speaks of it |
 | `lib/fee.ts` | The start of the monthly fee as one record with one wording (`feeWords`) and one sum over the months (`feesOver`), used by the card, the page, the PDF, the messages, the chat and the payback |
 | `lib/fee-cover.ts` | What the monthly fee pays for (`isFeeWork`) and its line, "The monthly fee covers ..." (`coverLine`). `freeAndCharged` finds one thing that is both free and charged for; `dropFree` and `keepFree` carry out the choice |

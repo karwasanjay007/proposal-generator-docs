@@ -1,6 +1,6 @@
 # OfferProof: product requirements
 
-This page describes version 0.9.7, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.9.8, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 | | |
 | --- | --- |
@@ -394,6 +394,10 @@ month. None of them stands in front of the main flow.
 | S-317 | A real promise whose words look like a confidence, a refusal or small talk | "Before you send" is shown | It is listed; nothing a reading found is taken out in silence |
 | S-319 | An own call, while OfferProof is being tested | It is approved, and its client link is stopped | The owner's row has a link to the transcript and one to the PDF, and both open |
 | S-320 | A first visit, while OfferProof is being tested | The first page is read | It says above "Write the proposal" that the call and the proposal are kept and read |
+| S-325 | A client who forbids or orders the consultant something, in any words | The rule is read in the proposal | It stands as the consultant's own duty, "I ..." |
+| S-326 | A client who tells what their own side does | The rule is read in the proposal | It stays the client's |
+| S-327 | Notes with the client's budget between the price and a private lowest price | The deal card is read | The lowest price is on it for the consultant alone, and nothing is asked about it |
+| S-328 | A private lowest price in unusual words | The deal card is read | It is found when the readings keep the line private |
 
 ### Beyond the specification
 
@@ -537,7 +541,7 @@ what it found. Rules that read the words of the call know the usual wordings.
 
 - Stage 1 is done when S-1 to S-6, S-10 to S-13, S-24, S-41 to S-43, S-45, S-49, S-52 to S-55, S-60, S-61, S-64, S-66,
   S-68, S-82, S-85, S-86, S-103, S-104, S-106, S-122, S-123, S-125, S-126, S-130, S-142, S-143,
-  S-170, S-171, S-173, S-175, S-177, S-179, S-297, S-299, S-300, S-313, S-317, S-319 and S-320 pass on a phone.
+  S-170, S-171, S-173, S-175, S-177, S-179, S-297, S-299, S-300, S-313, S-317, S-319, S-320 and S-325 to S-328 pass on a phone.
 - Stage 2 is done when S-7, S-25 to S-27, S-44, S-46 to S-48, S-51, S-89, S-136, S-178, S-298 and S-305 pass.
 - Stage 3 is done when S-8, S-9, S-14, S-19 to S-23, S-37 to S-40, S-50, S-56 to S-59, S-62, S-63, S-65, S-67, S-70 to S-81,
   S-83, S-115 and S-118 pass on the live link.
@@ -550,7 +554,7 @@ what it found. Rules that read the words of the call know the usual wordings.
 | Time from pasted call to a sendable proposal | One to two hours by hand (as reported by people who write proposals) | Under 5 minutes | Timed on the test calls |
 | Words shown as proof that are not in the call | Unknown with a general chatbot | None, ever | A check in code over every run of the test set |
 | Planted promises found | Not checked today | At least 9 of 10 | The test set of five calls with ten planted promises; two runs of each call, checked in code, the lower counts; a person reads every failure. The latest result is in [the report](REPORT.md) |
-| The deal read right: prices, tax, payment, dates and time | 1 of 10 unseen calls passed every check on the one first run, on 30 December 2026; 44 of 50 known calls passed on 0.8.4; 11 of 12 of them, a sample, on 0.9.2. Ten further unseen calls are prepared and not yet run | Every figure of every call | A fresh set of unseen calls, run once; 50 known calls as a regression set, read by the real AI and checked in code |
+| The deal read right: prices, tax, payment, dates and time | 1 of 10 unseen calls passed every check on the one first run, on 30 December 2026; 44 of 50 known calls passed on 0.8.4; 11 of 12 of them, a sample, on 0.9.2. Ten further unseen calls, run once on 0.9.7: 7 of 10 | Every figure of every call | A fresh set of unseen calls, run once; 50 known calls as a regression set, read by the real AI and checked in code |
 | First visit to first proposal on a phone | Not possible without an account in the tools read | One tap; what was found within about 5 seconds, the whole proposal within about 12 | The live link, in a private window, timed on ten runs |
 | The sample call | Not checked today | Both firm promises are listed on ten runs of ten | Ten runs on the live link |
 

@@ -1,6 +1,6 @@
 # OfferProof: epics, features and acceptance criteria
 
-This page describes version 0.9.7, which is live. For criteria checked with the real AI, [the report](../REPORT.md) gives the results.
+This page describes version 0.9.8, which is live. For criteria checked with the real AI, [the report](../REPORT.md) gives the results.
 
 Each acceptance criterion names the test that checks it. Requirements are in [the PRD](../PRD.md#requirements);
 whether each is met is in [the specification check](../SPEC-CHECK.md).
@@ -14,12 +14,12 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line, the deal card, the "Before you send" list, the checks before sending and the five proposals a month | E1.F1 to E1.F29: 29 features, 259 criteria |
+| E1 | The proposal from the call, with the call's words behind every line, the deal card, the "Before you send" list, the checks before sending and the five proposals a month | E1.F1 to E1.F29: 29 features, 262 criteria |
 | E2 | Price steps, the payment plan and what the work is worth | E2.F1 to E2.F4: 4 features, 60 criteria |
 | E3 | Approve, the short private link and the client page with its chat, the ways to send it, the proof of what was approved, and the record of use | E3.F1 to E3.F10: 10 features, 133 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 12 criteria |
 | E5 | The look, the menu, the first page and the pages for readers | E5.F1 to E5.F3: 3 features, 31 criteria |
-| **Total** | Five epics | **48** features, **495** criteria |
+| **Total** | Five epics | **48** features, **498** criteria |
 
 Some test files serve no criterion of their own. `tests/unit/version.test.ts` keeps the four places of the version the same, and
 `tests/unit/results-draft.test.ts` makes the saved proposal that the pictures of [the test results](../TEST-RESULTS.md) start from.
@@ -461,6 +461,8 @@ proposal matches the call in the small things too.
 | AC-E1.F25.19 | Given a colleague who speaks of their own work, when the proposal is for someone else, then the line names that colleague and does not say "you". | `tests/unit/blocker-fixes.test.ts` |
 | AC-E1.F25.20 | Given a duty of support that the consultant did not offer, when the proposal is made, then it is held back as a line and dropped as a promise. | `tests/unit/blocker-fixes.test.ts` |
 | AC-E1.F25.21 | Given samples with the names taken out, when the need is written, then that is said once. | `tests/unit/blocker-fixes.test.ts` |
+| AC-E1.F25.22 | Given a ban, an order or a request the client puts to the consultant in any words, such as "You are forbidden from opening the archive" or "give us a week's warning", when the rule stands in the proposal, then it reads "I ...", and "your", "our" and "me" turn with it. | `tests/unit/three-from-trial.test.ts`, `tests/unit/fifty-rules.test.ts` |
+| AC-E1.F25.23 | Given what the client says of their own side ("We don't take cards") or of how their trade works, when the rule stands in the proposal, then it is not turned into the consultant's duty. | `tests/unit/three-from-trial.test.ts`, `tests/unit/fifty-rules.test.ts` |
 
 ### E1.F26 F-44: A piece taken out leaves nothing behind
 
@@ -492,6 +494,7 @@ As a consultant, I want my own notes to stay with me, so that my client never re
 | AC-E1.F27.5 | Given the lowest price the consultant would take, in the notes, when the client's page, the PDF, the messages and the chat are read, then it is in none of them, and nothing is held up by it. | `tests/unit/review-fixes.test.ts`, `tests/e2e/review-acceptance.spec.ts` |
 | AC-E1.F27.6 | Given work in the notes that is worded like an errand, when the deal is made, then the work and its price stay. | `tests/unit/said-stays.test.ts` |
 | AC-E1.F27.7 | Given "id go to 2,600 but dont say" on a line of its own in the notes, when the deal is made, then it is the lowest price for the consultant alone, reaches no client and holds nothing up. | `tests/unit/blocker-fixes.test.ts` |
+| AC-E1.F27.8 | Given notes with the client's budget between the price and a private lowest price, when the deal is made, then the lowest price stands on the consultant's own card, nothing is asked about it and no client sees it; a rival's price, a cost and an open offer are none. | `tests/unit/three-from-trial.test.ts`, `tests/unit/fifty-rules.test.ts` |
 
 ### E1.F28 F-46: A call that was not read is read again
 

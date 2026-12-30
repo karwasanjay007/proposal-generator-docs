@@ -1,6 +1,6 @@
 # OfferProof: implementation plan
 
-This page describes version 0.9.7, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.9.8, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
 [the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).
@@ -457,7 +457,7 @@ Each phase ended in something that runs. The tests of a phase were written first
 
 ### What stays out, what stays in, and the pages for readers
 
-Version 0.9.7. 2,550 unit tests pass on a local copy. The real AI has not been run on it.
+Version 0.9.8. 2,610 unit tests pass on a copy taken from the repository. On 0.9.8 the real AI read the same ten calls again, once, and all 10 passed. They were known by then, so this shows that the faults are mended, not how it does on a call it has not seen.
 
 | Slice | Files | The check that proves it |
 | --- | --- | --- |
@@ -468,12 +468,14 @@ Version 0.9.7. 2,550 unit tests pass on a local copy. The real AI has not been r
 | Budgets, the lowest price, whole hours, requests said once, quotes with their days | `lib/deal.ts`, `lib/benefit.ts`, `lib/asked.ts`, `lib/quotes.ts` | `blocker-fixes.test.ts` |
 | The guide, the privacy notice and the terms of use, linked from the footer | `lib/site-pages.ts`, `components/SitePage.tsx`, `app/guide`, `app/privacy`, `app/terms`, `components/SiteFooter.tsx` | `site-pages.test.ts`, `site-pages.spec.ts` |
 | Contact details are cleared from the record when the link is stopped, or 7 days after the proposal's last day. The version history of our record sheet can keep a cleared email address or phone number for longer. Every screen says so | `lib/faq.ts`, `components/Send.tsx`, `components/LiveLinks.tsx`, `components/ShareCall.tsx`, `components/FrontMore.tsx` | `site-pages.test.ts`, `site-pages.spec.ts` |
-| Ten unseen calls for one run with the real AI | `tests/trial/calls`, `tests/fixtures/trial-checks.ts`, `tests/live-check.mjs` | `SETS=trial LIVE=https://<address> npm run live-check`: not run |
+| Ten unseen calls for one run with the real AI | `tests/trial/calls`, `tests/fixtures/trial-checks.ts`, `tests/live-check.mjs` | `SETS=trial LIVE=https://<address> npm run live-check`: 7 of 10 on 0.9.7 |
 
 ### Nothing lost in silence, and the time of testing
 
 | Slice | Files | The check that proves it |
 | --- | --- | --- |
+| Whose rule it is, read from the client's own sentence | `lib/call-sense.ts` | `three-from-trial.test.ts`, `fifty-rules.test.ts` |
+| A private lowest price beside a budget, and in rarer words | `lib/call-sense.ts`, `lib/deal.ts` | `three-from-trial.test.ts`, `fifty-rules.test.ts` |
 | A check of the wording holds back or asks, and drops nothing a reading found | `lib/hushed.ts`, `lib/said-promises.ts`, `lib/client-copy.ts`, `lib/last-look.ts` | `never-lost.test.ts` |
 | Approved calls are kept and told of while OfferProof is being tested | `lib/test-phase.ts`, `next.config.ts`, `components/Send.tsx`, `app/api/link/route.ts` | `test-phase.test.ts`, `test-phase.spec.ts` |
 | A link to the transcript and one to the PDF, and no empty cells | `n8n/offerproof-usage-record.json`, `app/kept/page.tsx` | `usage-flow.test.ts`, `test-phase.spec.ts` |

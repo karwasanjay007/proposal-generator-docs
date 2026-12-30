@@ -1,17 +1,17 @@
 # Proposal Generator: what changed in each version
 
-This is the only page that tells the history; every other page describes the live version, 0.9.7.
+This is the only page that tells the history; every other page describes the live version, 0.9.8.
 
 ## Two versions
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.9.7 | The live version | These documents and the live link |
+| 0.9.8 | The live version | These documents and the live link |
 | 0.1.0 | The first release | [The commit `05432ca`](https://github.com/karwasanjay007/proposal-generator-docs/tree/05432ca582ffa63168a3de7384eb45c89cb83ce6) of this repository |
 
-What differs between the first release and 0.9.7:
+What differs between the first release and 0.9.8:
 
-| | 0.1.0, the first release | 0.9.7, live |
+| | 0.1.0, the first release | 0.9.8, live |
 | --- | --- | --- |
 | The call | Pasted text | Pasted text or a transcript file; the common layouts of call recorders are read |
 | Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". Each message is a full letter with one short link; on a phone the PDF goes with it, and Email also gives an email file with the PDF attached |
@@ -33,6 +33,14 @@ What differs between the first release and 0.9.7:
 | Which copy is the approved one | Not shown | One reference on the proposal, the client's page, the PDF, the copied text and the client's yes; a proof report and a box that compares a reference |
 | Help | The "Help and feedback" page | The same page, a chat button on the main page, a one-page guide, a privacy notice and terms of use |
 | The look | Each screen styled on its own, no menu | A menu, a longer first page and a full foot; one sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page and one on the first page |
+
+## Version 0.9.8 (30 December 2026)
+
+Released. It mends the three faults that ten unseen calls showed on 0.9.7.
+
+- A rule the client gives the consultant is written as the consultant's duty, whatever words it is put in: "You are forbidden from opening the archive" reads "I am forbidden from opening the archive". Who is bound is read from the client's own sentence. What the client says of their own side stays theirs, and so does a "you" that only tells how a trade works.
+- In notes, the client's budget no longer hides the lowest price the consultant would take. That price stands on the consultant's own card, and nothing is asked about it.
+- A lowest price in rarer words is found when the readings keep its line private.
 
 ## Version 0.9.7 (30 December 2026)
 
@@ -63,7 +71,7 @@ Finished, and released with 0.9.7.
 - A request told twice is listed once, that names are taken out of samples is said once, and a quote is not cut before the days of the same matter.
 - A privacy notice, terms of use and a one-page guide have pages of their own. The foot of the page links to them in place of these documents, and the client's page links to the privacy notice.
 - Contact details are cleared from the record when the link is stopped, or 7 days after the proposal's last day. The app and these documents now say so in the same words and add: "The version history of our record sheet can keep a cleared email address or phone number for longer."
-- Ten new unseen calls are prepared for one run with the real AI. They have not been run yet.
+- Ten new unseen calls were prepared for one run with the real AI. They were run on 0.9.7.
 
 ## Version 0.9.5 (30 December 2026)
 
