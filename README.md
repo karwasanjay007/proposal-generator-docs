@@ -11,9 +11,9 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 | Code | `proposal-generator` (private) |
 | Built by | Sanjay Karwa, [Smart AI for Business](https://www.sai4b.com) |
 | Made with | Next.js and React on four server routes, and a private file store that holds locked copies for the client links. See [the tech stack](TECH-STACK.md) |
-| Status | Version 0.8.3 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
+| Status | Version 0.8.4 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
 | Test results | [Each requirement done, with what the page showed and a screen of each](TEST-RESULTS.md) |
-| Versions | 0.8.3 is on the live link; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
+| Versions | 0.8.4 is on the live link; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 
@@ -109,7 +109,7 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | F-18 | "WhatsApp" carries the message with the short link: with the PDF through the share sheet on a phone, and with the PDF in the downloads on a computer. "Share with PDF" passes both to any app; where the browser has no share sheet, "Copy message" copies the words and puts the PDF in the downloads | Yes; not opened on a real phone in a test |
 | F-13 | The client opens the link with no sign-in, chooses a step and says yes by "Email", "WhatsApp", "Copy" or "PDF"; the PDF goes with the message on a phone and to the downloads on a computer. A link that has ended, a dropped connection and a damaged link each have their own plain message; nothing in a link runs as code | Yes |
 | F-23 | The client asks about the proposal in a chat on their page. Every answer comes from the proposal and shows its lines; a question the proposal does not answer goes to the consultant, already written in the message | Yes; a typed question needs the AI, the quick questions do not |
-| F-20 | The client sees "What it is worth to you" for the step they choose and can put in their own cost of an hour; a cheaper step that leaves work out claims neither the whole hours nor a payback; the same figures stand in the PDF and in two lines of the messages | Yes |
+| F-20 | The client sees "What it is worth to you" for the step they choose and can put in their own cost of an hour; a cheaper step shows the hours, the value and the payback of the pieces it holds, and says "Part of" where the call does not show whose hours they are; the same figures stand in the PDF and in two lines of the messages | Yes |
 
 **Help and the look**
 

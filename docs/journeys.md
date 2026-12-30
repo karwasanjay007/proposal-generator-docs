@@ -1,6 +1,6 @@
 # Proposal Generator: user journeys
 
-This page describes OfferProof version 0.8.3, at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.8.4, at https://offerproof-ten.vercel.app.
 
 Each diagram is PlantUML in `diagrams/` with its SVG beside it. The parts named in the diagrams are described in
 [the architecture](../ARCHITECTURE.md).

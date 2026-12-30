@@ -1,6 +1,6 @@
 # OfferProof: epics, features and acceptance criteria
 
-This page describes version 0.8.3.
+This page describes version 0.8.4.
 
 Each acceptance criterion names the test that checks it. Requirements are in [the PRD](../PRD.md#requirements);
 whether each is met is in [the specification check](../SPEC-CHECK.md).
@@ -14,12 +14,12 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line, the deal card, the "Before you send" list, the checks before sending and the five proposals a month | E1.F1 to E1.F29: 29 features, 198 criteria |
-| E2 | Price steps, the payment plan and what the work is worth | E2.F1 to E2.F4: 4 features, 42 criteria |
-| E3 | Approve, the short private link and the client page with its chat, the ways to send it, the proof of what was approved, and the record of use | E3.F1 to E3.F10: 10 features, 110 criteria |
+| E1 | The proposal from the call, with the call's words behind every line, the deal card, the "Before you send" list, the checks before sending and the five proposals a month | E1.F1 to E1.F29: 29 features, 205 criteria |
+| E2 | Price steps, the payment plan and what the work is worth | E2.F1 to E2.F4: 4 features, 44 criteria |
+| E3 | Approve, the short private link and the client page with its chat, the ways to send it, the proof of what was approved, and the record of use | E3.F1 to E3.F10: 10 features, 112 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 11 criteria |
 | E5 | The look, the menu and the first page | E5.F1 to E5.F3: 3 features, 23 criteria |
-| **Total** | Five epics | **48** features, **384** criteria |
+| **Total** | Five epics | **48** features, **395** criteria |
 
 Two test files serve no criterion of their own: `tests/unit/version.test.ts` keeps the four places of the version the same, and
 `tests/unit/results-draft.test.ts` makes the saved proposal that the pictures of [the test results](../TEST-RESULTS.md) start from.
@@ -387,6 +387,11 @@ product reaches my client.
 | AC-E1.F24.5 | Given a client who decides after "valid until", when the consultant goes to approve, then "The proposal ends too early." holds the approval, and one press moves the day. | `tests/unit/deal-apply.test.ts`, `tests/e2e/deal.spec.ts` |
 | AC-E1.F24.6 | Given a total that is the sum of the prices, when the deal is made, then nothing is asked about it. | `tests/unit/acceptance.test.ts` |
 | AC-E1.F24.7 | Given a call that says only when the work is ready, when the answers are offered, then that day is not offered as the start. | `tests/unit/side-by-side.test.ts` |
+| AC-E1.F24.8 | Given a sum the client loses every week or month, when the deal is made, then the yearly cost is settled; a sum lost once is asked about. | `tests/unit/v084-reading.test.ts` |
+| AC-E1.F24.9 | Given work put off to a later phase, when the deal is made, then it keeps its price, a range said for it raises no question, and it stands under "What is not included" also when only the client's wish names it and both readings heard it put off. | `tests/unit/v084-reading.test.ts` |
+| AC-E1.F24.10 | Given an idea of the consultant with a price that the client turned down, when the deal is made, then it is no piece of work and no price step; agreed work is never lost to one reading. | `tests/unit/v084-reading.test.ts` |
+| AC-E1.F24.11 | Given a question the client asked and then took back, when the proposal is written, then it is out, and is not told as a wish that is not agreed. | `tests/unit/v084-reading.test.ts` |
+| AC-E1.F24.12 | Given a sum above which somebody else has to sign, when the deal is made, then it is no budget, and the answer to who decides says that somebody else has the final word. | `tests/unit/v084-reading.test.ts` |
 
 ### E1.F25 F-43: Included work, the client's limit and the promised days
 
@@ -401,6 +406,7 @@ proposal matches the call in the small things too.
 | AC-E1.F25.4 | Given an agreed day, when "Before you send" is shown, then it is a promise to decide before the approval, and the go-live day is never offered as the start. | `tests/unit/acceptance.test.ts`, `tests/e2e/deal.spec.ts` |
 | AC-E1.F25.5 | Given a request that no line answers, when "Add a line" is pressed and a line is saved, then it stands in the proposal and the request is answered. | `tests/unit/acceptance.test.ts`, `tests/e2e/acceptance.spec.ts` |
 | AC-E1.F25.6 | Given a question of the client that the deal answers, such as the day or the way of paying, when "What your client asked for" is shown, then it reads "Answered" with the answer; a wish nobody answered reads "A wish, not agreed". | `tests/unit/acceptance.test.ts`, `tests/unit/report-0.7.2.test.ts` |
+| AC-E1.F25.7 | Given a question that the consultant answered with a promise on the next line, when the promise is added to the proposal, then the question reads "Answered"; while it is open it points to the promise. | `tests/unit/v084.test.ts` |
 
 ### E1.F26 F-44: A piece taken out leaves nothing behind
 
@@ -417,6 +423,7 @@ not in the price.
 | AC-E1.F26.6 | Given a line that belongs to one piece of work, when a price step without that piece is shown, then the line is not in it; the client's rules stay in every step. | `tests/unit/client-step.test.ts` |
 | AC-E1.F26.7 | Given one price, when the proposal is read, then there is no step to choose, and the client's yes names no step. | `tests/unit/fresh-0.7.3.test.ts` |
 | AC-E1.F26.8 | Given lines that nobody said, when they stand in the proposal, then "Before you send" says how many there are. | `tests/unit/open-items.test.ts`, `tests/e2e/five-points.spec.ts` |
+| AC-E1.F26.9 | Given a step of the work or a need that is for one piece, when a price step without that piece is read on the client's page, in the PDF or in the chat, then it is not there; one that is for every piece is in all of them, and no number of a piece is ever shown. | `tests/unit/v084.test.ts`, `tests/unit/v084-reading.test.ts`, `tests/unit/pdf.test.ts` |
 
 ### E1.F27 F-45: My notes stay with me
 
@@ -489,10 +496,12 @@ that I can weigh the price.
 | AC-E2.F2.14 | Given a time in digits or in words ("90 mins", "ninety minutes", "half an hour", "an hour and a half", "quarter of an hour"), when it is read, then the unit and the period are those of the client's words, whatever the model returned: 90 minutes a day each for four people is 1,440 hours a year, and 31,680 a year at 22 an hour. | `tests/unit/times.test.ts`; with the real AI by `tests/look/minutes-live.mjs` |
 | AC-E2.F2.15 | Given a figure over 12 hours a day, 60 hours a week or 7 days a week for one person, or a time for each of a thing the call does not count ("15 minutes a report"), when the proposal is built, then no hours are shown and the first item under "Before you send" asks how many hours a year it is for everyone together; an answer in hours becomes the hours line. | `tests/unit/times.test.ts`; with the real AI by `tests/look/minutes-live.mjs` |
 | AC-E2.F2.16 | Given two people named without a number ("she and her sister", "my wife and I", "Anna and Ben spend"), on the line of the figure or just before it, and neither "each" nor "in total", when the proposal is built, then the figure is counted once and the question of each or all together is asked; two days, two places or two things are not taken for people. | `tests/unit/times.test.ts` |
-| AC-E2.F2.17 | Given a price step that leaves work out while its hours are those of the whole work, when it is chosen on the client page or in the PDF, then it reads "Part of 480 hours a year", shows no value, no payback and no chart, and says the figure is for the full step. | `tests/unit/times.test.ts`, `tests/unit/pdf.test.ts`, `tests/e2e/worth.spec.ts` |
+| AC-E2.F2.17 | Given a price step that leaves work out while the call does not show which piece the hours belong to, when it is chosen on the client page or in the PDF, then it reads "Part of 480 hours a year", shows no value, no payback and no chart, and says the figure is for the full step. | `tests/unit/times.test.ts`, `tests/unit/pdf.test.ts`, `tests/e2e/worth.spec.ts` |
 | AC-E2.F2.18 | Given a price typed below zero on the proposal, when it is typed, then a message under the box says it is not a valid price and which price is still used, the total does not move, and the title beside the box keeps its room. | `tests/e2e/worth.spec.ts` |
 | AC-E2.F2.19 | Given hours given back, when the consultant sets how much of that time the work saves, then the hours, their cost and the payback follow at once and the share is said beside them, on the client page, in the PDF and in the messages too; a link made without a share still opens. | `tests/unit/scope.test.ts`, `tests/e2e/decisions.spec.ts` |
 | AC-E2.F2.20 | Given a share below 100, when the proposal is read on the screen, on the client page, in the PDF or as copied text, then the line of time saved says what the work takes today, the share the consultant expects and the hours that are left, so that no two pages show two figures for one saving; at 100 the line reads as it did. | `tests/unit/follow-up.test.ts`, `tests/e2e/decisions.spec.ts` |
+| AC-E2.F2.21 | Given hours that belong to one piece, when a cheaper step that holds the piece is chosen, then it shows those hours, their value and the month in which that step pays for itself. | `tests/unit/v084.test.ts`, `tests/e2e/worth.spec.ts` |
+| AC-E2.F2.22 | Given a client who says how many weeks of the year they work, when the year is worked out, then those weeks are counted and the line names them; a number nobody said is not used. | `tests/unit/v084-reading.test.ts` |
 
 ### E2.F3 F-38: A payment plan of any parts, and tax
 
@@ -574,7 +583,7 @@ the client can keep it.
 | AC-E3.F3.1 | Given an approved proposal, when "Download PDF" is pressed, then the PDF is made in the browser and downloads with a clean file name, and no request carries the proposal. | `tests/e2e/send-ways.spec.ts` |
 | AC-E3.F3.2 | Given the sample, a chosen step and a very long link, or long names and prices in rupees, when the PDF is made, then it is a PDF under 400 KB, its file name holds letters, digits and hyphens only, and money is written without a sign the fonts do not hold. | `tests/unit/pdf.test.ts` |
 | AC-E3.F3.3 | Given the PDF, when it is read, then it shows none of the consultant's own marks, names the chosen step once with the parts of its payment, and says who to reply to. | `tests/unit/pdf.test.ts` |
-| AC-E3.F3.4 | Given a proposal with savings, when the PDF is made, then it shows what the work is worth with the month in which the price is paid back, for the cost of an hour that is given; a chosen step that leaves work out claims neither the whole hours nor a payback; with no savings the section is left out, and with no cost of an hour no chart is drawn. | `tests/unit/pdf.test.ts` |
+| AC-E3.F3.4 | Given a proposal with savings, when the PDF is made, then it shows what the work is worth with the month in which the price is paid back, for the cost of an hour that is given; a chosen step shows the hours and the payback of the pieces it holds, and claims neither where it is not known whose hours they are; with no savings the section is left out, and with no cost of an hour no chart is drawn. | `tests/unit/pdf.test.ts` |
 | AC-E3.F3.5 | Given the client page, when "Download PDF" at the top or "PDF" beside the reply is pressed, then the PDF is made in the client's browser, with the chosen step in it. The download beside the reply is tested; the button at the top and the chosen step inside the file are checked by hand. | `tests/e2e/client-ask.spec.ts` |
 | AC-E3.F3.6 | Given a chosen step, when the text version is made, then it holds the pieces of work of that step, the rules once and "I said" for a promise; with no step chosen it holds every piece, and "From our call" when the call is notes. A proposal with rules is still made as a PDF file; the rules inside the PDF are checked by hand. | `tests/unit/client-step.test.ts` |
 | AC-E3.F3.7 | Given the sample as a PDF of several pages, when the finished layout is read, then the foot with "Page X of Y" lies inside the paper on every page. | `tests/unit/pdf-foot.test.ts` |
@@ -642,6 +651,8 @@ decide without waiting for a reply.
 | AC-E3.F6.21 | Given a line that says 70 per cent of the time is saved and sums that count all of it, when the client asks how many hours they save, then the answer gives both figures in hours and sends the client to the consultant. | `tests/unit/savings.test.ts` |
 | AC-E3.F6.22 | Given a proposal with price steps, when the client asks whether a piece of work is in a step, which step holds it or what it costs, then the answer comes from the steps: "No." or "Yes." first when one step is asked about, the step that holds the piece with its price, and the steps that do not. | `tests/unit/ask-steps.test.ts`; with the real AI `tests/unit/ask-steps-live.test.ts` |
 | AC-E3.F6.23 | Given a question about a thing the proposal does not hold, when it is only like a piece of the work, then the page says "The proposal does not say." and never answers with that piece. | With the real AI `tests/unit/ask-steps-live.test.ts` |
+| AC-E3.F6.24 | Given a proposal with price steps, when the client asks when they pay first, then the answer gives the first payment of every step, or the payments of the step they chose or named. | `tests/unit/v084.test.ts` |
+| AC-E3.F6.25 | Given a piece of work that is in more than one step, when the client asks which step has it, then the steps that hold it come first, the cheapest at the top, and a chosen step that leaves it out is named. | `tests/unit/v084.test.ts` |
 
 ### E3.F7 F-31: Proof that the approved proposal is the one that was sent
 

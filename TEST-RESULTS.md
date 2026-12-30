@@ -10,9 +10,9 @@ OfferProof, the Proposal Generator at [offerproof-ten.vercel.app](https://offerp
 
 ## The practice calls
 
-**37 of 40 practice calls pass every strict check** (version 0.8.2, 30 December 2026). A practice call is a made-up sales call whose right answer was written down first: every price, term, date, hour, rule and refusal. The real AI reads it, and one wrong or missing fact fails the whole call. The AI does not answer the same way every time: ten runs of all 40 calls, on 0.8.0 to 0.8.2, held between 36 and 40. On version 0.7.7 it was 15 of 35. The expected answers of four calls were themselves corrected on the way. These are the calls the rules were improved with, so a call that is new to it can do worse.
+**44 of 50 practice calls pass every strict check** (version 0.8.4, 30 December 2026). A practice call is a made-up sales call whose right answer was written down first: every price, term, date, hour, rule and refusal. The real AI reads it, and one wrong or missing fact fails the whole call. Ten of these calls were written by somebody who had not seen the rules, and were run once before anything was changed for them: 1 of the 10 passed every check. One of the nine that failed got no reply from the AI, and one had an expected answer stricter than the product's own rule; the rest showed faults, which were mended as general rules. Since then all 50 were run three times while 0.8.4 was finished, and held 44, 46 and 44. All 50 are now calls the rules were improved with, so a call that is new to it can do worse.
 
-What still gets missed: a rule of the client that was not picked up, a guess under "What is not included" or "How I will do it" that did not belong there, and now and then no full reply from the AI in time; then the proposal cannot be approved until the call is read again. The consultant sees each term with its words before anything is approved.
+What still gets missed: a later piece or a rule that one reading did not pick up, a promise worded more firmly than it was said, and now and then no full reply from the AI in time (two of the six in this run); then the proposal cannot be approved until the call is read again. The consultant sees each term with its words before anything is approved.
 
 To see the sample yourself, press **Try a sample call** on the live link.
 
@@ -39,7 +39,7 @@ To see the sample yourself, press **Try a sample call** on the live link.
 | [F-17](PRD.md) | Email with the PDF: an email file that opens as a draft with the PDF attached, or a draft in Gmail, Outlook or the mail app with the PDF in the downloads | [Email and WhatsApp, with the message ready](#email-and-whatsapp-with-the-message-ready), [An email with the PDF attached](#an-email-with-the-pdf-attached) | Holds |
 | [F-18](PRD.md) | WhatsApp: a link that opens WhatsApp with a short message that holds one short link, the PDF beside it; for the consultant and for the client's yes | [Email and WhatsApp, with the message ready](#email-and-whatsapp-with-the-message-ready), [The client says yes to a step](#the-client-says-yes-to-a-step) | Holds |
 | [F-19](PRD.md) | One promise once: a promise said more than once on the call is one item, marked "said twice", and never two lines of the proposal | [A promise said twice stands once, with the real AI](#a-promise-said-twice-stands-once-with-the-real-ai) | Holds |
-| [F-20](PRD.md) | What it is worth to you: the hours given back, their cost at a typed cost of an hour, the month the price pays back, and a chart; sums by code | [What it is worth to you](#what-it-is-worth-to-you), [The share of the time saved](#the-share-of-the-time-saved), [The client puts in their own figure](#the-client-puts-in-their-own-figure), [A cheaper step does not claim the whole time](#a-cheaper-step-does-not-claim-the-whole-time), [Time saved for several people, with the real AI](#time-saved-for-several-people-with-the-real-ai), [Minutes, said in words, with the real AI](#minutes-said-in-words-with-the-real-ai) | Holds |
+| [F-20](PRD.md) | What it is worth to you: the hours given back, their cost at a typed cost of an hour, the month the price pays back, and a chart; sums by code | [What it is worth to you](#what-it-is-worth-to-you), [The share of the time saved](#the-share-of-the-time-saved), [The client puts in their own figure](#the-client-puts-in-their-own-figure), [A cheaper step shows the worth of its own pieces](#a-cheaper-step-shows-the-worth-of-its-own-pieces), [Time saved for several people, with the real AI](#time-saved-for-several-people-with-the-real-ai), [Minutes, said in words, with the real AI](#minutes-said-in-words-with-the-real-ai) | Holds |
 | [F-21](PRD.md) | A chat button on the main page: quick questions answered at once, a typed one by the assistant; the help link stays | [The chat button](#the-chat-button), [A typed question in the chat button](#a-typed-question-in-the-chat-button) | Holds |
 | [F-22](PRD.md) | One sheet per screen and one kit of parts; nothing leaves its bounds from 320 px to 1920 px; motion that stops when the device asks | [Nothing leaves its bounds, from a small phone to a wide screen](#nothing-leaves-its-bounds-from-a-small-phone-to-a-wide-screen), [On a phone, nothing scrolls sideways and every control is 44 px high](#on-a-phone-nothing-scrolls-sideways-and-every-control-is-44-px-high) | Holds |
 | [F-23](PRD.md) | The client asks about the proposal in a chat on their page: quick questions at once, a typed one answered only from the proposal with its lines, the rest passed to the consultant; every way to send carries the proposal as a PDF | [The client asks a quick question](#the-client-asks-a-quick-question), [The client types a question, with the real AI](#the-client-types-a-question-with-the-real-ai), [A question the proposal does not answer, with the real AI](#a-question-the-proposal-does-not-answer-with-the-real-ai), [Every way to send carries the proposal](#every-way-to-send-carries-the-proposal) | Holds |
@@ -156,7 +156,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Press "Approve and make the client link"
 - **Expected:** The Send card with the link, "Copy link" and "Copy as text"
-- **What the page showed:** Before the press: "5 items are still open under Before you send. You can go on.". After it: "Approved by Asha Rao on 30 December 2026". The link is on the page's own address, under /c, and is 48 characters long. The link inside the PDF, which holds the proposal itself, is 4749. Buttons: "Copy link" and "Copy as text"
+- **What the page showed:** Before the press: "5 items are still open under Before you send. You can go on.". After it: "Approved by Asha Rao on 30 December 2026". The link is on the page's own address, under /c, and is 48 characters long. The link inside the PDF, which holds the proposal itself, is 4832. Buttons: "Copy link" and "Copy as text"
 - **Result:** holds
 
 ![Approve and make the client link](evidence/results/s09.png)
@@ -176,7 +176,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Press "Download PDF" on the Send card
 - **Expected:** A PDF named after the client and the day, made in the browser, with no request to the server
-- **What the page showed:** File: Proposal-Northgate-Supplies-2026-12-30.pdf, 53 KB, 5 pages. The page said: "The PDF is in your downloads.". Requests to the server while it was made: none
+- **What the page showed:** File: Proposal-Northgate-Supplies-2026-12-30.pdf, 54 KB, 5 pages. The page said: "The PDF is in your downloads.". Requests to the server while it was made: none
 - **Result:** holds
 
 ![The proposal as a PDF](evidence/results/s11.png)
@@ -196,7 +196,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Type the client's email address, press "Email", then "Download the email, ready to send"
 - **Expected:** An email file that a mail program opens as a draft: the client's address, the subject, the message as plain words and as a designed letter with a button, and the PDF inside it
-- **What the page showed:** File: Proposal-Northgate-Supplies-2026-12-30.eml. Addressed to the client: yes. Marked as not yet sent, so it opens as a draft: yes. A designed letter with the link on a button: yes. The PDF inside it: 53 KB. Also offered, to write on the web: Gmail, Outlook, Mail app
+- **What the page showed:** File: Proposal-Northgate-Supplies-2026-12-30.eml. Addressed to the client: yes. Marked as not yet sent, so it opens as a draft: yes. A designed letter with the link on a button: yes. The PDF inside it: 54 KB. Also offered, to write on the web: Gmail, Outlook, Mail app
 - **Result:** holds
 
 ![An email with the PDF attached](evidence/results/s13.png)
@@ -231,22 +231,22 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 
 ![The client puts in their own figure](evidence/results/s16.png)
 
-### A cheaper step does not claim the whole time
+### A cheaper step shows the worth of its own pieces
 
 - **Where:** a local copy of this version
 - **Done:** On the client page, tap the second step, then the first again
-- **Expected:** The second step reads as part of the hours and shows no payback of its own; the full step shows its hours and payback again
-- **What the page showed:** The second step: "Part of 480 hours a year", payback: "Shown for the Full step". The full step: "480 hours a year", payback: "7 months".
+- **Expected:** The second step holds the piece that saves the time: the same hours, and a payback of its own, earlier than that of the full step
+- **What the page showed:** The second step: "480 hours a year", payback: "5 months". The full step: "480 hours a year", payback: "7 months".
 - **Result:** holds
 
-![A cheaper step does not claim the whole time](evidence/results/s17.png)
+![A cheaper step shows the worth of its own pieces](evidence/results/s17.png)
 
 ### The client says yes to a step
 
 - **Where:** a local copy of this version
 - **Done:** Tap the second step, then "Yes, go ahead with this step"
 - **Expected:** The page shows the chosen step and its total, with a ready message to send
-- **What the page showed:** The step "Middle" is chosen. Button: "Yes, go ahead with this step". The page then shows: "You chose the Middle step, £4,900. Send this to Asha. Half on yes: £2,450. Half on delivery: £2,450. Prices are plus applicable taxes. Hi Asha, Yes, please go ahead with the Middle step of your proposal of 30 December 2026, £4,900. Monthly fee: £400 a month. Half on yes: £2,450. Half on delivery: £2,450. Prices are plus applicable taxes. Proposal reference: OP-G1W2-R4YX-SHNF Kind regards, Daniel Price Northgate Suppl ..."
+- **What the page showed:** The step "Middle" is chosen. Button: "Yes, go ahead with this step". The page then shows: "You chose the Middle step, £4,900. Send this to Asha. Half on yes: £2,450. Half on delivery: £2,450. Prices are plus applicable taxes. Hi Asha, Yes, please go ahead with the Middle step of your proposal of 30 December 2026, £4,900. Monthly fee: £400 a month. Half on yes: £2,450. Half on delivery: £2,450. Prices are plus applicable taxes. Proposal reference: OP-N2WH-Y2HP-9EJW Kind regards, Daniel Price Northgate Suppl ..."
 - **Result:** holds
 
 ![The client says yes to a step](evidence/results/s18.png)
@@ -406,7 +406,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Under the chat press "Send a question to Asha", then Email, WhatsApp, Copy and PDF in turn, on a computer that cannot share a file from the page
 - **Expected:** Each of the four puts the proposal in the downloads as a PDF beside the message, and the email can also be had as a file with the PDF inside
-- **What the page showed:** Message: "Hi Asha, I have a question about your proposal of 30 December 2026: Proposal reference: OP-G1W2-R4YX-SHNF Kind regards, Daniel Price Northgate Supplies" In the downloads, email: PDF, chat: PDF, copy: PDF, pdf: PDF. The email file holds the PDF: yes
+- **What the page showed:** Message: "Hi Asha, I have a question about your proposal of 30 December 2026: Proposal reference: OP-N2WH-Y2HP-9EJW Kind regards, Daniel Price Northgate Supplies" In the downloads, email: PDF, chat: PDF, copy: PDF, pdf: PDF. The email file holds the PDF: yes
 - **Result:** holds
 
 ![Every way to send carries the proposal](evidence/results/s34.png)
@@ -496,7 +496,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Approve, note the reference, change one line, read the state, then approve again
 - **Expected:** A reference on the approved proposal; after the change no link to send; after the new approval another reference
-- **What the page showed:** First reference: OP-RJ22-W3DK-80HQ. After the change the state is "Changed since you approved it" and the client link is gone. After the new approval: OP-X68H-91TD-173G.
+- **What the page showed:** First reference: OP-T4Y1-PJ16-7JS9. After the change the state is "Changed since you approved it" and the client link is gone. After the new approval: OP-XN18-8PE1-57KK.
 - **Result:** holds
 
 ![An approval has a reference, and a change takes it away](evidence/results/s43.png)
@@ -506,7 +506,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** In "Proof of what you approved", press "Download the proof report", then type the reference in small letters and press the button beside it
 - **Expected:** A PDF named after the reference, and the answer that it is the same
-- **What the page showed:** The file: Proof-report-OP-X68H-91TD-173G.pdf. The answer: "It is the same: that copy has the words, prices and terms you approved."
+- **What the page showed:** The file: Proof-report-OP-XN18-8PE1-57KK.pdf. The answer: "It is the same: that copy has the words, prices and terms you approved."
 - **Result:** holds
 
 ![The proof report and comparing a reference](evidence/results/s44.png)
@@ -516,7 +516,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Open the client link in another browser
 - **Expected:** The same reference as on the consultant's page, what it means, and no menu
-- **What the page showed:** The page shows OP-X68H-91TD-173G: yes. It says: "Reference OP-X68H-91TD-173G. Two copies with the same reference have the same words, prices and terms. It does not show who wrote them, and it is not a signature." Menus on the page: 0.
+- **What the page showed:** The page shows OP-XN18-8PE1-57KK: yes. It says: "Reference OP-XN18-8PE1-57KK. Two copies with the same reference have the same words, prices and terms. It does not show who wrote them, and it is not a signature." Menus on the page: 0.
 - **Result:** holds
 
 ![The client's page carries the same reference](evidence/results/s45.png)
@@ -536,7 +536,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** a local copy of this version
 - **Done:** Open the short link in a fresh browser on a phone
 - **Expected:** The whole proposal, with the same reference and its PDF button
-- **What the page showed:** Heading: "Proposal for Daniel Price, Northgate Supplies". Reference OP-M3WY-1W3S-VX0N on both pages: yes. A way to download the PDF: yes
+- **What the page showed:** Heading: "Proposal for Daniel Price, Northgate Supplies". Reference OP-VMS6-13M3-6AR7 on both pages: yes. A way to download the PDF: yes
 - **Result:** holds
 
 ![The client opens the short link](evidence/results/s47.png)
@@ -676,7 +676,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** the live link
 - **Done:** Press "Try a sample call" once on the live link
 - **Expected:** Progress in words, then "Your proposal" with one line of facts and no "saved sample" label, because the AI wrote it
-- **What the page showed:** Progress: "Reading the call", "Reading 40 lines of the call", "Found 17 things the client said and 3 things you promised. Checking each one against the call.", "Writing the proposal". Title: "Your proposal". Label: none, so the AI wrote it. Facts: "Written from 40 lines of the call. 10 items to check before you send.". The list reads "Before you send (10)". Page errors: none
+- **What the page showed:** Progress: "Reading the call", "Reading 40 lines of the call", "Found 17 things the client said and 3 things you promised. Checking each one against the call.", "Writing the proposal". Title: "Your proposal". Label: none, so the AI wrote it. Facts: "Written from 40 lines of the call. 9 items to check before you send.". The list reads "Before you send (9)". Page errors: none
 - **Result:** holds
 
 ![The sample call, written by the AI](evidence/results/s61.png)
@@ -726,7 +726,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** the live link
 - **Done:** Paste a call in which three people each lose four hours a week at 18 pounds an hour and the client sets two rules; the usual price is 2,000 pounds and 150 pounds a month
 - **Expected:** 576 hours a year, 10,368 pounds a year, the months in which the price is paid back, both rules of the client, and the three needed sections written
-- **What the page showed:** Time given back: 576 hours a year. What that time costs: £10,368 a year. Pays for itself in 3 months. The cost of an hour: Taken from the call: “Yes, each of us. And that time costs us about 18 pounds an hour.”. 1 pieces of work, the price One fixed price: £2,000. Half on yes: £1,000. Half on delivery: £1,000.. Rules: 2. Lines written: how 3, what is needed 4, what is not included 1; gaps to fill: 0.
+- **What the page showed:** Time given back: 576 hours a year. What that time costs: £10,368 a year. Pays for itself in 3 months. The cost of an hour: Taken from the call: “Yes, each of us. And that time costs us about 18 pounds an hour.”. 1 pieces of work, the price One fixed price: £2,000. Half on yes: £1,000. Half on delivery: £1,000.. Rules: 2. Lines written: how 3, what is needed 3, what is not included 3; gaps to fill: 0.
 - **Result:** holds
 
 ![Time saved for several people, with the real AI](evidence/results/s66.png)
@@ -826,7 +826,7 @@ The features are those of [the requirements](PRD.md). A check shows the part of 
 - **Where:** the live link
 - **Done:** Paste a call in which 25% upfront and 75% on acceptance, no VAT, and half of the time saved are agreed; press "Write the proposal"; read the deal card; settle what is open and press "Yes, this is the deal"
 - **Expected:** The payment, the tax and the share of the time each stand on the card with the words of the call; Approve is off until the deal is confirmed and every promise with a day is decided; the price then says 25% and 75%
-- **What the page showed:** The card reads: "Is this the deal you agreed? This is what the call says. Change anything under Price steps or Next step. build an invoice duplicate checker £3,600 “That is fair. The total is £3,600.” line 4 Tax No tax is added to these prices “No VAT is to be added to this agreed total.” line 7 Payment 25% up front, 75% on acceptance “Agreed. 25% upfront and 75% on acceptance.” line 6 Valid until 6 January 2027 Time saved 50% of the ...". Approve is off before the yes and on after it. The price reads: "One fixed price: £3,600. 25% up front: £900. 75% on acceptance: £2,700."
+- **What the page showed:** The card reads: "Is this the deal you agreed? This is what the call says. Change anything under Price steps or Next step. Build invoice duplicate checker £3,600 “That is fair. The total is £3,600.” line 4 Tax No tax is added to these prices “No VAT is to be added to this agreed total.” line 7 Payment 25% up front, 75% on acceptance “Agreed. 25% upfront and 75% on acceptance.” line 6 Valid until 6 January 2027 Time saved 50% of the ti ...". Approve is off before the yes and on after it. The price reads: "One fixed price: £3,600. 25% up front: £900. 75% on acceptance: £2,700."
 - **Result:** holds
 
 ![The agreed terms on the deal card, with the real AI](evidence/results/s76.png)

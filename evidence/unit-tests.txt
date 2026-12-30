@@ -1,25 +1,10 @@
-OfferProof 0.7.6: unit tests
-Run on a local copy, 29 Dec 2026
-Command: npx vitest run --shard=1/3, --shard=2/3 and --shard=3/3, side by side
+OfferProof 0.8.4: unit tests
+Run on a local copy, 30 Dec 2026
+Command: npx vitest run tests/unit
 Tools: vitest 4.1.12, node 25.9.0
 
 What it printed:
 
-      Tests  1 failed | 351 passed | 19 skipped (371)
-      Tests  416 passed | 6 skipped (422)
-      Tests  1 failed | 526 passed | 12 skipped (539)
+      Tests  1360 passed | 37 skipped (1397)
 
-The two failures:
-  tests/unit/follow-up.test.ts went past its five seconds while the three parts ran together. Alone: 11 passed (11)
-  tests/unit/deal-apply.test.ts, "6 has one payment plan everywhere": the change of that hour also took the plan of payment out of the
-  promises. The change was made smaller and the test was left as it was.
-
-After that, the files the change touches, one-promise, deal-apply, doc, savings, terms, deal, follow-up and side-by-side:
-  263 passed and one new test with a wrong example, corrected: one-promise 7 passed (7)
-After two last changes of wording, one-promise, terms, deal-apply, version, deal and acceptance:
-      Tests  205 passed (205)
-
-For 0.7.7, the 15 files its change touches: one-promise, deal-apply, terms, doc, savings, side-by-side, fresh, sample, sample-result,
-ready, outside-visit, deal-route, deal and link
- Test Files  15 passed (15)
-      Tests  332 passed (332)
+The 37 need the real AI and are run on their own.

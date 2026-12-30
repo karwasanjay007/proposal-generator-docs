@@ -1,6 +1,6 @@
 # Proposal Generator: specification check
 
-This page describes version 0.8.3.
+This page describes version 0.8.4.
 
 The specification is the document Proposal Generator, shown as OfferProof, is built against. It is kept word for
 word in the code repository, which stays private, and this page rates the product against it, requirement by
@@ -128,7 +128,7 @@ place where a design choice could change what they see, and how it was settled.
 - Time by group, the two readings, the questions the call left open, the client's email,
   included work and limits, and a piece taken out whole have not yet been run on the live link in this version. Each is rated
   "Partly met" above.
-- A live run named above keeps its own date. It was not repeated on version 0.8.3 unless the row says so.
+- A live run named above keeps its own date. It was not repeated on version 0.8.4 unless the row says so.
 
 Not tested: a look by hand on a real phone, the 3D picture on an old phone, the help bot under many visitors at
 once, the client link sent through chat and mail apps, "Share with PDF" on a real phone, a real mail program and the

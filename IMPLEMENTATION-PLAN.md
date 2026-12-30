@@ -1,6 +1,6 @@
 # OfferProof: implementation plan
 
-This page describes version 0.8.3, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.8.4, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
 [the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).

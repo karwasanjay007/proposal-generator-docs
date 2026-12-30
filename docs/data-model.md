@@ -1,6 +1,6 @@
 # Proposal Generator: data model
 
-This page describes OfferProof version 0.8.3, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.8.4, live at https://offerproof-ten.vercel.app.
 
 There is no account and no database of customers. The draft stays on the person's own device. The server side keeps three
 things: a locked copy of an approved proposal, which it cannot read; a call and its proposal, only when the consultant
@@ -190,7 +190,7 @@ long one.
 | Details | `currency` | GBP, USD, EUR, INR, AUD or CAD | |
 | Proposal | `lines` | list | Each line has one mark: from the call, not from the call, added by you, edited by you, or the consultant's own |
 | Proposal line | `role` | title, result, saving, doneWhen, promise, answer, rule or declined, or absent | Its place inside a piece of work, or where it came from. A line with the role "rule" is something the client set as a rule for the work: its section is "work", its id is `rule-N`, it has no `work` index and it is part of every price step. A line with the role "declined" is something the consultant turned down on the call: its section is "notIncluded", its id is `declined-N`, and it carries the consultant's words |
-| Proposal line | `work` | number from 0, or absent | The piece of work the line belongs to. On a summary line: the one piece the sentence is about, so a price step without that piece does not show it. A line with no index belongs to every step |
+| Proposal line | `work` | number from 0, or absent | The piece of work the line belongs to. On a summary line: the one piece the sentence is about, so a price step without that piece does not show it. On a step of the work or a need: the piece it is for. A line with no index belongs to every step |
 | Proposal line | `figure` | a yearly number and its unit (hours or days), with `rate` and `saves`, or absent | Only on a saving, and only when the call itself holds the number; worked out in code. A time the client gave for each of several people is multiplied by the number of people the call names; a total is not. `rate` is what an hour of this piece's work costs, and `saves` the share saved, in per cent, each only when it was given for this piece alone |
 | Proposal | `promises`, `questions` | list | The items under "Before you send", each with its state |
 | Proposal | `asked` | list, or absent | What the client asked for and the limits they set. Set in code from the reply when the proposal is built; never in the client link. The answer to each is worked out on the page and not stored |
@@ -217,7 +217,7 @@ long one.
 | Deal | `pieces[].price` | amount, upper end, basis (fixed, from, range, each or month), count, unit, sum, words; or empty | `sum` is what goes into the proposal; empty until the consultant gives a figure |
 | Deal | `total`, `monthly`, `discounts`, `tax`, `clientTax`, `payment` | figures with their words, or empty | As said on the call. A discount is shown and never taken off a price |
 | Deal | `decision`, `heldUntil`, `start`, `delivery`, `days` | dates with their words, or empty | When the client decides, how long the price is held, and the days the consultant is held to |
-| Deal | `times`, `share`, `loss` | each group's yearly time, cost of an hour, piece and own share; the share said; the yearly cost of errors | A year is 48 working weeks. `fiveDays` is true on a time of each day when the call does not say on how many days a week: five are counted, and the deal card says so. When a share was said of one group only, the others count nothing until the consultant gives theirs. The cost of errors is never added to the time saved |
+| Deal | `times`, `share`, `loss` | each group's yearly time, cost of an hour, piece and own share; the share said; the yearly cost of errors | A year is 48 working weeks, or the weeks the client said they work. `fiveDays` is true on a time of each day when the call does not say on how many days a week: five are counted, and the deal card says so. When a share was said of one group only, the others count nothing until the consultant gives theirs. The cost of errors is never added to the time saved |
 | Deal | `rules`, `wishes`, `tests`, `sends`, `clientSends`, `weaker`, `answers` | lists with their lines | What the client set and asked for with the answer given, the agreed tests, what each side sends, what a commitment was tied to, and what the call itself answers |
 | Deal | `limit`, `haggle`, `hiddenAmounts` | an amount with its tax; talk about the price; amounts | For the consultant alone |
 | Deal | `privateLines`, `privateNames`, `privateWords` | the lines both readings marked (`sure`) or one of them (`maybe`); names; words | What is kept out of the proposal |
@@ -230,6 +230,7 @@ long one.
 | Link | `terms` | the same values as in the proposal, or absent | Only when they are not the usual ones. The moment of a part has 120 characters at most |
 | Link | `madeOn`, `validUntil` | dates | Worked out in code |
 | First reading | `times[].daysAWeek` | number, or absent | For a time of each day: on how many days a week, when the call says it. Code uses it only when a line of the call holds the number |
+| First reading | `times[].weeksAYear` | number, or absent | How many weeks of the year that work is done, when the call says it. Code uses it only when a line of the call holds the number |
 | Second reading | `later` | list of `{ text, lines, answerLines }`, or absent | What was put off, asked apart from the first reading, as `refused` is, so that the two can be compared |
 | Reply | `summary` | list of sentences | Each sentence carries `piece`: 0 for the job as a whole, 1 to 3 for the one piece of work it is about |
 | Reply | `work[].saving.unit` | `minutes_per_day`, `minutes_per_week`, `minutes_per_month`, `minutes_per_year`, `hours_per_day`, `hours_per_week`, `hours_per_month`, `hours_per_year`, `days_per_week`, `days_per_month`, `days_per_year` or `none` | The unit of the time the client said, beside its `amount`; `none` when the call gave no number. Code takes the unit and the period from the client's own words when they differ, and makes it a figure a year: a year has 48 working weeks and 240 working days |
@@ -239,7 +240,7 @@ long one.
 | Reply | `declined` | list of `{ text, lines }`, or absent | What the consultant turned down on the call; at most 6. Code keeps an entry only when the consultant's own line refuses it |
 | Reply | `quoted` | an amount, a monthly amount or empty, and lines, or absent | The price the consultant said on the call. Code keeps it only when the consultant's own line holds that amount |
 | Reply | `covered` | list of `{ promise, kind: "work" or "rule", n }`, or absent | The last field of the reply: for a promise, the one piece of work or the one rule, by its number, that the model takes to say it. Code checks every entry against that line; an entry alone never marks a promise |
-| Link | `savings` | list, or absent | For each piece of work, the time the client said, as a number a year in hours or days; at most 3 entries; only savings that still stand in the proposal. `rate` and `saves` are the piece's own cost of an hour and share saved. Absent when nothing is said to be saved |
+| Link | `savings` | list, or absent | For each piece of work, the time the client said, as a number a year in hours or days; at most 3 entries; only savings that still stand in the proposal. `rate` and `saves` are the piece's own cost of an hour and share saved. `own` is true when the call shows that the time belongs to this piece, false when it does not, and absent in a link of an earlier version or with one piece. Absent when nothing is said to be saved |
 | Link | `hourCost` | number, or absent | Carried only when the proposal holds a figure above zero, said on the call or typed by the consultant; the client can try another figure on their own page, and that figure is not kept, though it travels with a typed question |
 | Link | `savedShare` | number, or absent | Carried only when the consultant set it below 100 |
 

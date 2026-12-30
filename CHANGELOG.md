@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.8.3 | The version on the live link | The branch `main`, these documents |
+| 0.8.4 | The version on the live link | The branch `main`, these documents |
 | 0.1.0 | The first release | [The commit `05432ca`](https://github.com/karwasanjay007/proposal-generator-docs/tree/05432ca582ffa63168a3de7384eb45c89cb83ce6) of this repository |
 
 What differs between the two:
 
-| | 0.1.0, the first release | 0.8.3, on the live link |
+| | 0.1.0, the first release | 0.8.4, on the live link |
 | --- | --- | --- |
 | Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". Each message is a full letter with one short link; on a phone the PDF goes with it, and Email also gives an email file with the PDF attached |
 | The client link | Several thousand characters, for ever | Under 100 characters. The copy behind it is locked in the browser, ends 7 days after "valid until" and can be stopped at any time |
@@ -32,9 +32,23 @@ What differs between the two:
 | Help | The "Help and feedback" page | The same page, and a chat button on the main page |
 | The look | Each screen styled on its own, no menu | A menu, a longer first page and a full foot; one sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page and one on the first page |
 
-## Version 0.8.3 (30 December 2026)
+## Version 0.8.4 (30 December 2026)
 
 Released to the same address, [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+
+- A smaller price step shows its own hours, yearly value and payback when the hours belong to a piece it holds. "Part of" stays only where it is not known whose hours they are.
+- Each step of the work and each thing the client has to send belongs to its piece, and is shown only in the price steps that hold it: on the page, in the PDF and in the chat.
+- The chat answers "When do I pay first?" for every step, or for the chosen one, and "Which step has this work?" with the steps that hold it, cheapest first. It can say what a smaller step saves.
+- A question of the client that the consultant answered with a promise reads "Answered" once the promise stands in the proposal.
+- A client who works part of the year is counted with the weeks they said, not with 48.
+- A sum lost every week or month is a yearly cost without a question. A sum lost once is still asked about.
+- An idea of the consultant that the client turned down is no piece of work and no price step. Work that was put off stands under a later phase, with its price when one was said.
+- A question the client took back is out. It no longer reads "Your wish, and not agreed yet".
+- A sum above which somebody else has to sign says who decides. It is never taken for the budget.
+
+## Version 0.8.3 (30 December 2026)
+
+Released to the same address.
 
 - When the connection falls silent while a proposal is written, the page says so after 90 seconds and can be used again. Before, it waited without an end.
 

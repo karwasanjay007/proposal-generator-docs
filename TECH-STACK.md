@@ -1,6 +1,6 @@
 # OfferProof: tech stack
 
-This page describes version 0.8.3, live at https://offerproof-ten.vercel.app.
+This page describes version 0.8.4, live at https://offerproof-ten.vercel.app.
 
 It says how [the requirements](PRD.md) are built. Vendor facts were read from the vendors' public documentation on
 25 Dec 2026; each one carries its source. A fact that could not be read that day says "not verified".
