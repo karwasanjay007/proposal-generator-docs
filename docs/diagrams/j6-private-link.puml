@@ -41,9 +41,9 @@ opt the link is not to open any more
 U -> W : press "Stop this link"
 W -> A : stop it, with the code\nthat only this browser holds
 A -> S : empty the copy and keep its name
-A --> W : done
-A -> N : the link is marked "Stopped"
-W --> U : "Stopped. The link no longer\nopens, and its copy is deleted."
+A -> N : mark it "Stopped",\nclear the client's\nemail and phone
+A --> W : done, or owed when\nclearing failed
+W --> U : "Stopped. The link no longer opens.\nIts copy is deleted, and so are your\nclient's email and phone number in our record."
 end
 == The consultant shares a call ==
 opt the proposal is from the user's own call, never the sample
@@ -57,12 +57,12 @@ opt the consultant takes it back
 U -> W : press "Delete it now"
 W -> A : delete it, with the same code
 A -> S : empty the shared copy
-A --> W : done
 A -> N : clear the email\naddress and the link
+A --> W : done
 W --> U : "Deleted. OfferProof\nno longer has that call."
 end
 end
 note over W, N : The secret of a shared call does go to the server and the sheet: the owner is meant to read it
 == Each night ==
-N -> N : at 02:15 clear each\nshared call whose day\nhas come, and mark\nended links
+N -> N : at 02:15 clear each\nshared call whose day\nhas come, mark ended\nlinks and clear their\nclient details
 @enduml

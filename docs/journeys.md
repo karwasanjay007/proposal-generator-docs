@@ -1,6 +1,6 @@
 # Proposal Generator: user journeys
 
-This page describes OfferProof version 0.8.4, at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.9.5, live at https://offerproof-ten.vercel.app.
 
 Each diagram is PlantUML in `diagrams/` with its SVG beside it. The parts named in the diagrams are described in
 [the architecture](../ARCHITECTURE.md).
@@ -11,10 +11,11 @@ Each diagram is PlantUML in `diagrams/` with its SVG beside it. The parts named 
 
 1. The consultant opens the live link.
 2. The first page shows the menu and the box for the call. On a phone the menu is folded behind one button.
-3. The consultant pastes the call under "Paste your call transcript or notes", or takes the sample call.
+3. The consultant pastes the call under "Paste your call transcript or notes", opens a transcript file, which the browser
+   reads, or takes the sample call.
 4. The browser app keeps the draft on this device.
 5. It posts the call and "Your details" to the proposal route.
-6. The route checks the length, numbers the lines and replaces email addresses and phone numbers.
+6. The route checks the length, brings the transcript into turns (`lib/transcript.ts`), numbers the lines and replaces email addresses and phone numbers.
 7. When the call is the user's own and this browser has had its five proposals of the month, the route answers with the
    day it starts again. The call stays in the box, and the sample call still works.
 8. It answers "reading", with the count of lines.
@@ -22,29 +23,34 @@ Each diagram is PlantUML in `diagrams/` with its SVG beside it. The parts named 
    not available.
 10. For the user's own call, with a key set, `lib/census.ts` lists the figures said on the call, each with its line.
 11. The route sends OpenRouter two requests side by side. One reads what was agreed; the other says what each figure means.
-    Neither sees the reply of the other.
+    Neither sees the reply of the other. A reading slower than 11 seconds is asked again beside itself.
 12. `lib/deal-proof.ts` sets the two readings side by side, and `lib/deal.ts` checks both against the lines and against each
-    other. What they do not agree on, or what the call left open, becomes a question for the consultant.
+    other. What they do not agree on, or an open point the checks find, becomes a question for the consultant. When both
+    readings find no business at all, the route answers with a notice and stops. When the first reading failed, the
+    proposal is marked unread. When only the second failed, the deal card says "Read once".
 13. The route sends OpenRouter one streamed request to write the proposal, with what the call settled. A line that either
     reading marked as said in confidence is not in it.
 14. The route answers "found", then "writing".
 15. `lib/fit.ts` cuts the reply to the limits and keeps promises and money out of the proposal parts.
 16. `lib/doc.ts` checks the reply and pulls the quotes. `lib/deal-apply.ts` puts in the pieces, prices, dates, payment and
     hours of the deal, each with its line. The writer gives none of them.
-17. The route answers "done", with the proposal. The sample call takes the same way without the two readings.
-18. The browser app counts one in the month's cookie. The sample call and a try that failed do not count.
-19. The page shows "Your proposal" with "Before you send".
+17. The route answers "done", with the proposal. The sample call takes the same way without the two readings. For an
+    unread call Approve stays off and "Read it again" sends the same call once more.
+18. The browser app counts one in the month's cookie. The sample call, an unread call and a try that failed do not count.
+19. The page shows "Your proposal" with "Before you send". A line that may be private, or that states something nobody said, stands
+    there and not in the client's copy, until the consultant puts it in.
 20. The strip above it says "Not ready yet" or "Ready to approve", with four counts: promises settled, requests settled,
     price and terms, lines from the call. The menu now leads to "Sections", "Before you send", "Checks" and "Send".
 21. The first item is the deal card, "Is this the deal you agreed?": each price, the total, the fee, tax, payment, the last
     day, the time today and the time saved, each with the words of the call.
-22. What the call left open stands there as questions, each with its words and a button for each answer.
+22. The open points found stand there as questions, each with its words and a button for each answer.
 23. The consultant answers them and presses "Yes, this is the deal". Approve is off until then. A later change of a piece, a
     price or a term asks again.
 24. The consultant may take a piece of work out. The page asks once.
 25. Its price, step, days and promises go with it, and the hours and the payment are worked out again. A line that may still
     speak of it is shown, to keep or take out.
-26. The consultant settles each promise and question, edits lines and sets the price steps. A promise with a day or a
+26. The consultant settles each promise and question, edits, adds or removes lines (a removal can be undone) and sets the
+    price steps. A promise with a day or a
     test in it is settled before the approval.
 27. When the client gave a time figure on the call, the page shows "Time given back", worked out from that figure, for each
     group of people.
@@ -124,6 +130,9 @@ client page, which has a chat of its own ([J5](#j5-the-client-asks-about-the-pro
 29. Or the client presses "PDF".
 30. The PDF is handed to the share sheet where the device can do that, and downloaded elsewhere.
 
+After the proposal's last day the page says that it has expired, and "Ask for an updated proposal" takes the place of
+the yes.
+
 Choosing a step does not change the reference. Neither does an hourly cost the client types: the page and the PDF then
 say that this figure is not part of it.
 
@@ -149,8 +158,8 @@ This journey starts on the live link once a proposal is on the page: take the sa
 7. One comes back for an email and one for WhatsApp, both with the short link. With no short link, both speak of the PDF
    and carry no link, since a chat app can cut a long one.
 8. Send asks the PDF maker for the file, so that it is ready when a button is pressed.
-9. The file comes back, named for the client and the date, with the long link and the reference inside it, so it opens for
-   as long as the PDF is kept.
+9. The file comes back, named for the client and the date, with the reference and the short link inside it. With no short link
+   it holds the long one.
 10. The page shows the "Client link", the day it ends and four ways to send: "Download PDF", "Email", "WhatsApp", and "Share with PDF"
    in a browser that has a share sheet or "Copy message" in one that has none. The client's email address and
    phone number stand above them. The mail draft and the WhatsApp chat open with them.
@@ -207,16 +216,20 @@ This journey starts on the client page: approve a proposal, then press "Open the
 5. The answer and its lines come back. "What do I get?" follows the price step the client has chosen.
 6. The page shows the answer at once, with its lines under "From the proposal".
 7. The client types a question of up to 500 characters and presses "Ask".
-8. The chat posts the question, up to 3 earlier ones and the proposal to the ask route. The consultant's contact is
+8. The chat posts the question, up to 3 earlier ones, the chosen step and the proposal to the ask route. The consultant's contact is
    blanked first. The route takes an email address or a phone number out of the question.
 9. If no AI is set, or the visitor has asked 40 typed questions today, the route answers with a notice.
 10. Otherwise the route asks `lib/ask.ts` to turn the proposal into numbered lines.
 11. The numbered lines come back.
-12. When the proposal gives two different terms or two figures for the time saved, or the day in the question is later than the one a condition sets, the
-    route answers by itself, with the lines, and the AI is not asked.
+12. When the proposal gives two different terms or two figures for the time saved, the day in the question is later than the one a condition sets
+    (`lib/ask-care.ts`), or the client asks for the cost over a year or some months or for a summary (`lib/ask-sums.ts`),
+    the route answers by itself, with the lines, and the AI is not asked.
 13. The route sends OpenRouter one request with the question and the lines, and waits at most 14 seconds.
-14. The reply says whether the proposal answers the question, which lines do, and gives a short answer.
-15. The route asks `lib/ask.ts` to check each statement of the answer against those lines: words, figures and "not".
+14. The reply says whether the proposal answers the question, which lines do, which pieces of work are asked about, and
+    gives a short answer.
+15. For a piece of work or the payment plan, `lib/ask-steps.ts` answers from the price steps. Otherwise `lib/ask-check.ts`
+    checks each statement of the answer against those lines: words, figures and what they belong to, "not", roles and
+    conditions.
 16. The answer comes back when the check holds. When it does not hold, the lines come back alone, under "This is what
     the proposal says about it." When the proposal does not hold the answer, "The proposal does not say." comes back.
 17. The route gives the chat the result, or a notice when the AI fails.
@@ -252,12 +265,13 @@ This journey starts on the client page: approve a proposal, then press "Open the
 16. The client sees the proposal, as in [J3](#j3-the-client-opens-the-link).
 17. If the link was stopped or its last day has passed, "ended" comes back.
 18. The page says "This link has ended."
-19. The consultant presses "Stop this link".
+19. The consultant presses "Stop this link", or "Stop" in the list of open links on the first page.
 20. The page asks the route to stop it, with a code that only this browser holds. Someone who has only the link cannot.
 21. The route empties the copy and keeps its name, so nobody can save under it again.
-22. The route answers that it is done.
-23. The row of the record of use says "Stopped".
-24. The page says "Stopped. The link no longer opens, and its copy is deleted."
+22. The row of the record of use says "Stopped", and the client's email address and phone number are cleared.
+23. The route answers that it is done. When the clearing failed, the browser asks again on a later visit.
+24. The page says "Stopped. The link no longer opens. Its copy is deleted, and so are your client's email and phone number
+    in our record." For the sample it names the copy only.
 25. For a proposal from the user's own call, the consultant may tick the box "Share this call and proposal with OfferProof
     for 7 days", give an email address or not, and press "Share it for 7 days". The box is off until then.
 26. The page locks the call and the proposal with a new secret and sends them with the link that opens them.
@@ -268,10 +282,10 @@ This journey starts on the client page: approve a proposal, then press "Open the
 31. To take it back, the consultant presses "Delete it now". This works after the link was stopped too.
 32. The page asks the route to delete the copy, with the same code.
 33. The route empties the shared copy.
-34. It answers that it is done.
-35. The email address and the link are cleared from the row.
+34. The email address and the link are cleared from the row.
+35. The route answers that it is done.
 36. The page says "Deleted. OfferProof no longer has that call."
-37. Each night at 02:15 the record of use clears every shared call whose day has come and marks the links that have ended.
+37. Each night at 02:15 the record of use clears every shared call whose day has come, marks the links that have ended and clears their client contact details.
 
 Whoever holds a client link can open it. The secret of a client link never reaches the server. The secret of a shared call
 does, because the owner is meant to read it.

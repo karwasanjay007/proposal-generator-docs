@@ -8,6 +8,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     --
     * details : Details
       own : Details <<NULL>>
+      ownCall : callText, me <<NULL>>
     * callText : TEXT
       me : TEXT <<NULL>>
       proposal : Proposal <<NULL>>
@@ -39,11 +40,13 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     * speakerMode : speakers, notes
       saidPrice : amount, monthly, line, state <<NULL>>
       bothRight : TEXT[] <<NULL>>
+      heldBack : JSON[] <<NULL>>
       savedShare : NUMBER <<NULL>>
       terms : first, then, tax, parts, days, rate <<NULL>>
       termsSaid : kind, quote, line, state [] <<NULL>>
       deal : DealView <<NULL>>
       dealMissed : BOOLEAN <<NULL>>
+      dealUnread : BOOLEAN <<NULL>>
       gone : title, words, near [] <<NULL>>
       goneRight : TEXT[] <<NULL>>
       mineLines : NUMBER[] <<NULL>>
@@ -87,6 +90,7 @@ package "Browser storage: links and the month (each device)" <<browser>> {
     * owner : TEXT
     * ends : DATE
       stopped : BOOLEAN <<NULL>>
+      owed : BOOLEAN <<NULL>>
   }
   entity "offerproof.shared.v1" as shared <<document>> {
     * key : TEXT <<PK>>
@@ -95,6 +99,7 @@ package "Browser storage: links and the month (each device)" <<browser>> {
     * secret : TEXT
     * owner : TEXT
     * ends : DATE
+      owed : BOOLEAN <<NULL>>
   }
   entity "Cookie offerproof_month" as month <<key>> {
     * name : TEXT <<PK>>

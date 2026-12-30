@@ -26,8 +26,11 @@ package "In the draft: Proposal.deal (for the consultant alone)" <<browser>> {
     * points : Point[]
       limit : amount, tax, source <<NULL>>
       haggle, hiddenAmounts : lists <<NULL>>
+      reminders, floors, withdrawn : lists <<NULL>>
+      noBudget : BOOLEAN <<NULL>>
       weaker, oldDays, days, clientSends : lists <<NULL>>
       unsure : question, label, quote, line [] <<NULL>>
+      oneReading : BOOLEAN <<NULL>>
     * privateLines : sure, maybe
     * privateNames, privateWords : TEXT[]
   }

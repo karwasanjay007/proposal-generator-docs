@@ -35,6 +35,8 @@ package "What a client link opens" <<file>> {
     * unit : hours, days
       rate : NUMBER <<NULL>>
       saves : NUMBER <<NULL>>
+      own : BOOLEAN <<NULL>>
+      teams : who, perYear, rate, saves [] <<NULL>>
   }
   entity "Terms" as terms <<record>> {
     * first : NUMBER
@@ -43,6 +45,7 @@ package "What a client link opens" <<file>> {
       parts : percent, when [] <<NULL>>
       days : NUMBER <<NULL>>
       rate : NUMBER <<NULL>>
+      intro : months, pays, fee, until <<NULL>>
   }
 }
 link ||--o{ lline : holds

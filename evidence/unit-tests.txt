@@ -1,10 +1,6 @@
-OfferProof 0.8.4: unit tests
-Run on a local copy, 30 Dec 2026
-Command: npx vitest run tests/unit
-Tools: vitest 4.1.12, node 25.9.0
+OfferProof 0.9.5: unit tests
+Run on a fresh copy from the repository at the release, 30 Dec 2026
+Command: npx vitest run
 
-What it printed:
-
-      Tests  1360 passed | 37 skipped (1397)
-
-The 37 need the real AI and are run on their own.
+ Test Files  85 passed | 9 skipped (94)
+      Tests  2331 passed | 38 skipped (2369)

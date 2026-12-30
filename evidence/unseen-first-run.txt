@@ -1,0 +1,10 @@
+FAIL new-01: no reply (an error in the stream)
+FAIL new-07 | read 4426 ms, all 8432 ms, 19 lines | points: payment(No payment plan was said.)
+PASS new-06 | read 4691 ms, all 9006 ms, 94 lines | points: loss(The call names one time only, 180. If it is the same every day, that is about 43,200 a year. Is it?)
+FAIL new-04 | read 5215 ms, all 9612 ms, 40 lines | points: price(It is not certain that this is your price.); payment(No payment plan was said.); loss(What mistakes cost today: 1 a week x 48 working weeks x 350 each is about 16,800 a year. Is that right?)
+FAIL new-03 | read 5129 ms, all 12030 ms, 34 lines | points: 
+FAIL new-02 | read 8333 ms, all 13043 ms, 22 lines | points: date(The work would be done before it starts.); time(Time spent today by all staff: 5 hours a week x 48 working weeks is about 240 hours a year. Is that right?)
+FAIL new-10 | read 4761 ms, all 13478 ms, 40 lines | points: share(How much of the time of Bettina does this work save? The 50% was said about other time. Until you say, none of it is counted.); loss(What mistakes cost today: 1 a week x 48 working weeks x 650 each is about 31,200 a year. Is that right?)
+FAIL new-05 | read 8350 ms, all 13960 ms, 40 lines | points: price(It is not certain that this is your price.); tax(Nothing was said about tax on your price.); time(Time spent today by surveyors typing up reports: the call does not say whether 5 hours a week is for each of the 3 or for all of them together. Which is it?)
+FAIL new-09 | read 7958 ms, all 14352 ms, 38 lines | points: price(Only a starting price was said for "build shared diary with waiting list". Give one figure.)
+FAIL new-08 | read 5284 ms, all 30239 ms, 39 lines | points: date(The client named when they decide, and the day is not certain.); loss(What mistakes cost today: 1 a week x 48 working weeks x 6,000 each is about 288,000 a year. Is that right?)

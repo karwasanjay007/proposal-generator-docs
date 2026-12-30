@@ -5,7 +5,7 @@ actor "Client" as U <<person>>
 box "OfferProof"
 participant "Chat on the client page\ncomponents/AskProposal.tsx" as W <<container>>
 participant "Ask route\napp/api/ask/route.ts" as A <<container>>
-participant "Lines and checks\nlib/ask.ts" as K <<component>>
+participant "Lines and checks\nlib/ask*.ts" as K <<component>>
 end box
 participant "OpenRouter\ndeepseek-v4.1-flash" as R <<external>>
 == Open the chat ==
@@ -21,20 +21,25 @@ end
 note over W : A quick question is answered in the browser. No request and no AI
 == A typed question ==
 U -> W : type a question, press "Ask"
-W -> A : post the question, up to 3 earlier ones and the proposal without the contact
+W -> A : post the question, up to 3 earlier ones,\nthe chosen step and the proposal without the contact
 alt no AI is set, or the visitor has asked 40 today
 A --> W : the notice
 else the AI is asked
 A -> K : turn the proposal into numbered lines
 K --> A : the numbered lines
-opt two terms differ, or the day asked about is too late
-A --> W : the answer by code, with the lines
-end
+alt two terms differ, a day is too late,\nor the cost over time or a summary is asked
+A --> W : the answer by code, with the lines\n(lib/ask-care.ts, lib/ask-sums.ts)
+else
 A -> R : one request with the question and the lines
-R --> A : whether they answer it, the line numbers, a short answer
-A -> K : check each statement against those lines: words, figures, "not"
+R --> A : whether they answer it, the line numbers,\na short answer, the pieces of work asked about
+alt a piece of work or the payment plan
+A -> K : lib/ask-steps.ts answers from the price steps
+else
+A -> K : check each statement: words, figures and their labels,\n"not", roles and conditions
+end
 K --> A : the answer, the lines alone, or "The proposal does not say."
 A --> W : the result, or the notice when the AI fails
+end
 end
 W --> U : the answer with its lines, or a plain message with "Send it to" the consultant
 note over A : Nothing of the question or the proposal is stored or logged

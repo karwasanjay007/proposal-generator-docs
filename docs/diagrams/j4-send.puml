@@ -21,7 +21,7 @@ W -> W : lib/short-link.ts locks it in this browser and saves the locked copy (J
 W -> M : write the messages
 M --> W : one for an email and one for WhatsApp, both with the short link
 W -> P : make the PDF in this browser
-P --> W : the file, with the long link inside it
+P --> W : the file, with the short link in it
 W --> U : the "Client link", the day it ends and four ways to send: Download PDF, Email, WhatsApp, and Share with PDF or Copy message
 note over W : Nothing is made or shared before this press. The server gets a locked copy it cannot read.\nWhen no copy can be kept, the long link is shown and the messages speak of the PDF
 == Download PDF ==

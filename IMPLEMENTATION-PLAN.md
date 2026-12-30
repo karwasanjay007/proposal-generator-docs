@@ -1,6 +1,6 @@
 # OfferProof: implementation plan
 
-This page describes version 0.8.4, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.9.5, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
 [the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).
@@ -28,9 +28,11 @@ repository.
   store. With no store at all, the approval gives the long link, which holds the proposal itself.
 
 - With `MODEL_OFF=1`, or with no key, the whole flow runs on the path without the AI: the sample call shows the
-  saved sample, a user's own call gets a plain message, and the client's chat answers the quick questions only. Every test but the test set runs this way.
+  saved sample, a user's own call gets a plain message, and the client's chat answers the quick questions only. Every test but those marked for the real AI runs this way.
 
 ## Test it
+
+`npm run check` runs the type check (`npm run typecheck`) and then the unit tests.
 
 Unit tests, run with `npx vitest run` (`tests/unit`; the files whose names end in `-live.test.ts` need the real AI and are skipped unless a setting says what to run them on; the counts are in [the report](REPORT.md)):
 
@@ -61,7 +63,7 @@ Unit tests, run with `npx vitest run` (`tests/unit`; the files whose names end i
 | `own-details.test.ts` | The sample call keeps the person's own details aside and a second press does not keep the sample's as theirs; "Start again" brings them back with an empty call and no proposal; a kept draft without the field still loads, and one that holds exactly the sample's details is read as holding none |
 | `generic.test.ts` | Time by the day, the week, the month and the year; the question when a figure could be for each person or for all together; "Done when" as one sentence; the free first verb of a title; a rule needs a line that states a condition; a promise said in answer to a rule; a promise listed again as something the client asked for; a thing named in two words |
 | `times.test.ts` | Times in digits and in words with their unit and period; 90 minutes a day each for four people is 1,440 hours, whatever unit the reply gives; a figure no person can work is asked about, and the answer becomes the hours line; two people named without a number; a rule not said again as "not included"; the hours of a cheaper step; the speaker "Your name" stands for |
-| `ask.test.ts` | The client's chat: the numbered lines hold every price step, date and line and never the consultant's contact; an answer shows only when its figures and words are in the lines it names; the quick questions follow the chosen step; an empty or long question is refused and an email address or a phone number is taken out; the route with no AI set and with a second service; the count of questions a day |
+| `ask.test.ts` | The client's chat: the numbered lines hold every price step, date and line and never the consultant's contact; an answer shows only when its figures and words are in the lines it names; the quick questions follow the chosen step; an empty or long question is refused and an email address or a phone number is taken out; the route with no AI set and with a second try; the count of questions a day |
 | `ask-check.test.ts` | The strict check of an answer: 28 answers that say more or other than their line are not shown, 12 good ones are; a "yes" or "no" in front is taken off; the chosen step; a promise quoted twice is marked as said twice |
 | `unseen-live.test.ts` | With the real AI, on a running address only: each of the six short calls of `tests/fixtures/unseen-calls.json`, from six trades and in several forms, each with its expected answers; it writes a table of expected and got |
 | `scope.test.ts` | What the consultant turned down is no work and stands once with its words; one thing both in and out waits for a decision; the price said beside the price asked; two promises in other words are one; a date goes with its year; the share of the time saved |
@@ -96,13 +98,25 @@ Unit tests, run with `npx vitest run` (`tests/unit`; the files whose names end i
 | `version.test.ts` | The version page says the same as the version file |
 | `ask-steps.test.ts` | The client's chat and the price steps: which step holds a piece, its price, and no piece in a step that leaves it out; what a taken-out piece leaves; the sample sells only what was asked for |
 | `one-promise.test.ts` | What the deal keeps of the older readings: one promise as one item with its whole date, no monthly fee when the call says none, a rule only one part heard, the fee and the share as terms |
-| `ask-steps-live.test.ts` | With the real AI: thirteen questions of a client, each asked twice |
-| `deal-calls-live.test.ts` | With the real AI: the calls of `tests/deal/known`, each with its answers written first |
-| `deal-reading-live.test.ts` | With the real AI: the two readings of the same calls against the known answers, with what was missed, wrongly added or asked |
-| `deal-probe-live.test.ts` | With the real AI: prints the two readings of one call. It checks nothing |
+| `ask-steps-live.test.ts` | With the real AI, when `OUT` and the key are set: thirteen questions of a client, each asked twice |
+| `deal-calls-live.test.ts` | With the real AI: the calls in the folder named by `CALLS=`, such as the 50 in `tests/deal/known`, each with its answers written first. Without `CALLS` it is skipped |
+| `deal-reading-live.test.ts` | With the real AI and `READ=<folder>`: the two readings of the same calls against the known answers, with what was missed, wrongly added or asked |
+| `deal-probe-live.test.ts` | With the real AI and `PROBE=<file>`: prints the two readings of one call. It checks nothing |
+| `v080.test.ts`, `v083.test.ts` | Notes stay with the consultant; a preview copy; the page stops waiting after 90 seconds |
+| `v084.test.ts`, `v084-reading.test.ts` | A smaller step's own worth and needs; the chat tells every step; the faults of the first unseen run, each as a rule |
+| `any-transcript.test.ts` | Transcript layouts, ways of writing figures, the checks on the deal, promises matched by content, private lines |
+| `client-gate.test.ts` | The last check on the client's copy: private lines, claims nobody said, the same length told another way, what is put in or left out, two things in one sentence |
+| `tests/ten/ten-cases.test.ts` | Ten grouped cases over the whole product on fixed readings, run by themselves: `npx vitest run --config tests/ten/vitest.config.ts` |
+| `chat-generic.test.ts` | Which step a client means, when Yes or No is given, payment questions, the cost over time, the summary, the stricter check of an answer |
+| `editor-generic.test.ts` | Typed amounts, the call kept beside the sample, drafts that cannot be read, transcript files, undo and quotes |
+| `sharing-generic.test.ts` | Contacts, the reference, approval, the link in the PDF, expiry, the PDF's letters, help messages and limits |
+| `holdout.test.ts` | Scores the code on phrasings written without sight of it (`tests/deal/phrasings.json`, `phrasings-2.json`), on fixed readings. Skipped unless `HOLDOUT=<file>` is set. |
+| `promise-limits.test.ts` | A promise is taken as answered only by words that say the same thing: the limits of that rule |
+| `standin.test.ts` | Forty-four whole calls on readings written by a stand-in for the AI (`tests/deal/standin`) |
+| `tests/live-check.mjs` | `npm run live-check` runs `tests/deal/fresh/calls` and `tests/deal/known` with the real AI and writes one summary |
 
-Screen tests, run with `MODEL_OFF=1 npx playwright test --workers=1` (34 files in `tests/e2e`, three of them for the live link; the command
-builds the app and starts it on port 3100; each test runs at 375 px and at 1366 px):
+Screen tests, run with `MODEL_OFF=1 npx playwright test --workers=1` (35 files in `tests/e2e`, three of them for the live link; the command
+builds the app and starts it on port 3100 with the AI off; each test runs at 375 px and at 1366 px):
 
 | Test file | What it proves |
 | --- | --- |
@@ -137,8 +151,11 @@ builds the app and starts it on port 3100; each test runs at 375 px and at 1366 
 | `allowance.spec.ts` | The start screen says how many proposals are left; the sample and a failed try are not counted; after five the page says when it starts again and keeps the call |
 | `hard-conditions.spec.ts` | The whole flow by keyboard alone; a browser that refuses its storage or its clipboard; a connection that drops; an edited line on the client's page; the Send card's line about the client's chat, and the links to the brand's site |
 | `deal.spec.ts` | The deal card: the words behind each figure, a question answered by its button, Approve off until "Yes, this is the deal", and the card asking again after a change |
+| `section-then-sample.spec.ts` | A section of the first page read first does not take the new proposal off the screen |
+| `held.spec.ts` | A line held back is shown, left out or put in, kept after a reload, and only what was put in is on the client's page |
 | `acceptance.spec.ts` | One own call from the deal card to the client's page: a piece taken out whole, each price step with its own rules, payment and hours, and the lines not from the call counted beside Approve |
 | `client-contact.spec.ts` | A missing or broken address is named under its box and nothing is approved; the sample asks for none |
+| `read-again.spec.ts` | A call the AI did not read in time cannot be approved, is not counted, and is read again with one button |
 | `deal-live.spec.ts` | One own call on the live link with the real AI, up to the approval |
 
 How to run them:
@@ -148,8 +165,9 @@ How to run them:
 - `NO_3D=1` switches the 3D scene off for a quick look at one suite. A full run is made without it: `brief.spec.ts` reads
   the browser's log, and `first-screen.spec.ts`, `start.spec.ts` and `site.spec.ts` look at the scene itself.
 - One test is skipped at each width, because it is for the other width.
-- `short-link.spec.ts` runs against a second local copy: start the built app on port 3101 with `LINK_STORE=memory`, then
-  `E2E_PORT=3101 npx playwright test tests/e2e/short-link.spec.ts`.
+- The suites that need short links run with `npm run e2e:store`. It starts a second local copy on port 3101 with
+  `LINK_STORE=memory` and runs `short-link`, `allowance`, `client-contact`, `deal` and `acceptance`. Without a store
+  `short-link.spec.ts` is skipped. One server gives 40 links a day, so start it again before a second run.
 
 The client's chat alone: `npx vitest run tests/unit/ask.test.ts` for the rules and the route, and
 `npx playwright test tests/e2e/client-ask.spec.ts` for the screen. With the real AI, run
@@ -175,8 +193,19 @@ takes the start page and the Help page whole, and `motion-shot.mjs` the head of 
 the chat panel. `screens.mjs` takes the three pictures of the product that the first page shows. `node tests/look/pdf-try.mjs <base address> <folder>` presses "Download PDF" in a real browser and
 saves the file, so it can be opened and read.
 
-Full tests run on a local copy. The live link gets the test set and the short checks only, and only after a
-release. The latest results are in [the report](REPORT.md).
+Practice calls with the real AI: `CALLS=tests/deal/known OUT=calls.txt OPENROUTER_API_KEY=<key> npx vitest run
+tests/unit/deal-calls-live.test.ts`. `RECORD=<folder>` keeps the replies and `REPLAY=<folder>` reuses them with no key.
+The settings are in [how the practice calls are run](REPORT.md#how-the-practice-calls-are-run).
+
+The test results page: `node tests/results-md.mjs <local address> <live address> <documents folder>` writes
+`TEST-RESULTS.md` and its screens. The local copy runs with `MODEL_OFF=1 LINK_STORE=memory`. `PART=local` and `PART=live`
+run the halves apart and `PART=join` joins them. `AGAIN=<ids>` repeats single checks and keeps the other rows, so a page
+made that way can mix versions.
+
+On every push and pull request `.github/workflows/check.yml` runs `npm audit`, `npm run check`, the build and two sets of
+screen tests, one with the store in memory.
+
+Full tests run on a local copy. The live link gets a few short checks only, and only after a release. The latest results are in [the report](REPORT.md).
 
 ## The order it was built in
 
@@ -244,11 +273,11 @@ Each phase ended in something that runs. The tests of a phase were written first
 | The brand mark and the foot name as a link to the owner's site | `components/SiteHeader.tsx`, `components/SiteFooter.tsx`, `public/mark.svg`, `public/mark-dark.svg` | The link read from the live page |
 | The proposal screen and the client page in the same look | `components/ResultHead.tsx`, the `*.module.css` files in `components/` | `node tests/look/result.mjs` |
 
-### A second AI service, and the checks after the AI answers
+### The AI service, and the checks after the AI answers
 
 | Slice | Files | The check that proves it |
 | --- | --- | --- |
-| Which AI service is asked | `lib/provider.ts`: the first service when its key is set, then the second; none set means the path without the AI | `provider.test.ts` |
+| Which AI service is asked | `lib/provider.ts`: the one service when its key is set; none set means the path without the AI | `provider.test.ts` |
 | A reply over the limits is cut to them, not refused | `fitReply` in `lib/fit.ts` | `fit.test.ts` |
 | A date, a figure or a commitment that only a promise brought in is taken out of the proposal parts | `keepPromisesOut` in `lib/fit.ts` | `fit.test.ts` |
 | A line naming an amount of money is dropped | `keepMoneyOut` in `lib/fit.ts` | `fit.test.ts` |
@@ -404,10 +433,24 @@ Each phase ended in something that runs. The tests of a phase were written first
 | The client's email and phone | `components/Send.tsx`, `n8n/make-usage-flow.py` | `client-contact.test.ts`, `client-contact.spec.ts` |
 | A release from git only | `deploy.ps1` | `deploy.ps1 -Check` |
 
+### Any transcript, a safer editor and sharing
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| Notes kept private, unread calls read again | `lib/link.ts`, `components/ReadAgain.tsx` | `v080.test.ts`, `read-again.spec.ts` |
+| The last check on the client's copy | `lib/client-gate.ts`, `lib/said-claims.ts`, `lib/confidence.ts` | `client-gate.test.ts`, `held.spec.ts` |
+| The start of a monthly fee, teams at their own rates, notes to self, a wrong weekday, what the client takes back | `lib/fee.ts`, `lib/fee-read.ts`, `lib/call-sense.ts`, `lib/benefit.ts` | `review-fixes.test.ts`, `review-acceptance.test.ts`, `review-acceptance.spec.ts` |
+| Work and promises that a rule on wordings may not take away, and plain lines on the client's page | `lib/deal.ts`, `lib/deal-apply.ts`, `lib/doc.ts` | `said-stays.test.ts`, `client-reads-right.test.ts` |
+| Transcript layouts, checks on the deal, promises matched by content | `lib/transcript.ts`, `lib/deal-checks.ts`, `lib/promise-match.ts` | `any-transcript.test.ts` |
+| The chat's steps, sums and stricter check | `lib/ask-steps.ts`, `lib/ask-sums.ts`, `lib/ask-check.ts` | `chat-generic.test.ts` |
+| Transcript files, typed amounts, drafts, undo | `lib/transcript-file.ts`, `lib/amount.ts`, `lib/draft.ts`, `components/editor-rules.ts`, `app/about/page.tsx`, `app/error.tsx` | `editor-generic.test.ts` |
+| Contacts, expiry, the PDF's link and letters, limits | `lib/share.ts`, `lib/short-link.ts`, `lib/pdf-file.ts`, `lib/rate.ts`, `components/LiveLinks.tsx` | `sharing-generic.test.ts` |
+| Checks on every push and before a release | `.github/workflows/check.yml`, `deploy.ps1` | `npm run check` |
+
 ### What was built differently from the first plan
 
-- The contrast scan and the live check were planned as test files. Neither is in the test folder: the live link is
-  checked with the test set, a robot visit and the look scripts instead.
+- The contrast scan was planned as a test file. It is the script `tests/look/contrast.mjs`. The live check is three files:
+  `live-flow.spec.ts`, `live-link.spec.ts` and `deal-live.spec.ts`.
 - "Ask a question" on the client page, "Copy as text" and the speaker question were first on the list to cut.
   None was cut.
 - The writer of the proposal was planned to read the prices as well. Two readings and code do that now, and the writer gives no figure.
@@ -416,7 +459,7 @@ Each phase ended in something that runs. The tests of a phase were written first
 
 1. Make a private Google Sheet with the headings of [the record of use](docs/data-model.md) in its first row.
 2. In n8n, import `n8n/offerproof-usage-record.json`. The file holds no address, no sheet id and no credential.
-3. In the flow, choose the Google Sheets credential, the sheet and its tab in the three sheet steps, and give the
+3. In the flow, choose the Google Sheets credential, the sheet and its tab in the four sheet steps, and give the
    webhook a path that nobody can guess.
 4. Switch the flow on. It saves no run, so an email address does not stay in its history.
 5. The owner puts the webhook's address in `USAGE_LOG_URL` in the hosting's settings and releases again.
@@ -428,13 +471,16 @@ The flow is written by `n8n/make-usage-flow.py`. A change is made there, and the
 
 | Step | Done when |
 | --- | --- |
-| Unit tests, the type check and the screen tests on a local copy | `npx vitest run`, `npx tsc --noEmit` and `MODEL_OFF=1 npx playwright test --workers=1` all pass |
-| Nothing outside its bounds, on a local copy | `node tests/look/bounds.mjs <address>` ends "BOUNDS OK" |
-| The settings | `OPENROUTER_API_KEY`, `HELP_BOT_URL` and `USAGE_LOG_URL` are set by the owner in the hosting's environment settings; `BLOB_READ_WRITE_TOKEN` is set by the hosting. A changed setting does nothing until the next release |
-| Release to the project's own address | `deploy.ps1`: it takes a fresh copy of `main` from git, scans it for keys and releases that copy, never a folder. `deploy.ps1 -Check` does all but the release. The live address then answers 200 in a private window, with no sign-in |
-| The version | `/VERSION` on the live link gives the number just released |
-| The test set on the live link | `node tests/set/run-set.mjs <address> 2` ends SET OK |
-| The short checks on the live link | The robot visit ends ROBOT OK; `/help` answers a real question; `node tests/look/ask-live.mjs <address>` ends "ALL PASS" |
+| The version | `VERSION`, `public/VERSION` and `package.json` carry the new number |
+| Type check and unit tests | `npm run check` passes, and the workflow on GitHub is green |
+| The test of a change | `npm run delta -- <screen suites>` ends `DELTA OK`: the ten grouped cases, the types, the unit tests that reach the changed files, then those screen suites with two browsers |
+| Screen tests on a local copy | The suites the change touches pass; for a large change the full set and `npm run e2e:store` |
+| Accuracy with the real AI | `CALLS=<folder> npx vitest run tests/unit/deal-calls-live.test.ts` on the known calls and, where there is one, on a fresh unseen set. The score goes into the report |
+| The settings | `OPENROUTER_API_KEY`, `HELP_BOT_URL` and `USAGE_LOG_URL` are set by the owner in the hosting's environment settings; `BLOB_READ_WRITE_TOKEN` is set by the hosting. A changed setting does nothing until the next release. A changed n8n flow is imported again |
+| A preview | `deploy.ps1 -Preview` makes a preview copy and leaves the live version alone. It needs the AI key set for previews |
+| Release to the project's own address | `deploy.ps1` takes a fresh copy of `main` from git, scans it for keys, runs `npm run check` on it and releases that copy. `deploy.ps1 -Check` does all but the release |
+| What is live | The script reads `/VERSION` and `/COMMIT` back and prints `Live:`. The live address answers 200 in a private window, with no sign-in |
+| The short checks on the live link | `LIVE=<address> npx playwright test --config playwright.live.config.ts live-flow live-link`, and the live checks of `tests/results-md.mjs` that the change touches |
 | The off switch | Set `MODEL_OFF` to `1`, release again, and the path without the AI is what a visitor gets |
 | The documents | Every page says what the code does; the results go into [the report](REPORT.md) and `evidence/` |
 
@@ -446,7 +492,7 @@ The flow is written by `n8n/make-usage-flow.py`. A change is made there, and the
   Read every body.
 - A model that reasons before answering can spend its budget and return a cut-off reply. Reasoning is off, and a
   cut-off reply is treated as a failure.
-- One AI service enforces the reply shape and another treats it as a hint. Every reply is checked in code.
+- Providers behind OpenRouter differ in how strictly they enforce the reply shape. Every reply is checked in code.
 - An address of one single release asks for a sign-in; the production address does not. Test and share the
   production address only.
 - The client link has fixed keys, and a test refuses a link with an extra key at the top or inside a line. New
@@ -462,8 +508,9 @@ The flow is written by `n8n/make-usage-flow.py`. A change is made there, and the
   was laid out below the edge of the paper. Its line height is set to 0 for that reason; `pdf-foot.test.ts` guards it.
 - The reference is worked out from the content in one fixed order in `lib/reference.ts`. A change to that order or to what
   is in it gives every proposal already sent another reference, so it is not changed without need.
-- The fonts bundled for the PDF hold Latin letters, the pound and the euro, and no rupee sign. The PDF writes
-  "INR" for it.
+- The fonts bundled for the PDF hold Latin, Cyrillic and Greek letters, the pound and the euro. The PDF writes "INR"
+  for rupees. `lib/pdf-file.ts` lists the characters the fonts hold, so a new font file needs that list changed too.
+- Some screen tests use proposals with fixed dates. An expired proposal offers no yes, so those tests pin the clock.
 - A browser cannot put a file into a mail link, a webmail draft or a chat, and a mail link holds about 1,900 characters.
   So every message carries the short link, and the PDF goes with it only through the share sheet and in the email file. A
   mail link that would be too long gives up the lines on worth, then the list of the pieces of work; the link, the

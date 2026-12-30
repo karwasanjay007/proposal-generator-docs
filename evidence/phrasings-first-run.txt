@@ -1,0 +1,26 @@
+OfferProof 0.9.0: phrasings written without sight of the code, scored once before any fix for them.
+Fixed readings stand in for the AI. 30 Dec 2026.
+
+First set (0.8.4 scored 121 of 166)
+TOTAL 150 of 166
+transcripts: 14 of 20
+amounts: 40 of 40
+phones: 25 of 25
+not phones: 14 of 15
+bundles: 9 of 12
+not bundles: 10 of 10
+each or together: 12 of 16
+losses: 10 of 12
+promises: 16 of 16
+
+Second set (0.8.4 scored 84 of 125)
+TOTAL 109 of 125
+transcripts: 10 of 16
+amounts: 27 of 30
+phones: 15 of 15
+not phones: 8 of 10
+bundles: 6 of 10
+not bundles: 10 of 10
+each or together: 12 of 12
+losses: 9 of 10
+promises: 12 of 12

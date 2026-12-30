@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FigureReply",
+  "description": "The second reading of a call: the role of each figure the code listed.",
+  "type": "object",
+  "properties": {
+    "figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "price",
+              "total",
+              "monthly_fee",
+              "discount",
+              "payment_part",
+              "tax_rate",
+              "budget",
+              "hour_cost",
+              "error",
+              "share_saved",
+              "decision_date",
+              "price_held_until",
+              "work_date",
+              "volume",
+              "other"
+            ]
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "consultant",
+              "client",
+              "other"
+            ]
+          },
+          "stands": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "n",
+          "role",
+          "side",
+          "stands"
+        ]
+      }
+    },
+    "refused": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "answerLines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "text",
+          "lines",
+          "answerLines"
+        ]
+      }
+    },
+    "later": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "answerLines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "text",
+          "lines",
+          "answerLines"
+        ]
+      }
+    },
+    "private": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+      }
+    }
+  },
+  "required": [
+    "figures",
+    "refused",
+    "private"
+  ]
+}

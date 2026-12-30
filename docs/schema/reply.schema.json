@@ -1,0 +1,424 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reply",
+  "description": "The proposal as the AI writes it.",
+  "type": "object",
+  "properties": {
+    "client": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "firm": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "required": [
+        "name",
+        "firm",
+        "lines"
+      ]
+    },
+    "said": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "problem",
+              "number",
+              "wish",
+              "limit"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "text",
+          "lines"
+        ]
+      }
+    },
+    "promised": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "date",
+              "number",
+              "connection",
+              "commitment"
+            ]
+          },
+          "strength": {
+            "type": "string",
+            "enum": [
+              "firm",
+              "passing"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "strength",
+          "text",
+          "lines"
+        ]
+      }
+    },
+    "open": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "question",
+          "label"
+        ]
+      }
+    },
+    "hourCost": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "from": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "amount",
+        "from"
+      ]
+    },
+    "declined": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "text",
+          "lines"
+        ]
+      }
+    },
+    "quoted": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "monthly": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "required": [
+        "amount",
+        "monthly",
+        "lines"
+      ]
+    },
+    "summary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "from": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "piece": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "text",
+          "from"
+        ]
+      }
+    },
+    "problem": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "from": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "text",
+          "from"
+        ]
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "from": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "text",
+          "from"
+        ]
+      }
+    },
+    "work": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "from": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "text",
+              "from"
+            ]
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "from": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "text",
+              "from"
+            ]
+          },
+          "saving": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "minutes_per_day",
+                  "minutes_per_week",
+                  "minutes_per_month",
+                  "minutes_per_year",
+                  "hours_per_day",
+                  "hours_per_week",
+                  "hours_per_month",
+                  "hours_per_year",
+                  "days_per_week",
+                  "days_per_month",
+                  "days_per_year",
+                  "none"
+                ]
+              },
+              "people": {
+                "type": "number"
+              },
+              "from": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "amount",
+              "unit",
+              "from"
+            ]
+          },
+          "doneWhen": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "result",
+          "saving",
+          "doneWhen"
+        ]
+      }
+    },
+    "how": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "need": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notIncluded": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "covered": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "promise": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "work",
+              "rule"
+            ]
+          },
+          "n": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "promise",
+          "kind",
+          "n"
+        ]
+      }
+    }
+  },
+  "required": [
+    "client",
+    "said",
+    "promised",
+    "open",
+    "summary",
+    "problem",
+    "work",
+    "how",
+    "need",
+    "notIncluded"
+  ]
+}
