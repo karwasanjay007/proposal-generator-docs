@@ -1,6 +1,6 @@
 # OfferProof: epics, features and acceptance criteria
 
-This page describes version 0.7.7.
+This page describes version 0.8.3.
 
 Each acceptance criterion names the test that checks it. Requirements are in [the PRD](../PRD.md#requirements);
 whether each is met is in [the specification check](../SPEC-CHECK.md).
@@ -14,12 +14,12 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line, the deal card, the "Before you send" list, the checks before sending and the five proposals a month | E1.F1 to E1.F26: 26 features, 189 criteria |
+| E1 | The proposal from the call, with the call's words behind every line, the deal card, the "Before you send" list, the checks before sending and the five proposals a month | E1.F1 to E1.F29: 29 features, 198 criteria |
 | E2 | Price steps, the payment plan and what the work is worth | E2.F1 to E2.F4: 4 features, 42 criteria |
 | E3 | Approve, the short private link and the client page with its chat, the ways to send it, the proof of what was approved, and the record of use | E3.F1 to E3.F10: 10 features, 110 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 11 criteria |
 | E5 | The look, the menu and the first page | E5.F1 to E5.F3: 3 features, 23 criteria |
-| **Total** | Five epics | **45** features, **375** criteria |
+| **Total** | Five epics | **48** features, **384** criteria |
 
 Two test files serve no criterion of their own: `tests/unit/version.test.ts` keeps the four places of the version the same, and
 `tests/unit/results-draft.test.ts` makes the saved proposal that the pictures of [the test results](../TEST-RESULTS.md) start from.
@@ -369,8 +369,8 @@ lost without my knowing.
 | AC-E1.F23.2 | Given a price that only one reading saw, or that the second calls something else, when the two are compared, then the consultant is asked. | `tests/unit/deal.test.ts` |
 | AC-E1.F23.3 | Given a figure that is not on the line it rests on, or that the client said, when the readings are checked, then it is a question and not a price. | `tests/unit/deal.test.ts` |
 | AC-E1.F23.4 | Given a thing that one reading heard turned down and the other heard put off, when the two are set side by side by line and speaker, then neither is claimed and the consultant is asked, with the words of the call; a line said in confidence is never shown in that question. | `tests/unit/side-by-side.test.ts` |
-| AC-E1.F23.5 | Given a reading that breaks off, when there is time left, then it is asked once more; when the deal cannot be read, the proposal is still written, says so and holds the approval until "I have checked them" is pressed. | `tests/unit/deal-route.test.ts`, `tests/unit/deal-apply.test.ts` |
-| AC-E1.F23.6 | Given 35 calls with known answers, when each goes through the real AI and the code, then what is made of it is compared with the expected answers. | `tests/unit/deal-calls-live.test.ts` with `tests/deal/known` |
+| AC-E1.F23.5 | Given a reading that breaks off, when there is time left, then it is asked once more; when the deal cannot be read, the proposal is still written, says so and holds the approval until the call is read again. | `tests/unit/deal-route.test.ts`, `tests/unit/deal-apply.test.ts` |
+| AC-E1.F23.6 | Given 40 calls with known answers, when each goes through the real AI and the code, then what is made of it is compared with the expected answers. | `tests/unit/deal-calls-live.test.ts` with `tests/deal/known` |
 | AC-E1.F23.7 | Given a thing that was turned down, when a reading also lists it as an optional extra, then it is neither an offer nor a wish; an idea of the consultant is never called the client's wish. | `tests/unit/side-by-side.test.ts` |
 
 ### E1.F24 F-41: What the call left open is asked
@@ -417,6 +417,36 @@ not in the price.
 | AC-E1.F26.6 | Given a line that belongs to one piece of work, when a price step without that piece is shown, then the line is not in it; the client's rules stay in every step. | `tests/unit/client-step.test.ts` |
 | AC-E1.F26.7 | Given one price, when the proposal is read, then there is no step to choose, and the client's yes names no step. | `tests/unit/fresh-0.7.3.test.ts` |
 | AC-E1.F26.8 | Given lines that nobody said, when they stand in the proposal, then "Before you send" says how many there are. | `tests/unit/open-items.test.ts`, `tests/e2e/five-points.spec.ts` |
+
+### E1.F27 F-45: My notes stay with me
+
+As a consultant, I want my own notes to stay with me, so that my client never reads my shorthand.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E1.F27.1 | Given notes in place of a call, when the client's page, the PDF, the messages and the chat are read, then no line of the notes stands in them, and the consultant still sees each one beside its term. | `tests/unit/v080.test.ts`, `tests/results-md.mjs` |
+| AC-E1.F27.2 | Given a link made from notes before this rule, when it is opened, then it shows no line of the notes. | `tests/unit/v080.test.ts` |
+| AC-E1.F27.3 | Given a sentence of the call that names somebody's family, when the client's copy is made, then it is not quoted, and every other quote stays. | `tests/unit/v080.test.ts` |
+
+### E1.F28 F-46: A call that was not read is read again
+
+As a consultant, I want a call the AI did not finish reading to be held back, so that no wrong price or date goes out.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E1.F28.1 | Given a call that was not read in full, when the proposal is shown, then Approve is off, the card says why, and "Read it again" is the way on. | `tests/unit/deal-route.test.ts`, `tests/e2e/read-again.spec.ts` |
+| AC-E1.F28.2 | Given a second try that fails as well, when it ends, then the proposal stays, the page says that nothing was counted, and the count of the month is unchanged. | `tests/e2e/read-again.spec.ts` |
+| AC-E1.F28.3 | Given a second try that is read in full, when it ends, then the new proposal stands in place of the old one and is counted once. | `tests/e2e/read-again.spec.ts` |
+| AC-E1.F28.4 | Given a connection that falls silent while the proposal is written, when 90 seconds have passed, then the page says that no answer came, the call is still in the box, and nothing is counted. | `tests/unit/v083.test.ts` |
+
+### E1.F29 F-47: A preview copy for a reviewer
+
+As the owner, I want a copy of a version that a reviewer can press through, so that tests use up nobody's month.
+
+| # | Acceptance criterion | Test |
+| --- | --- | --- |
+| AC-E1.F29.1 | Given a preview copy, when 21 proposals are asked for on one day, then 20 are written, whoever asks. | `tests/unit/v080.test.ts` |
+| AC-E1.F29.2 | Given a preview copy, when a proposal is approved, then nothing is written to the record of use and no client link is kept. | `tests/unit/v080.test.ts` |
 
 ## E2 Price steps and what the work is worth
 

@@ -1,6 +1,6 @@
 # OfferProof: product requirements
 
-This page describes version 0.7.7. The product is at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.8.3. The product is at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 | | |
 | --- | --- |
@@ -113,7 +113,7 @@ and wording.
 
 | | What the user sees | Features |
 | --- | --- | --- |
-| Core | The proposal written from the call, the call's words behind every line, and one list, "Before you send", in which a promise said twice stands once; then what the client asked for, how it reads to them, and whether it is ready to send | F-1 to F-10, F-19, F-24 to F-28, F-30, F-32, F-37, F-40, F-41, F-43, F-44 |
+| Core | The proposal written from the call, the call's words behind every line, and one list, "Before you send", in which a promise said twice stands once; then what the client asked for, how it reads to them, and whether it is ready to send | F-1 to F-10, F-19, F-24 to F-28, F-30, F-32, F-37, F-40, F-41, F-43 to F-47 |
 | Small 1 | Three price steps, with what each step is worth to the client and when its price pays for itself | F-11, F-20, F-38, F-39 |
 | Small 2 | The client link, to ask about the proposal and to say yes, with the ways to send it: a PDF, and a written message by email or by chat; one reference on every copy | F-12, F-13, F-16 to F-18, F-23, F-31, F-33, F-34, F-42 |
 
@@ -220,11 +220,14 @@ month. None of them stands in front of the main flow.
 | F-37 | The deal card, "Is this the deal you agreed?", under "Before you send" for a proposal from the user's own call. It shows the price of each piece, what is included at no extra cost, the total, the monthly fee, tax, payment, the last day, an offer that is not in the prices, the time today and the time saved, each with the words of the call and the number of its line. What nobody said reads "Not said on the call. This is your usual." The client's budget, a sum the client bids and the talk about the price stand there for the consultant alone. "Yes, this is the deal" confirms it. After a change of a piece, a price or a term the card asks again (R-65, R-66, R-70) | 1 |
 | F-38 | A payment plan of any parts, up to twelve, each a share of the price and a moment, that always add up to the price; the days to pay an invoice; and a tax rate. They are read from the call or typed. The screen, the client page, the PDF, the messages, the chat and the client's yes say the same plan. When tax comes on top and its rate is known, the total with tax stands beside the price. | 2 |
 | F-39 | Time and savings by group of people. Each group has its own hours, its own cost of an hour and its own share saved, and belongs to the piece of work it was said about. A time of each day is counted on the days a week the call gives; when it gives none, five are counted and the deal card says so. A time said for "each" of a number of people nobody gave is asked about (R-26). What errors cost today is worked out from their number and the cost of each; it stands apart from the time saved and says that it is no saving promised (R-64) | 2 |
-| F-40 | Two readings of the call, made apart from each other, and a list of its figures made by code. The code checks the readings against the lines and against each other. It sets the two side by side by line and by speaker. A price only one of them saw, a figure that is not on its line, and a thing one heard turned down and the other heard put off each become a question for the consultant. A thing turned down is neither an offer nor a wish. When the call cannot be read this way the proposal is still written, and the page says that the price, tax, payment and dates could not be read for certain | 1 |
+| F-40 | Two readings of the call, made apart from each other, and a list of its figures made by code. The code checks the readings against the lines and against each other. It sets the two side by side by line and by speaker. A price only one of them saw, a figure that is not on its line, and a thing one heard turned down and the other heard put off each become a question for the consultant. A thing turned down is neither an offer nor a wish. When the call cannot be read this way the proposal is still written, and it cannot be approved until the call is read again (F-46) | 1 |
 | F-41 | What the call left open is asked, never guessed: two prices for one piece, a range, a total that does not add up, another currency, a weekday that does not fit its date, a plan that is not clear. The day the work is ready is never offered as its start. Each question shows the words, their line and a button for each answer, and a price goes to the piece its button names and to no other. "The proposal ends too early." comes up when the client decides, or the price was held, later than "valid until", and one press moves the day (R-70) | 1 |
 | F-42 | The client's email is needed before the proposal of an own call is approved; the phone is optional; the sample needs neither. An address that is missing or not whole is named under its box, and nothing is approved. An address corrected after the approval changes the record, only from the browser that made the link (R-69) | 3 |
 | F-43 | Work called included stands in the proposal as "Included at no extra cost" and has no price. A client's limit is set beside each price step, with tax the way the client counted it, and a step over it is named with the sum over; the consultant may keep the price. An agreed day is a promise to decide before the approval. A request that nothing answers has "Add a line" and "Say it is left out" | 1 |
 | F-44 | A piece of work is taken out whole. The page asks once, then its lines, price, step, days and promises go, and the hours, the share saved and the payment are worked out again for what stays. A line that may still speak of it is shown and decided before the approval, one by one or all with one press. The only piece cannot be taken out. The client's rules stay in every price step; with one piece there is no step to choose, and the client's button reads "Yes, go ahead" (R-68) | 1 |
+| F-45 | The consultant's own notes stay with the consultant. When notes were pasted in place of a call, the consultant sees their words beside each term, and no line of them is quoted on the client's page, in the PDF, in a message or in the chat. A link that was sent before this rule shows none of them when it is opened (R-76) | 1 |
+| F-46 | A call the AI did not read in full cannot be approved. The page says so and offers "Read it again", which reads the same call from the same page and writes a new proposal in place of this one. A try that failed is not counted towards the month, and the page never waits for an answer longer than 90 seconds (R-77) | 1 |
+| F-47 | A preview copy of a version, for a reviewer, says "Preview copy" and its version on every page. It is not in search engines, writes at most 20 proposals a day for everybody together, counts none of them, keeps no client link and writes to no record of use (R-78) | 3 |
 
 ### Obligations
 
@@ -363,7 +366,7 @@ month. None of them stands in front of the main flow.
 | S-86 | A client who decides after the "valid until" day | The consultant goes to approve | "The proposal ends too early." stands there, Approve is off, and one press moves the day |
 | S-89 | A call that agrees three payments and thirty days to pay | The proposal is written | The same plan stands on the screen, the client page, the PDF and the messages, and its parts add up to the price |
 | S-103 | A call in which nobody spoke of tax or payment | The deal card is read | Each row says "Not said on the call. This is your usual.", and Approve waits for the consultant's yes |
-| S-104 | A call whose deal could not be read | The proposal is shown | It says so, asks the consultant to check price, tax, payment and dates, and Approve is off until "I have checked them" is pressed |
+| S-104 | A call whose deal could not be read | The proposal is shown | It says so, and Approve is off until "Read it again" has read the call in full. A draft kept from an earlier version still asks the consultant to check price, tax, payment and dates |
 | S-106 | A price said as a range | The deal card is read | Both ends are offered, and one figure is chosen before the approval |
 | S-115 | The proposal of an own call and no email, or half an address | Approve is pressed | The box says what is missing and takes the cursor; nothing is approved, made or recorded |
 | S-118 | A proposal that is approved | The client's address is corrected | The record holds the new one; another browser cannot change it |
@@ -493,6 +496,13 @@ Each rule is a plain function in code, checked outside the model.
 | R-73 | A fee that was ruled out | The consultant says that there is no monthly fee | No monthly fee, also when "Your details" holds a usual one |
 | R-74 | A rule one reading missed | A rule of the client that the words of the call show and the deal does not hold | The consultant is asked whether it is a rule |
 | R-75 | A tax or a payment one reading missed | The words of the call hold a tax or a payment plan and the deal does not | It stands in the proposal, the deal card shows its words, and the consultant is asked for a yes. "Not said on the call" stands only where the words hold none |
+| R-76 | Notes are private | Notes pasted in place of a call | No line of them leaves the consultant's page. A line that a client reads is in whole sentences and speaks to the client. A sentence that names somebody's family is quoted to nobody |
+| R-77 | An unread call | A proposal whose call was not read in full | Approve is off until the call is read again. The first reading is asked for a second time beside itself when it takes longer than 11 seconds, and the one that is ready first is used |
+| R-78 | A preview copy | A copy at a preview address | 20 proposals a day in all, none counted, no client link kept, nothing written to the record of use, not for search engines |
+| R-79 | A budget is the client's | A sum in the talk about money | It is the client's budget only when the client said it. The consultant's own total never stands there |
+| R-80 | Work is what the consultant offers | A complaint, a grumble or a wish of the client | It is no piece of work and has no price unless the consultant said that they would do it |
+| R-81 | Time of several people | A time said of more than one person | "Between them" is counted once and "each" for every one of them. When neither was said, the consultant is asked and sees both sums on the buttons |
+| R-82 | The exact share | Time before and after, such as six hours down to one | The sums use the exact share, five sixths, and the page tells it as 83%. The time that a later phase would save is in no sum |
 
 ## Out of scope
 

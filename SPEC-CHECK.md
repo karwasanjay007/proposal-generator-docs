@@ -1,6 +1,6 @@
 # Proposal Generator: specification check
 
-This page describes version 0.7.7.
+This page describes version 0.8.3.
 
 The specification is the document Proposal Generator, shown as OfferProof, is built against. It is kept word for
 word in the code repository, which stays private, and this page rates the product against it, requirement by
@@ -92,6 +92,9 @@ The specification names no id, data attribute or address format.
 | "My client's email is asked for before I approve, and leaves the record when the link ends" | Partly met | F-42. `tests/unit/client-contact.test.ts`: passed on a local copy. The boxes on the screen: `tests/e2e/client-contact.spec.ts` |
 | "Free work, my client's limit and the days I promised stand as we said them" | Partly met | F-43. `tests/unit/acceptance.test.ts`: passed on a local copy. On the screen: `tests/e2e/acceptance.spec.ts` |
 | "A piece I take out leaves nothing behind" | Partly met | F-44. `tests/unit/report-0.7.2.test.ts`, `tests/unit/fresh-0.7.3.test.ts`, `tests/unit/deal-pdf.test.ts`: passed on a local copy. The client's page and message: `tests/e2e/acceptance.spec.ts` |
+| "My notes to myself never reach my client" | Partly met | F-45. `tests/unit/v080.test.ts`: passed on a local copy. On the live link: [Notes stay with the consultant](TEST-RESULTS.md#notes-stay-with-the-consultant-with-the-real-ai) |
+| "A call the AI did not finish reading is held back, and costs me nothing" | Partly met | F-46. `tests/unit/deal-route.test.ts`, `tests/e2e/read-again.spec.ts`: passed on a local copy. A slow AI cannot be called up on the live link |
+| "A reviewer has a copy of their own to test" | Partly met | F-47. `tests/unit/v080.test.ts`: passed on a local copy |
 
 ## Where a literal reading could trip
 
@@ -125,7 +128,7 @@ place where a design choice could change what they see, and how it was settled.
 - Time by group, the two readings, the questions the call left open, the client's email,
   included work and limits, and a piece taken out whole have not yet been run on the live link in this version. Each is rated
   "Partly met" above.
-- A live run named above keeps its own date. It was not repeated on version 0.7.7 unless the row says so.
+- A live run named above keeps its own date. It was not repeated on version 0.8.3 unless the row says so.
 
 Not tested: a look by hand on a real phone, the 3D picture on an old phone, the help bot under many visitors at
 once, the client link sent through chat and mail apps, "Share with PDF" on a real phone, a real mail program and the

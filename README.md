@@ -11,9 +11,9 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 | Code | `proposal-generator` (private) |
 | Built by | Sanjay Karwa, [Smart AI for Business](https://www.sai4b.com) |
 | Made with | Next.js and React on four server routes, and a private file store that holds locked copies for the client links. See [the tech stack](TECH-STACK.md) |
-| Status | Version 0.7.7 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
+| Status | Version 0.8.3 is live. See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
 | Test results | [Each requirement done, with what the page showed and a screen of each](TEST-RESULTS.md) |
-| Versions | 0.7.7 is on the live link; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
+| Versions | 0.8.3 is on the live link; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 
@@ -77,6 +77,9 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 | F-41 | What the call left open is asked, never guessed: two prices, a range, a total that does not add up, a weekday that does not fit its date. A guess of the AI reads "Not from the call" and is counted under "Before you send" | Yes |
 | F-43 | Work called included has no price; the client's budget stands beside each price step and a step over it is named | Yes |
 | F-44 | A piece of work is taken out whole: its price, step, days, promises, hours and share of the payment go with it, and a line that may still speak of it is shown | Yes |
+| F-45 | Notes pasted in place of a call stay with the consultant: the client's page, the PDF, the messages and the chat quote none of them | Yes |
+| F-46 | A call the AI did not read in full cannot be approved; "Read it again" reads it from the same page, and a failed try is not counted | Yes |
+| F-47 | A preview copy of a version for a reviewer, marked on every page and with its own daily limit | Yes, at a preview address |
 | F-27 | The payment plan, the tax and the share of the time saved that were agreed on the call wait for the consultant's yes and then read the same in every part; a test agreed on the call is the "Done when" | Yes |
 | F-28 | The consultant is asked how much of the time the work saves when the call does not say it, and decides on each promise with a day or a test before the approval | Yes |
 | F-30 | "Ready to send?": one strip says "Not ready yet", "Ready to approve", "Approved" or "Changed since you approved it", and counts the promises settled, the requests settled, the price and terms, and the lines from the call | Yes |

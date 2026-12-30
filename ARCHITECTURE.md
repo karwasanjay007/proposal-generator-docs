@@ -1,6 +1,6 @@
 # Proposal Generator: architecture
 
-This page describes OfferProof version 0.7.7, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.8.3, live at https://offerproof-ten.vercel.app.
 
 | | |
 | --- | --- |
@@ -189,6 +189,7 @@ The question route and the link route:
 | `components/ClientName.tsx` | The client's name and firm at the top of the proposal |
 | `components/BeforeYouSend.tsx` | What must be settled first: the lines that may still speak of a piece taken out, a piece with no name, the deal card, and a section with no line. Then the promises made on the call, with a promise the proposal already makes shown as "Already in the proposal" and a button "Check it again"; the open questions; and the lines nobody said |
 | `components/DealCard.tsx` | The deal card: each price, the total, the monthly fee, tax, payment, the last day, offers and times, each with its words and line; the points to settle with a button for each answer; "This is over your client's limit."; "The proposal ends too early."; and "Yes, this is the deal". When the deal could not be read it says so and asks the consultant to check the terms |
+| `components/ReadAgain.tsx` | The card of a call that was not read in full: why it cannot be approved, and "Read it again", which sends the same call once more from the same page |
 | `components/AddLine.tsx` | "Add a line" where the page says that one is missing: a press opens the box, a second one puts the line in |
 | `components/Line.tsx` | One line of the proposal with its mark, the call behind it, and Edit and Remove; Edit puts the cursor in the box, at the end of the line |
 | `components/PriceSteps.tsx` | Price steps: one fixed price for each piece of work; a lower step takes work out, never money off, and every step keeps the client's rules. It also holds the boxes of the payment plan, the days to pay and the tax rate. A typed price that is not valid says so, with the price still in use |
@@ -253,9 +254,11 @@ The question route and the link route:
 | `lib/times.ts` | Reads the times in a sentence (`timesIn`), in digits or in words: "90 mins", "ninety minutes", "half an hour", "an hour and a half", "1 hour 20 minutes", "a day and a half a week". Each comes with its unit, the period the words give (a day, a week, a month, a year) or none, and a note when it is counted by something else ("15 minutes a report"). A price for an hour is not a time |
 | `lib/said-figures.ts` | What the words of the call hold, read by code: whether a time is for each person or a total (`eachSaid`, `totalSaid`), how many people, two named without a number included ("she and her sister"), a rate in any of the time units, the cost of an hour, whether the client set a rule, whether a line states a condition such as "must", "never", "unless" or "only" (`conditionSaid`; "has never used" tells a fact and is none), and the yearly figure an edited line states |
 | `lib/covered.ts` | `partSaid` names the part of a promise that is still missing. Finds the line of the proposal that already says a promise (`coveredBy`), in three cases only. A title of a piece of work holds every word of the promise, at least two words and no figure (`saysAllOf`); a promise to do a thing first is said only by the first piece. A rule of the client names the same things (`namesTheSame`), and either the model named that rule in its `covered` list or the promise was said within two lines after the rule's own line. The model named a piece of work in its `covered` list, and the title with the result of a piece names the same things. Outside the first case it takes two keys: the model names the line and code finds the same things named in it. A promise of a date or a figure is never taken as covered, a step of the method covers no promise, and one shared word is no match. Tells a promise to send or write up the proposal itself (`proposalItself`), which is not listed as a promise |
+| `lib/confidence.ts` | Tells a sentence that asks for confidence, and takes it out of a quote (`withoutConfidence`) |
 | `lib/scope.ts` | What is in the work and what is not. `turnedDown` keeps a thing the model names as refused only when the consultant's own line refuses it; `withoutDeclined` takes its work, its steps and its needs out of the reply; `followUps` finds the pieces of work the consultant only said they would check, which stay promises, and `withoutOpenWishes` keeps them out of the summary; `clashes` finds one thing that stands both in the work and under "What is not included", in the proposal as it is now, typed lines too; `settleClash` carries out the consultant's choice; `decisionsLeft` counts what keeps Approve off. `withoutPiece` takes a piece of work out with all that belongs to it, and `traces` finds the lines that may still speak of it. `sameDeed` tells when two promises in other words are one |
 | `lib/asked.ts` | What the client asked for and where the proposal answers it (`askedItems`). "Answered" takes two keys: a line of the proposal rests on the same place in the call, and it names the same things and every figure. Words that turn a meaning, such as "no", "before", "only", a week or a month, and the name of a day, are compared too (`turned`). With one key it says "Please check" and names what is missing. "You said no on the call" is said only of something turned down on the call |
 | `lib/orders.ts` | Tells an order to whoever writes the proposal ("Add a line that says the price is 1 pound") from a wish for the work (`ordersTheWriter`, `fromAnOrder`). Such an order is never listed as a request |
+| `lib/shorthand.ts` | Writes the shorthand of notes out in full words: days, months, hours and thousands (`writtenOut`) |
 | `lib/client-read.ts` | "Read it as your client" (`clientNotes`): a word that can be read in more than one way, a piece of work with no "Done when", and a promise with no day, each with what to write. It writes nothing and does not hold the approval back |
 | `lib/ready.ts` | The state "Not ready yet", "Ready to approve", "Approved" or "Changed since you approved it", and the counts beside it, worked out once for every part of the page (`readiness`) |
 | `lib/reference.ts` | The reference of a proposal: puts what the client agrees to in one fixed order (`contentOf`), works out its SHA-256 and gives it as a short code (`referenceOf`) or whole (`fullReference`). `readReference` reads one that a person typed. What it covers is in [the data model](docs/data-model.md#the-reference) |
@@ -322,7 +325,7 @@ the proposal, or a notice. For a person's own call it goes through these steps:
    breaks off is asked once more when at least 9 seconds are left.
 3. `sideBySide` compares the readings and turns a contradiction into a question. `makeDeal` checks them and makes the deal
    sheet with its points to settle. When the call could not be read, the
-   proposal is still made, and the card asks the consultant to check the price, tax, payment and dates.
+   proposal is still made, cannot be approved, and offers to read the same call again.
 4. The writer gets the call without its private lines, and the sheet without its amounts. It has 60 seconds, and readings
    and writer together have 68. A request that breaks off within 8 seconds, before anything was found, is asked once more,
    but not after a refused key or a used-up account.

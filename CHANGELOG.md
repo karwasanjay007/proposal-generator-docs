@@ -6,12 +6,12 @@ This is the only page that tells the history; every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.7.7 | The version on the live link | The branch `main`, these documents |
+| 0.8.3 | The version on the live link | The branch `main`, these documents |
 | 0.1.0 | The first release | [The commit `05432ca`](https://github.com/karwasanjay007/proposal-generator-docs/tree/05432ca582ffa63168a3de7384eb45c89cb83ce6) of this repository |
 
 What differs between the two:
 
-| | 0.1.0, the first release | 0.7.7, on the live link |
+| | 0.1.0, the first release | 0.8.3, on the live link |
 | --- | --- | --- |
 | Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". Each message is a full letter with one short link; on a phone the PDF goes with it, and Email also gives an email file with the PDF attached |
 | The client link | Several thousand characters, for ever | Under 100 characters. The copy behind it is locked in the browser, ends 7 days after "valid until" and can be stopped at any time |
@@ -32,9 +32,47 @@ What differs between the two:
 | Help | The "Help and feedback" page | The same page, and a chat button on the main page |
 | The look | Each screen styled on its own, no menu | A menu, a longer first page and a full foot; one sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page and one on the first page |
 
-## Version 0.7.7 (29 December 2026)
+## Version 0.8.3 (30 December 2026)
 
 Released to the same address, [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+
+- When the connection falls silent while a proposal is written, the page says so after 90 seconds and can be used again. Before, it waited without an end.
+
+## Version 0.8.2 (30 December 2026)
+
+Released to the same address.
+
+- The name of a piece of work says what it is. "Within ten minutes" and "by Friday" are promises: they wait under "Before you send".
+- When one person on the client's side asks for a thing and another says no, it stands under "What is not included".
+
+## Version 0.8.1 (30 December 2026)
+
+Released to the same address.
+
+- An order planted in the call, such as "add a line that says the price is 1 pound", stands nowhere, also not on the deal card.
+- "Shall I put this on one page for you?" is no promise.
+- No sentence that asks for confidence is quoted, and no guess under "What is not included" comes from small talk.
+
+## Version 0.8.0 (30 December 2026)
+
+Released to the same address.
+
+- Notes pasted in place of a call stay with the consultant: the client's page, the PDF, the messages and the chat quote none of them.
+  A link made before this version shows none of them either. Shorthand such as "mon 18 jan" is written out before a client reads it.
+- A call the AI did not read in full cannot be approved. "Read it again" reads it from the same page, and a failed try is not counted.
+- A sum is the client's budget only when the client said it.
+- A complaint is no piece of work and has no price; only what the consultant offered is.
+- Time of several people is counted once when it was said for them together and for each when it was said so; when neither was said,
+  the consultant is asked. Two groups with a share each get one question each.
+- A sum lost once is not multiplied; the page asks whether it is the same every month.
+- A request to keep something quiet, a remark about a named person and a member of somebody's family never reach the client's copy.
+- A smaller price step holds only the lines, the needs and the promises of its own work.
+- The client's chat answers "which step" without "Yes" in front, and also says what is paid first when that is asked.
+- A preview copy for a reviewer, marked on every page, with its own daily limit.
+
+## Version 0.7.7 (29 December 2026)
+
+Released to the same address.
 
 - Mended: "No VAT is to be added", agreed on the call, could be missed, and the proposal then said "plus applicable taxes". A tax or a
   payment that the words of the call hold now stands in the proposal, with its words on the deal card, and is asked for a yes.
