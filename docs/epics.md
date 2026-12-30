@@ -1,6 +1,6 @@
 # OfferProof: epics, features and acceptance criteria
 
-This page describes version 0.9.8, which is live. For criteria checked with the real AI, [the report](../REPORT.md) gives the results.
+This page describes version 0.9.10, which is live. For criteria checked with the real AI, [the report](../REPORT.md) gives the results.
 
 Each acceptance criterion names the test that checks it. Requirements are in [the PRD](../PRD.md#requirements);
 whether each is met is in [the specification check](../SPEC-CHECK.md).
@@ -14,12 +14,12 @@ which writes [the test results page](../TEST-RESULTS.md), are run against a runn
 
 | Epic | What it covers | Features |
 | --- | --- | --- |
-| E1 | The proposal from the call, with the call's words behind every line, the deal card, the "Before you send" list, the checks before sending and the five proposals a month | E1.F1 to E1.F29: 29 features, 262 criteria |
-| E2 | Price steps, the payment plan and what the work is worth | E2.F1 to E2.F4: 4 features, 60 criteria |
+| E1 | The proposal from the call, with the call's words behind every line, the deal card, the "Before you send" list, the checks before sending and the five proposals a month | E1.F1 to E1.F29: 29 features, 270 criteria |
+| E2 | Price steps, the payment plan and what the work is worth | E2.F1 to E2.F4: 4 features, 64 criteria |
 | E3 | Approve, the short private link and the client page with its chat, the ways to send it, the proof of what was approved, and the record of use | E3.F1 to E3.F10: 10 features, 133 criteria |
 | E4 | Help and feedback, with the chat button | E4.F1 and E4.F2: 2 features, 12 criteria |
 | E5 | The look, the menu, the first page and the pages for readers | E5.F1 to E5.F3: 3 features, 31 criteria |
-| **Total** | Five epics | **48** features, **498** criteria |
+| **Total** | Five epics | **48** features, **510** criteria |
 
 Some test files serve no criterion of their own. `tests/unit/version.test.ts` keeps the four places of the version the same, and
 `tests/unit/results-draft.test.ts` makes the saved proposal that the pictures of [the test results](../TEST-RESULTS.md) start from.
@@ -145,6 +145,7 @@ proposal only when I decide it.
 | AC-E1.F6.16 | Given a promise to do something ("I will set it up on both shop phones myself") beside a rule about the same thing ("It must work on the shop phones"), when the list is built, then the promise is still shown as missing, also when it was said right after the rule; a promise to keep to the rule reads "Already in the proposal". A promise that names a figure in words, a place or a person that the line does not name is still shown as missing. | `tests/unit/scope.test.ts`; with the real AI by `tests/set/run-set.mjs` |
 | AC-E1.F6.17 | Given "I will automate the weekly reconciliation and flag mismatches for human review" and a piece of work "Automate the weekly reconciliation of orders in Excel", when the list is shown, then the promise is open, the item names that title and says that "flag mismatches for human review" is still missing, and "Add it" puts in only that part; "the report and the dashboard" is not read as two parts. | `tests/unit/follow-up.test.ts`, `tests/e2e/decisions.spec.ts` |
 | AC-E1.F6.18 | Given a promise beside a price or a term of the deal, when the proposal is built, then it is covered only when its own words and figures match, and a promise and its day are one item. | `tests/unit/any-transcript.test.ts` |
+| AC-E1.F6.19 | Given a promise whose words from the call are shown shortened, when the item is read under "Before you send", then the sentence that would go into the proposal is shown in full beside them. | `tests/unit/review-of-0-9-8.test.ts` |
 
 ### E1.F7 F-7: The closing line
 
@@ -256,6 +257,8 @@ before I do.
 | AC-E1.F15.5 | Given a call whose deal could not be read, in which the consultant said "£3,000 fixed, with no monthly fees" and a proposal that asks £1,500 and £200 a month, when it is shown, then both stand side by side with the words of the call; "Use what I said on the call" makes the steps add up to £3,000 with no monthly fee, "Keep the proposal's price" closes the item, and the decision survives a reload. | `tests/unit/scope.test.ts`, `tests/e2e/decisions.spec.ts` |
 | AC-E1.F15.6 | Given an amount in the call, when it is read as the price said, then it comes only from the consultant's own line that holds it, in figures or in words; the client's amount, a usual price and a price for an hour are not taken. | `tests/unit/scope.test.ts` |
 | AC-E1.F15.7 | Given one thing that is both free and charged for, by a price or by the monthly fee, when the proposal is shown, then "This is both free and charged for." holds the approval until "Take out the line that says it is free" or "Both are right" is pressed. | `tests/unit/blocker-fixes.test.ts`, `tests/e2e/blocker-fixes.spec.ts` |
+| AC-E1.F15.8 | Given a line that lost a word, such as "the licence you pay for to somebody else", when the proposal is built, then the line is not in the client's copy, it waits under "Before you send", and Approve is off until it is put in or left out. | `tests/unit/review-of-0-9-8.test.ts`, `tests/unit/client-gate.test.ts` |
+| AC-E1.F15.9 | Given a rule on which the reading and the code disagree about whom it binds, or a rule that binds two people at once, when the proposal is built, then the rule waits under "Before you send" in the same way. | `tests/unit/review-of-0-9-8.test.ts` |
 
 ### E1.F16 F-26: What is only to be checked
 
@@ -432,6 +435,7 @@ product reaches my client.
 | AC-E1.F24.17 | Given notes that say no budget was given, when the open questions are listed, then the budget is not asked for. | `tests/unit/review-fixes.test.ts`, `tests/e2e/review-acceptance.spec.ts` |
 | AC-E1.F24.18 | Given the consultant's own price, with or without a currency sign, read as a budget, when the deal is made, then no budget is shown unless the words beside that sum speak of what the client has. | `tests/unit/blocker-fixes.test.ts` |
 | AC-E1.F24.19 | Given small talk outside the work, such as a car park, when the open questions are listed, then nothing is asked about it. | `tests/unit/blocker-fixes.test.ts` |
+| AC-E1.F24.20 | Given a client who was asked for the budget and would rather not give it, when the open points are listed, then no budget question is asked; "We can't go over budget" declines nothing. | `tests/unit/review-of-0-9-8.test.ts` |
 
 ### E1.F25 F-43: Included work, the client's limit and the promised days
 
@@ -463,6 +467,10 @@ proposal matches the call in the small things too.
 | AC-E1.F25.21 | Given samples with the names taken out, when the need is written, then that is said once. | `tests/unit/blocker-fixes.test.ts` |
 | AC-E1.F25.22 | Given a ban, an order or a request the client puts to the consultant in any words, such as "You are forbidden from opening the archive" or "give us a week's warning", when the rule stands in the proposal, then it reads "I ...", and "your", "our" and "me" turn with it. | `tests/unit/three-from-trial.test.ts`, `tests/unit/fifty-rules.test.ts` |
 | AC-E1.F25.23 | Given what the client says of their own side ("We don't take cards") or of how their trade works, when the rule stands in the proposal, then it is not turned into the consultant's duty. | `tests/unit/three-from-trial.test.ts`, `tests/unit/fifty-rules.test.ts` |
+| AC-E1.F25.24 | Given free work said with a length, such as "eight weeks of support after go live" or "training for half a day", beside a monthly fee, when the proposal is built, then the work stands as included with its length and is not said to be paid by the monthly fee. | `tests/unit/review-of-0-9-8.test.ts` |
+| AC-E1.F25.25 | Given a rule of the client in any wording, when the reading writes it as the consultant's own sentence, then that sentence is used only when it keeps every figure, every name, "never", "only" and the condition of the rule, adds nothing and has no more sentences than the rule; otherwise the sentence turned by code stands. | `tests/unit/review-of-0-9-8.test.ts`, `tests/unit/fifty-rules.test.ts` |
+| AC-E1.F25.26 | Given samples the client will send, such as "25 hire sheets with customers' names blanked out", when the proposal asks for them, then the thing and its number stay and it is said once that names and personal details are taken out. | `tests/unit/review-of-0-9-8.test.ts` |
+| AC-E1.F25.27 | Given a reader who says that a named colleague does a job alone, when the proposal speaks of that job, then the line names the colleague and does not say "you". | `tests/unit/review-of-0-9-8.test.ts` |
 
 ### E1.F26 F-44: A piece taken out leaves nothing behind
 
@@ -588,6 +596,9 @@ my client is never told two ways to pay.
 | AC-E2.F3.11 | Given "a third up front, the rest on go live", when the plan is read, then it is those two shares. | `tests/unit/client-reads-right.test.ts` |
 | AC-E2.F3.12 | Given looking after the system beside a monthly fee, when the proposal is written, then it is no piece of work and no price step, and reads "The monthly fee covers looking after the system." With no monthly fee it stays a piece. | `tests/unit/blocker-fixes.test.ts`, `tests/e2e/blocker-fixes.spec.ts` |
 | AC-E2.F3.13 | Given an older draft in which such work is still a piece, when it is settled as included, then the line says that the monthly fee covers it. | `tests/unit/blocker-fixes.test.ts` |
+| AC-E2.F3.14 | Given a payment part whose moment is a sentence, such as "the report builder is in use", when the parts are shown, then it reads "once the report builder is in use". | `tests/unit/review-of-0-9-8.test.ts` |
+| AC-E2.F3.15 | Given a smaller option in which two parts fall due at the same moment, when the parts are shown, then they are one part with the sum of both. | `tests/unit/review-of-0-9-8.test.ts` |
+| AC-E2.F3.16 | Given a part that is a whole per cent of a total it does not divide evenly, such as a quarter of 5,750, when the parts are shown, then each is its exact share to the penny and the parts add up to the total. | `tests/unit/review-of-0-9-8.test.ts` |
 
 ### E2.F4 F-39: Time and savings by group of people
 
@@ -609,6 +620,7 @@ can check every hour.
 | AC-E2.F4.11 | Given a client who wants the time back, when the problem is told, then the line speaks of time. | `tests/unit/review-fixes.test.ts`, `tests/e2e/review-acceptance.spec.ts` |
 | AC-E2.F4.12 | Given a named person beside a cost of an hour, when the client's copy is made, then it shows the role or the team, or "one member of staff", and not the name. | `tests/unit/blocker-fixes.test.ts` |
 | AC-E2.F4.13 | Given 1,013.38 hours at £20 an hour, when the sum is shown, then it reads "About 1,013 hours at £20 an hour." and the value stays exact. | `tests/unit/blocker-fixes.test.ts` |
+| AC-E2.F4.14 | Given a call that says how many weeks of the year the time is spent, in any words ("All 52" in answer to a question, "50 Sundays a year"), when the hours of a year are worked out, then that number is used and not the usual working weeks; a number nobody said changes nothing. | `tests/unit/review-of-0-9-8.test.ts` |
 
 ## E3 The client link and the ways to send it
 

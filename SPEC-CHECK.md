@@ -1,6 +1,6 @@
 # Proposal Generator: specification check
 
-This page describes version 0.9.8, which is live. Each piece of live evidence below keeps the version and the date it was
+This page describes version 0.9.10, which is live. Each piece of live evidence below keeps the version and the date it was
 taken on; the latest are in [the test results](TEST-RESULTS.md) and [the report](REPORT.md).
 
 The specification is the document Proposal Generator, shown as OfferProof, is built against. It is kept word for
@@ -34,7 +34,7 @@ Result is one of: Not started, Partly met, Met, Not met. "Met" needs a passing t
 local run or a reading of the code. A pass on the live link of an earlier version counts where the part has not changed since.
 An extra whose tests have passed only on a local copy is rated "Partly met" and says so. So is an extra that the
 first run of [the unseen calls](evidence/unseen-first-run.txt) contradicts.
-2,610 unit tests pass on a copy of 0.9.8 taken from the repository.
+2,709 unit tests pass on a copy of 0.9.10 taken from the repository.
 
 Across this page 37 of 58 rated rows are "Met" and 21 are "Partly met".
 
@@ -136,7 +136,7 @@ place where a design choice could change what they see, and how it was settled.
 - Passed on a local copy only: the one AI service, the bounds check, the limits of a link, the foot of the PDF, the client's
   email, a piece taken out whole, a call not read in full, the preview copy, the checks on what stays out and what stays in, and the guide, the privacy
   notice and the terms of use.
-- On 0.9.8 the real AI read the same ten calls again, once, and all 10 passed. They were known by then, so this shows that the faults are mended, not how it does on a call it has not seen. Ten unseen calls were run once on 0.9.7: 7 of 10 (`SETS=trial LIVE=https://<address> npm run live-check`).
+- Ten calls it had not seen were run once on 0.9.9, and 8 of 10 passed every check. Each of the ten proposals was then read line by line as a client would read it: three were right but for small wording and seven had at least one fault in the words, while every price, total and payment split was right and nothing said in confidence was in any of them. On 0.9.10 the real AI read those ten calls again, once: 9 of 10 passed every check; in the tenth the AI left out two rules of the client, which a second run of that call gave. They were known by then, so this shows that the faults are mended, not how it does on a call it has not seen. Ten earlier unseen calls were run once on 0.9.7: 7 of 10 (`SETS=trial2 LIVE=https://<address> npm run live-check` for the newer ten, `SETS=trial` for the earlier).
 - The messages as letters and the five proposals a month have passed on a local copy. No message was sent through a real mail or
   chat app, and a month's five proposals were not used up on the live link.
 - A live run named above keeps its own date and version.

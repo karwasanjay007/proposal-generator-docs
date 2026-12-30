@@ -5,18 +5,23 @@
 | | |
 | --- | --- |
 | Live link | [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app) |
-| Version | 0.9.8 |
-| Last full run on a local copy | Unit tests: on 0.9.8, below. Screen tests: the full set on 30 Dec 2026, on 0.9.0. After each, only the tests that a change touches |
-| Last run with the real AI on the live link | 30 Dec 2026, on 0.9.8: the ten calls of 0.9.7 again, known by then. On 0.9.7: the same ten, not seen before |
+| Version | 0.9.10 |
+| Last full run on a local copy | Unit tests: on 0.9.10, below. Screen tests: the full set on 30 Dec 2026, on 0.9.0. After each, only the tests that a change touches |
+| Last run with the real AI on the live link | 30 Dec 2026, on 0.9.10: the ten calls of 0.9.9 again, known by then. On 0.9.9: the same ten, not seen before |
 | The AI service on the live link | One, OpenRouter; it answers every kind of request. See [known limits](#known-limits) |
 
 ## Latest results
 
-Each row names the version it was run on. On 0.9.8 the real AI read the same ten calls again, once, and all 10 passed. They were known by then, so this shows that the faults are mended, not how it does on a call it has not seen. On 0.9.7 it was run on ten calls, once each.
+Each row names the version it was run on. Ten calls it had not seen were run once on 0.9.9, and 8 of 10 passed every check. Each of the ten proposals was then read line by line as a client would read it: three were right but for small wording and seven had at least one fault in the words, while every price, total and payment split was right and nothing said in confidence was in any of them. On 0.9.10 the real AI read those ten calls again, once: 9 of 10 passed every check; in the tenth the AI left out two rules of the client, which a second run of that call gave. They were known by then, so this shows that the faults are mended, not how it does on a call it has not seen.
 
 | Suite | Where | Command | Result |
 | --- | --- | --- | --- |
-| Unit tests: the rules in code | Local copy | `npx vitest run` | On 0.9.8: 2,610 passed, 2 known misses marked, 38 skipped |
+| Unit tests: the rules in code | Local copy | `npx vitest run` | On 0.9.10: 2,709 passed, 2 known misses marked, 38 skipped |
+| The points of an outside review of 0.9.8 and what ten unseen calls showed on 0.9.9, each in several shapes | Local copy, fixed readings | `npx vitest run tests/unit/review-of-0-9-8.test.ts` | On 0.9.10: 99 of 99. On the code of 0.9.8, 40 of the first 73 fail |
+| Ten calls it had not seen | Live link, real AI, once | `SETS=trial2 LIVE=https://<address> npm run live-check` | On 0.9.9: 8 of 10 pass every check. The two that fail count the hours of a year on the usual working weeks although the call said "All 52" and "50 Sundays a year"; in one of them a rule stood only inside a "Done when" line |
+| The ten proposals of that run, read line by line as a client would read them | The saved results of the run | By reading | Three right but for small wording; seven with at least one fault in the words. Every price, total and split right; nothing said in confidence in any of them. What was found and not mended is under [Known limits](#known-limits) |
+| The same ten calls a second time, known by then | Live link, real AI, once | `SETS=trial2 LIVE=https://<address> npm run live-check` | On 0.9.10: 9 of 10 passed every check; in the tenth the AI left out two rules of the client, which a second run of that call gave |
+| The ten older calls, known | Live link, real AI, once | `SETS=trial LIVE=https://<address> npm run live-check` | On 0.9.9: 10 of 10 |
 | Whose rule it is, and a private lowest price: three faults of the unseen calls, each in several shapes | Local copy, fixed readings | `npx vitest run tests/unit/three-from-trial.test.ts` | On 0.9.8: all pass |
 | Fifty rules and fourteen sets of notes written by somebody who had not seen the code | Local copy, fixed readings | `npx vitest run tests/unit/fifty-rules.test.ts` | On 0.9.8: 41 of 50 rules speak for the right side, and all 14 notes are read right. The rules were used for mending: the second thirty of them held 19 on their first run and 25 after it; the code of 0.9.7 holds 15 of those thirty |
 | The ten calls that were unseen on 0.9.7, a second time | Live link, real AI, once | `SETS=trial LIVE=https://<address> npm run live-check` | On 0.9.8: 10 of 10. The three that failed on 0.9.7 pass |
@@ -146,6 +151,16 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 
 ## Known limits
 
+- Read as a client would read them, the ten proposals of the unseen calls on 0.9.9 showed faults that no rule of code mends yet. They are the AI's own wording, and the consultant has to read for them before approving:
+  - A start day or a promised day from the call is in the proposal only after the consultant adds it from "Before you send". Until then the proposal names no day.
+  - Free work is treated unevenly: some is shown as included, some waits as a promise to add, and one piece of free training stood under the wrong piece of work.
+  - The monthly fee line gives the sum, and not always when it starts or what it pays for.
+  - Lines nobody said can be suggested, most often under "What is not included". They carry the mark of a suggested line.
+  - From notes with no speakers, the tool's work can be told as the consultant's ("I send the patient their exercise sheet").
+  - "You asked for ..." can stand where the consultant proposed and the client agreed.
+  - A rule can lose half of what was said, or keep a named person's own condition as the consultant's.
+  - A rule of the client can be left out by the AI in one run and read in the next. On 0.9.10 one call of ten lost two rules in the measured run, and a second run of that call gave both.
+  - "Valid until" is seven days from the approval and can end before a day the proposal promises.
 - The AI misreads calls it has not seen. In the one measured first run, on 30 December 2026, 1 of 10 unseen calls
   passed every check. One wrong figure of hours raised no question, and a signing limit was taken for a budget. The
   consultant has to read the deal card and the proposal before approving. 0.9.2 was run on 28 calls, none of them a full
@@ -249,7 +264,8 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 
 ## Not tested
 
-- Unseen calls with the real AI on 0.9.8: the ten calls run on it were known by then.
+- Unseen calls with the real AI on 0.9.10: the ten calls run on it had been run on 0.9.9 and were known by then.
+- The fixes of 0.9.10 on screen with a real call: they were checked by unit tests, on the 44 older calls with fixed readings, and in the saved text of the live run.
 - The time of testing on a real phone, and the end of it on an address of its own: a unit test covers the setting.
 - The screens of 0.9.5 at desktop width, apart from the four checks of that version in [the test results](TEST-RESULTS.md). The screen files are those of 0.9.4, and its screen tests ran at both widths.
 - 38 of the 50 known calls on 0.9.2, and a set of calls nobody had seen before.

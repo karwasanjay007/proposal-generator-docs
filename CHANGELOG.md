@@ -1,17 +1,17 @@
 # Proposal Generator: what changed in each version
 
-This is the only page that tells the history; every other page describes the live version, 0.9.8.
+This is the only page that tells the history; every other page describes the live version, 0.9.10.
 
 ## Two versions
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.9.8 | The live version | These documents and the live link |
+| 0.9.10 | The live version | These documents and the live link |
 | 0.1.0 | The first release | [The commit `05432ca`](https://github.com/karwasanjay007/proposal-generator-docs/tree/05432ca582ffa63168a3de7384eb45c89cb83ce6) of this repository |
 
-What differs between the first release and 0.9.8:
+What differs between the first release and 0.9.10:
 
-| | 0.1.0, the first release | 0.9.8, live |
+| | 0.1.0, the first release | 0.9.10, live |
 | --- | --- | --- |
 | The call | Pasted text | Pasted text or a transcript file; the common layouts of call recorders are read |
 | Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". Each message is a full letter with one short link; on a phone the PDF goes with it, and Email also gives an email file with the PDF attached |
@@ -33,6 +33,27 @@ What differs between the first release and 0.9.8:
 | Which copy is the approved one | Not shown | One reference on the proposal, the client's page, the PDF, the copied text and the client's yes; a proof report and a box that compares a reference |
 | Help | The "Help and feedback" page | The same page, a chat button on the main page, a one-page guide, a privacy notice and terms of use |
 | The look | Each screen styled on its own, no menu | A menu, a longer first page and a full foot; one sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page and one on the first page |
+
+## Version 0.9.10 (30 December 2026)
+
+Released. It mends what ten unseen calls showed on 0.9.9, by the checks and by reading each proposal as a client.
+
+- The hours of a year use the weeks the call says, in any words: "All 52" in answer to a question, "50 Sundays a year".
+- A payment part whose moment is a sentence reads "once the report builder is in use". Two parts that fall due at the same moment are one part. A whole per cent is exact to the penny.
+- What the client is to send says once that names and personal details are taken out.
+- A rule may have as many sentences as it was said in. A rule that binds two people at once waits for the consultant.
+- The ten calls of 0.9.9, run once more with the real AI and known by then: 9 of 10 passed every check; in the tenth the AI left out two rules of the client, which a second run of that call gave.
+
+## Version 0.9.9 (30 December 2026)
+
+Released. It answers an outside review of 0.9.8 made with one new call.
+
+- Free work said with a length keeps it ("eight weeks of support after go live") and is no longer folded into what the monthly fee pays for.
+- A line that lost a word does not reach the client. It waits under "Before you send", and Approve is off until it is put in or left out.
+- A rule of the client is written by the reading as the consultant's own sentence, and code keeps it only when it says what the rule says. Where the two disagree on whom the rule binds, the consultant is asked.
+- A promise whose words are shown shortened shows in full what "Add it" would add.
+- Samples the client sends keep the thing and its number. A named colleague is named. A client who would rather not give the budget is not asked for it.
+- Ten new unseen calls, run once with the real AI: 8 of 10 passed every check.
 
 ## Version 0.9.8 (30 December 2026)
 

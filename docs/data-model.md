@@ -1,6 +1,6 @@
 # Proposal Generator: data model
 
-This page describes OfferProof version 0.9.8, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.9.10, live at https://offerproof-ten.vercel.app.
 
 There is no account and no database of customers. The draft stays on the person's own device. The server side keeps four
 things: a locked copy of an approved proposal, which it cannot read; a call and its proposal, only when the consultant
@@ -245,7 +245,7 @@ long one.
 | Deal | `decision`, `heldUntil`, `start`, `delivery`, `days` | dates with their words, or empty | When the client decides, how long the price is held, and the days the consultant is held to |
 | Deal | `times`, `share`, `loss` | each group's yearly time, cost of an hour, piece and own share; the share said; the yearly cost of errors | A year is 48 working weeks, or the weeks the client said they work. `fiveDays` is true on a time of each day when the call does not say on how many days a week: five are counted, and the deal card says so. When a share was said of one group only, the others count nothing until the consultant gives theirs. The cost of errors is never added to the time saved |
 | Deal | `times[].role` | text, or absent | What the client reads in place of a person's name when the deal holds an hourly cost: the role or team the call gives, or "one member of staff". Absent when `who` names no person. `who` keeps the name for the consultant |
-| Deal | `rules`, `wishes`, `tests`, `sends`, `clientSends`, `weaker`, `answers` | lists with their lines | What the client set and asked for with the answer given, the agreed tests, what each side sends, what a commitment was tied to, and what the call itself answers |
+| Deal | `rules`, `wishes`, `tests`, `sends`, `clientSends`, `weaker`, `answers` | lists with their lines | What the client set and asked for with the answer given, the agreed tests, what each side sends, what a commitment was tied to, and what the call itself answers. A rule carries `unsure` when the consultant has to look at whom it binds |
 | Deal | `conditions` | list of `{ line, main, cond, shared }`, or absent | What a commitment of the consultant hangs on, read by code from the words of the call. `main` is the commitment and `cond` its condition, with its number and its date. `shared` is true when the condition was said in a sentence of its own after the commitment, and absent otherwise |
 | Deal | `limit`, `haggle`, `hiddenAmounts` | an amount with its tax; talk about the price; amounts | For the consultant alone |
 | Deal | `reminders`, `floors` | lists with their words and lines, or absent | From notes: tasks the consultant wrote down for themselves, and the lowest price they would take. For the consultant alone |
@@ -267,7 +267,7 @@ long one.
 | Reply | `work[].saving.unit` | `minutes_per_day`, `minutes_per_week`, `minutes_per_month`, `minutes_per_year`, `hours_per_day`, `hours_per_week`, `hours_per_month`, `hours_per_year`, `days_per_week`, `days_per_month`, `days_per_year` or `none` | The unit of the time the client said, beside its `amount`; `none` when the call gave no number. Code takes the unit and the period from the client's own words when they differ, and makes it a figure a year: a year has 48 working weeks and 240 working days |
 | Reply | `work[].saving.people` | number, or absent | How many people the time is for, when the client gave it for each of them; 1 when it is a total. Code multiplies only when the call line says "each" and the call names how many |
 | Reply | `hourCost` | an amount and the items it rests on, or absent | What an hour of the work costs the client, only when the client said it; amount 0 otherwise. Code keeps it only when the call line holds the number and an hour word |
-| Reply | `rules` | list, or absent | What the client set as a rule; at most 6. A rule becomes a line only when a call line it cites states a condition |
+| Reply | `rules` | list, or absent | What the client set as a rule; at most 6. A rule becomes a line only when a call line it cites states a condition. Each may carry `mine`, the rule as the consultant would write it; code keeps it only when it says what the rule says |
 | Reply | `declined` | list of `{ text, lines }`, or absent | What the consultant turned down on the call; at most 6. Code keeps an entry only when the consultant's own line refuses it |
 | Reply | `quoted` | an amount, a monthly amount or empty, and lines, or absent | The price the consultant said on the call. Code keeps it only when the consultant's own line holds that amount |
 | Reply | `covered` | list of `{ promise, kind: "work" or "rule", n }`, or absent | The last field of the reply: for a promise, the one piece of work or the one rule, by its number, that the model takes to say it. Code checks every entry against that line; an entry alone never marks a promise |

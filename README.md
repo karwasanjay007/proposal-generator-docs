@@ -12,10 +12,10 @@ worth to the client, and goes out as a PDF, an email, a WhatsApp message or a li
 | Code | `proposal-generator` (private) |
 | Built by | Sanjay Karwa, [Smart AI for Business](https://www.sai4b.com) |
 | Made with | Next.js and React on four server routes, and a private file store that holds locked copies for the client links. See [the tech stack](TECH-STACK.md) |
-| Status | 0.9.8 is live, and OfferProof is still being tested: [what is kept in that time](docs/data-model.md#while-offerproof-is-being-tested). See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
-| Accuracy | On ten practice calls it had not seen, run once on 0.9.7 on 30 December 2026, **7 of 10 passed every check**. The same ten, known by then, gave 10 of 10 on the live 0.9.8. An earlier ten unseen calls, run once the same day on an earlier version, gave 1 of 10. In the new ten every price, total and payment plan was right in the client's copy and no private figure was in it. See [the practice calls](TEST-RESULTS.md#the-practice-calls) |
+| Status | 0.9.10 is live, and OfferProof is still being tested: [what is kept in that time](docs/data-model.md#while-offerproof-is-being-tested). See [the latest results](REPORT.md) and [the known limits](REPORT.md#known-limits) |
+| Accuracy | On ten practice calls it had not seen, run once on 0.9.9 on 30 December 2026, **8 of 10 passed every check**. Read line by line as a client would read them, three of the ten proposals were right but for small wording and seven had at least one fault in the words; every price, total and payment split was right and nothing said in confidence was in any of them. The faults a rule of code could mend are mended in 0.9.10. Ten earlier unseen calls gave 7 of 10 on 0.9.7, and the ten before those 1 of 10. See [the practice calls](TEST-RESULTS.md#the-practice-calls) |
 | Test results | [Each requirement checked, with what the page showed and a screen of each](TEST-RESULTS.md) |
-| Versions | 0.9.8 is live and described here; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
+| Versions | 0.9.10 is live and described here; 0.1.0 was the first release. See [what changed in each version](CHANGELOG.md) |
 
 ## Try it in two minutes
 

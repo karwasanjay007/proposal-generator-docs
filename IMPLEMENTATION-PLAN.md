@@ -1,6 +1,6 @@
 # OfferProof: implementation plan
 
-This page describes version 0.9.8, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.9.10, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
 [the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).
@@ -457,7 +457,7 @@ Each phase ended in something that runs. The tests of a phase were written first
 
 ### What stays out, what stays in, and the pages for readers
 
-Version 0.9.8. 2,610 unit tests pass on a copy taken from the repository. On 0.9.8 the real AI read the same ten calls again, once, and all 10 passed. They were known by then, so this shows that the faults are mended, not how it does on a call it has not seen.
+Version 0.9.10. 2,709 unit tests pass on a copy taken from the repository. Ten calls it had not seen were run once on 0.9.9, and 8 of 10 passed every check. Each of the ten proposals was then read line by line as a client would read it: three were right but for small wording and seven had at least one fault in the words, while every price, total and payment split was right and nothing said in confidence was in any of them. On 0.9.10 the real AI read those ten calls again, once: 9 of 10 passed every check; in the tenth the AI left out two rules of the client, which a second run of that call gave. They were known by then, so this shows that the faults are mended, not how it does on a call it has not seen.
 
 | Slice | Files | The check that proves it |
 | --- | --- | --- |
@@ -475,6 +475,11 @@ Version 0.9.8. 2,610 unit tests pass on a copy taken from the repository. On 0.9
 | Slice | Files | The check that proves it |
 | --- | --- | --- |
 | Whose rule it is, read from the client's own sentence | `lib/call-sense.ts` | `three-from-trial.test.ts`, `fifty-rules.test.ts` |
+| A line that lost a word is held, and the approval waits | `lib/broken-line.ts`, `lib/client-gate.ts`, `lib/scope.ts`, `lib/open-items.ts`, `components/BeforeYouSend.tsx` | `review-of-0-9-8.test.ts`, `client-gate.test.ts` |
+| A rule in the consultant's own sentence, checked by code | `lib/rule-voice.ts`, `lib/deal-read.ts`, `lib/deal.ts` | `review-of-0-9-8.test.ts`, `fifty-rules.test.ts` |
+| Free work keeps its length; no budget question to a client who declined | `lib/fee-cover.ts`, `lib/call-sense.ts`, `lib/deal.ts` | `review-of-0-9-8.test.ts` |
+| The weeks of a year as said; payment parts that read as sentences and add up to the penny | `lib/deal.ts`, `lib/terms.ts` | `review-of-0-9-8.test.ts` |
+| Ten more unseen calls for one run with the real AI | `tests/trial2/calls`, `tests/live-check.mjs` | `SETS=trial2 LIVE=https://<address> npm run live-check`: 8 of 10 on 0.9.9 |
 | A private lowest price beside a budget, and in rarer words | `lib/call-sense.ts`, `lib/deal.ts` | `three-from-trial.test.ts`, `fifty-rules.test.ts` |
 | A check of the wording holds back or asks, and drops nothing a reading found | `lib/hushed.ts`, `lib/said-promises.ts`, `lib/client-copy.ts`, `lib/last-look.ts` | `never-lost.test.ts` |
 | Approved calls are kept and told of while OfferProof is being tested | `lib/test-phase.ts`, `next.config.ts`, `components/Send.tsx`, `app/api/link/route.ts` | `test-phase.test.ts`, `test-phase.spec.ts` |

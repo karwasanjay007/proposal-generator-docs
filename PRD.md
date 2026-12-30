@@ -1,6 +1,6 @@
 # OfferProof: product requirements
 
-This page describes version 0.9.8, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.9.10, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 | | |
 | --- | --- |
@@ -398,6 +398,17 @@ month. None of them stands in front of the main flow.
 | S-326 | A client who tells what their own side does | The rule is read in the proposal | It stays the client's |
 | S-327 | Notes with the client's budget between the price and a private lowest price | The deal card is read | The lowest price is on it for the consultant alone, and nothing is asked about it |
 | S-328 | A private lowest price in unusual words | The deal card is read | It is found when the readings keep the line private |
+| S-330 | Free work said with a length, beside a monthly fee | The proposal is read | The work is included with its length, and the monthly fee is not said to pay for it |
+| S-331 | A line that lost a word | "Before you send" is read | The line waits there, is not in the client's copy, and Approve is off until it is put in or left out |
+| S-332 | A client's rule in any wording | The rule is read in the proposal | It stands as the consultant would write it, with its names, numbers, "never" and "only"; where it is unclear whom it binds, the consultant is asked |
+| S-333 | A promise whose words from the call are shown shortened | The item is read | What "Add it" would add is shown in full |
+| S-334 | Samples the client will send, said with a number | The line under "What I need from you" is read | It names the thing and the number, and says once that the names come out |
+| S-335 | A reader who says a named colleague does a job alone | The proposal is read | The line names the colleague |
+| S-336 | A client who would rather not give the budget | "Before you send" is read | No budget question is asked |
+| S-337 | A call that says how many weeks of the year the time is spent | The time saved is read | The hours of a year use that number |
+| S-338 | A payment part whose moment is a sentence | The payment line is read | It reads "once ...", and two parts due at the same moment are one |
+| S-339 | A part that is a whole per cent of a total it does not divide evenly | The parts are read | Each is exact to the penny and they add up |
+| S-340 | A rule said in two sentences | The rule is read in the proposal | Both sentences are the consultant's, or the consultant is asked |
 
 ### Beyond the specification
 
@@ -541,7 +552,7 @@ what it found. Rules that read the words of the call know the usual wordings.
 
 - Stage 1 is done when S-1 to S-6, S-10 to S-13, S-24, S-41 to S-43, S-45, S-49, S-52 to S-55, S-60, S-61, S-64, S-66,
   S-68, S-82, S-85, S-86, S-103, S-104, S-106, S-122, S-123, S-125, S-126, S-130, S-142, S-143,
-  S-170, S-171, S-173, S-175, S-177, S-179, S-297, S-299, S-300, S-313, S-317, S-319, S-320 and S-325 to S-328 pass on a phone.
+  S-170, S-171, S-173, S-175, S-177, S-179, S-297, S-299, S-300, S-313, S-317, S-319, S-320, S-325 to S-328 and S-330 to S-340 pass on a phone.
 - Stage 2 is done when S-7, S-25 to S-27, S-44, S-46 to S-48, S-51, S-89, S-136, S-178, S-298 and S-305 pass.
 - Stage 3 is done when S-8, S-9, S-14, S-19 to S-23, S-37 to S-40, S-50, S-56 to S-59, S-62, S-63, S-65, S-67, S-70 to S-81,
   S-83, S-115 and S-118 pass on the live link.
@@ -554,7 +565,7 @@ what it found. Rules that read the words of the call know the usual wordings.
 | Time from pasted call to a sendable proposal | One to two hours by hand (as reported by people who write proposals) | Under 5 minutes | Timed on the test calls |
 | Words shown as proof that are not in the call | Unknown with a general chatbot | None, ever | A check in code over every run of the test set |
 | Planted promises found | Not checked today | At least 9 of 10 | The test set of five calls with ten planted promises; two runs of each call, checked in code, the lower counts; a person reads every failure. The latest result is in [the report](REPORT.md) |
-| The deal read right: prices, tax, payment, dates and time | 1 of 10 unseen calls passed every check on the one first run, on 30 December 2026; 44 of 50 known calls passed on 0.8.4; 11 of 12 of them, a sample, on 0.9.2. Ten further unseen calls, run once on 0.9.7: 7 of 10 | Every figure of every call | A fresh set of unseen calls, run once; 50 known calls as a regression set, read by the real AI and checked in code |
+| The deal read right: prices, tax, payment, dates and time | 1 of 10 unseen calls passed every check on the one first run, on 30 December 2026; 44 of 50 known calls passed on 0.8.4; 11 of 12 of them, a sample, on 0.9.2. Ten further unseen calls, run once on 0.9.7: 7 of 10. Ten more, run once on 0.9.9: 8 of 10 | Every figure of every call | A fresh set of unseen calls, run once; 50 known calls as a regression set, read by the real AI and checked in code |
 | First visit to first proposal on a phone | Not possible without an account in the tools read | One tap; what was found within about 5 seconds, the whole proposal within about 12 | The live link, in a private window, timed on ten runs |
 | The sample call | Not checked today | Both firm promises are listed on ten runs of ten | Ten runs on the live link |
 
