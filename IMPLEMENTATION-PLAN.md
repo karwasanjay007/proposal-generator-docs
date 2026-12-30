@@ -109,7 +109,9 @@ Unit tests, run with `npx vitest run` (`tests/unit`; the files whose names end i
 | `chat-generic.test.ts` | Which step a client means, when Yes or No is given, payment questions, the cost over time, the summary, the stricter check of an answer |
 | `editor-generic.test.ts` | Typed amounts, the call kept beside the sample, drafts that cannot be read, transcript files, undo and quotes |
 | `sharing-generic.test.ts` | Contacts, the reference, approval, the link in the PDF, expiry, the PDF's letters, help messages and limits |
-| `holdout.test.ts` | Scores the code on phrasings written without sight of it (`tests/deal/phrasings.json`, `phrasings-2.json`), on fixed readings. Skipped unless `HOLDOUT=<file>` is set. Six fresh calls for one live run wait in `tests/deal/fresh/calls` |
+| `holdout.test.ts` | Scores the code on phrasings written without sight of it (`tests/deal/phrasings.json`, `phrasings-2.json`), on fixed readings. Skipped unless `HOLDOUT=<file>` is set. |
+| `standin.test.ts` | Twenty whole calls on readings written by a stand-in for the AI (`tests/deal/standin`) |
+| `tests/live-check.mjs` | `npm run live-check` runs `tests/deal/fresh/calls` and `tests/deal/known` with the real AI and writes one summary |
 
 Screen tests, run with `MODEL_OFF=1 npx playwright test --workers=1` (35 files in `tests/e2e`, three of them for the live link; the command
 builds the app and starts it on port 3100 with the AI off; each test runs at 375 px and at 1366 px):

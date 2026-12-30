@@ -14,9 +14,10 @@
 
 | Suite | Where | Command | Result |
 | --- | --- | --- | --- |
-| Unit tests: the rules in code | Local copy | `npx vitest run` | 2,025 passed, 38 skipped (these need the real AI or a named set) |
+| Unit tests: the rules in code | Local copy | `npx vitest run` | 2,034 passed, 38 skipped (these need the real AI or a named set) |
 | Phrasings written without sight of the code, first set | Local copy, fixed readings | `HOLDOUT=tests/deal/phrasings.json npx vitest run tests/unit/holdout.test.ts` | First run 150 of 166; the code of 0.8.4 scored 121 |
 | A second such set, harder formats | Local copy, fixed readings | the same with `phrasings-2.json` | First run 109 of 125; the code of 0.8.4 scored 84. Both sets were used for fixes afterwards |
+| Twenty whole calls on readings written by a stand-in for the AI | Local copy | `STANDIN=tests/deal/standin CALLS=<folder> npx vitest run tests/unit/deal-calls-live.test.ts` | 16 of 20. On the 14 known calls both 0.8.4 and 0.9.0 pass 10. Open promises on the 15 calls both read fell from 76 to 57. This does not measure the real AI |
 | Screen tests, 375 and 1366 px | Local copies, AI off | `npx playwright test` in batches | 334 passed, 2 skipped. One check at 360 by 640 px failed in both runs; it fails the same way on 0.8.4 on that machine |
 | Accuracy with the real AI | Not run | `CALLS=<folder> OUT=<file> OPENROUTER_API_KEY=<key> npx vitest run tests/unit/deal-calls-live.test.ts` | **Not measured yet.** No AI key was available for this version |
 

@@ -43,7 +43,7 @@ setting anything up.
 | AC-E1.F1.7 | Given a person who typed their own details, when "Try a sample call" is pressed, then the sample's details go in and the person's own are kept aside; a second press does not keep the sample's details as the person's own; a saved draft that holds exactly the sample's details is read as holding none. | `tests/unit/own-details.test.ts`, `tests/e2e/start-again.spec.ts` |
 | AC-E1.F1.8 | Given the start screen, when it opens, then the headline says "client-ready proposal". | `tests/e2e/start-again.spec.ts` |
 | AC-E1.F1.9 | Given the sample call, when its proposal is read, then the client's rule on approval is inside the main piece and in every price step, never a priced piece; each priced piece was asked for by the client; and the hope for month-end in one day reads "Your wish, and not agreed yet", once. | `tests/unit/sample-0.7.3.test.ts`, `tests/unit/ask-steps.test.ts` |
-| AC-E1.F1.10 | Given a .txt, .md, .vtt, .srt or .docx file, when it is opened as a transcript, then its words fill the box; a file that cannot be read is refused with a reason. | `tests/unit/editor-generic.test.ts` |
+| AC-E1.F1.10 | Given a .txt, .md, .vtt, .srt, .csv or .docx file, when it is opened as a transcript, then its words fill the box; a file that cannot be read is refused with a reason. | `tests/unit/editor-generic.test.ts` |
 | AC-E1.F1.11 | Given a call typed before the sample, when the sample is left or fails, then that call comes back. | `tests/unit/editor-generic.test.ts` |
 | AC-E1.F1.12 | Given an amount typed as "£2,400", "2.4k" or "1,20,000", when it is read, then its value is taken; an unclear one is refused with a reason. | `tests/unit/editor-generic.test.ts` |
 

@@ -245,7 +245,7 @@ The question route and the link route:
 | `lib/types.ts` | The types the screens and the code share |
 | `lib/limit.ts` | How long a pasted call may be: 12,000 words at most, and a warning under 40 |
 | `lib/transcript.ts` | Brings the layouts of call recorders into "Name: words" (`asTurns`): WebVTT and SubRip cues, a name and time on their own line, times, roles, bold labels and chat exports. `areFields` tells field headings from speakers |
-| `lib/transcript-file.ts` | Reads a .txt, .md, .vtt, .srt or .docx file of up to 10 MB in the browser (`readTranscript`) |
+| `lib/transcript-file.ts` | Reads a .txt, .md, .vtt, .srt, .csv or .docx file of up to 10 MB in the browser (`readTranscript`) |
 | `lib/amount.ts` | Reads an amount as people type it (`parseAmount`), refuses an unclear one with a reason, and holds the limits of "Your details" |
 | `lib/lines.ts` | Numbers the lines of a pasted call, cuts a long paragraph into sentences and finds who spoke, and which speaker a name belongs to (`speakerNamed`) |
 | `lib/redact.ts` | Replaces email addresses and phone numbers before a call, or a question with its proposal, leaves the server |

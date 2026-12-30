@@ -2,5 +2,5 @@ OfferProof 0.9.0: unit tests
 Run on a local copy, 30 Dec 2026
 Command: npx vitest run
 
- Test Files  78 passed | 9 skipped (87)
-      Tests  2025 passed | 38 skipped (2063)
+ Test Files  79 passed | 9 skipped (88)
+      Tests  2034 passed | 38 skipped (2072)

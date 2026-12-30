@@ -63,7 +63,7 @@ The requirement ids are those of [the requirements](PRD.md). How each is proved 
 
 | Requirement | Feature | Supported |
 | --- | --- | --- |
-| F-1 | One tap on "Try a sample call" fills the box and runs the flow. "Open a transcript file" fills the box from a .txt, .md, .vtt, .srt or .docx file, read in the browser. Writing can be cancelled | Yes |
+| F-1 | One tap on "Try a sample call" fills the box and runs the flow. "Open a transcript file" fills the box from a .txt, .md, .vtt, .srt, .csv or .docx file, read in the browser. Writing can be cancelled | Yes |
 | F-2 | A call of any trade, with speaker labels, timestamps, fillers or more than two speakers, is read line by line. The common layouts of call recorders keep their speakers; the page asks once which speaker is you, unless the name in "Your details" says it; text without labels is taken as notes | Yes |
 | F-3 | Real AI reads the call and writes the proposal, with progress in words while it works | Yes |
 | F-4, F-5 | Every line of the proposal carries a tick (from the call) or "Not from the call"; a tap on a tick shows the words of the call | Yes |

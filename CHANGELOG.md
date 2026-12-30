@@ -52,7 +52,8 @@ Reading a call
 
 Writing and editing
 
-- "Open a transcript file" reads a .txt, .md, .vtt, .srt or .docx file in the browser. Writing can be cancelled, and the text stays.
+- "Open a transcript file" reads a .txt, .md, .vtt, .srt, .csv or .docx file in the browser. Writing can be cancelled, and the text stays.
+- What the monthly fee pays for stands under Next step. A day to start or deliver is kept when it was said beside something the client will send.
 - Amounts can be typed as "£2,400", "2.4k", "2.400,50" or "1,20,000". One that cannot be read says why.
 - A removed line can be put back, a line can be added to a filled section, and the quotes a line sends to the client can be taken out one by one. A budget typed as an answer stays with the consultant when there is a deal card.
 - A call typed before trying the sample comes back afterwards. A draft that cannot be read is kept aside, and the page says when the browser is not saving. A page that stops with an error offers a way out.
