@@ -2,7 +2,7 @@
 
 OfferProof, the Proposal Generator at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app/). Live version: **0.9.38** (2 January 2027).
 
-**Latest confirming release gate (0.9.38, code commit `5c576b6`): 59 of 66 real-AI runs passed** raw native scorer checks (65 of 66 functionally clean; 3 full passes of all 22 review calls), with **0 unblocked runs** having a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (in any step), tax, date or leaked private remark, and **3,114 of 3,114 unit tests passing (0 failed)**. Earlier independent live review of 0.9.37 rated OfferProof at **9.5 out of 10**.
+**Latest confirming release gate (0.9.38, code commit `5c576b6`): 59 of 66 real-AI runs passed** raw native scorer checks (by our own reading of the seven flags, 65 of 66 are functionally clean; 3 full passes of 22 already-known review calls used for fixes), with **0 unblocked runs** having a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (in any step), tax, date or leaked private remark, and **3,114 of 3,114 unit tests passing (0 failed)**. Last unseen benchmark: **8 of 10 on 0.9.9**. Earlier review by an AI assistant (Claude) on the preview copy of 0.9.37 (one new call and the PDF wording) rated 0.9.37 at **9.5 out of 10**; **0.9.38 has not been reviewed yet**.
 
 **Earlier screenshot checklist (30 December 2026): 83 of 83 checks hold** (4 local on 0.9.5; 59 local on 0.9.3; 20 live on 0.9.2). Those 83 screenshot entries were not re-captured on 0.9.38 and keep the version they were run on. Since 0.9.10, OfferProof added the independent second AI check (`/api/audit`), deterministic blocks on missed teams and conflicting totals or payments, spoken-minutes recovery for fractional-hour team readings, first-person countersign detection, monthly fee terms everywhere (with 30-day notice precedence), consistent deposit payment timing on every smaller step, and the updated privacy notice (Smart AI for Business, `info@sai4b.com`, **90 days at most** while testing). See [the latest results](REPORT.md#latest-results).
 
@@ -14,7 +14,7 @@ OfferProof, the Proposal Generator at [offerproof-ten.vercel.app](https://offerp
 
 ## The practice calls
 
-**Confirming release gate on 0.9.38 (2 January 2027): 59 of 66 real-AI runs passed raw native scorer checks** (verified code commit `5c576b6`, release commit `4a7a14f` adding only `CHECKPOINT.md`, unmodified native scorer `tests/unit/deal-calls-live.test.ts`). The gate ran all 22 standardised review calls three full times: Pass 1 **20 / 22**, Pass 2 **20 / 22**, Pass 3 **19 / 22** (**65 of 66 functionally clean**).
+**Confirming release gate on 0.9.38 (2 January 2027): 59 of 66 real-AI runs passed raw native scorer checks** (66-run gate commit `5c576b6`; live commit `984716d` adds `/privacy` version-history wording, 90-day n8n contact-clearing sync, neutral prompt example and updated privacy/usage tests; unmodified native scorer `tests/unit/deal-calls-live.test.ts`). The gate ran all 22 already-known review calls (used for fixes) three full times: Pass 1 **20 / 22**, Pass 2 **20 / 22**, Pass 3 **19 / 22** (by our own reading of the seven flags, **65 of 66 are functionally clean**).
 
 - **Agreed money, rates, value, payments, tax and dates:** **0 of 66** unblocked runs had a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (on full or smaller steps), tax or date.
 - **Privacy:** **66 of 66** runs kept every private remark and private lowest price out of client copy.
@@ -28,7 +28,7 @@ OfferProof, the Proposal Generator at [offerproof-ten.vercel.app](https://offerp
 | 1, 2, 3 | `review6-19` | `private 4,400` | Line 40 (wrong-chat £4,400 remark) was kept private 3 / 3 (`"private": [40]`). `4,400` matched only the pre-confirmation sum `£2,950 + £2,450 - £1,000 deposit = £4,400` while approval is blocked until `Use £4,900` is pressed |
 | 3 only | `review6-21` | `answered who_decides` | Genuine 1-of-66 single-run omission of `who_decides` (passed Passes 1 and 2) |
 
-**Earlier 0.9.37 gate and live review:** 32 of 37 passed on the locked 37-run gate (0.00523 US dollars / 0.41p per proposal average; 14.9 seconds average wall time), and an independent live check of 0.9.37 on a brand-new unseen call plus the 5-page PDF rated it **9.5 out of 10**.
+**Earlier 0.9.37 gate and AI review:** 32 of 37 passed on the locked 37-run gate (0.00523 US dollars / 0.41p per proposal average; 14.9 seconds average wall time), and a review by an AI assistant (Claude) on the preview copy of 0.9.37 (one new call and the PDF wording) rated 0.9.37 at **9.5 out of 10** (0.9.38 has not been reviewed yet).
 
 **Earlier unseen benchmarks:**
 - **0.9.9 (30 December 2026):** 8 of 10 unseen calls passed every check.

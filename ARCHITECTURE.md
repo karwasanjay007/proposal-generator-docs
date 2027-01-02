@@ -465,8 +465,8 @@ taken out of the message before it is passed on. The log has no set end.
 A second n8n workflow, at the address in the setting `USAGE_LOG_URL`, writes one row for each client link that was asked
 for. A webhook takes the event, a code step turns it into the cells of a row, and the row is found again by its ID and
 written to the owner's Google Sheet. An approval gets a row of its own; a later event waits 12 seconds, so that the row is
-there, and changes its own cells only. Each night at 02:15 the workflow marks the links that have ended. It clears no cell of a row.
-Outside the time of testing the client's email address and phone number are cleared from the record when the link is stopped.
+there, and changes its own cells only. Each night at 02:15 the workflow marks the links that have ended and clears expired client contact details (`Client email`, `Client phone` and `Client details until` -> `"Deleted"`) once their expiry passes (90 days at most while testing, or 7 days after validity outside testing), keeping every other cell of the row intact.
+Pressing "Delete it now" (while testing) or "Stop this link" (outside testing) also clears those three contact cells to `"Deleted"` at once.
 The version history of our record sheet can keep a cleared email address or phone number for longer. The workflow keeps no data of its runs. The columns are in
 [the data model](docs/data-model.md#the-record-of-use). The same run fills the empty cells of older rows and never changes a filled one.
 

@@ -206,15 +206,14 @@ a proposal and nothing I promised or priced slips in unseen.
 | AC-E1.F11.3 | Given a reply in which a line of a proposal part names an amount of money, when it arrives, then the line is dropped, so every price on the page is the consultant's own. | `tests/unit/fit.test.ts` |
 | AC-E1.F11.4 | Given a reply with no piece of work, more than three, an id used twice or a text over the length limit, when it is checked after the cut, then it is refused and the failure message is shown. | `tests/unit/doc.test.ts` |
 
-### E1.F12 R-63, R-11: One AI service and one model
+### E1.F12 R-63, R-11: One AI service and two fixed model roles
 
-As the owner, I want one AI service and one model behind the product, so that every call is read the same way and goes to
-one place only.
+As the owner, I want one AI service and two fixed model roles behind the product (`deepseek/deepseek-v4.1-flash` for reading, writing and chat; `google/gemini-3.5-flash-lite` with `meta/muse-ember-1.1` backup for the independent second check), so that every call is read and audited the same way and goes to one service only.
 
 | # | Acceptance criterion | Test |
 | --- | --- | --- |
 | AC-E1.F12.1 | Given the setting `OPENROUTER_API_KEY` missing or blank, when the service is chosen, then there is none, and the path without the model is taken. | `tests/unit/provider.test.ts` |
-| AC-E1.F12.2 | Given the key, when any other setting names a model or another service, then the service and the model stay the same, and no other service is named in the code. | `tests/unit/provider.test.ts` |
+| AC-E1.F12.2 | Given the key, when any other setting names a model or another service, then the service and the fixed model roles stay the same, and no other service is named in the code. | `tests/unit/provider.test.ts`, `tests/unit/review14-fixes.test.ts` |
 | AC-E1.F12.3 | Given a request that breaks off at once with nothing yet shown, when the proposal is written, then the service is asked once more in the same request. | `tests/unit/deal-route.test.ts` |
 | AC-E1.F12.4 | Given a request to the AI service, when it is sent, then it asks for providers that do not collect data. | `tests/unit/model.test.ts` |
 
@@ -810,12 +809,12 @@ improve it without reading anybody's work.
 | AC-E3.F9.5 | Given a proposal from the user's own call, when the Send card shows, then the box to share the call is not ticked; the tick alone sends nothing, and only "Share it for 7 days" does. An email address may be left out; one that is not whole holds the button back. | `tests/e2e/short-link.spec.ts` |
 | AC-E3.F9.6 | Given a shared call, when it is kept, then it ends after 7 days, its page shows the call and leads to the proposal, and the owner's row gets the email address and a link to this product only. | `tests/unit/link-store.test.ts`, `tests/e2e/short-link.spec.ts` |
 | AC-E3.F9.7 | Given a shared call, when "Delete it now" is pressed, also after the client link was stopped and the page was reloaded, then the copy opens no more, and the record says that the user deleted it and on which day, keeping its other cells; nobody else can delete it or put a call on that row. | `tests/e2e/short-link.spec.ts`, `tests/e2e/live-link.spec.ts`, `tests/unit/link-store.test.ts`, `tests/unit/usage-flow.test.ts` |
-| AC-E3.F9.8 | Given a client link whose last day has passed, when the list is tidied at night, then it reads "Ended", and no cell of any row is cleared. | `tests/unit/usage-flow.test.ts` |
+| AC-E3.F9.8 | Given a client link whose last day has passed or a row whose "Client details until" date has passed, when the list is tidied at night, then an ended link reads "Ended", expired `Client email`, `Client phone` and `Client details until` cells read "Deleted", and every other cell of the row stays intact. | `tests/unit/usage-flow.test.ts` |
 | AC-E3.F9.9 | Given a failed write to the record of use, when it can be tried again, then it is; a clearing that failed is asked for again later. | `tests/unit/sharing-generic.test.ts` |
 | AC-E3.F9.10 | Given a site whose address ends in vercel.app, when the first page is opened, then it says above "Write the proposal" that the call and the proposal are kept and read, and no page or common question says the opposite. | `tests/unit/test-phase.test.ts`, `tests/e2e/test-phase.spec.ts` |
 | AC-E3.F9.11 | Given that time, when the proposal of an own call is approved, then the call and the proposal are kept for 90 days at most with no box to tick; the sample call is not. | `tests/unit/test-phase.test.ts`, `tests/e2e/test-phase.spec.ts` |
 | AC-E3.F9.12 | Given a kept call, when its transcript link or its PDF link is opened, then the call stands on the page, or the PDF is made and saved, also after the client link was stopped. | `tests/e2e/test-phase.spec.ts`, `tests/unit/usage-flow.test.ts` |
-| AC-E3.F9.13 | Given that time, when "Stop this link" is pressed, then the record keeps the links, the email and the phone; when "Delete it now" is pressed, the copy is deleted and its links are cleared. | `tests/unit/test-phase.test.ts` |
+| AC-E3.F9.13 | Given that time, when "Stop this link" is pressed, then the record keeps the links, the email and the phone until expiry or deletion; when "Delete it now" is pressed, the kept copy is deleted and `Client email`, `Client phone` and `Client details until` are cleared to "Deleted" at once (while keeping the rest of the row). | `tests/unit/test-phase.test.ts`, `tests/unit/usage-flow.test.ts` |
 | AC-E3.F9.14 | Given a site on an address of its own, when it is built, then the time of testing is over, with every sentence that tells of it. | `tests/unit/test-phase.test.ts` |
 | AC-E3.F9.15 | Given a row of the record of use, when it is written or tidied, then no cell is empty, and a filled cell is not changed by the filling. | `tests/unit/usage-flow.test.ts` |
 

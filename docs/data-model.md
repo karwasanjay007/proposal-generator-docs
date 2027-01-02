@@ -4,7 +4,7 @@ This page describes OfferProof version 0.9.38, live at https://offerproof-ten.ve
 
 There is no account and no database of customers. The draft stays on the person's own device. The server side keeps four
 things: a locked copy of an approved proposal, which it cannot read; a call and its proposal, only when the consultant
-chose to share them; and one row of use for each client link, with no name and no price in it, and with the client's contact details, which stay in the record until the owner clears them, or, outside the time of testing, until the link is stopped; and a log of help messages. The version history of our record sheet can keep a cleared email address or phone number for longer.
+chose to share them (or automatically for 90 days at most while testing); and one row of use for each client link, with no name and no price in it, and with the client's contact details, which are cleared to "Deleted" at once on "Delete it now" (while testing) or "Stop this link" (outside testing) and automatically by the nightly run once their expiry passes (90 days at most while testing, or 7 days after validity outside testing); and a log of help messages. The version history of our record sheet can keep a cleared email address or phone number for longer.
 
 ## Where data is kept
 
@@ -15,7 +15,7 @@ On the person's own device:
 | The draft: the call, "Your details", the proposal with its deal and what the client asked for, the approval with its reference | `localStorage`, key `offerproof.draft.v1` | This browser only | Until the person clears it |
 | A draft that could not be read | `localStorage`, key `offerproof.draft.unreadable` | This browser only | Until the person drops it or clears the browser |
 | Whether the lines not from the call have been read | `localStorage`, key `offerproof.seen.v1` | This browser only | Until a new proposal is written or the person clears it |
-| The client's email address and phone number, typed on the Send card | `localStorage`, key `offerproof.sendto.v1`; for an own call also the record of use | This browser, and the owner in the record of use; they are in no link, proposal or PDF | Here until "Start again", a new proposal, or the person clears it; cleared from the record when the link is stopped, and on no set day. The version history of our record sheet can keep a cleared email address or phone number for longer. |
+| The client's email address and phone number, typed on the Send card | `localStorage`, key `offerproof.sendto.v1`; for an own call also the record of use | This browser, and the owner in the record of use; they are in no link, proposal or PDF | Here until "Start again", a new proposal, or the person clears it; cleared from the record to "Deleted" at once on "Delete it now" (while testing) or "Stop this link" (outside testing), and automatically by the nightly run once expiry passes (90 days at most while testing, or 7 days after validity outside testing). The version history of our record sheet can keep a cleared email address or phone number for longer. |
 | The short links made here, each with its secret and the code that stops it | `localStorage`, key `offerproof.links.v1` | This browser only | The last 200, until the person clears them |
 | The calls shared from here, each with its secret and the code that deletes it | `localStorage`, key `offerproof.shared.v1` | This browser only | Until "Delete it now", or the person clears them; one that has ended is no longer shown |
 | The month and how many proposals were written in it | The cookie `offerproof_month` | This browser, and the server when the page asks it for something | 40 days after the last proposal; a new month starts at none |
@@ -28,7 +28,7 @@ On the server side:
 | --- | --- | --- | --- |
 | The approved proposal, locked | A private file store at the hosting, in London | Whoever holds the short client link. The server and the owner cannot: the key is never sent | Until 7 days after "valid until" (capped at a year and seven days from today), or until "Stop this link" |
 | A call and its proposal, when the consultant shared them | The same store, locked with a secret of its own | The owner, who gets the link to it, and whoever holds that link | 7 days, or until "Delete it now" |
-| The record of use | The owner's private Google Sheet, written by an n8n workflow | The owner | The row stays until the owner deletes it, and no run clears a cell of it. Outside the time of testing the client's contact details are cleared from the record when the link is stopped. When a shared call is deleted, the row says so and keeps its cells. The version history of our record sheet can keep a cleared email address or phone number for longer. |
+| The record of use | The owner's private Google Sheet, written by an n8n workflow | The owner | The row itself stays until the owner deletes it, keeping all non-contact cells intact. For an own call, the client's contact cells (`Client email`, `Client phone`, `Client details until`) are cleared to "Deleted" at once on "Delete it now" (while testing) or "Stop this link" (outside testing), and automatically by the nightly run once expiry passes (90 days at most while testing, or 7 days after validity outside testing). The version history of our record sheet can keep a cleared email address or phone number for longer. |
 | The daily counts (40 proposals, 10 AI runs of the sample, 40 typed questions, 20 help messages, 40 copies kept, 100 stops, 400 short links opened) | The server's memory, by visitor address | The server | Until the server restarts, a day at most |
 | A help message, its answer, its category, its urgency and the session id | A row in the help bot's sheet, as plain text | The owner | Until the owner deletes it |
 
@@ -83,7 +83,7 @@ first deploy there, and nothing below holds any more.
 | The call and the proposal | Kept with every approval of an own call that makes a short link, with no box to tick, as a shared call is: the same store, the same page `/kept` |
 | For how long | 90 days at most, or until "Delete it now" under the client link or a deletion request to info@sai4b.com |
 | "Stop this link" | Closes the client link. The copy, the client's email address and the phone number stay in the record |
-| The row of the record | No cell of it is cleared, by a press or by a nightly run. After "Delete it now" the cell "Delete on" reads "Copy deleted by the user on" with the day |
+| The row of the record | Pressing "Delete it now" sets `Delete on` to `"Copy deleted by the user on"` with the day and clears `Client email`, `Client phone` and `Client details until` to `"Deleted"` at once; the nightly run at 02:15 also clears those three contact cells to `"Deleted"` once 90 days have passed. Every other cell of the row stays intact. The version history of our record sheet can keep a cleared email address or phone number for longer |
 | Not kept | The sample call, and a proposal that is not approved |
 | Where it is said | Above "Write the proposal", beside "Approve", in the privacy notice, the guide and the common questions, and by the help assistant |
 
@@ -106,9 +106,9 @@ same proposal has a row of its own. Over the day's limit of copies there is no r
 | Email | The address the consultant typed when sharing, "Not given", or "Not shared" |
 | Call and proposal | "Not shared", or the link to the shared copy. The link opens nothing once the copy is deleted or has ended |
 | Delete on | "Nothing to delete", or the day the shared copy ends; after "Delete it now", "Copy deleted by the user on" with the day |
-| Client email | The client's address, for an own call only; "Sample call" for the sample. Outside the time of testing the cell reads "Deleted" once the link is stopped |
-| Client phone | The client's phone number, or "Not given". Outside the time of testing the cell reads "Deleted" once the link is stopped |
-| Client details until | The last day of the link, or 90 days at most while OfferProof is being tested. Outside the time of testing the cell reads "Deleted" once the link is stopped; during testing "Delete it now" deletes the copy and clears the client's contact details |
+| Client email | The client's address, for an own call only; "Sample call" for the sample. Cleared to "Deleted" at once on "Delete it now" (while testing) or "Stop this link" (outside testing), and automatically by the nightly run once "Client details until" has passed |
+| Client phone | The client's phone number, or "Not given". Cleared to "Deleted" at once on "Delete it now" (while testing) or "Stop this link" (outside testing), and automatically by the nightly run once "Client details until" has passed |
+| Client details until | The last day of the link (outside testing), or 90 days at most while OfferProof is being tested. Cleared to "Deleted" at once on "Delete it now" (while testing) or "Stop this link" (outside testing), and automatically by the nightly run once that date has passed |
 | Transcript link | The shared copy, opened at the call, or "Not shared" |
 | PDF link | The shared copy, which makes the PDF of the proposal and saves it, or "Not shared" |
 | AI model | The model or models that were asked for this proposal; "Not recorded" when the product did not measure it |
@@ -119,7 +119,7 @@ same proposal has a row of its own. Over the day's limit of copies there is no r
 
 A value that begins like a formula is kept as text. Days with a time are in United Kingdom time, as "2027-01-08 14:32". A corrected
 address or number replaces the one in the row. The workflow keeps no data of its runs. Each night at
-02:15 it marks the links that have ended and fills the empty cells of older rows; it clears no cell. Outside the time of testing the client's contact details are cleared from the record at once on "Stop this link". The version history of our record sheet can keep a cleared email address or phone number for longer. A failed write is tried up to three times. A sheet that cannot be reached costs a row, not a proposal. When a clearing
+02:15 it marks the links that have ended, clears expired client contact details (`Client email`, `Client phone` and `Client details until` -> `"Deleted"`) once `"Client details until"` has passed (90 days at most while testing, or 7 days after validity outside testing), and fills empty cells of older rows; every other cell of the row stays intact. Pressing "Delete it now" (while testing) or "Stop this link" (outside testing) also clears those three contact cells at once. The version history of our record sheet can keep a cleared email address or phone number for longer. A failed write is tried up to three times. A sheet that cannot be reached costs a row, not a proposal. When a clearing
 fails, the link route answers `owed: true` and the browser asks again on a later visit.
 
 ## What this does not do

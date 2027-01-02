@@ -255,7 +255,7 @@ This journey starts on the client page: approve a proposal, then press "Open the
 8. The page shows the long link, which holds the proposal itself.
 9. The route adds one row to the record of use: an id, the date and time, the reference, and whether it was the sample or the
    user's own call. For an own call the row also holds the client's email address and, when given, phone number. They are
-   cleared from the record when the link is stopped, and on no set day. The version history of our record sheet can keep a cleared email address or phone number for longer. Over the 40 saves of a day, no row is written.
+   cleared from the record to "Deleted" at once on "Delete it now" (while testing) or "Stop this link" (outside testing), and automatically by the nightly run once expiry passes (90 days at most while testing, or 7 days after validity outside testing). The version history of our record sheet can keep a cleared email address or phone number for longer. Over the 40 saves of a day, no row is written.
 10. The client opens the short link.
 11. The client page asks the route for the locked copy by its id.
 12. The route reads the copy from the store.
@@ -285,7 +285,7 @@ This journey starts on the client page: approve a proposal, then press "Open the
 34. The record says under "Delete on" that the user deleted the copy, and on which day. The row keeps its other cells, and its links open nothing any more.
 35. The route answers that it is done.
 36. The page says "Deleted. OfferProof no longer has that call."
-37. Each night at 02:15 the record of use marks the links that have ended. No cell is cleared. The version history of our record sheet can keep a cleared email address or phone number for longer.
+37. Each night at 02:15 the record of use marks the links that have ended and clears expired client contact details (`Client email`, `Client phone` and `Client details until` -> `"Deleted"`) once `"Client details until"` has passed (90 days at most while testing, or 7 days after validity outside testing); every other cell of the row stays intact. The version history of our record sheet can keep a cleared email address or phone number for longer.
 
 While OfferProof is being tested, steps 22, 25 to 28 and 30 go another way. There is no box to tick: the call and the proposal are kept right after the
 approval, for 90 days at most, and the page says "We keep this call and its proposal." When the link is stopped, the client's email and phone number stay for 90 days at most until "Delete it now" is pressed (or deletion is requested via info@sai4b.com).

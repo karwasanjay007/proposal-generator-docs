@@ -5,7 +5,7 @@
 | | |
 | --- | --- |
 | Live link | [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app) |
-| Version | 0.9.38 (commit `4a7a14f`; verified app code commit `5c576b6`) |
+| Version | 0.9.38 (live commit `984716d`; 66-run gate commit `5c576b6`) |
 | Last full run on a local copy | Unit tests: on 0.9.38 (`npm run check`, 115/115 files, 3,114 passed, 0 failed), below. Screen tests: the full set on 30 Dec 2026, on 0.9.0. After each, only the tests that a change touches |
 | Last run with the real AI | 2 Jan 2027, on 0.9.38 (`5c576b6`): confirming 3x22 = 66-run gate on the unmodified native scorer, plus read-only live smoke verification on 0.9.38 |
 | The AI service on the live link | OpenRouter with two fixed model roles: `deepseek/deepseek-v4.1-flash` (reading, writing, chat, help) and `google/gemini-3.5-flash-lite` (backup `meta/muse-ember-1.1`) for the independent second check (`/api/audit`). See [known limits](#known-limits) |
@@ -14,10 +14,11 @@
 
 Each row names the version it was run on.
 
-On **0.9.38** (2 January 2027, app code commit `5c576b6`, release commit `4a7a14f` adding only `CHECKPOINT.md`), the confirming release gate ran **all 22 review calls three times (66 real-AI runs)** using the unmodified native scorer (`tests/unit/deal-calls-live.test.ts`):
-- **59 of 66 runs passed** raw native scorer checks (Pass 1: 20/22, Pass 2: 20/22, Pass 3: 19/22; 65 of 66 functionally clean).
+On **0.9.38** (2 January 2027, 66-run gate commit `5c576b6`; live commit `984716d` adds `/privacy` version-history wording, 90-day n8n contact-clearing sync, neutral prompt example and updated privacy/usage tests), the confirming release gate ran **all 22 already-known review calls three times (66 real-AI runs)** using the unmodified native scorer (`tests/unit/deal-calls-live.test.ts`):
+- **59 of 66 runs passed** raw native scorer checks (Pass 1: 20/22, Pass 2: 20/22, Pass 3: 19/22; by our own reading of the seven flags, 65 of 66 are functionally clean).
 - **0 of 66 unblocked runs** had a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (in full or smaller steps), tax, date or leaked private remark.
 - **Unit tests and type check (`npm run check`):** 0 TypeScript errors, **115 of 115 test files, 3,114 passed, 0 failed** (all 4 failures from 0.9.37 fixed, including the `"cancel any time with 30 days notice"` bug).
+- **Last unseen benchmark:** 8 of 10 on 0.9.9. **0.9.38 has not been reviewed yet** on unseen calls (the earlier 9.5 out of 10 score was from a review by an AI assistant (Claude) on the preview copy of 0.9.37, one new call and the PDF wording).
 - **Every 0.9.37 audit fault passed 3 of 3:** `review6-01` (named-staff hourly pay privacy), `review6-05` (`who also signs` countersign), `review6-06` (refused website redo under "What is not included"), `review6-14` & `review6-18` (payment plans), `review6-16` (recurring weekly check-in promise), `review6-19` (second team 250 hours / £22/hr + £950 later phase), and `review6-22` (66% share + smaller-step deposit).
 
 **All seven raw scorer flags in the 66-run 0.9.38 gate:**
@@ -32,10 +33,10 @@ On **0.9.38** (2 January 2027, app code commit `5c576b6`, release commit `4a7a14
 
 | Suite | Where | Command | Result |
 | --- | --- | --- | --- |
-| Unit tests: the rules in code | Clean clone of 0.9.38 (`4a7a14f`) via `deploy.ps1` | `npm run check` (`tsc --noEmit && vitest run`) | On 0.9.38: **0 TypeScript errors; 115 of 115 files, 3,114 passed, 0 failed**, 2 known misses marked, 38 live/holdout tests skipped |
-| Confirming 3x22 = 66-run release gate | 0.9.38 (`5c576b6`), real AI, unmodified native scorer | `tests/unit/deal-calls-live.test.ts` (3 full passes of `review6-01` to `review6-22`) | On 0.9.38: **59 of 66 passed** raw scorer checks (65 of 66 functionally clean); 0 unblocked agreed money/date/payment/tax/privacy failures. All 7 raw flags listed above |
-| Live production read-only smoke verification | Live link (`0.9.38`) | Read-only check of `/VERSION`, `/COMMIT`, `/reading`, `/reading/c`, `/`, `/privacy`, `/terms` | On 0.9.38: **all pass** (`/VERSION` = `0.9.38`, `/COMMIT` = `4a7a14ffc560`, `/reading` and `/reading/c` = `404`, front page clean, `/privacy` names Smart AI for Business, `info@sai4b.com`, and `90 days at most`) |
-| Earlier: locked 37-run gate and independent live review on 0.9.37 | Live link (`0.9.37`) | Locked 37-run gate + unseen call & 5-page PDF review | On 0.9.37: 32 of 37 passed; independent live review rated 0.9.37 at **9.5 out of 10** |
+| Unit tests: the rules in code | Clean clone of 0.9.38 (`984716d`) via `deploy.ps1` | `npm run check` (`tsc --noEmit && vitest run`) | On 0.9.38: **0 TypeScript errors; 115 of 115 files, 3,114 passed, 0 failed**, 2 known misses marked, 38 live/holdout tests skipped |
+| Confirming 3x22 = 66-run release gate | 0.9.38 (`5c576b6`), real AI, unmodified native scorer | `tests/unit/deal-calls-live.test.ts` (3 full passes of 22 already-known calls, `review6-01` to `review6-22`) | On 0.9.38: **59 of 66 passed** raw scorer checks (by our own reading of the seven flags, 65 of 66 are functionally clean); 0 unblocked agreed money/date/payment/tax/privacy failures. All 7 raw flags listed above |
+| Live production read-only smoke verification | Live link (`0.9.38`) | Read-only check of `/VERSION`, `/COMMIT`, `/reading`, `/reading/c`, `/`, `/privacy`, `/terms` | On 0.9.38: **all pass** (`/VERSION` = `0.9.38`, `/COMMIT` = `984716d...`, `/reading` and `/reading/c` = `404`, front page clean, `/privacy` names Smart AI for Business, `info@sai4b.com`, `90 days at most` and the record sheet version history) |
+| Earlier: locked 37-run gate and AI review on 0.9.37 | Preview and live link (`0.9.37`) | Locked 37-run gate + review by an AI assistant (Claude) on the preview copy, one new call and the PDF wording | On 0.9.37: 32 of 37 passed; review by an AI assistant (Claude) on the preview copy of 0.9.37 (one new call and the PDF wording) rated 0.9.37 at **9.5 out of 10** (0.9.38 has not been reviewed yet) |
 | Regression unit tests added for 0.9.30 to 0.9.38 fixes | Local copy of 0.9.38 | `npx vitest run tests/unit/review8-fixes.test.ts tests/unit/review10-fixes.test.ts tests/unit/review14-fixes.test.ts tests/unit/review16-fixes.test.ts tests/unit/review18-fixes.test.ts tests/unit/review21-fixes.test.ts tests/unit/review22-fixes.test.ts` | On 0.9.38: all pass |
 | Earlier: unit tests on 0.9.10 | Local copy | `npx vitest run` | On 0.9.10: 2,709 passed, 2 known misses marked, 38 skipped |
 | The points of an outside review of 0.9.8 and what ten unseen calls showed on 0.9.9, each in several shapes | Local copy, fixed readings | `npx vitest run tests/unit/review-of-0-9-8.test.ts` | On 0.9.10: 99 of 99. On the code of 0.9.8, 40 of the first 73 fail |
@@ -238,8 +239,7 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 - The five proposals a month are counted in the user's browser, because there is no sign-in. Another browser, or a cleared one,
   starts at five again. The limit of 40 a day for one connection stands behind it.
 - The record of use holds what a browser reports. It is a count, not proof. The client's contact details are cleared from the
-  record when the link is stopped, outside the time of testing, and on no set day. When a shared call is deleted, the row says so and
-  keeps its cells. The version history of our record sheet can keep a cleared email address or phone number for longer. Only the owner can read that history.
+  record to "Deleted" at once on "Delete it now" (while testing) or "Stop this link" (outside testing), and automatically by the nightly run once their expiry passes (90 days at most while testing, or 7 days after validity outside testing); every other cell of the row stays intact. The version history of our record sheet can keep a cleared email address or phone number for longer. Only the owner can read that history.
 - The store of the locked copies is on a free plan. When it is full or does not answer, the Send card gives the long link.
 - The client's chat reads one proposal and nothing else. It does not remember a question after the page is closed,
   and the consultant does not see what was asked unless the client sends it.

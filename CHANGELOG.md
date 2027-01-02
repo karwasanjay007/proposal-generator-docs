@@ -42,11 +42,11 @@ Released. Live at https://offerproof-ten.vercel.app. Fixes every finding from th
 - **Spoken minutes recovered from fractional hours:** when a call states minutes per day (such as `"20 mins a day each"`) and the AI converts it to fractional hours, code now recovers the exact spoken minutes instead of dropping the team (`review6-19` second team 3/3 pass).
 - **First-person countersign and later-vs-refused clarity:** detects first-person co-signers (`"I also have to countersign..."`, `review6-05` 3/3 pass) and separates optional future-phase prices from refused items (`review6-19` fuel tracker £950 3/3 pass).
 - **Meta-prompts and independent second check strengthened:** generic prompt guidance keeps named staff hourly pay private (`review6-01` 3/3), captures refused items under "What is not included" (`review6-06` 3/3), keeps recurring check-in promises (`review6-16` 3/3), and keeps each audit finding single-topic.
-- **Standardised 22-call review suite and confirming 66-run gate:** all 22 review answer files now match the unmodified native scorer schema and are guarded by unit tests. Across 3 full passes x 22 calls = 66 real-AI runs on verified code commit `5c576b6`: **59 of 66 passed** raw scorer checks (65 of 66 functionally clean), with **0 unblocked runs** having a wrong agreed price, monthly fee, hourly rate, yearly value, payment plan, tax setting, calendar date or leaked private remark. All 7 raw flags are listed in [the report](REPORT.md#latest-results).
+- **Standardised 22-call review suite and confirming 66-run gate:** all 22 review answer files now match the unmodified native scorer schema and are guarded by unit tests. Across 3 full passes x 22 already-known calls = 66 real-AI runs on verified code commit `5c576b6`: **59 of 66 passed** raw scorer checks (by our own reading of the seven flags, 65 of 66 are functionally clean), with **0 unblocked runs** having a wrong agreed price, monthly fee, hourly rate, yearly value, payment plan, tax setting, calendar date or leaked private remark. All 7 raw flags are listed in [the report](REPORT.md#latest-results). 0.9.38 has not been reviewed by an AI reviewer on unseen calls yet.
 
 ## Version 0.9.37 (2 January 2027)
 
-Released, then superseded the same day by 0.9.38 (independent review: 9.5 out of 10).
+Released, then superseded the same day by 0.9.38 (review by an AI assistant (Claude) on the preview copy, one new call and the PDF wording: 9.5 out of 10).
 
 - **Same payment dates on every step:** a fixed deposit agreed for ordering or signing stays exact and due at that same upfront moment on every smaller price step, across the client page, WhatsApp, email, PDF and client chat; only the remaining payment changes.
 - **Deterministic block on a missed team:** code scans non-private call lines for working time or staff hourly rates not covered by the teams in the deal and blocks approval, quoting that line, until settled.
@@ -64,7 +64,7 @@ Released, then superseded the same day by 0.9.37.
 
 ## Version 0.9.35 (2 January 2027)
 
-Tested on preview (independent review: 8.5 out of 10).
+Tested on preview (review by an AI assistant (Claude) on the preview copy: 8.5 out of 10).
 
 - **Unified deal and audit guards:** stopped yearly recurring fee sums (e.g. £90/month x 12) from ever being offered as a one-off build price button, preserved per-team hourly rates when editing one team, blocked approval if yearly value goes blank when pay was discussed, prevented second-check audit loops, and kept added milestone dates on the client page.
 
