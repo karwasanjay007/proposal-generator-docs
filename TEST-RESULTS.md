@@ -28,6 +28,8 @@ OfferProof, the Proposal Generator at [offerproof-ten.vercel.app](https://offerp
 | 1, 2, 3 | `review6-19` | `private 4,400` | Line 40 (wrong-chat £4,400 remark) was kept private 3 / 3 (`"private": [40]`). `4,400` matched only the pre-confirmation sum `£2,950 + £2,450 - £1,000 deposit = £4,400` while approval is blocked until `Use £4,900` is pressed |
 | 3 only | `review6-21` | `answered who_decides` | Genuine 1-of-66 single-run omission of `who_decides` (passed Passes 1 and 2) |
 
+**Fresh unseen baseline spot-check on 0.9.38 (2 January 2027, commit `984716d`):** **2 of 2 passed** on two newly written unseen UK calls run by us through the 0.9.38 preview copy with the unmodified native scorer (a 31-line multi-team dental lab call and 10-line timber yard rough notes with a private floor price trap; 18 to 22 seconds each; exact hours, rates, prices, payment splits, rules, refusals, later-phase estimate and zero private leaks). Note: these were our own fresh test calls, not an external review; 0.9.38 has not been reviewed by Claude yet.
+
 **Earlier 0.9.37 gate and AI review:** 32 of 37 passed on the locked 37-run gate (0.00523 US dollars / 0.41p per proposal average; 14.9 seconds average wall time), and a review by an AI assistant (Claude) on the preview copy of 0.9.37 (one new call and the PDF wording) rated 0.9.37 at **9.5 out of 10** (0.9.38 has not been reviewed yet).
 
 **Earlier unseen benchmarks:**
