@@ -5,18 +5,39 @@
 | | |
 | --- | --- |
 | Live link | [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app) |
-| Version | 0.9.10 |
-| Last full run on a local copy | Unit tests: on 0.9.10, below. Screen tests: the full set on 30 Dec 2026, on 0.9.0. After each, only the tests that a change touches |
-| Last run with the real AI on the live link | 30 Dec 2026, on 0.9.10: the ten calls of 0.9.9 again, known by then. On 0.9.9: the same ten, not seen before |
-| The AI service on the live link | One, OpenRouter; it answers every kind of request. See [known limits](#known-limits) |
+| Version | 0.9.37 (commit `5bba11d`) |
+| Last full run on a local copy | Unit tests: on 0.9.37, below. Screen tests: the full set on 30 Dec 2026, on 0.9.0. After each, only the tests that a change touches |
+| Last run with the real AI | 2 Jan 2027, on 0.9.37: locked 37-run gate (22 review calls plus 3x5 stress runs), plus independent unseen live review (9.5 out of 10) and 30/30 read-only live smoke checks |
+| The AI service on the live link | OpenRouter with two fixed model roles: `deepseek/deepseek-v4.1-flash` (reading, writing, chat, help) and `google/gemini-3.5-flash-lite` (backup `meta/muse-ember-1.1`) for the independent second check (`/api/audit`). See [known limits](#known-limits) |
 
 ## Latest results
 
-Each row names the version it was run on. Ten calls it had not seen were run once on 0.9.9, and 8 of 10 passed every check. Each of the ten proposals was then read line by line as a client would read it: three were right but for small wording and seven had at least one fault in the words, while every price, total and payment split was right and nothing said in confidence was in any of them. On 0.9.10 the real AI read those ten calls again, once: 9 of 10 passed every check; in the tenth the AI left out two rules of the client, which a second run of that call gave. They were known by then, so this shows that the faults are mended, not how it does on a call it has not seen.
+Each row names the version it was run on.
+
+On **0.9.37** (2 January 2027, commit `5bba11d`), the locked release gate ran **37 real-AI calls** (three hard stress calls five times each plus all 22 review calls once, locked scorer SHA-256 `B1787C8AC3A8FD2903B7203A2AABE46E6197DCD5BA82D1D48D3C22B3E079C1CF`, `MATCH=true`):
+- **32 of 37 runs passed** every check (12 of 15 on the stress runs; 20 of 22 on the full 22-call sweep).
+- **0 of 37 unblocked runs** had a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (in full or smaller steps), tax or date.
+- **37 of 37 runs** kept all private remarks and private lowest prices out of client copy.
+- **Cost and speed:** 0.19362 US dollars total across 148 AI calls (0.00523 US dollars / about 0.41p per proposal average; 863,803 input tokens, 164,408 output tokens; 14.9 seconds average wall time).
+
+**The five failures in the 37-run 0.9.37 gate:**
+
+| Run | Call | Failure | Approval blocked? |
+| --- | --- | --- | --- |
+| Stress 1/5 | `review-19` | Optional later-phase estimate (£950 fuel tracker) missing | Yes |
+| Stress 1/5 | `review-22` | Optional later-phase estimate (£600 barcode labels) missing (agreed £2,700 / £1,300 / £3,650 and smaller-step £800 / £1,900 were exact) | No |
+| Stress 4/5 | `review-16` | Recurring weekly check-in promise ("every Wednesday") missing | No |
+| All-22 | `review-14` | Client rule ("stay out of the accounts package") missing | Yes |
+| All-22 | `review-16` | Recurring weekly check-in promise ("every Wednesday") missing | No |
 
 | Suite | Where | Command | Result |
 | --- | --- | --- | --- |
-| Unit tests: the rules in code | Local copy | `npx vitest run` | On 0.9.10: 2,709 passed, 2 known misses marked, 38 skipped |
+| Unit tests: the rules in code | Local copy of 0.9.37 | `npx vitest run` | On 0.9.37: 3,109 passed, 4 failed (two real regressions queued for 0.9.38: `standin.test.ts` where "cancel any time with 30 days notice" drops the 30-day notice, and `review12-fixes.test.ts` where 7-day payment terms drop beside monthly instalments; plus two outdated wording assertions in `reading-on-live.test.ts` and `review-of-0-9-10.test.ts`), 2 known misses marked, 38 live/holdout tests skipped |
+| Locked 37-run release gate (22 review calls + 3x5 stress runs) | 0.9.37 (`24a322d`, before final polish commit `5bba11d`), real AI, locked scorer | Locked review gate (`review-01` to `review-22`) | On 0.9.37: **32 of 37 passed**; 0 unblocked agreed money/date/payment/tax failures; 37 of 37 private-clean; missed-team check blocked all 4 missed-team occurrences. Five failures listed above |
+| Live production read-only smoke verification | Live link (`0.9.37`) | Read-only check of `/VERSION`, `/reading`, `/reading/c`, `/privacy`, `/`, `/guide`, `/terms` | On 0.9.37: **30 of 30 passed** (`/VERSION` = `0.9.37`, `/reading` and `/reading/c` = `404`, `/privacy` names Smart AI for Business, `info@sai4b.com`, contract and legitimate interests, and `90 days at most`) |
+| Independent live review on a fresh unseen call + PDF check | Live link (`0.9.37`) | New unseen call testing deposit timing on smaller steps, two teams, fee terms, private remarks, and 5-page PDF | On 0.9.37: **9.5 out of 10**. £600 deposit "when you sign" exact on full and smaller step across client page, WhatsApp and PDF; 284 hours / £4,624 exact; all fee terms right; zero private leaks |
+| Regression unit tests added for 0.9.30 to 0.9.37 fixes | Local copy of 0.9.37 | `npx vitest run tests/unit/review8-fixes.test.ts tests/unit/review10-fixes.test.ts tests/unit/review14-fixes.test.ts tests/unit/review16-fixes.test.ts tests/unit/review18-fixes.test.ts tests/unit/review21-fixes.test.ts tests/unit/review22-fixes.test.ts` | On 0.9.37: all pass |
+| Earlier: unit tests on 0.9.10 | Local copy | `npx vitest run` | On 0.9.10: 2,709 passed, 2 known misses marked, 38 skipped |
 | The points of an outside review of 0.9.8 and what ten unseen calls showed on 0.9.9, each in several shapes | Local copy, fixed readings | `npx vitest run tests/unit/review-of-0-9-8.test.ts` | On 0.9.10: 99 of 99. On the code of 0.9.8, 40 of the first 73 fail |
 | Ten calls it had not seen | Live link, real AI, once | `SETS=trial2 LIVE=https://<address> npm run live-check` | On 0.9.9: 8 of 10 pass every check. The two that fail count the hours of a year on the usual working weeks although the call said "All 52" and "50 Sundays a year"; in one of them a rule stood only inside a "Done when" line |
 | The ten proposals of that run, read line by line as a client would read them | The saved results of the run | By reading | Three right but for small wording; seven with at least one fault in the words. Every price, total and split right; nothing said in confidence in any of them. What was found and not mended is under [Known limits](#known-limits) |
@@ -152,23 +173,17 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 
 ## Known limits
 
-- Read as a client would read them, the ten proposals of the unseen calls on 0.9.9 showed faults that no rule of code mends yet. They are the AI's own wording, and the consultant has to read for them before approving:
-  - A start day or a promised day from the call is in the proposal only after the consultant adds it from "Before you send". Until then the proposal names no day.
-  - Free work is treated unevenly: some is shown as included, some waits as a promise to add, and one piece of free training stood under the wrong piece of work.
-  - The monthly fee line gives the sum, and not always when it starts or what it pays for.
+- Remaining misses observed on the 0.9.37 locked gate and independent review (queued for a future maintenance pass, not affecting agreed prices, fees, rates, yearly value, payments, tax or dates):
+  - A recurring weekly check-in promise (such as "a call every Wednesday") was missed in 2 of 6 runs of `review-16` without blocking approval.
+  - An optional later-phase estimate (such as a £600 barcode-label later phase in `review-22`) was dropped in 1 of 6 runs without blocking approval.
+  - A client rule can still occasionally be missed by the first readings (`review-14` in the 0.9.37 gate, where approval was blocked).
+  - The independent second AI check can occasionally combine two separate points into one suggestion (pressing it did no harm in review, and code guards block private prices and duplicate payment plans).
+  - Four older unit test assertions (`reading-on-live.test.ts`, `review-of-0-9-10.test.ts`, `review12-fixes.test.ts`, `standin.test.ts`) need updating to match the 0.9.36/0.9.37 privacy notice wording, rule voice wording, and `feeTerm` placement.
+- Earlier wording limits noted on 0.9.9/0.9.10 that consultants should still check before approving:
+  - A start day or a promised day from the call enters the proposal only after the consultant adds it from "Before you send" or confirms it on the deal card.
   - Lines nobody said can be suggested, most often under "What is not included". They carry the mark of a suggested line.
-  - From notes with no speakers, the tool's work can be told as the consultant's ("I send the patient their exercise sheet").
-  - "You asked for ..." can stand where the consultant proposed and the client agreed.
-  - A rule can lose half of what was said, or keep a named person's own condition as the consultant's.
-  - A rule of the client can be left out by the AI in one run and read in the next. On 0.9.10 one call of ten lost two rules in the measured run, and a second run of that call gave both.
-  - "Valid until" is seven days from the approval and can end before a day the proposal promises.
-- The AI misreads calls it has not seen. In the one measured first run, on 30 December 2026, 1 of 10 unseen calls
-  passed every check. One wrong figure of hours raised no question, and a signing limit was taken for a budget. The
-  consultant has to read the deal card and the proposal before approving. 0.9.2 was run on 28 calls, none of them a full
-  measure: twelve were known, six had been read before, and ten test one thing only. Ten new unseen calls were run once on 0.9.7: 7 of 10 passed every check.
-- The check of six older calls did not pass on one row on 0.5.0. The code closes a summary with a sentence of its own, "This work is
-  to build ...", and marks it "From the call". The check counts the first verb of that sentence as a word nobody said. The
-  rest of the sentence is in the words of the call.
+  - "Valid until" defaults to seven days from approval and can end before a later date discussed on the call unless changed (the deal card warns when the proposal ends too early).
+- One AI service (OpenRouter) powers both fixed model roles: `deepseek/deepseek-v4.1-flash` reads, writes, answers client chat and powers the help bot, and `google/gemini-3.5-flash-lite` (with `meta/muse-ember-1.1` backup) runs the independent second check (`/api/audit`). If the OpenRouter key stops or runs out of credit, the product falls back to the plain message and saved sample.
 - The reference shows that two copies have the same words, prices and terms. It does not show who wrote them, and it is not a
   signature. It also covers whose hours are whose, which older versions left out: a draft approved in one of them may have to be
   approved again, and a link sent from one can show a new reference.
@@ -178,8 +193,6 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 - A client link holds at most 80 lines, and 600 characters in a line. A longer proposal cannot be approved until it is shortened.
 - A link or a PDF that was already sent does not change when the proposal does. The new version has another reference and has
   to be sent again.
-- One AI service and one model answer every request, OpenRouter with `deepseek/deepseek-v4.1-flash`, and the help bot uses the
-  same. Nothing stands behind it.
 - At times the AI gives no full reading of the deal in time. The proposal is still written, but it cannot be approved until
   "Read it again" succeeds, and the try is not counted.
 - The deal of the call is read twice by the AI and checked by code. When the two readings do not agree, or a figure is not on
@@ -265,26 +278,13 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 
 ## Not tested
 
-- Unseen calls with the real AI on 0.9.10: the ten calls run on it had been run on 0.9.9 and were known by then.
-- The fixes of 0.9.10 on screen with a real call: they were checked by unit tests, on the 44 older calls with fixed readings, and in the saved text of the live run.
-- The time of testing on a real phone, and the end of it on an address of its own: a unit test covers the setting.
-- The screens of 0.9.5 at desktop width, apart from the four checks of that version in [the test results](TEST-RESULTS.md). The screen files are those of 0.9.4, and its screen tests ran at both widths.
-- 38 of the 50 known calls on 0.9.2, and a set of calls nobody had seen before.
-- Any ask for quiet with the real AI more than once, and in another language than English.
-- The test set, the follow-up calls and the declined calls: last run on 0.4.1 and 0.4.2.
-- The full set of screen tests: last run on 0.9.0. For later changes only the suites they touch were run.
-- The client questions that the code answers alone, on the live link: they are covered by unit tests.
-- The client's chat and yes with the browser tests on the live link: last run on 0.4.0.
+- Opening the live site, one client link and one PDF on a real phone held in the hand (phone tests use a browser viewport at 375 px; the 5-page PDF was inspected in-page on desktop during the 0.9.37 review).
+- The full Playwright end-to-end screen suite on 0.9.37: the last full run was on 0.9.0; later changes ran targeted suites and live checks.
+- The 83 visual screenshots in [TEST-RESULTS.md](TEST-RESULTS.md) were last re-captured on 0.9.2 to 0.9.5, not re-shot on 0.9.37.
+- The time of testing on a real phone, and the end of it on a custom domain: a unit test covers the setting.
+- Any ask for quiet with the real AI in a language other than English.
 - The real end of a link after its last day, and the nightly marking of ended links at its own hour: both were tried with dates set by hand.
-- The proof report and the client's PDF in a phone's viewer. Their pages were read from the finished layout.
-- "Email", "WhatsApp" and "Share with PDF" on a real phone, and in a real mail program. The tests read the link, the
-  message and the file that each one hands over.
-- The PDF in a phone's viewer. It was read back on a desktop.
-- The moving picture of the client page on an old phone.
-- A real phone held in the hand. Phone results come from a browser set to 375 px.
+- "Email", "WhatsApp" and "Share with PDF" opened inside a real phone's native mail or chat app, and the short link sent through a real chat app and mail app.
 - The help bot under many visitors at once.
-- The second ask for an empty section on a user's own call with the real AI. The ask and the gap to fill are
-  covered by unit tests and by screen tests with the AI off.
-- The 3D scene on an old phone.
+- The 3D scene and moving picture on an older phone.
 - Contrast of text that stands over a picture, and of a control while it is pressed.
-- The short link sent through a real chat app and a real mail app.

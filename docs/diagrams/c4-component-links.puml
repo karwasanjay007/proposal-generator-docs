@@ -1,9 +1,13 @@
 @startuml c4-component-links
 !include <C4/C4_Component>
 LAYOUT_TOP_DOWN()
-title OfferProof: components of the question and link routes (C4 level 3)
+title OfferProof: components of the second check, question and link routes (C4 level 3)
 
-Container(web, "Browser app", "TypeScript, React", "Every screen; posts the call and a client's question; locks and unlocks the copies")
+Container(web, "Browser app", "TypeScript, React", "Every screen; posts the call, audit request and a client's question; locks and unlocks the copies")
+Container_Boundary(audit, "Second check route (app/api/audit/route.ts)") {
+  Component(acheckin, "Audit request", "app/api/audit/route.ts, lib/proposal-audit.ts", "Sends the numbered call and finished client copy (page, steps, terms, value, messages) to the second model")
+  Component(aguard, "Audit guard", "lib/proposal-audit.ts, lib/scope.ts, lib/call-sense.ts", "Verifies quotes, calendar dates, share direction and sums in code; blocks private floors and replaces lines in place")
+}
 Container_Boundary(ask, "Question route (app/api/ask/route.ts)") {
   Component(qcheck, "Question check", "lib/ask.ts, lib/link.ts, lib/redact.ts, lib/rate.ts", "Length, shape, personal details replaced, the daily count, the proposal as numbered lines")
   Component(qmodel, "Question request", "lib/ask-model.ts, lib/provider.ts", "One request with a fixed reply shape")
@@ -16,8 +20,12 @@ Container_Boundary(link, "Link route (app/api/link/route.ts)") {
 }
 ContainerDb_Ext(copies, "Locked copies", "Private file store")
 System_Ext(usage, "Record of use", "An n8n workflow and the owner's sheet")
-System_Ext(ai, "AI service", "OpenRouter, model deepseek/deepseek-v4.1-flash")
+System_Ext(ai, "AI service", "OpenRouter: deepseek/deepseek-v4.1-flash (chat) and google/gemini-3.5-flash-lite (second check, with backup)")
 
+Rel(web, acheckin, "Posts call and client copy", "JSON")
+Rel(acheckin, ai, "Second AI check", "HTTPS")
+Rel(acheckin, aguard, "Checks findings in code")
+Rel_U(aguard, web, "Sends verified one-press fixes", "JSON")
 Rel(web, qcheck, "Posts a typed question with the proposal", "JSON")
 Rel(web, lcheck, "Sends and fetches locked copies", "JSON")
 Rel(qcheck, qmodel, "Then")

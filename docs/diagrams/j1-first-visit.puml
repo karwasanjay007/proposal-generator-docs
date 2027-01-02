@@ -6,8 +6,9 @@ box "OfferProof"
 participant "Browser app\napp/page.tsx" as W <<container>>
 database "Browser storage\nofferproof.draft.v1" as S <<store>>
 participant "Proposal route\napp/api/proposal/route.ts" as A <<container>>
+participant "Second check route\napp/api/audit/route.ts" as AU <<container>>
 end box
-participant "OpenRouter\ndeepseek-v4.1-flash" as R <<external>>
+participant "OpenRouter\ndeepseek-v4.1-flash &\ngemini-3.5-flash-lite" as R <<external>>
 == Paste the call ==
 U -> W : open the live link
 W --> U : the first page, with the menu and the box for the call.\nThe footer leads to /guide, /privacy and /terms
@@ -25,7 +26,7 @@ else a key is set
 opt the user's own call
 A -> A : lib/census.ts lists the figures said, each with its line
 A -> R : two requests side by side: what was agreed, and what each figure means.\nOne slower than 11 seconds is asked again beside itself
-A -> A : lib/deal-proof.ts sets the two side by side,\nlib/deal.ts checks both against the lines.\nlib/fee-cover.ts and lib/said-promises.ts find\nwhat the fee pays for and each condition.\nWhat is open becomes a question
+A -> A : lib/deal-proof.ts sets the two side by side,\nlib/deal.ts checks both against the lines,\ninverts remainder shares, counts all year as 52 weeks,\nand blocks approval on any missed team line.\nlib/fee-cover.ts and lib/said-promises.ts find\nwhat the fee pays for and each condition
 opt both readings found no business at all
 A --> W : a notice. Nothing is written or counted
 end
@@ -36,9 +37,15 @@ end
 A -> R : one streamed request to write the proposal,\nwithout the lines either reading marked as private\nand the replies to them (lib/hushed.ts)
 A --> W : "found", then "writing"
 A -> A : lib/fit.ts cuts the reply to the limits, keeps promises and money out
-A -> A : lib/doc.ts pulls the quotes, lib/deal-apply.ts puts in\npieces, prices, dates, payment and hours.\nlib/last-look.ts and lib/client-gate.ts go over the result
+A -> A : lib/doc.ts pulls the quotes, lib/deal-apply.ts puts in\npieces, prices, fee terms, same deposit dates on every step,\npayment and hours. lib/scope.ts blocks conflicting totals,\npayment plans and blank yearly value.\nlib/last-look.ts and lib/client-gate.ts go over the result
 A --> W : "done", with the proposal
 W -> W : count one in the month's cookie, never for the sample or an unread call
+opt an own call with AI enabled
+W -> AU : post the numbered call and finished client copy
+AU -> R : independent second AI check (gemini-3.5-flash-lite, with backup)
+AU -> AU : lib/proposal-audit.ts verifies quotes, dates, sums,\nand blocks private floor prices and private lines
+AU --> W : verified findings with in-place one-press fixes
+end
 end
 opt the call was not read
 W --> U : Approve is off, "Read it again"

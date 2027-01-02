@@ -42,8 +42,9 @@ package "Browser storage: localStorage (each device)" <<browser>> {
       bothRight : TEXT[] <<NULL>>
       heldBack : Held[] <<NULL>>
       savedShare : NUMBER <<NULL>>
-      terms : first, then, tax, parts, days, rate <<NULL>>
+      terms : first, then, tax, parts, days, rate, intro, feeTerm <<NULL>>
       termsSaid : kind, quote, line, state [] <<NULL>>
+      audit : AuditFinding[] <<NULL>>
       deal : DealView <<NULL>>
       dealMissed : BOOLEAN <<NULL>>
       dealUnread : BOOLEAN <<NULL>>

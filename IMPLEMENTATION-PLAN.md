@@ -1,6 +1,6 @@
 # OfferProof: implementation plan
 
-This page describes version 0.9.10, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.9.37, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
 [the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).
@@ -16,7 +16,7 @@ repository.
 
 | Setting | What it does |
 | --- | --- |
-| `OPENROUTER_API_KEY` | The key of the one AI service, OpenRouter. The model, `deepseek/deepseek-v4.1-flash`, stands in the code |
+| `OPENROUTER_API_KEY` | The key of the AI service, OpenRouter. Two fixed model roles stand in code: `deepseek/deepseek-v4.1-flash` for reading, writing, chat and help, and `google/gemini-3.5-flash-lite` (backup `meta/muse-ember-1.1`) for the independent second AI check (`/api/audit`) |
 | `MODEL_OFF` | `1` switches the AI off whatever keys are set |
 | `HELP_BOT_URL` | The address of the help bot. Without it the Help page says the assistant is off |
 | `USAGE_LOG_URL` | The address of the n8n flow that writes the record of use. Without it nothing is recorded |
@@ -118,6 +118,9 @@ Unit tests, run with `npx vitest run` (`tests/unit`; the files whose names end i
 | `never-lost.test.ts` | Fifteen checks and forty calls written apart: promises, questions and conditions whose words look like a confidence, a refusal or small talk stay in; two wordings are marked as known misses |
 | `test-phase.test.ts` | The time of testing: what is kept and for how long, that a stop clears nothing, that no page says the opposite, and that it is off on an address of its own |
 | `site-pages.test.ts` | The privacy notice, the terms of use and the guide; one wording for contact details cleared from the record |
+| `review8-fixes.test.ts`, `review10-fixes.test.ts`, `review12-fixes.test.ts` | Shared-work hour guards, private floor isolation across mixed lines, savings warnings blocking approval, per-step WhatsApp/email breakdowns, and free training/support preservation |
+| `review14-fixes.test.ts`, `review16-fixes.test.ts`, `review18-fixes.test.ts` | Independent second AI check (`/api/audit`, `lib/proposal-audit.ts`), in-place replacement of payment plans and rules without duplicates, blocking conflicting totals/payments and blank yearly value, keeping yearly recurring fees off one-off price buttons, and preserving milestone dates |
+| `review21-fixes.test.ts`, `review22-fixes.test.ts` | Privacy controller (`Smart AI for Business`), `info@sai4b.com`, 90-day retention cap, remainder-share inversion ("what would be left?"), "all year" = 52 weeks, monthly fee minimum/notice terms across all outputs, deterministic missed-team approval block, same upfront deposit timing on every smaller step, and later-work price recovery |
 | `tests/live-check.mjs` | `npm run live-check` runs `tests/deal/fresh/calls` and `tests/deal/known` with the real AI and writes one summary. `SETS=trial LIVE=https://<address> npm run live-check` runs the ten unseen calls in `tests/trial/calls`, on 0.9.6 or later |
 
 Screen tests, run with `MODEL_OFF=1 npx playwright test --workers=1` (41 files in `tests/e2e`, three of them for the live link; the command
@@ -455,9 +458,24 @@ Each phase ended in something that runs. The tests of a phase were written first
 | Contacts, expiry, the PDF's link and letters, limits | `lib/share.ts`, `lib/short-link.ts`, `lib/pdf-file.ts`, `lib/rate.ts`, `components/LiveLinks.tsx` | `sharing-generic.test.ts` |
 | Checks on every push and before a release | `.github/workflows/check.yml`, `deploy.ps1` | `npm run check` |
 
-### What stays out, what stays in, and the pages for readers
+### Second AI check, deterministic blockers, fee terms and step-payment alignment (0.9.30 to 0.9.37)
 
-Version 0.9.10. 2,709 unit tests pass on a copy taken from the repository. Ten calls it had not seen were run once on 0.9.9, and 8 of 10 passed every check. Each of the ten proposals was then read line by line as a client would read it: three were right but for small wording and seven had at least one fault in the words, while every price, total and payment split was right and nothing said in confidence was in any of them. On 0.9.10 the real AI read those ten calls again, once: 9 of 10 passed every check; in the tenth the AI left out two rules of the client, which a second run of that call gave. They were known by then, so this shows that the faults are mended, not how it does on a call it has not seen.
+Version 0.9.37 is live at https://offerproof-ten.vercel.app. On 0.9.37 (commit `5bba11d`), 3,109 unit tests pass (4 older test assertions need updating after 0.9.36/0.9.37 wording and `feeTerm` changes, 2 known misses marked, 38 live/holdout tests skipped). On the locked 37-run release gate with the real AI, **32 of 37 passed**, **0 of 37** unblocked runs had a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (in any step), tax or date, and **37 of 37** were private-clean. Read-only live smoke checks passed 30 of 30, and an independent live review rated 0.9.37 at 9.5 out of 10. All five failures from the gate are listed in [the report](REPORT.md#latest-results).
+
+| Slice | Files | The check that proves it |
+| --- | --- | --- |
+| Experimental `/reading` route switched off on live (404) and link removed from front page | `components/Start.tsx`, `app/reading/`, `app/api/reading/` | `reading-on-live.test.ts`, live smoke check |
+| Independent second AI check with grounded quotes, code checks, private floor guard and in-place one-press fixes | `app/api/audit/route.ts`, `lib/proposal-audit.ts`, `components/AuditCard.tsx`, `lib/writer-trial.ts` | `review14-fixes.test.ts`, `review16-fixes.test.ts`, `review18-fixes.test.ts` |
+| Deterministic block on conflicting bundle totals, duplicate payment plans, conflicting fees/dates, and blank yearly value | `lib/scope.ts` (`pageContradictions`), `components/BeforeYouSend.tsx`, `components/Send.tsx` | `review16-fixes.test.ts`, `review18-fixes.test.ts`, `review21-fixes.test.ts` |
+| Deterministic block on a missed team (non-private working time or staff hourly rate missing from `deal.times`) | `lib/deal.ts`, `components/DealCard.tsx` | `review22-fixes.test.ts`, 0.9.37 locked gate |
+| Remainder-share inversion ("what would be left?") and "all year" = 52 weeks | `lib/deal.ts`, `lib/proposal-audit.ts` | `review21-fixes.test.ts`, `review22-fixes.test.ts` |
+| Monthly fee terms (minimum term, notice period, stop at any time) across deal card, steps, client page, PDF, messages and chat | `lib/fee.ts`, `lib/terms.ts`, `lib/deal.ts`, `lib/deal-apply.ts`, `lib/share.ts` | `review21-fixes.test.ts` |
+| Same upfront deposit timing on every smaller price step (exact deposit amount and moment preserved; only remainder changes) | `lib/terms.ts` (`isUpfrontMoment`, `depositOnly`), `lib/scope.ts`, `lib/share.ts` | `review22-fixes.test.ts`, live 0.9.37 review |
+| Privacy notice updated to Smart AI for Business, `info@sai4b.com`, contract + legitimate interests, and 90 days at most (`TEST_DAYS = 90`) | `lib/test-phase.ts`, `lib/site-pages.ts`, `app/privacy/page.tsx` | `site-pages.test.ts`, `test-phase.test.ts`, live smoke check |
+
+### What stays out, what stays in, and the pages for readers (0.9.6 to 0.9.10)
+
+Historical milestone: on 0.9.10, 2,709 unit tests passed and 9 of 10 known calls from 0.9.9 passed every check (8 of 10 when unseen on 0.9.9).
 
 | Slice | Files | The check that proves it |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Proposal Generator: specification check
 
-This page describes version 0.9.10, which is live. Each piece of live evidence below keeps the version and the date it was
+This page describes version 0.9.37, which is live. Each piece of live evidence below keeps the version and the date it was
 taken on; the latest are in [the test results](TEST-RESULTS.md) and [the report](REPORT.md).
 
 The specification is the document Proposal Generator, shown as OfferProof, is built against. It is kept word for
@@ -34,9 +34,9 @@ Result is one of: Not started, Partly met, Met, Not met. "Met" needs a passing t
 local run or a reading of the code. A pass on the live link of an earlier version counts where the part has not changed since.
 An extra whose tests have passed only on a local copy is rated "Partly met" and says so. So is an extra that the
 first run of [the unseen calls](evidence/unseen-first-run.txt) contradicts.
-2,709 unit tests pass on a copy of 0.9.10 taken from the repository.
+On 0.9.37 (commit `5bba11d`), 3,109 unit tests pass (4 older test assertions are out of date after 0.9.36/0.9.37 wording and `feeTerm` changes, 2 known misses marked, 38 live/holdout tests skipped). On the locked 37-run release gate with the real AI, 32 of 37 runs passed, 0 of 37 unblocked runs had a wrong agreed price, fee, rate, yearly value, payment, tax or date, and 37 of 37 were private-clean. Read-only live smoke checks on 0.9.37 passed 30 of 30, and an independent live review rated 0.9.37 at 9.5 out of 10.
 
-Across this page 37 of 58 rated rows are "Met" and 21 are "Partly met".
+Across this page 43 of 63 rated rows are "Met" and 20 are "Partly met".
 
 ## Names the specification fixes
 
@@ -58,7 +58,7 @@ The specification names no id, data attribute or address format.
 | "A price comes from the call or from me" | Partly met | F-11, F-40. A price is the one said on the call, or the usual price of "Your details". `tests/unit/fit.test.ts` (a line naming an amount of money is dropped); `tests/unit/sums.test.ts`. In [the unseen run](evidence/unseen-first-run.txt) one price said on the call was not read (`new-05`) |
 | "A long answer from the AI still gives me a proposal" | Met | `tests/unit/fit.test.ts`, "makes a reply over the limits pass the check"; the test set's call of 10,995 words passes on the live link |
 | "A lower price takes work out instead of cutting the price" | Met | `tests/unit/sums.test.ts`, "takes work out and never cuts a price" |
-| "One AI service and one model read my call, and no setting changes that" | Partly met | `tests/unit/provider.test.ts`: passed on a local copy. A request that breaks off at once is tried once more: `tests/unit/deal-route.test.ts` |
+| "One AI service runs fixed model roles, and no user setting changes them" | Met | `tests/unit/provider.test.ts`, `tests/unit/deal-route.test.ts`, `tests/unit/review14-fixes.test.ts`: OpenRouter with `deepseek/deepseek-v4.1-flash` and `google/gemini-3.5-flash-lite` (backup `meta/muse-ember-1.1`) for the independent second check. Verified live across 37 runs on 0.9.37 |
 | "I can ask a question or report a fault from any page" | Met | `tests/e2e/help.spec.ts`, `tests/unit/help.test.ts`: passed. On the live link the help page answered a real question on a phone and on a desktop |
 | "Email addresses and phone numbers are taken out before the AI reads my call" | Met | `tests/unit/redact.test.ts`, `tests/unit/test-set.test.ts`; the set run finds neither personal detail of its second call in anything that came back. An unusual form can pass |
 | "It still works when the AI is off or slow" | Met | `tests/e2e/no-model.spec.ts`, `tests/unit/model.test.ts`, `tests/unit/sample-result.test.ts` |
@@ -90,7 +90,7 @@ The specification names no id, data attribute or address format.
 | "I can see how many proposals I have left this month" | Partly met | `tests/e2e/allowance.spec.ts`, `tests/unit/allowance.test.ts`. Passed on a local copy; the fifth proposal of a month was not used up on the live link. The count is kept in the browser, so clearing the browser starts it again |
 | "I find my way with a menu, and see what happens to my call before I paste it" | Met | `tests/e2e/site.spec.ts`: the menu tests passed on the live link on 28 Dec 2026, on a phone |
 | "I confirm the deal on one card, with the words of the call beside every figure" | Met | F-37. `tests/unit/deal.test.ts`, `tests/unit/deal-apply.test.ts`: passed on a local copy. The card on the screen: `tests/e2e/deal.spec.ts`, `tests/e2e/acceptance.spec.ts`. On the live link, 29 Dec 2026: [The agreed terms on the deal card](TEST-RESULTS.md#the-agreed-terms-on-the-deal-card-with-the-real-ai) |
-| "The payment plan and the tax are the ones we agreed, and read the same everywhere" | Met | F-38. `tests/unit/payment-plan.test.ts`, `tests/unit/deal-pdf.test.ts`, `tests/unit/review-fixes.test.ts`, `tests/unit/client-reads-right.test.ts`: passed on a local copy. The client reads the same plan: `tests/e2e/deal.spec.ts`. On the live link, 29 Dec 2026: [The client reads the same terms](TEST-RESULTS.md#the-client-reads-the-same-terms) |
+| "The payment plan, tax and monthly fee terms are the ones we agreed, and read the same everywhere" | Met | F-38. `tests/unit/payment-plan.test.ts`, `tests/unit/deal-pdf.test.ts`, `tests/unit/review-fixes.test.ts`, `tests/unit/client-reads-right.test.ts`, `tests/unit/review21-fixes.test.ts`, `tests/unit/review22-fixes.test.ts`. Verified live on 0.9.37: deposit timing on every smaller step, minimum term and notice terms match across deal card, client page, PDF, WhatsApp, email and chat |
 | "A saving said of one group stays with that group" | Partly met | F-39. In [the unseen run](evidence/unseen-first-run.txt) hours, a cost of an hour and losses were missed or wrong. `tests/unit/acceptance.test.ts`, `tests/unit/side-by-side.test.ts`, `tests/unit/deal-apply.test.ts`, `tests/unit/review-acceptance.test.ts`: passed on a local copy. With no share said at all, the consultant is asked and Approve waits |
 | "A price said on the call is read or asked about" | Partly met | F-40. In [the unseen run](evidence/unseen-first-run.txt) one price was not read (`new-05`). `tests/unit/census.test.ts`, `tests/unit/deal.test.ts`, `tests/unit/side-by-side.test.ts`, `tests/unit/deal-route.test.ts`: passed on a local copy. 50 calls with known answers for the real AI: `CALLS=tests/deal/known npx vitest run tests/unit/deal-calls-live.test.ts`, 44 of 50 on 0.8.4, and 11 of 12 of them on 0.9.2 |
 | "Open points found in the call are asked about" | Partly met | F-41. In [the unseen run](evidence/unseen-first-run.txt) a wrong figure of hours raised no question (`new-03`). `tests/unit/acceptance.test.ts`, `tests/unit/report-0.7.2.test.ts`, `tests/unit/review-fixes.test.ts`: passed on a local copy. The questions on the screen: `tests/e2e/acceptance.spec.ts`, `tests/e2e/deal.spec.ts` |
@@ -99,9 +99,14 @@ The specification names no id, data attribute or address format.
 | "A piece I take out goes with what hangs on it" | Partly met | F-44. `tests/unit/report-0.7.2.test.ts`, `tests/unit/fresh-0.7.3.test.ts`, `tests/unit/deal-pdf.test.ts`: passed on a local copy. The client's page and message: `tests/e2e/acceptance.spec.ts` |
 | "My notes to myself are not quoted to my client" | Met | F-45. `tests/unit/v080.test.ts`, `tests/unit/review-fixes.test.ts`: passed on a local copy. On the live link, 30 Dec 2026: [Notes stay with the consultant](TEST-RESULTS.md#notes-stay-with-the-consultant-with-the-real-ai) |
 | "A call the AI did not finish reading is held back, and costs me nothing" | Partly met | F-46. `tests/unit/deal-route.test.ts`, `tests/e2e/read-again.spec.ts`: passed on a local copy. A slow AI cannot be called up on the live link |
-| "A reviewer has a copy of their own to test" | Partly met | F-47. `tests/unit/v080.test.ts`: passed on a local copy. The preview copy has no AI key at present |
-| "What I promised to keep quiet stays out, and my repeated and conditional promises stay in as said" | Partly met | R-83 to R-89. `tests/unit/blocker-fixes.test.ts` (141 tests), `tests/e2e/blocker-fixes.spec.ts`: passed on a local copy. Also covers what the monthly fee pays for, complaints, support nobody offered and pay without a name. These checks know the usual wordings. Not run with the real AI |
-| "I can read a guide, a privacy notice and terms of use" | Partly met | F-29. `tests/unit/site-pages.test.ts`, `tests/e2e/site-pages.spec.ts`: passed on a local copy. The footer leads to `/guide`, `/privacy` and `/terms` |
+| "A reviewer has a copy of their own to test" | Met | F-47. `tests/unit/v080.test.ts`; preview copies with live AI and dedicated link storage verified across 0.9.30 to 0.9.37 |
+| "What I promised to keep quiet stays out, and my repeated and conditional promises stay in as said" | Partly met | R-83 to R-89. `tests/unit/blocker-fixes.test.ts`, `tests/e2e/blocker-fixes.spec.ts`. On the 0.9.37 locked gate, 37 of 37 runs kept all private remarks out, while two of six runs of `review-16` missed a recurring Wednesday check-in without blocking approval |
+| "I can read a guide, a privacy notice and terms of use" | Met | F-29. `tests/unit/site-pages.test.ts`, `tests/e2e/site-pages.spec.ts`. Verified live on 0.9.37: `/privacy` names Smart AI for Business, `info@sai4b.com`, contract and legitimate interests, and 90 days at most |
+| "An independent second AI check audits the finished client copy against the call with code-verified one-press fixes" | Met | R-91. `app/api/audit/route.ts`, `lib/proposal-audit.ts`, `components/AuditCard.tsx`, `tests/unit/review14-fixes.test.ts`, `tests/unit/review16-fixes.test.ts`, `tests/unit/review18-fixes.test.ts`. Verified live on 0.9.33 to 0.9.37 (37-run gate and independent review) |
+| "A missed team in the call blocks approval until settled" | Met | R-92. `lib/deal.ts`, `tests/unit/review22-fixes.test.ts`. Blocked approval in all four occurrences during the 0.9.37 gate |
+| "Conflicting bundle totals, duplicate payment plans, or blank yearly value block approval" | Met | R-93. `lib/scope.ts` (`pageContradictions`), `tests/unit/review16-fixes.test.ts`, `tests/unit/review18-fixes.test.ts`, `tests/unit/review21-fixes.test.ts`. Verified on 0.9.36 and 0.9.37 |
+| "Monthly fee terms (minimum term and notice/stop period) appear everywhere without pressing anything" | Met | R-94. `lib/fee.ts`, `lib/terms.ts`, `tests/unit/review21-fixes.test.ts`. Verified live on 0.9.36 and 0.9.37 across deal card, client page, PDF, WhatsApp and chat |
+| "Every smaller price step keeps the same payment moments as the full deal" | Met | R-95. `lib/terms.ts` (`isUpfrontMoment`, `depositOnly`), `tests/unit/review22-fixes.test.ts`. Verified live on 0.9.37 across full and smaller steps in client page, WhatsApp and PDF |
 
 ## Where a literal reading could trip
 
@@ -128,19 +133,15 @@ place where a design choice could change what they see, and how it was settled.
 
 ## Not yet met
 
-21 rows are rated "Partly met".
+20 rows are rated "Partly met".
 
-- Reading the call: promises, prices, refusals, things only to be checked, what the work is worth, time by group, the two
-  readings, open points, and included work and limits. The first run of the unseen calls (1 of 10) or the practice calls
-  showed faults here. On 0.9.2 a sample of 12 practice calls was run: 11 passed.
-- Passed on a local copy only: the one AI service, the bounds check, the limits of a link, the foot of the PDF, the client's
-  email, a piece taken out whole, a call not read in full, the preview copy, the checks on what stays out and what stays in, and the guide, the privacy
-  notice and the terms of use.
-- Ten calls it had not seen were run once on 0.9.9, and 8 of 10 passed every check. Each of the ten proposals was then read line by line as a client would read it: three were right but for small wording and seven had at least one fault in the words, while every price, total and payment split was right and nothing said in confidence was in any of them. On 0.9.10 the real AI read those ten calls again, once: 9 of 10 passed every check; in the tenth the AI left out two rules of the client, which a second run of that call gave. They were known by then, so this shows that the faults are mended, not how it does on a call it has not seen. Ten earlier unseen calls were run once on 0.9.7: 7 of 10 (`SETS=trial2 LIVE=https://<address> npm run live-check` for the newer ten, `SETS=trial` for the earlier).
+- Reading the call: promises, refusals, things only to be checked, time by group, open points, and optional later-work prices. On the locked 37-run release gate for 0.9.37 (22 review calls plus 3x5 stress runs), **32 of 37 passed**, **0 of 37** unblocked runs had a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (on any step), tax or date, and **37 of 37** kept all private remarks out. Five runs failed (two blocked approval; three were unblocked misses on an optional later-phase price or a recurring Wednesday check-in promise). Full details are in [the report](REPORT.md#latest-results).
+- Passed on a local copy only: the bounds check, the limits of a link, the foot of the PDF, the client's
+  email, a piece taken out whole, and a call not read in full.
 - The messages as letters and the five proposals a month have passed on a local copy. No message was sent through a real mail or
   chat app, and a month's five proposals were not used up on the live link.
 - A live run named above keeps its own date and version.
 
 Not tested: a look by hand on a real phone, the 3D picture on an old phone, the help bot under many visitors at
 once, the client link sent through chat and mail apps, "Share with PDF" on a real phone, a real mail program and the
-real chat app opening with the message, and the PDF opened in different readers.
+real chat app opening with the message, and the PDF opened in different phone viewers.

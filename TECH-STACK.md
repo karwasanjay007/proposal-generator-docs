@@ -1,6 +1,6 @@
 # OfferProof: tech stack
 
-This page describes version 0.9.10, live at https://offerproof-ten.vercel.app.
+This page describes version 0.9.37, live at https://offerproof-ten.vercel.app.
 
 It says how [the requirements](PRD.md) are built. Vendor facts were read from the vendors' public documentation on
 25 Dec 2026; each one carries its source. A fact that could not be read that day says "not verified".
@@ -27,13 +27,13 @@ It says how [the requirements](PRD.md) are built. Vendor facts were read from th
 | Layer | Choice | Why | Cheaper or simpler alternative considered | Cost a month |
 | --- | --- | --- | --- | --- |
 | Front end | One Next.js app (App Router, TypeScript). Plain CSS with the brand tokens file (`brand/tokens.css` in the resources repository). Fraunces and Inter through `next/font`, which serves them from the app's own address. No UI kit: the screens share one kit of parts of the app's own, `app/kit.css`. The 3D scene behind the start screen is drawn with three, loaded only in the browser. The chart of what the work is worth is SVG drawn by the page's own code. The guide (`/guide`), the privacy notice (`/privacy`) and the terms of use (`/terms`) are static pages of the same app (`lib/site-pages.ts`, `components/SitePage.tsx`) | One code base for the pages and the server routes; the owner's default hosting builds it without settings; the tokens already hold the colours for light and dark | A single static page with a separate function: fewer parts, but two things to deploy and no typed link between page and route. A UI kit: faster controls, but its look fights the brand and adds weight on a phone | 0 |
-| Back end | Four server routes in the same app, on the Node.js runtime. `app/api/link/route.ts` keeps, hands out and deletes the locked copies behind the short links. `app/api/ask/route.ts` answers a client's question ([the client's chat](#the-clients-chat)) and `app/api/help/route.ts` passes on a help message. `app/api/proposal/route.ts` writes the proposal: it checks the input, takes out email addresses and phone numbers, numbers the lines, asks the AI service ([three requests for one own call](#the-model)), says how far it is, and checks each whole reply against its schema | The key must stay on a server; everything else can run in the browser | Calling the model from the browser: no server at all, but the key would be public | 0 |
+| Back end | Five active server routes in the same app, on the Node.js runtime. `app/api/link/route.ts` keeps, hands out and deletes the locked copies behind the short links. `app/api/ask/route.ts` answers a client's question ([the client's chat](#the-clients-chat)) and `app/api/help/route.ts` passes on a help message. `app/api/proposal/route.ts` writes the proposal: it checks the input, takes out email addresses and phone numbers, numbers the lines, asks the AI service ([three requests for one own call](#the-model)), says how far it is, and checks each whole reply against its schema. `app/api/audit/route.ts` runs the independent second AI check (`lib/proposal-audit.ts`) against the finished client copy and verifies every quote, date and sum in code. (An earlier experimental `/reading` route is switched off and returns 404 on live) | The key must stay on a server; everything else can run in the browser | Calling the model from the browser: no server at all, but the key would be public | 0 |
 | Accounts and the draft | No accounts and no database of users or proposals. The draft and "Your details" are in the browser's `localStorage`, and so are the links made there with the codes that stop them | Nothing to sign in to, and only the browser that made a link can stop it | Accounts with a hosted database: a consultant's proposals would follow them across devices, but a sign-in would stand in front of the flow | 0 |
 | The store behind the short link | A private Vercel Blob store in London, reached with `@vercel/blob` from `lib/link-store.ts`. Each record holds a locked copy, a hash of the owner's code and the last day, and has a time to live, so it deletes itself | A link under 100 characters that no chat app cuts, and one that can be stopped. It is part of the hosting already in use, so there is no other account. The trade-off: a locked copy now stands on a server, and a short link needs the store to answer. When it does not, the long link is used | The long link alone, packed with lz-string after the `#`: nothing on a server, but chat apps cut it and it cannot be stopped. A key-value database: another service to run for the same few fields | 0, on the free plan |
 | The lock | AES-GCM through the browser's own Web Crypto (`lib/locked.ts`). The key is made from a secret of 128 bits that stands in the link after the `#` and never reaches the server; the record's id is made from the same secret by a separate hash | The server cannot read what it keeps, and a changed copy does not open. No library to load. The trade-off: a lost link cannot be recovered by anyone, and whoever holds the link can open it | A plain copy under a long random name: less code, but whoever can read the store could read every proposal. A cryptography library: one more package for what every browser has | 0 |
 | The record of use | An n8n flow (`n8n/offerproof-usage-record.json`) that writes one row for each approved proposal in the owner's private Google Sheet, reached at the address in `USAGE_LOG_URL` (`lib/usage.ts`). Each night it marks ended links, and clears no cell. It keeps no run data | The owner sees how the product is used with no page to build. A row holds no name, no price and no word of a call or a proposal; for an own call it holds the client's contact details, which are cleared from the record when the link is stopped, and on no set day. The version history of our record sheet can keep a cleared email address or phone number for longer. The trade-off: it is what a browser reports, not proof, and a sheet that is not reached costs a row, never a proposal | An analytics service: it would watch every visitor. A table with a page of its own: more to build and to guard | 0 on top of the n8n already in use |
 | The month's count | A cookie, `offerproof_month`, with the month and the number (`lib/allowance.ts`). The page counts a proposal when it arrives; the server refuses at five | Works with no sign-in and holds nothing about the person. The trade-off: clearing the browser starts the count again, and another browser counts by itself | A count for each account: it holds, but needs a sign-in | 0 |
-| AI model | OpenRouter with `deepseek/deepseek-v4.1-flash`: one service and one model, set in the code. Every request for a proposal has `response_format` of type `json_schema` and `strict: true`, temperature 0, reasoning off, provider preferences `require_parameters: true` and `data_collection: "deny"`, and is streamed. The detail is in [the model](#the-model) | One key to keep in credit, and one model that the tests describe. The schema makes the reply a shape code can check | The maker's own API: one fewer party sees the call, but another account. A second service behind the first: another key and another model to test | About 1.25 US dollars, estimated below |
+| AI models | OpenRouter with two fixed model roles set in code: `deepseek/deepseek-v4.1-flash` reads, writes and answers, and `google/gemini-3.5-flash-lite` (backup `meta/muse-ember-1.1`) runs the independent second AI check (`proposal_audit`). Every request has `response_format` of type `json_schema` and `strict: true`, temperature 0, reasoning off, provider preferences `require_parameters: true` and `data_collection: "deny"`. The detail is in [the model](#the-model) | One key to keep in credit, and an independent second model to catch plain-English misses that the first model shared, with every audit action verified in code | Relying on one model to audit itself, or adding a second provider account | About 2.60 US dollars a month at 500 proposals (measured at 0.00523 US dollars each) |
 | The PDF | `@react-pdf/renderer` 4, run in the browser (`lib/pdf-file.ts`, `components/pdf/ProposalDocument.tsx`, and `components/pdf/ProofReport.tsx` for the proof report). The library is loaded once a proposal is approved, or when the client opens the ways to send, so that a press hands the file over at once. The brand fonts are registered from TTF files in `public/fonts`: Fraunces SemiBold, and Inter Regular, Italic and SemiBold with Latin, Cyrillic and Greek letters | The proposal can be read only in the browser, so the file is made where the proposal is, and making it sends the proposal nowhere. Loading on the press keeps every page light | Making the PDF on the server: no library in the browser, but every download would send the proposal to it. The browser's own print: nothing to load, but the page differs from one browser and phone to the next | 0 |
 | The reference | SHA-256 in the app's own code (`lib/reference.ts`), worked out in the browser with no library and no request. What it covers is in [the data model](docs/data-model.md#the-reference) | Every page has the reference at once, while it is drawn, and the PDF and the messages use the same function | The browser's own `crypto.subtle`: no code to keep, but it answers later, not at once. A hashing library: one more package for one function | 0 |
 | Sending | No service. A `mailto:` link, a `wa.me` link, a draft address of Gmail (`mail.google.com`) or Outlook on the web (`outlook.office.com`), an email file with the PDF attached (`lib/mail-file.ts`) and the device's share sheet (`lib/share.ts`) open the person's own app with the message and the short link ready. No web page can put a file into a chat or a webmail draft, so the PDF goes with the message only through the share sheet and in the email file | The product sends no message, and the person reads the message and presses send | A mail service: the product would send in the consultant's name | 0 |
@@ -53,21 +53,19 @@ database of users added then.
 **Total a month:** 0 for hosting on the free tier, plus model spend. The owner sets the limit on the key; no figure for
 that limit is written here.
 
-### Estimated cost of a proposal
+### Measured cost of a proposal
 
-**This is an estimate, not a measurement.** No real spend was recorded for it.
+Measured across the locked 37-run release gate on 0.9.37 (148 AI requests: `deal_sheet`, `figures`, `proposal_reply` on `deepseek/deepseek-v4.1-flash`, plus `proposal_audit` on `google/gemini-3.5-flash-lite`):
 
-| | Assumed | Estimated cost |
+| | Measured (37-run gate, 0.9.37) | Average per proposal |
 | --- | --- | --- |
-| Input tokens for one proposal, three requests | 20,000 | 0.0010 US dollars |
-| Output tokens for one proposal | 6,000 | 0.0014 US dollars |
-| One proposal | | about 0.0025 US dollars |
-| 100 users writing five proposals each, 500 a month | | about 1.25 US dollars |
+| Input tokens (all four stages) | 863,803 | 23,346 |
+| Output tokens (all four stages) | 164,408 | 4,443 |
+| Total AI cost (USD) | 0.19362 US dollars | 0.00523 US dollars (about 0.41p) |
+| Average wall time | | 14.9 seconds |
+| 100 users writing five proposals each (500 a month) | | about 2.62 US dollars |
 
-The rates are those read on 25 Dec 2026 ([the model](#the-model)). The three requests for a practice call carry about
-10,000 input tokens on average and 15,000 at most, counted at four characters a token. The estimate doubles the average
-to allow for longer calls and retries. Output tokens are assumed. Hosts that do not collect data may charge more than
-the listed rate. The sample call, the client's chat and the help bot come on top.
+The sample call, the client's chat and the help bot come on top. Earlier estimates before the second AI check assumed 0.0025 US dollars per proposal.
 
 ## The model
 
@@ -84,24 +82,19 @@ read 25 Dec 2026):
 - Strictness varies: some endpoints enforce the schema exactly, others treat it as a strong hint. So the server
   checks every reply with the zod schema anyway, and a reply that fails counts as a failed model.
 
-**One service and one model.** The server asks OpenRouter with `deepseek/deepseek-v4.1-flash` when `OPENROUTER_API_KEY` is
-set. The model's id stands in `lib/model.ts`, and no setting changes the service or the model. Read from OpenRouter's public
-model list on 25 Dec 2026: context 1,048,576 tokens; 0.05 US dollars for a million input tokens and 0.24 for a million
-output tokens; structured outputs supported. Reasoning is off (`reasoning.effort` set to "none"); if the model refuses that
-setting, the same request is sent once more without it.
+**One service, two fixed model roles.** The server asks OpenRouter when `OPENROUTER_API_KEY` is set. `deepseek/deepseek-v4.1-flash` (`lib/model.ts`) handles the two readings, proposal writing, client chat and help bot. `google/gemini-3.5-flash-lite` (with `meta/muse-ember-1.1` as fallback, `lib/writer-trial.ts`) runs the independent second AI check (`app/api/audit/route.ts`, `lib/proposal-audit.ts`). No user setting changes the service or the models. Reasoning is off (`reasoning.effort` set to "none"); if a model refuses that setting, the same request is sent once more without it.
 
-**What the runs showed.** On 0.4.1 the model found 10 of 10 planted promises in the test set, with one flag. On
-30 December 2026, 1 of 10 unseen calls passed every check on their first run. On 0.9.2 it passed 11 of 12 known calls, a sample. The figures are in
-[the report](REPORT.md). Ten further unseen calls gave 7 of 10 on 0.9.7, and ten more gave 8 of 10 on 0.9.9. On 0.9.10 the real AI read those ten calls again, once: 9 of 10 passed every check; in the tenth the AI left out two rules of the client, which a second run of that call gave. They were known by then, so this shows that the faults are mended, not how it does on a call it has not seen.
+**What the runs showed.** On the locked 37-run release gate for 0.9.37 (22 review calls plus 3x5 stress runs, scorer SHA-256 `B1787C8AC3A8FD2903B7203A2AABE46E6197DCD5BA82D1D48D3C22B3E079C1CF`), **32 of 37 passed** every check, **0 of 37** unblocked runs had a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment, tax or date, and **37 of 37** kept all private remarks and private floor prices out of client copy. All five failures are listed honestly in [the report](REPORT.md#latest-results). Earlier: 1 of 10 unseen on 0.8.4; 7 of 10 on 0.9.7; 8 of 10 on 0.9.9.
 
-**Three requests for one own call.** All go through `askJson` in `lib/model.ts`. The two readings run side by side, then the
-writer:
+**Four AI stages for one own call.** All go through `askJson` in `lib/model.ts`. The two readings run side by side, then the
+writer, and then the independent second AI check (`/api/audit`):
 
-| Request | What it is for | Longest wait |
-| --- | --- | --- |
-| `deal_sheet`, the first reading | Every fact of the deal, each with the lines it came from | 25 seconds for both readings together, up to 35 for a call over 3,000 words |
-| `figures`, the second reading | Made apart from the first: for each figure code found in the call, what it is, whose it is and whether it still stands. It also names refusals, what was put off and private lines again, and code compares the two (`lib/deal-proof.ts`) | The same time |
-| `proposal_reply`, the writer | The sentences of the proposal, the promises and the open questions | 60 seconds for an own call, and 68 with the readings; 20 for the sample call |
+| Request | Model | What it is for | Longest wait |
+| --- | --- | --- | --- |
+| `deal_sheet`, the first reading | `deepseek/deepseek-v4.1-flash` | Every fact of the deal, each with the lines it came from | 25 seconds for both readings together, up to 35 for a call over 3,000 words |
+| `figures`, the second reading | `deepseek/deepseek-v4.1-flash` | Made apart from the first: for each figure code found in the call, what it is, whose it is and whether it still stands. It also names refusals, what was put off and private lines again, and code compares the two (`lib/deal-proof.ts`) | The same time |
+| `proposal_reply`, the writer | `deepseek/deepseek-v4.1-flash` | The sentences of the proposal, the promises and the open questions | 60 seconds for an own call, and 68 with the readings; 20 for the sample call |
+| `proposal_audit`, the second AI check | `google/gemini-3.5-flash-lite` (backup `meta/muse-ember-1.1`) | Independent audit of the finished client copy (page, price steps, terms, value, WhatsApp and email) against the whole numbered call, with code-verified one-press fixes (`lib/proposal-audit.ts`) | 30 seconds |
 
 A reading slower than 11 seconds is asked again beside itself. With retries one call can make up to eight requests.
 The sample call uses the writer only, at most 10 times a day for one visitor. What code does between the requests, and when one is asked again, is in
@@ -248,7 +241,7 @@ its saved result, so the main flow never stops for a visitor.
 | Bounds | A script with Playwright, `tests/look/bounds.mjs` | Every screen at 320, 375, 768, 1366 and 1920 px, in light and dark: nothing wider than the screen, no text cut off by its box, no press target under 44 px |
 | The test set | A script that calls the route | Five calls with ten planted promises, written before the first model run; one call done by hand first as the standard; two runs, the lower counts; the five attack prompts; no shown quote that is not in the call |
 | Calls with known answers | Vitest with the real AI, `deal-calls-live.test.ts` | The 50 whole calls in `tests/deal/known`, named with `CALLS=`, each read, written and compared with its known answers. `RECORD=` and `REPLAY=` keep and reuse replies. `deal-reading-live.test.ts` does the same for the readings alone |
-| Unseen calls | `SETS=trial npm run live-check` (`tests/live-check.mjs`, `tests/fixtures/trial-checks.ts`) | Ten unseen calls in `tests/trial/calls`, for one run with the real AI on 0.9.6 or later. Prepared and not run |
+| Locked review gate | Locked scorer against 22 review calls (`review-01` to `review-22`) | 37 real-AI runs on 0.9.37 (3x5 stress calls plus all 22 calls once): 32 of 37 passed, 0 unblocked money/date/payment/tax failures, 37 of 37 private-clean. All five failures are listed in [the report](REPORT.md#latest-results) |
 | Live check | A few short Playwright files (`live-flow.spec.ts`, `live-link.spec.ts`, `deal-live.spec.ts`) | After a deploy only: the page answers, a proposal is written, the client link opens in a fresh browser |
 
 Full tests run on a local copy. The live link gets only the short check, so the free tier's request allowance is
@@ -325,7 +318,7 @@ How these parts fit together, with the diagrams, is in [the architecture](ARCHIT
   record of use stand beside the tool.
 - A model library or a framework around the model: one `fetch` with a schema is simpler to time, test and read.
 - A second request to the writer after a slow failure: the reader has waited long enough.
-- A second AI service or a choice of models: each would need its own key and its own runs of the tests.
+- A user-chosen model picker or a second AI provider account: one OpenRouter key powers both fixed model roles (`deepseek/deepseek-v4.1-flash` and `google/gemini-3.5-flash-lite` for the independent second check).
 - A draft pulled from the user's own call without the model: parked in the requirements.
 - A service worker: offline use is not asked for.
 - An analytics service: the record of use holds one row for each client link and nothing about a visitor who only

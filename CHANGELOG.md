@@ -1,17 +1,17 @@
 # Proposal Generator: what changed in each version
 
-This is the only page that tells the history; every other page describes the live version, 0.9.10.
+This is the only page that tells the history; every other page describes the live version, 0.9.37.
 
 ## Two versions
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.9.10 | The live version | These documents and the live link |
+| 0.9.37 | The live version | These documents and the live link |
 | 0.1.0 | The first release | [The commit `05432ca`](https://github.com/karwasanjay007/proposal-generator-docs/tree/05432ca582ffa63168a3de7384eb45c89cb83ce6) of this repository |
 
-What differs between the first release and 0.9.10:
+What differs between the first release and 0.9.37:
 
-| | 0.1.0, the first release | 0.9.10, live |
+| | 0.1.0, the first release | 0.9.37, live |
 | --- | --- | --- |
 | The call | Pasted text | Pasted text or a transcript file; the common layouts of call recorders are read |
 | Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". Each message is a full letter with one short link; on a phone the PDF goes with it, and Email also gives an email file with the PDF attached |
@@ -22,9 +22,9 @@ What differs between the first release and 0.9.10:
 | What the work is worth | Not shown | "What it is worth to you", with a chart, in the proposal, on the client page, in the PDF and in the messages |
 | A promise said twice | Two items under "Before you send" | One item, marked "said twice", in other words too |
 | What was refused, or only to be checked | Could become a piece of work with a price | Kept out of the priced work when recognised: a refusal stands under "What is not included", a check stays a promise |
-| A proposal that says two different things | Could be approved | Waits for a decision: one thing both in and out, one thing both free and charged for, or a price that is not the one said on the call |
-| Terms agreed on the call | Always half on yes and half on delivery, with tax on top | Any payment plan of up to twelve parts, the days to pay, the tax and its rate are read from the call, stand on one deal card for the consultant's yes, and read the same in every part |
-| Prices, dates and hours | Read by the AI that writes the proposal | Two readings made apart, checked by code against the lines of the call; what they do not agree on is asked, though a fault both share can pass |
+| A proposal that says two different things | Could be approved | Waits for a decision: one thing both in and out, one thing both free and charged for, a bundle total or payment plan that contradicts the agreed terms, conflicting fees or dates, blank yearly value when pay was discussed, a missed team line with uncovered hours or hourly rate, or a price that is not the one said on the call |
+| Terms agreed on the call | Always half on yes and half on delivery, with tax on top | Any payment plan of up to twelve parts, the days to pay, the tax and its rate, and monthly fee terms (minimum term, notice period, or stop at any time) are read from the call, stand on one deal card for the consultant's yes, and read the same in every part. Every smaller price step keeps the same payment moments as the full deal |
+| Prices, dates and hours | Read by the AI that writes the proposal | Two readings made apart, checked by code against the lines of the call, followed by an independent second AI check (`/api/audit`, `google/gemini-3.5-flash-lite`) with code-verified one-press fixes and deterministic blocks on missed teams and conflicting totals or payments |
 | A monthly fee that starts free or cheaper | Not read | Stands beside the fee in the same words everywhere, and counts in the payback |
 | A piece of work that is not wanted | Its lines removed one by one | Taken out whole, with its price, step, days, promises, hours and share of the payment |
 | Whom it is for | A name and a firm | The client's email address as well, needed for an own call; the phone is optional |
@@ -33,6 +33,58 @@ What differs between the first release and 0.9.10:
 | Which copy is the approved one | Not shown | One reference on the proposal, the client's page, the PDF, the copied text and the client's yes; a proof report and a box that compares a reference |
 | Help | The "Help and feedback" page | The same page, a chat button on the main page, a one-page guide, a privacy notice and terms of use |
 | The look | Each screen styled on its own, no menu | A menu, a longer first page and a full foot; one sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page and one on the first page |
+
+## Version 0.9.37 (2 January 2027)
+
+Released. Live at https://offerproof-ten.vercel.app (independent review: 9.5 out of 10).
+
+- **Same payment dates on every step:** a fixed deposit agreed for ordering or signing stays exact and due at that same upfront moment on every smaller price step, across the client page, WhatsApp, email, PDF and client chat; only the remaining payment changes.
+- **Deterministic block on a missed team:** code scans non-private call lines for working time or staff hourly rates not covered by the teams in the deal and blocks approval, quoting that line, until settled.
+- **Later-work price recovery and rule voice:** optional later-phase prices are kept more reliably, negative scope boundaries ("Stay out of Xero") read in the consultant's voice, and banter remarks are kept out of client quotes.
+- **Locked release gate (37 real-AI runs):** 32 of 37 passed, 0 unblocked runs with a wrong agreed price, fee, rate, yearly value, payment, tax or date, and 37 of 37 private-clean. All five failures are listed in [the report](REPORT.md#latest-results).
+
+## Version 0.9.36 (2 January 2027)
+
+Released, then superseded the same day by 0.9.37.
+
+- **Privacy notice and 90-day cap:** names Smart AI for Business as data controller, provides `info@sai4b.com` for privacy and deletion requests, states lawful basis (contract and legitimate interests), and sets test-phase retention to **90 days at most** across the privacy notice, approve screen, and code (`TEST_DAYS = 90`).
+- **Remainder-share inversion and full-year weeks:** questions like "How much would you still have to do?" / "what would be left for you to do?" invert the remaining fraction into the share saved (e.g. a quarter left = 75% saved, a fifth left = 80% saved), and "all year" counts 52 weeks.
+- **Monthly fee terms:** minimum term (e.g. 12-month or 18-month minimum) and notice/stop terms (e.g. 1 month's notice to stop, or stop at any time) are read from the call and shown consistently on the deal card, under price steps, on the client page, in the PDF, in WhatsApp and email messages, and in the client's chat.
+- **Conflicting bundle-total block:** approval stays blocked whenever the step total disagrees with an agreed bundle total.
+
+## Version 0.9.35 (2 January 2027)
+
+Tested on preview (independent review: 8.5 out of 10).
+
+- **Unified deal and audit guards:** stopped yearly recurring fee sums (e.g. £90/month x 12) from ever being offered as a one-off build price button, preserved per-team hourly rates when editing one team, blocked approval if yearly value goes blank when pay was discussed, prevented second-check audit loops, and kept added milestone dates on the client page.
+
+## Version 0.9.34 (2 January 2027)
+
+Tested on preview.
+
+- **In-place audit fixes and clearer pasting:** one-press fixes from the second AI check replace conflicting payment plans, rules and lines in place rather than appending duplicates; blocks approval on conflicting payment plans; rounds displayed hours cleanly; added clear word-count and next-step prompts when pasting a call on the front page.
+
+## Version 0.9.33 (1 January 2027)
+
+Tested on preview.
+
+- **Independent second AI check (`/api/audit`):** added a dedicated verification pass powered by `google/gemini-3.5-flash-lite` (with fallback) that inspects the exact client copy against the full numbered call and raises grounded one-press fixes for missed payment plans, free/half-price months, dates, included training and rule voice, while code guards block private floor prices.
+
+## Version 0.9.31 to 0.9.32 (1 January 2027)
+
+Released 0.9.32 after preview checks.
+
+- Strengthened private lowest-price isolation across informal wording and mixed lines, aligned per-step payment breakdowns in WhatsApp messages, kept free training and support lines, and verified short links and "Delete it now" on preview with a dedicated link store.
+
+## Version 0.9.30 (1 January 2027)
+
+Released.
+
+- Removed the experimental `/reading` link from the front page and switched off `/reading` and `/reading/c` (404 on live); kept sample-call budget notes consultant-only; dropped AI-invented exclusions that clashed with sold work; blocked approval when a savings warning fires; fixed shared-work hour multiplication across teams.
+
+## Versions 0.9.11 to 0.9.29 (30 December 2026 to 1 January 2027)
+
+Iterative hardening across multi-team rates, payment plans, private floor-price isolation, short-link generation, and an experimental reading route (later switched off in 0.9.30 in favour of adding the independent second AI check beside the hardened main pipeline).
 
 ## Version 0.9.10 (30 December 2026)
 

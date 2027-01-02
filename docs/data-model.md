@@ -1,6 +1,6 @@
 # Proposal Generator: data model
 
-This page describes OfferProof version 0.9.10, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.9.37, live at https://offerproof-ten.vercel.app.
 
 There is no account and no database of customers. The draft stays on the person's own device. The server side keeps four
 things: a locked copy of an approved proposal, which it cannot read; a call and its proposal, only when the consultant
@@ -26,7 +26,7 @@ On the server side:
 
 | Data | Where it is kept | Who can read it | How long it stays |
 | --- | --- | --- | --- |
-| The approved proposal, locked | A private file store at the hosting, in London | Whoever holds the short client link. The server and the owner cannot: the key is never sent | Until 7 days after "valid until", at most 372 days, or until "Stop this link" |
+| The approved proposal, locked | A private file store at the hosting, in London | Whoever holds the short client link. The server and the owner cannot: the key is never sent | Until 7 days after "valid until" (capped at a year and seven days from today), or until "Stop this link" |
 | A call and its proposal, when the consultant shared them | The same store, locked with a secret of its own | The owner, who gets the link to it, and whoever holds that link | 7 days, or until "Delete it now" |
 | The record of use | The owner's private Google Sheet, written by an n8n workflow | The owner | The row stays until the owner deletes it, and no run clears a cell of it. Outside the time of testing the client's contact details are cleared from the record when the link is stopped. When a shared call is deleted, the row says so and keeps its cells. The version history of our record sheet can keep a cleared email address or phone number for longer. |
 | The daily counts (40 proposals, 10 AI runs of the sample, 40 typed questions, 20 help messages, 40 copies kept, 100 stops, 400 short links opened) | The server's memory, by visitor address | The server | Until the server restarts, a day at most |
@@ -81,7 +81,7 @@ first deploy there, and nothing below holds any more.
 | What | In that time |
 | --- | --- |
 | The call and the proposal | Kept with every approval of an own call that makes a short link, with no box to tick, as a shared call is: the same store, the same page `/kept` |
-| For how long | 372 days at most, or until "Delete it now" under the client link |
+| For how long | 90 days at most, or until "Delete it now" under the client link or a deletion request to info@sai4b.com |
 | "Stop this link" | Closes the client link. The copy, the client's email address and the phone number stay in the record |
 | The row of the record | No cell of it is cleared, by a press or by a nightly run. After "Delete it now" the cell "Delete on" reads "Copy deleted by the user on" with the day |
 | Not kept | The sample call, and a proposal that is not approved |
@@ -108,7 +108,7 @@ same proposal has a row of its own. Over the day's limit of copies there is no r
 | Delete on | "Nothing to delete", or the day the shared copy ends; after "Delete it now", "Copy deleted by the user on" with the day |
 | Client email | The client's address, for an own call only; "Sample call" for the sample. Outside the time of testing the cell reads "Deleted" once the link is stopped |
 | Client phone | The client's phone number, or "Not given". Outside the time of testing the cell reads "Deleted" once the link is stopped |
-| Client details until | The last day of the link, or 372 days on while OfferProof is being tested. No run clears the two on that day; outside the time of testing the cell reads "Deleted" once the link is stopped |
+| Client details until | The last day of the link, or 90 days at most while OfferProof is being tested. Outside the time of testing the cell reads "Deleted" once the link is stopped; during testing "Delete it now" deletes the copy and clears the client's contact details |
 | Transcript link | The shared copy, opened at the call, or "Not shared" |
 | PDF link | The shared copy, which makes the PDF of the proposal and saves it, or "Not shared" |
 | AI model | The model or models that were asked for this proposal; "Not recorded" when the product did not measure it |

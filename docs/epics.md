@@ -1,6 +1,6 @@
 # OfferProof: epics, features and acceptance criteria
 
-This page describes version 0.9.10, which is live. For criteria checked with the real AI, [the report](../REPORT.md) gives the results.
+This page describes version 0.9.37, which is live. For criteria checked with the real AI, [the report](../REPORT.md) gives the results.
 
 Each acceptance criterion names the test that checks it. Requirements are in [the PRD](../PRD.md#requirements);
 whether each is met is in [the specification check](../SPEC-CHECK.md).
@@ -785,7 +785,7 @@ and does not stay open for ever.
 | AC-E3.F8.1 | Given a proposal, when it is approved, then the Send card shows a link of under 70 characters, says that it is private and names the day it ends; a client with nothing but the link reads the proposal in a fresh browser. | `tests/e2e/short-link.spec.ts`, `tests/e2e/live-link.spec.ts` |
 | AC-E3.F8.2 | Given the approval, when what leaves the browser is read, then it holds no name, no price, no word of the proposal and not the key, and of the client only the email and phone typed on the Send card; when the client opens the link, no request holds the key. | `tests/e2e/short-link.spec.ts`, `tests/unit/short-link.test.ts` |
 | AC-E3.F8.3 | Given a locked copy, when it is opened with another key, or one character of it is changed or cut, then it does not open; two copies of one proposal do not look alike. | `tests/unit/short-link.test.ts` |
-| AC-E3.F8.4 | Given a proposal with a last day, when its copy is kept, then it ends 7 days after that day, never less than 7 and never more than 372 days from today, and the link opens no more after it. | `tests/unit/link-store.test.ts` |
+| AC-E3.F8.4 | Given a proposal with a last day, when its copy is kept, then it ends 7 days after that day, never less than 7 days and never more than a year and seven days from today, and the link opens no more after it. | `tests/unit/link-store.test.ts` |
 | AC-E3.F8.5 | Given a short link, when "Stop this link" is pressed, then it opens for nobody and the client reads "This link has ended."; the Send card shows the long link and "Make a short link" makes another one. | `tests/e2e/short-link.spec.ts` |
 | AC-E3.F8.6 | Given someone who only has the link, when they try to stop it, to write over it, or to bring a stopped one back, then it is refused. | `tests/unit/link-store.test.ts` |
 | AC-E3.F8.7 | Given a change and a new approval, when the Send card is read, then the earlier link that still opens is listed under the new one, and "Stop" ends it. | `tests/e2e/short-link.spec.ts` |
@@ -813,7 +813,7 @@ improve it without reading anybody's work.
 | AC-E3.F9.8 | Given a client link whose last day has passed, when the list is tidied at night, then it reads "Ended", and no cell of any row is cleared. | `tests/unit/usage-flow.test.ts` |
 | AC-E3.F9.9 | Given a failed write to the record of use, when it can be tried again, then it is; a clearing that failed is asked for again later. | `tests/unit/sharing-generic.test.ts` |
 | AC-E3.F9.10 | Given a site whose address ends in vercel.app, when the first page is opened, then it says above "Write the proposal" that the call and the proposal are kept and read, and no page or common question says the opposite. | `tests/unit/test-phase.test.ts`, `tests/e2e/test-phase.spec.ts` |
-| AC-E3.F9.11 | Given that time, when the proposal of an own call is approved, then the call and the proposal are kept for 372 days with no box to tick; the sample call is not. | `tests/unit/test-phase.test.ts`, `tests/e2e/test-phase.spec.ts` |
+| AC-E3.F9.11 | Given that time, when the proposal of an own call is approved, then the call and the proposal are kept for 90 days at most with no box to tick; the sample call is not. | `tests/unit/test-phase.test.ts`, `tests/e2e/test-phase.spec.ts` |
 | AC-E3.F9.12 | Given a kept call, when its transcript link or its PDF link is opened, then the call stands on the page, or the PDF is made and saved, also after the client link was stopped. | `tests/e2e/test-phase.spec.ts`, `tests/unit/usage-flow.test.ts` |
 | AC-E3.F9.13 | Given that time, when "Stop this link" is pressed, then the record keeps the links, the email and the phone; when "Delete it now" is pressed, the copy is deleted and its links are cleared. | `tests/unit/test-phase.test.ts` |
 | AC-E3.F9.14 | Given a site on an address of its own, when it is built, then the time of testing is over, with every sentence that tells of it. | `tests/unit/test-phase.test.ts` |

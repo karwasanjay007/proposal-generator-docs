@@ -46,6 +46,7 @@ package "What a client link opens" <<file>> {
       days : NUMBER <<NULL>>
       rate : NUMBER <<NULL>>
       intro : months, pays, fee, until <<NULL>>
+      feeTerm : minMonths, notice <<NULL>>
   }
 }
 link ||--o{ lline : holds

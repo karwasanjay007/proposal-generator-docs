@@ -1,10 +1,10 @@
 # Test results
 
-OfferProof, the Proposal Generator at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app/), checked on 30 December 2026. **83 of 83 checks hold.**
+OfferProof, the Proposal Generator at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app/). Live version: **0.9.37** (2 January 2027).
 
-By version: 4 local on 0.9.5; 59 local on 0.9.3; 20 live on 0.9.2.
+**Latest locked release gate (0.9.37): 32 of 37 real-AI runs passed**, with **0 unblocked runs** having a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (in any step), tax or date, and **37 of 37** keeping all private remarks out. Live read-only smoke checks on 0.9.37 passed **30 of 30**, and an independent live review rated 0.9.37 at **9.5 out of 10**.
 
-These checks were not run again on 0.9.10, the version live now. Each one keeps the result and the version it was run on. The foot of the page now leads to a guide, a privacy notice and terms of use. While OfferProof is being tested, the first page also says that an approved call is kept, and no box to share it stands under the client link. Ten new unseen calls were run once with the real AI on 0.9.7, and 7 of 10 passed every check. Ten more were run once on 0.9.9, and 8 of 10 passed. See [the latest results](REPORT.md#latest-results).
+**Earlier screenshot checklist (30 December 2026): 83 of 83 checks hold** (4 local on 0.9.5; 59 local on 0.9.3; 20 live on 0.9.2). Those 83 screenshot entries were not re-captured on 0.9.37 and keep the version they were run on. Since 0.9.10, OfferProof added the independent second AI check (`/api/audit`), deterministic blocks on missed teams and conflicting totals or payments, monthly fee terms everywhere, consistent deposit payment timing on every smaller step, and the updated privacy notice (Smart AI for Business, `info@sai4b.com`, **90 days at most** while testing). See [the latest results](REPORT.md#latest-results).
 
 20 checks were done on the live link, because they need the real AI or the help assistant: [The live link opens with no sign-in](#the-live-link-opens-with-no-sign-in), [The sample call, written by the AI](#the-sample-call-written-by-the-ai), [A call with planted trick lines](#a-call-with-planted-trick-lines), [A question to the help assistant](#a-question-to-the-help-assistant), [A typed question in the chat button](#a-typed-question-in-the-chat-button), [A call pasted as one paragraph](#a-call-pasted-as-one-paragraph), [Time saved for several people, with the real AI](#time-saved-for-several-people-with-the-real-ai), [A ticked line holds only words of the call, with the real AI](#a-ticked-line-holds-only-words-of-the-call-with-the-real-ai), [A promise the proposal already makes, with the real AI](#a-promise-the-proposal-already-makes-with-the-real-ai), [Minutes, said in words, with the real AI](#minutes-said-in-words-with-the-real-ai), [The client types a question, with the real AI](#the-client-types-a-question-with-the-real-ai), [A question the proposal does not answer, with the real AI](#a-question-the-proposal-does-not-answer-with-the-real-ai), [A promise said twice stands once, with the real AI](#a-promise-said-twice-stands-once-with-the-real-ai), [A thing turned down stays out of the work, with the real AI](#a-thing-turned-down-stays-out-of-the-work-with-the-real-ai), [The price said on the call wins over the usual one](#the-price-said-on-the-call-wins-over-the-usual-one), [A thing only to be checked has no price, with the real AI](#a-thing-only-to-be-checked-has-no-price-with-the-real-ai), [The agreed terms on the deal card, with the real AI](#the-agreed-terms-on-the-deal-card-with-the-real-ai), [The client reads the same terms](#the-client-reads-the-same-terms), [Time with no share is asked about, with the real AI](#time-with-no-share-is-asked-about-with-the-real-ai), [Notes stay with the consultant, with the real AI](#notes-stay-with-the-consultant-with-the-real-ai). The rest were done on a local copy, with the AI turned off so that the sample call shows its saved result. "What the page showed" is read from the page at that moment, and the screen was taken then.
 
@@ -14,13 +14,30 @@ These checks were not run again on 0.9.10, the version live now. Each one keeps 
 
 ## The practice calls
 
-**On ten calls it had never seen, run once on 0.9.9, 8 of 10 passed every check (30 December 2026).** Read line by line as a client would read them, three of the ten proposals were right but for small wording and seven had at least one fault in the words. Every price, total and payment split was right, and nothing said in confidence was in any of them. Ten earlier unseen calls gave 7 of 10 on 0.9.7.
+**Locked release gate on 0.9.37 (2 January 2027): 32 of 37 real-AI runs passed** (commit `5bba11d`, locked scorer SHA-256 `B1787C8AC3A8FD2903B7203A2AABE46E6197DCD5BA82D1D48D3C22B3E079C1CF`). The gate ran three hard stress calls five times each (`review-16`, `review-19`, `review-22`: 12 of 15 passed) plus all 22 review calls once (20 of 22 passed).
 
-**On the first run of ten calls it had never seen, on an earlier version, 1 of 10 passed every check (30 December 2026).**
+- **Agreed money, rates, value, payments, tax and dates:** **0 of 37** unblocked runs had a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (on full or smaller steps), tax or date. Whenever a team was missed in the stress runs (4 times), the deterministic missed-team check blocked approval.
+- **Privacy:** **37 of 37** runs kept every private remark and private lowest price out of client copy.
+- **Measured cost and speed across all 37 runs (148 AI calls):** 0.19362 US dollars total (0.00523 US dollars / about 0.41p per proposal average), 14.9 seconds average wall time.
 
-**44 of 50 practice calls pass every strict check** (version 0.8.4, 30 December 2026). A practice call is a made-up sales call whose right answer was written down first: every price, term, date, hour, rule and refusal. The real AI reads it, and one wrong or missing fact fails the whole call. Ten of these calls were written by somebody who had not seen the rules, and were run once before anything was changed for them: 1 of the 10 passed every check. One of the nine that failed got no reply from the AI, and one had an expected answer stricter than the product's own rule; the rest showed faults, which were mended as general rules. Since then all 50 were run three times while 0.8.4 was finished, and held 44, 46 and 44. All 50 are now calls the rules were improved with, so a call that is new to it can do worse. On 0.9.2 a sample of twelve of them was run once: 11 passed every check.
+**All five failures in the 37-run 0.9.37 gate:**
 
-What still gets missed: a later piece or a rule that one reading did not pick up, a promise worded more firmly than it was said, and now and then no full reply from the AI in time (two of the six in this run); then the proposal cannot be approved until the call is read again. The consultant sees each term with its words before anything is approved.
+| Run | Call | What failed | Approval blocked? |
+| --- | --- | --- | --- |
+| Stress 1/5 | `review-19` | Optional later-phase estimate (£950 fuel tracker) missing | Yes (blocked) |
+| Stress 1/5 | `review-22` | Optional later-phase estimate (£600 barcode labels) missing (agreed £2,700 / £1,300 / £3,650 and smaller-step £800 / £1,900 were exact) | No (unblocked) |
+| Stress 4/5 | `review-16` | Recurring weekly check-in promise ("every Wednesday") missing | No (unblocked) |
+| All-22 | `review-14` | Client rule ("stay out of the accounts package") missing | Yes (blocked) |
+| All-22 | `review-16` | Recurring weekly check-in promise ("every Wednesday") missing | No (unblocked) |
+
+An independent live check of 0.9.37 on a brand-new unseen call (designed to test the deposit-timing and missed-team fixes together, plus the 5-page PDF) passed every check and rated 0.9.37 at **9.5 out of 10**.
+
+**Earlier unseen benchmarks:**
+- **0.9.9 (30 December 2026):** 8 of 10 unseen calls passed every check.
+- **0.9.7 (30 December 2026):** 7 of 10 unseen calls passed every check.
+- **0.8.4 (30 December 2026):** 1 of 10 unseen calls on the first run; 44 of 50 known practice calls after fixes.
+
+What still gets missed on rare runs: a recurring weekly check-in promise or an optional later-phase estimate can still be omitted without blocking approval, and a client rule can occasionally be missed (blocked in the 0.9.37 gate). The consultant sees each term with its words before anything is approved.
 
 To see the sample yourself, press **Try a sample call** on the live link.
 
