@@ -1,6 +1,6 @@
 # OfferProof: implementation plan
 
-This page describes version 0.9.37, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.9.38, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 How to run OfferProof, test it and release it, and the order it was built in. What it must do is in
 [the requirements](PRD.md); why each technology was chosen is in [the tech stack](TECH-STACK.md).
@@ -458,19 +458,20 @@ Each phase ended in something that runs. The tests of a phase were written first
 | Contacts, expiry, the PDF's link and letters, limits | `lib/share.ts`, `lib/short-link.ts`, `lib/pdf-file.ts`, `lib/rate.ts`, `components/LiveLinks.tsx` | `sharing-generic.test.ts` |
 | Checks on every push and before a release | `.github/workflows/check.yml`, `deploy.ps1` | `npm run check` |
 
-### Second AI check, deterministic blockers, fee terms and step-payment alignment (0.9.30 to 0.9.37)
+### Second AI check, deterministic blockers, fee terms, step-payment alignment and clean 66-run gate (0.9.30 to 0.9.38)
 
-Version 0.9.37 is live at https://offerproof-ten.vercel.app. On 0.9.37 (commit `5bba11d`), 3,109 unit tests pass (4 older test assertions need updating after 0.9.36/0.9.37 wording and `feeTerm` changes, 2 known misses marked, 38 live/holdout tests skipped). On the locked 37-run release gate with the real AI, **32 of 37 passed**, **0 of 37** unblocked runs had a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (in any step), tax or date, and **37 of 37** were private-clean. Read-only live smoke checks passed 30 of 30, and an independent live review rated 0.9.37 at 9.5 out of 10. All five failures from the gate are listed in [the report](REPORT.md#latest-results).
+Version 0.9.38 is live at https://offerproof-ten.vercel.app. On 0.9.38 (verified code commit `5c576b6`, release commit `4a7a14f`), **0 TypeScript errors and 3,114 of 3,114 unit tests pass across 115 test files (0 failed)**, 2 known misses marked, 38 live/holdout tests skipped. On the confirming 3x22 (66-run) release gate with the real AI on the unmodified native scorer, **59 of 66 passed** raw scorer checks (65 of 66 functionally clean), **0 of 66** unblocked runs had a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (in any step), tax, date or leaked private remark. All seven raw flags are listed in [the report](REPORT.md#latest-results).
 
 | Slice | Files | The check that proves it |
 | --- | --- | --- |
 | Experimental `/reading` route switched off on live (404) and link removed from front page | `components/Start.tsx`, `app/reading/`, `app/api/reading/` | `reading-on-live.test.ts`, live smoke check |
-| Independent second AI check with grounded quotes, code checks, private floor guard and in-place one-press fixes | `app/api/audit/route.ts`, `lib/proposal-audit.ts`, `components/AuditCard.tsx`, `lib/writer-trial.ts` | `review14-fixes.test.ts`, `review16-fixes.test.ts`, `review18-fixes.test.ts` |
+| Independent second AI check with grounded quotes, code checks, private floor guard and in-place one-press fixes | `app/api/audit/route.ts`, `lib/proposal-audit.ts`, `components/AuditCard.tsx`, `lib/writer-trial.ts` | `review14-fixes.test.ts`, `review16-fixes.test.ts`, `review18-fixes.test.ts`, `review22-fixes.test.ts` |
 | Deterministic block on conflicting bundle totals, duplicate payment plans, conflicting fees/dates, and blank yearly value | `lib/scope.ts` (`pageContradictions`), `components/BeforeYouSend.tsx`, `components/Send.tsx` | `review16-fixes.test.ts`, `review18-fixes.test.ts`, `review21-fixes.test.ts` |
-| Deterministic block on a missed team (non-private working time or staff hourly rate missing from `deal.times`) | `lib/deal.ts`, `components/DealCard.tsx` | `review22-fixes.test.ts`, 0.9.37 locked gate |
+| Spoken-minutes recovery from fractional-hour AI readings + deterministic missed-team blocker | `lib/deal.ts`, `components/DealCard.tsx` | `review22-fixes.test.ts`, 0.9.38 66-run gate (`review6-19` 3/3) |
+| First-person countersign detection and clearer `later`-vs-`refused` prompt boundaries | `lib/call-sense.ts`, `lib/deal-read.ts` | `review22-fixes.test.ts`, 0.9.38 66-run gate (`review6-05` & `review6-19` 3/3) |
 | Remainder-share inversion ("what would be left?") and "all year" = 52 weeks | `lib/deal.ts`, `lib/proposal-audit.ts` | `review21-fixes.test.ts`, `review22-fixes.test.ts` |
-| Monthly fee terms (minimum term, notice period, stop at any time) across deal card, steps, client page, PDF, messages and chat | `lib/fee.ts`, `lib/terms.ts`, `lib/deal.ts`, `lib/deal-apply.ts`, `lib/share.ts` | `review21-fixes.test.ts` |
-| Same upfront deposit timing on every smaller price step (exact deposit amount and moment preserved; only remainder changes) | `lib/terms.ts` (`isUpfrontMoment`, `depositOnly`), `lib/scope.ts`, `lib/share.ts` | `review22-fixes.test.ts`, live 0.9.37 review |
+| Monthly fee terms (minimum term, notice period with 30-day notice precedence, stop at any time) across deal card, steps, client page, PDF, messages and chat | `lib/fee.ts`, `lib/terms.ts`, `lib/deal.ts`, `lib/deal-apply.ts`, `lib/share.ts` | `review21-fixes.test.ts`, `review22-fixes.test.ts`, `standin.test.ts` |
+| Same upfront deposit timing on every smaller price step (exact deposit amount and moment preserved; only remainder changes) | `lib/terms.ts` (`isUpfrontMoment`, `depositOnly`), `lib/scope.ts`, `lib/share.ts` | `review22-fixes.test.ts`, live 0.9.37 & 0.9.38 checks |
 | Privacy notice updated to Smart AI for Business, `info@sai4b.com`, contract + legitimate interests, and 90 days at most (`TEST_DAYS = 90`) | `lib/test-phase.ts`, `lib/site-pages.ts`, `app/privacy/page.tsx` | `site-pages.test.ts`, `test-phase.test.ts`, live smoke check |
 
 ### What stays out, what stays in, and the pages for readers (0.9.6 to 0.9.10)

@@ -1,6 +1,6 @@
 # OfferProof: epics, features and acceptance criteria
 
-This page describes version 0.9.37, which is live. For criteria checked with the real AI, [the report](../REPORT.md) gives the results.
+This page describes version 0.9.38, which is live. For criteria checked with the real AI, [the report](../REPORT.md) gives the results.
 
 Each acceptance criterion names the test that checks it. Requirements are in [the PRD](../PRD.md#requirements);
 whether each is met is in [the specification check](../SPEC-CHECK.md).

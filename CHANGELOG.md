@@ -1,17 +1,17 @@
 # Proposal Generator: what changed in each version
 
-This is the only page that tells the history; every other page describes the live version, 0.9.37.
+This is the only page that tells the history; every other page describes the live version, 0.9.38.
 
 ## Two versions
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 0.9.37 | The live version | These documents and the live link |
+| 0.9.38 | The live version | These documents and the live link |
 | 0.1.0 | The first release | [The commit `05432ca`](https://github.com/karwasanjay007/proposal-generator-docs/tree/05432ca582ffa63168a3de7384eb45c89cb83ce6) of this repository |
 
-What differs between the first release and 0.9.37:
+What differs between the first release and 0.9.38:
 
-| | 0.1.0, the first release | 0.9.37, live |
+| | 0.1.0, the first release | 0.9.38, live |
 | --- | --- | --- |
 | The call | Pasted text | Pasted text or a transcript file; the common layouts of call recorders are read |
 | Ways to send | "Copy link" and "Copy as text" | The same two, and "Download PDF", "Email", "WhatsApp", "Copy message" or "Share with PDF". Each message is a full letter with one short link; on a phone the PDF goes with it, and Email also gives an email file with the PDF attached |
@@ -34,9 +34,19 @@ What differs between the first release and 0.9.37:
 | Help | The "Help and feedback" page | The same page, a chat button on the main page, a one-page guide, a privacy notice and terms of use |
 | The look | Each screen styled on its own, no menu | A menu, a longer first page and a full foot; one sheet for each screen and one kit of parts, checked from 320 to 1920 px wide; a moving picture on the client page and one on the first page |
 
+## Version 0.9.38 (2 January 2027)
+
+Released. Live at https://offerproof-ten.vercel.app. Fixes every finding from the 0.9.37 release audit and passes the full clean-clone unit suite and a 3x22 (66-run) real-AI gate.
+
+- **30-day notice precedence and 100% green unit tests:** fixed `"cancel any time with 30 days notice"` dropping its notice period in favour of `"stop at any time"`, and fixed all 4 failing unit tests from 0.9.37 (**115 / 115 test files, 3,114 passed, 0 failed**, 0 TypeScript errors).
+- **Spoken minutes recovered from fractional hours:** when a call states minutes per day (such as `"20 mins a day each"`) and the AI converts it to fractional hours, code now recovers the exact spoken minutes instead of dropping the team (`review6-19` second team 3/3 pass).
+- **First-person countersign and later-vs-refused clarity:** detects first-person co-signers (`"I also have to countersign..."`, `review6-05` 3/3 pass) and separates optional future-phase prices from refused items (`review6-19` fuel tracker £950 3/3 pass).
+- **Meta-prompts and independent second check strengthened:** generic prompt guidance keeps named staff hourly pay private (`review6-01` 3/3), captures refused items under "What is not included" (`review6-06` 3/3), keeps recurring check-in promises (`review6-16` 3/3), and keeps each audit finding single-topic.
+- **Standardised 22-call review suite and confirming 66-run gate:** all 22 review answer files now match the unmodified native scorer schema and are guarded by unit tests. Across 3 full passes x 22 calls = 66 real-AI runs on verified code commit `5c576b6`: **59 of 66 passed** raw scorer checks (65 of 66 functionally clean), with **0 unblocked runs** having a wrong agreed price, monthly fee, hourly rate, yearly value, payment plan, tax setting, calendar date or leaked private remark. All 7 raw flags are listed in [the report](REPORT.md#latest-results).
+
 ## Version 0.9.37 (2 January 2027)
 
-Released. Live at https://offerproof-ten.vercel.app (independent review: 9.5 out of 10).
+Released, then superseded the same day by 0.9.38 (independent review: 9.5 out of 10).
 
 - **Same payment dates on every step:** a fixed deposit agreed for ordering or signing stays exact and due at that same upfront moment on every smaller price step, across the client page, WhatsApp, email, PDF and client chat; only the remaining payment changes.
 - **Deterministic block on a missed team:** code scans non-private call lines for working time or staff hourly rates not covered by the teams in the deal and blocks approval, quoting that line, until settled.

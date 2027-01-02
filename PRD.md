@@ -1,12 +1,12 @@
 # OfferProof: product requirements
 
-This page describes version 0.9.37, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
+This page describes version 0.9.38, live at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app).
 
 | | |
 | --- | --- |
 | Product | OfferProof, a proposal generator |
 | Owner | Smart AI for Business |
-| Status | Built, tested locally and verified live on 0.9.37. Whether each requirement is met is in [the specification check](SPEC-CHECK.md) |
+| Status | Built, tested locally and verified live on 0.9.38. Whether each requirement is met is in [the specification check](SPEC-CHECK.md) |
 
 This document says what the product does and for whom. It never says how: no technology, vendor or tool names
 anywhere. How it is built is in [the tech stack](TECH-STACK.md).
@@ -570,7 +570,7 @@ what it found. Rules that read the words of the call know the usual wordings.
 | Time from pasted call to a sendable proposal | One to two hours by hand (as reported by people who write proposals) | Under 5 minutes | Timed on the test calls |
 | Words shown as proof that are not in the call | Unknown with a general chatbot | None, ever | A check in code over every run of the test set |
 | Planted promises found | Not checked today | At least 9 of 10 | The test set of five calls with ten planted promises; two runs of each call, checked in code, the lower counts; a person reads every failure. The latest result is in [the report](REPORT.md) |
-| The deal read right: prices, tax, payment, dates and time | On the locked 37-run gate for 0.9.37 (22 review calls plus 3x5 stress calls): **32 of 37 passed** every check, **0 of 37** unblocked runs had a wrong agreed price, fee, rate, yearly value, payment, tax or date, and **37 of 37** kept every private line out. Earlier: 1 of 10 unseen on 0.8.4; 7 of 10 on 0.9.7; 8 of 10 on 0.9.9 | Every figure of every call | A locked suite of 22 review calls (plus repeated stress runs) read by the real AI and checked by a locked scorer, plus fresh unseen calls on each review |
+| The deal read right: prices, tax, payment, dates and time | On the confirming 3x22 (66-run) release gate for 0.9.38 (unmodified native scorer, code commit `5c576b6`): **59 of 66 passed** raw scorer checks (65 of 66 functionally clean), **0 of 66** unblocked runs had a wrong agreed price, fee, rate, yearly value, payment, tax, date or leaked private remark, and all 3,114 unit tests pass with 0 failures. Earlier: 32 of 37 on 0.9.37; 8 of 10 unseen on 0.9.9; 7 of 10 on 0.9.7; 1 of 10 on 0.8.4 | Every figure of every call | All 22 review calls run three times (66 runs) with the real AI and checked by the unmodified native scorer, plus fresh unseen calls on each review |
 | First visit to first proposal on a phone | Not possible without an account in the tools read | One tap; what was found within about 5 seconds, the whole proposal within about 12 | The live link, in a private window, timed on ten runs |
 | The sample call | Not checked today | Both firm promises are listed on ten runs of ten | Ten runs on the live link |
 

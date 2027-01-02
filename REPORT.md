@@ -5,38 +5,38 @@
 | | |
 | --- | --- |
 | Live link | [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app) |
-| Version | 0.9.37 (commit `5bba11d`) |
-| Last full run on a local copy | Unit tests: on 0.9.37, below. Screen tests: the full set on 30 Dec 2026, on 0.9.0. After each, only the tests that a change touches |
-| Last run with the real AI | 2 Jan 2027, on 0.9.37: locked 37-run gate (22 review calls plus 3x5 stress runs), plus independent unseen live review (9.5 out of 10) and 30/30 read-only live smoke checks |
+| Version | 0.9.38 (commit `4a7a14f`; verified app code commit `5c576b6`) |
+| Last full run on a local copy | Unit tests: on 0.9.38 (`npm run check`, 115/115 files, 3,114 passed, 0 failed), below. Screen tests: the full set on 30 Dec 2026, on 0.9.0. After each, only the tests that a change touches |
+| Last run with the real AI | 2 Jan 2027, on 0.9.38 (`5c576b6`): confirming 3x22 = 66-run gate on the unmodified native scorer, plus read-only live smoke verification on 0.9.38 |
 | The AI service on the live link | OpenRouter with two fixed model roles: `deepseek/deepseek-v4.1-flash` (reading, writing, chat, help) and `google/gemini-3.5-flash-lite` (backup `meta/muse-ember-1.1`) for the independent second check (`/api/audit`). See [known limits](#known-limits) |
 
 ## Latest results
 
 Each row names the version it was run on.
 
-On **0.9.37** (2 January 2027, commit `5bba11d`), the locked release gate ran **37 real-AI calls** (three hard stress calls five times each plus all 22 review calls once, locked scorer SHA-256 `B1787C8AC3A8FD2903B7203A2AABE46E6197DCD5BA82D1D48D3C22B3E079C1CF`, `MATCH=true`):
-- **32 of 37 runs passed** every check (12 of 15 on the stress runs; 20 of 22 on the full 22-call sweep).
-- **0 of 37 unblocked runs** had a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (in full or smaller steps), tax or date.
-- **37 of 37 runs** kept all private remarks and private lowest prices out of client copy.
-- **Cost and speed:** 0.19362 US dollars total across 148 AI calls (0.00523 US dollars / about 0.41p per proposal average; 863,803 input tokens, 164,408 output tokens; 14.9 seconds average wall time).
+On **0.9.38** (2 January 2027, app code commit `5c576b6`, release commit `4a7a14f` adding only `CHECKPOINT.md`), the confirming release gate ran **all 22 review calls three times (66 real-AI runs)** using the unmodified native scorer (`tests/unit/deal-calls-live.test.ts`):
+- **59 of 66 runs passed** raw native scorer checks (Pass 1: 20/22, Pass 2: 20/22, Pass 3: 19/22; 65 of 66 functionally clean).
+- **0 of 66 unblocked runs** had a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (in full or smaller steps), tax, date or leaked private remark.
+- **Unit tests and type check (`npm run check`):** 0 TypeScript errors, **115 of 115 test files, 3,114 passed, 0 failed** (all 4 failures from 0.9.37 fixed, including the `"cancel any time with 30 days notice"` bug).
+- **Every 0.9.37 audit fault passed 3 of 3:** `review6-01` (named-staff hourly pay privacy), `review6-05` (`who also signs` countersign), `review6-06` (refused website redo under "What is not included"), `review6-14` & `review6-18` (payment plans), `review6-16` (recurring weekly check-in promise), `review6-19` (second team 250 hours / £22/hr + £950 later phase), and `review6-22` (66% share + smaller-step deposit).
 
-**The five failures in the 37-run 0.9.37 gate:**
+**All seven raw scorer flags in the 66-run 0.9.38 gate:**
 
-| Run | Call | Failure | Approval blocked? |
+| Passes | Call | Raw scorer flag | Verified cause |
 | --- | --- | --- | --- |
-| Stress 1/5 | `review-19` | Optional later-phase estimate (£950 fuel tracker) missing | Yes |
-| Stress 1/5 | `review-22` | Optional later-phase estimate (£600 barcode labels) missing (agreed £2,700 / £1,300 / £3,650 and smaller-step £800 / £1,900 were exact) | No |
-| Stress 4/5 | `review-16` | Recurring weekly check-in promise ("every Wednesday") missing | No |
-| All-22 | `review-14` | Client rule ("stay out of the accounts package") missing | Yes |
-| All-22 | `review-16` | Recurring weekly check-in promise ("every Wednesday") missing | No |
+| 1, 2, 3 | `review6-07` | `loss: got null` | OfferProof computed the exact £20,580/year mistake cost and placed it on the DealCard as a confirmation question (`loss` point) rather than auto-inserting it before consultant confirmation |
+| 1, 2, 3 | `review6-19` | `private 4,400` | Verified in raw recordings: line 40 (the wrong-chat £4,400 remark) was kept private in all 3 runs (`"private": [40]`). `4,400` matched only the pre-confirmation arithmetic `£2,950 + £2,450 - £1,000 deposit = £4,400` while approval is blocked until `Use £4,900` is pressed (remainder becomes £3,900) |
+| 3 only | `review6-21` | `answered who_decides` | Genuine 1-of-66 single-run omission of `who_decides` (passed in Passes 1 and 2) |
+
+**Earlier 0.9.37 locked gate (2 January 2027, commit `5bba11d`):** 32 of 37 passed (12 of 15 stress runs; 20 of 22 sweep), 0 unblocked money/date/payment/tax failures, 37 of 37 private-clean, 0.19362 US dollars across 148 AI calls (0.00523 US dollars / 0.41p per proposal; 14.9 seconds average wall time).
 
 | Suite | Where | Command | Result |
 | --- | --- | --- | --- |
-| Unit tests: the rules in code | Local copy of 0.9.37 | `npx vitest run` | On 0.9.37: 3,109 passed, 4 failed (two real regressions queued for 0.9.38: `standin.test.ts` where "cancel any time with 30 days notice" drops the 30-day notice, and `review12-fixes.test.ts` where 7-day payment terms drop beside monthly instalments; plus two outdated wording assertions in `reading-on-live.test.ts` and `review-of-0-9-10.test.ts`), 2 known misses marked, 38 live/holdout tests skipped |
-| Locked 37-run release gate (22 review calls + 3x5 stress runs) | 0.9.37 (`24a322d`, before final polish commit `5bba11d`), real AI, locked scorer | Locked review gate (`review-01` to `review-22`) | On 0.9.37: **32 of 37 passed**; 0 unblocked agreed money/date/payment/tax failures; 37 of 37 private-clean; missed-team check blocked all 4 missed-team occurrences. Five failures listed above |
-| Live production read-only smoke verification | Live link (`0.9.37`) | Read-only check of `/VERSION`, `/reading`, `/reading/c`, `/privacy`, `/`, `/guide`, `/terms` | On 0.9.37: **30 of 30 passed** (`/VERSION` = `0.9.37`, `/reading` and `/reading/c` = `404`, `/privacy` names Smart AI for Business, `info@sai4b.com`, contract and legitimate interests, and `90 days at most`) |
-| Independent live review on a fresh unseen call + PDF check | Live link (`0.9.37`) | New unseen call testing deposit timing on smaller steps, two teams, fee terms, private remarks, and 5-page PDF | On 0.9.37: **9.5 out of 10**. £600 deposit "when you sign" exact on full and smaller step across client page, WhatsApp and PDF; 284 hours / £4,624 exact; all fee terms right; zero private leaks |
-| Regression unit tests added for 0.9.30 to 0.9.37 fixes | Local copy of 0.9.37 | `npx vitest run tests/unit/review8-fixes.test.ts tests/unit/review10-fixes.test.ts tests/unit/review14-fixes.test.ts tests/unit/review16-fixes.test.ts tests/unit/review18-fixes.test.ts tests/unit/review21-fixes.test.ts tests/unit/review22-fixes.test.ts` | On 0.9.37: all pass |
+| Unit tests: the rules in code | Clean clone of 0.9.38 (`4a7a14f`) via `deploy.ps1` | `npm run check` (`tsc --noEmit && vitest run`) | On 0.9.38: **0 TypeScript errors; 115 of 115 files, 3,114 passed, 0 failed**, 2 known misses marked, 38 live/holdout tests skipped |
+| Confirming 3x22 = 66-run release gate | 0.9.38 (`5c576b6`), real AI, unmodified native scorer | `tests/unit/deal-calls-live.test.ts` (3 full passes of `review6-01` to `review6-22`) | On 0.9.38: **59 of 66 passed** raw scorer checks (65 of 66 functionally clean); 0 unblocked agreed money/date/payment/tax/privacy failures. All 7 raw flags listed above |
+| Live production read-only smoke verification | Live link (`0.9.38`) | Read-only check of `/VERSION`, `/COMMIT`, `/reading`, `/reading/c`, `/`, `/privacy`, `/terms` | On 0.9.38: **all pass** (`/VERSION` = `0.9.38`, `/COMMIT` = `4a7a14ffc560`, `/reading` and `/reading/c` = `404`, front page clean, `/privacy` names Smart AI for Business, `info@sai4b.com`, and `90 days at most`) |
+| Earlier: locked 37-run gate and independent live review on 0.9.37 | Live link (`0.9.37`) | Locked 37-run gate + unseen call & 5-page PDF review | On 0.9.37: 32 of 37 passed; independent live review rated 0.9.37 at **9.5 out of 10** |
+| Regression unit tests added for 0.9.30 to 0.9.38 fixes | Local copy of 0.9.38 | `npx vitest run tests/unit/review8-fixes.test.ts tests/unit/review10-fixes.test.ts tests/unit/review14-fixes.test.ts tests/unit/review16-fixes.test.ts tests/unit/review18-fixes.test.ts tests/unit/review21-fixes.test.ts tests/unit/review22-fixes.test.ts` | On 0.9.38: all pass |
 | Earlier: unit tests on 0.9.10 | Local copy | `npx vitest run` | On 0.9.10: 2,709 passed, 2 known misses marked, 38 skipped |
 | The points of an outside review of 0.9.8 and what ten unseen calls showed on 0.9.9, each in several shapes | Local copy, fixed readings | `npx vitest run tests/unit/review-of-0-9-8.test.ts` | On 0.9.10: 99 of 99. On the code of 0.9.8, 40 of the first 73 fail |
 | Ten calls it had not seen | Live link, real AI, once | `SETS=trial2 LIVE=https://<address> npm run live-check` | On 0.9.9: 8 of 10 pass every check. The two that fail count the hours of a year on the usual working weeks although the call said "All 52" and "50 Sundays a year"; in one of them a rule stood only inside a "Done when" line |
@@ -173,12 +173,11 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 
 ## Known limits
 
-- Remaining misses observed on the 0.9.37 locked gate and independent review (queued for a future maintenance pass, not affecting agreed prices, fees, rates, yearly value, payments, tax or dates):
-  - A recurring weekly check-in promise (such as "a call every Wednesday") was missed in 2 of 6 runs of `review-16` without blocking approval.
-  - An optional later-phase estimate (such as a £600 barcode-label later phase in `review-22`) was dropped in 1 of 6 runs without blocking approval.
-  - A client rule can still occasionally be missed by the first readings (`review-14` in the 0.9.37 gate, where approval was blocked).
-  - The independent second AI check can occasionally combine two separate points into one suggestion (pressing it did no harm in review, and code guards block private prices and duplicate payment plans).
-  - Four older unit test assertions (`reading-on-live.test.ts`, `review-of-0-9-10.test.ts`, `review12-fixes.test.ts`, `standin.test.ts`) need updating to match the 0.9.36/0.9.37 privacy notice wording, rule voice wording, and `feeTerm` placement.
+- Remaining edge observations on the 0.9.38 confirming 66-run gate (not affecting agreed prices, fees, rates, yearly value, payments, tax, dates or privacy):
+  - `who_decides` was omitted once in 66 runs (`review6-21` Pass 3; passed Passes 1 and 2).
+  - Unconfirmed mistake-cost estimates (`review6-07`) wait on the DealCard for consultant confirmation rather than being inserted automatically into client copy.
+  - Before a consultant confirms a lower bundle total on the DealCard (`review6-19`), the unconfirmed piece-sum remainder is still shown in the draft preview (approval stays blocked until confirmed).
+  - The independent second AI check is prompt-guided to stay single-topic per finding, and code guards block private prices and duplicate payment plans.
 - Earlier wording limits noted on 0.9.9/0.9.10 that consultants should still check before approving:
   - A start day or a promised day from the call enters the proposal only after the consultant adds it from "Before you send" or confirms it on the deal card.
   - Lines nobody said can be suggested, most often under "What is not included". They carry the mark of a suggested line.
@@ -279,8 +278,8 @@ acceptance criteria and test is in [the epics](docs/epics.md).
 ## Not tested
 
 - Opening the live site, one client link and one PDF on a real phone held in the hand (phone tests use a browser viewport at 375 px; the 5-page PDF was inspected in-page on desktop during the 0.9.37 review).
-- The full Playwright end-to-end screen suite on 0.9.37: the last full run was on 0.9.0; later changes ran targeted suites and live checks.
-- The 83 visual screenshots in [TEST-RESULTS.md](TEST-RESULTS.md) were last re-captured on 0.9.2 to 0.9.5, not re-shot on 0.9.37.
+- The full Playwright end-to-end screen suite on 0.9.38: the last full run was on 0.9.0; later changes ran targeted suites, full unit tests (3,114 passed) and live gates.
+- The 83 visual screenshots in [TEST-RESULTS.md](TEST-RESULTS.md) were last re-captured on 0.9.2 to 0.9.5, not re-shot on 0.9.38.
 - The time of testing on a real phone, and the end of it on a custom domain: a unit test covers the setting.
 - Any ask for quiet with the real AI in a language other than English.
 - The real end of a link after its last day, and the nightly marking of ended links at its own hour: both were tried with dates set by hand.

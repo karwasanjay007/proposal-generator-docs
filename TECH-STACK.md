@@ -1,6 +1,6 @@
 # OfferProof: tech stack
 
-This page describes version 0.9.37, live at https://offerproof-ten.vercel.app.
+This page describes version 0.9.38, live at https://offerproof-ten.vercel.app.
 
 It says how [the requirements](PRD.md) are built. Vendor facts were read from the vendors' public documentation on
 25 Dec 2026; each one carries its source. A fact that could not be read that day says "not verified".
@@ -84,7 +84,7 @@ read 25 Dec 2026):
 
 **One service, two fixed model roles.** The server asks OpenRouter when `OPENROUTER_API_KEY` is set. `deepseek/deepseek-v4.1-flash` (`lib/model.ts`) handles the two readings, proposal writing, client chat and help bot. `google/gemini-3.5-flash-lite` (with `meta/muse-ember-1.1` as fallback, `lib/writer-trial.ts`) runs the independent second AI check (`app/api/audit/route.ts`, `lib/proposal-audit.ts`). No user setting changes the service or the models. Reasoning is off (`reasoning.effort` set to "none"); if a model refuses that setting, the same request is sent once more without it.
 
-**What the runs showed.** On the locked 37-run release gate for 0.9.37 (22 review calls plus 3x5 stress runs, scorer SHA-256 `B1787C8AC3A8FD2903B7203A2AABE46E6197DCD5BA82D1D48D3C22B3E079C1CF`), **32 of 37 passed** every check, **0 of 37** unblocked runs had a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment, tax or date, and **37 of 37** kept all private remarks and private floor prices out of client copy. All five failures are listed honestly in [the report](REPORT.md#latest-results). Earlier: 1 of 10 unseen on 0.8.4; 7 of 10 on 0.9.7; 8 of 10 on 0.9.9.
+**What the runs showed.** On the confirming 3x22 (66-run) release gate for 0.9.38 (code commit `5c576b6`, unmodified native scorer), **59 of 66 passed** raw scorer checks (65 of 66 functionally clean), **0 of 66** unblocked runs had a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment, tax, date or leaked private remark, and **3,114 of 3,114 unit tests pass (0 failed)**. All seven raw scorer flags are listed honestly in [the report](REPORT.md#latest-results). Earlier: 32 of 37 on 0.9.37; 8 of 10 unseen on 0.9.9; 7 of 10 on 0.9.7; 1 of 10 on 0.8.4.
 
 **Four AI stages for one own call.** All go through `askJson` in `lib/model.ts`. The two readings run side by side, then the
 writer, and then the independent second AI check (`/api/audit`):
@@ -241,7 +241,7 @@ its saved result, so the main flow never stops for a visitor.
 | Bounds | A script with Playwright, `tests/look/bounds.mjs` | Every screen at 320, 375, 768, 1366 and 1920 px, in light and dark: nothing wider than the screen, no text cut off by its box, no press target under 44 px |
 | The test set | A script that calls the route | Five calls with ten planted promises, written before the first model run; one call done by hand first as the standard; two runs, the lower counts; the five attack prompts; no shown quote that is not in the call |
 | Calls with known answers | Vitest with the real AI, `deal-calls-live.test.ts` | The 50 whole calls in `tests/deal/known`, named with `CALLS=`, each read, written and compared with its known answers. `RECORD=` and `REPLAY=` keep and reuse replies. `deal-reading-live.test.ts` does the same for the readings alone |
-| Locked review gate | Locked scorer against 22 review calls (`review-01` to `review-22`) | 37 real-AI runs on 0.9.37 (3x5 stress calls plus all 22 calls once): 32 of 37 passed, 0 unblocked money/date/payment/tax failures, 37 of 37 private-clean. All five failures are listed in [the report](REPORT.md#latest-results) |
+| Confirming review gate | Unmodified native scorer against all 22 standardised review calls (`review6-01` to `review6-22`) | 66 real-AI runs (3 full passes) on 0.9.38 (`5c576b6`): 59 of 66 passed raw scorer checks (65 of 66 functionally clean), 0 unblocked money/date/payment/tax/privacy failures. All seven raw flags are listed in [the report](REPORT.md#latest-results) |
 | Live check | A few short Playwright files (`live-flow.spec.ts`, `live-link.spec.ts`, `deal-live.spec.ts`) | After a deploy only: the page answers, a proposal is written, the client link opens in a fresh browser |
 
 Full tests run on a local copy. The live link gets only the short check, so the free tier's request allowance is

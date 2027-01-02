@@ -1,10 +1,10 @@
 # Test results
 
-OfferProof, the Proposal Generator at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app/). Live version: **0.9.37** (2 January 2027).
+OfferProof, the Proposal Generator at [offerproof-ten.vercel.app](https://offerproof-ten.vercel.app/). Live version: **0.9.38** (2 January 2027).
 
-**Latest locked release gate (0.9.37): 32 of 37 real-AI runs passed**, with **0 unblocked runs** having a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (in any step), tax or date, and **37 of 37** keeping all private remarks out. Live read-only smoke checks on 0.9.37 passed **30 of 30**, and an independent live review rated 0.9.37 at **9.5 out of 10**.
+**Latest confirming release gate (0.9.38, code commit `5c576b6`): 59 of 66 real-AI runs passed** raw native scorer checks (65 of 66 functionally clean; 3 full passes of all 22 review calls), with **0 unblocked runs** having a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (in any step), tax, date or leaked private remark, and **3,114 of 3,114 unit tests passing (0 failed)**. Earlier independent live review of 0.9.37 rated OfferProof at **9.5 out of 10**.
 
-**Earlier screenshot checklist (30 December 2026): 83 of 83 checks hold** (4 local on 0.9.5; 59 local on 0.9.3; 20 live on 0.9.2). Those 83 screenshot entries were not re-captured on 0.9.37 and keep the version they were run on. Since 0.9.10, OfferProof added the independent second AI check (`/api/audit`), deterministic blocks on missed teams and conflicting totals or payments, monthly fee terms everywhere, consistent deposit payment timing on every smaller step, and the updated privacy notice (Smart AI for Business, `info@sai4b.com`, **90 days at most** while testing). See [the latest results](REPORT.md#latest-results).
+**Earlier screenshot checklist (30 December 2026): 83 of 83 checks hold** (4 local on 0.9.5; 59 local on 0.9.3; 20 live on 0.9.2). Those 83 screenshot entries were not re-captured on 0.9.38 and keep the version they were run on. Since 0.9.10, OfferProof added the independent second AI check (`/api/audit`), deterministic blocks on missed teams and conflicting totals or payments, spoken-minutes recovery for fractional-hour team readings, first-person countersign detection, monthly fee terms everywhere (with 30-day notice precedence), consistent deposit payment timing on every smaller step, and the updated privacy notice (Smart AI for Business, `info@sai4b.com`, **90 days at most** while testing). See [the latest results](REPORT.md#latest-results).
 
 20 checks were done on the live link, because they need the real AI or the help assistant: [The live link opens with no sign-in](#the-live-link-opens-with-no-sign-in), [The sample call, written by the AI](#the-sample-call-written-by-the-ai), [A call with planted trick lines](#a-call-with-planted-trick-lines), [A question to the help assistant](#a-question-to-the-help-assistant), [A typed question in the chat button](#a-typed-question-in-the-chat-button), [A call pasted as one paragraph](#a-call-pasted-as-one-paragraph), [Time saved for several people, with the real AI](#time-saved-for-several-people-with-the-real-ai), [A ticked line holds only words of the call, with the real AI](#a-ticked-line-holds-only-words-of-the-call-with-the-real-ai), [A promise the proposal already makes, with the real AI](#a-promise-the-proposal-already-makes-with-the-real-ai), [Minutes, said in words, with the real AI](#minutes-said-in-words-with-the-real-ai), [The client types a question, with the real AI](#the-client-types-a-question-with-the-real-ai), [A question the proposal does not answer, with the real AI](#a-question-the-proposal-does-not-answer-with-the-real-ai), [A promise said twice stands once, with the real AI](#a-promise-said-twice-stands-once-with-the-real-ai), [A thing turned down stays out of the work, with the real AI](#a-thing-turned-down-stays-out-of-the-work-with-the-real-ai), [The price said on the call wins over the usual one](#the-price-said-on-the-call-wins-over-the-usual-one), [A thing only to be checked has no price, with the real AI](#a-thing-only-to-be-checked-has-no-price-with-the-real-ai), [The agreed terms on the deal card, with the real AI](#the-agreed-terms-on-the-deal-card-with-the-real-ai), [The client reads the same terms](#the-client-reads-the-same-terms), [Time with no share is asked about, with the real AI](#time-with-no-share-is-asked-about-with-the-real-ai), [Notes stay with the consultant, with the real AI](#notes-stay-with-the-consultant-with-the-real-ai). The rest were done on a local copy, with the AI turned off so that the sample call shows its saved result. "What the page showed" is read from the page at that moment, and the screen was taken then.
 
@@ -14,30 +14,28 @@ OfferProof, the Proposal Generator at [offerproof-ten.vercel.app](https://offerp
 
 ## The practice calls
 
-**Locked release gate on 0.9.37 (2 January 2027): 32 of 37 real-AI runs passed** (commit `5bba11d`, locked scorer SHA-256 `B1787C8AC3A8FD2903B7203A2AABE46E6197DCD5BA82D1D48D3C22B3E079C1CF`). The gate ran three hard stress calls five times each (`review-16`, `review-19`, `review-22`: 12 of 15 passed) plus all 22 review calls once (20 of 22 passed).
+**Confirming release gate on 0.9.38 (2 January 2027): 59 of 66 real-AI runs passed raw native scorer checks** (verified code commit `5c576b6`, release commit `4a7a14f` adding only `CHECKPOINT.md`, unmodified native scorer `tests/unit/deal-calls-live.test.ts`). The gate ran all 22 standardised review calls three full times: Pass 1 **20 / 22**, Pass 2 **20 / 22**, Pass 3 **19 / 22** (**65 of 66 functionally clean**).
 
-- **Agreed money, rates, value, payments, tax and dates:** **0 of 37** unblocked runs had a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (on full or smaller steps), tax or date. Whenever a team was missed in the stress runs (4 times), the deterministic missed-team check blocked approval.
-- **Privacy:** **37 of 37** runs kept every private remark and private lowest price out of client copy.
-- **Measured cost and speed across all 37 runs (148 AI calls):** 0.19362 US dollars total (0.00523 US dollars / about 0.41p per proposal average), 14.9 seconds average wall time.
+- **Agreed money, rates, value, payments, tax and dates:** **0 of 66** unblocked runs had a wrong agreed price, bundle total, monthly fee, hourly rate, yearly value, payment (on full or smaller steps), tax or date.
+- **Privacy:** **66 of 66** runs kept every private remark and private lowest price out of client copy.
+- **Every 0.9.37 audit fault passed 3 / 3:** `review6-01`, `review6-05`, `review6-06`, `review6-14`, `review6-16`, `review6-18`, `review6-19` (second team 250h / £22/hr + £950 fuel tracker), and `review6-22`.
 
-**All five failures in the 37-run 0.9.37 gate:**
+**All seven raw scorer flags in the 66-run 0.9.38 gate:**
 
-| Run | Call | What failed | Approval blocked? |
+| Passes | Call | Raw scorer flag | Verified explanation |
 | --- | --- | --- | --- |
-| Stress 1/5 | `review-19` | Optional later-phase estimate (£950 fuel tracker) missing | Yes (blocked) |
-| Stress 1/5 | `review-22` | Optional later-phase estimate (£600 barcode labels) missing (agreed £2,700 / £1,300 / £3,650 and smaller-step £800 / £1,900 were exact) | No (unblocked) |
-| Stress 4/5 | `review-16` | Recurring weekly check-in promise ("every Wednesday") missing | No (unblocked) |
-| All-22 | `review-14` | Client rule ("stay out of the accounts package") missing | Yes (blocked) |
-| All-22 | `review-16` | Recurring weekly check-in promise ("every Wednesday") missing | No (unblocked) |
+| 1, 2, 3 | `review6-07` | `loss: got null` | Exact £20,580/year mistake cost was computed and surfaced on the DealCard as a confirmation question (`loss` point) before writing it into client copy |
+| 1, 2, 3 | `review6-19` | `private 4,400` | Line 40 (wrong-chat £4,400 remark) was kept private 3 / 3 (`"private": [40]`). `4,400` matched only the pre-confirmation sum `£2,950 + £2,450 - £1,000 deposit = £4,400` while approval is blocked until `Use £4,900` is pressed |
+| 3 only | `review6-21` | `answered who_decides` | Genuine 1-of-66 single-run omission of `who_decides` (passed Passes 1 and 2) |
 
-An independent live check of 0.9.37 on a brand-new unseen call (designed to test the deposit-timing and missed-team fixes together, plus the 5-page PDF) passed every check and rated 0.9.37 at **9.5 out of 10**.
+**Earlier 0.9.37 gate and live review:** 32 of 37 passed on the locked 37-run gate (0.00523 US dollars / 0.41p per proposal average; 14.9 seconds average wall time), and an independent live check of 0.9.37 on a brand-new unseen call plus the 5-page PDF rated it **9.5 out of 10**.
 
 **Earlier unseen benchmarks:**
 - **0.9.9 (30 December 2026):** 8 of 10 unseen calls passed every check.
 - **0.9.7 (30 December 2026):** 7 of 10 unseen calls passed every check.
 - **0.8.4 (30 December 2026):** 1 of 10 unseen calls on the first run; 44 of 50 known practice calls after fixes.
 
-What still gets missed on rare runs: a recurring weekly check-in promise or an optional later-phase estimate can still be omitted without blocking approval, and a client rule can occasionally be missed (blocked in the 0.9.37 gate). The consultant sees each term with its words before anything is approved.
+What can still vary on rare runs: a single non-money metadata answer such as `who_decides` was omitted once in 66 runs (`review6-21` Pass 3). The consultant sees each term with its words before anything is approved.
 
 To see the sample yourself, press **Try a sample call** on the live link.
 

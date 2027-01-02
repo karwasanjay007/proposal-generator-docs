@@ -1,6 +1,6 @@
 # Proposal Generator: architecture
 
-This page describes OfferProof version 0.9.37, live at https://offerproof-ten.vercel.app.
+This page describes OfferProof version 0.9.38, live at https://offerproof-ten.vercel.app.
 
 | | |
 | --- | --- |
